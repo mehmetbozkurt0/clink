@@ -271,6 +271,42 @@ class LobbySessionTest {
         repo.isConnected.value = true
         advanceUntilIdle()
         assertEquals(LobbyStatus.CLOSED, repo.meta(hostSession.lobbyId)!!.status)
+        // The host is told why, instead of simply finding itself back on the home screen.
+        assertEquals(LobbyExit.TIMED_OUT, hostSession.exit.value)
+    }
+
+    /** A close that found no connection must not be forgotten: the lobby would stay open for everyone. */
+    @Test
+    fun aCloseWithNoConnectionLandsOnceItIsBack() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        advanceUntilIdle()
+        repo.isConnected.value = false
+        repo.hangWrites = true
+        hostSession.leave()
+        // Long enough for the write to give up, short enough that the wait for a connection is still running.
+        advanceTimeBy(15_000)
+        runCurrent()
+        assertEquals(LobbyStatus.LOBBY, repo.meta(hostSession.lobbyId)!!.status)
+
+        repo.hangWrites = false
+        repo.isConnected.value = true
+        runCurrent()
+        assertEquals(LobbyStatus.CLOSED, repo.meta(hostSession.lobbyId)!!.status)
+    }
+
+    /** The join write can land after the joiner has given up, which used to leave a member nobody is behind. */
+    @Test
+    fun aJoinThatTimesOutLeavesNoPhantomMember() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        advanceUntilIdle()
+        repo.joinLandsWithoutAnswering = true
+
+        val result = launcher(repo).join("ABC234", guest)
+        advanceUntilIdle()
+        assertEquals(JoinResult.Failed, result)
+        assertEquals(setOf(host.uid), repo.memberUids(hostSession.lobbyId))
     }
 
     @Test

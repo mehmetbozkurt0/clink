@@ -30,8 +30,8 @@ import kotlin.random.Random
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 
-/** Why this phone is out of the lobby. */
-enum class LobbyExit { LEFT, CLOSED, REMOVED }
+/** Why this phone is out of the lobby. [TIMED_OUT]: the host's own outage lasted too long, so its lobby closed. */
+enum class LobbyExit { LEFT, CLOSED, REMOVED, TIMED_OUT }
 
 sealed interface JoinResult {
     data class Joined(val session: LobbySession) : JoinResult
@@ -50,6 +50,9 @@ sealed interface Peek {
 
 private const val CODE_ATTEMPTS = 5
 private const val WRITE_TIMEOUT_MILLIS = 10_000L
+
+/** How long a close that found no connection keeps waiting for one before giving up on this phone. */
+private const val CLOSE_WAIT_MILLIS = 60_000L
 
 /** A dropped connection shows the offline banner only after this long, so a blip doesn't flash it. */
 const val OFFLINE_BANNER_DELAY_MILLIS = 2_000L
@@ -106,16 +109,29 @@ class LobbyLauncher(
         }
         // Already in this lobby (the invite link tapped again): keep the seat instead of leaving and rejoining.
         _active.value?.takeIf { it.lobbyId == info.lobbyId && it.me.uid == me.uid }?.let { return@guarded JoinResult.Joined(it) }
-        if (!(withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.join(info.lobbyId, me) } ?: return@guarded JoinResult.Failed)) {
-            return@guarded JoinResult.Refused
+        // A join that times out may still land on the server afterwards, so the seat is given back either way:
+        // otherwise the lobby shows a member with nobody behind it.
+        val joined = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.join(info.lobbyId, me) }
+        if (joined == null) {
+            undoJoin(info.lobbyId, me.uid)
+            return@guarded JoinResult.Failed
         }
+        if (!joined) return@guarded JoinResult.Refused
         val members = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.observe(info.lobbyId).first { it.meta != null }.members }
-            ?: return@guarded JoinResult.Failed
+        if (members == null) {
+            undoJoin(info.lobbyId, me.uid)
+            return@guarded JoinResult.Failed
+        }
         if (isFull(members, me.uid)) {
             repo.leave(info.lobbyId, me.uid)
             return@guarded JoinResult.Full
         }
         JoinResult.Joined(open(info.lobbyId, clean, me, isHost = false))
+    }
+
+    /** Takes the seat back after a join that never finished; a failure here is nothing the joiner can act on. */
+    private suspend fun undoJoin(lobbyId: String, uid: String) {
+        guarded(Unit) { withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.leave(lobbyId, uid) } }
     }
 
     // A missing code and a database that doesn't answer are different messages for the joiner.
@@ -184,16 +200,15 @@ class LobbySession internal constructor(
         }
     }.stateIn(scope, SharingStarted.Eagerly, false)
 
-    /** Set once this phone is out of the lobby; a removed member loses read access, which also counts as removed. */
-    val exit: StateFlow<LobbyExit?> = combine(snapshot, lostAccess, left) { snap, lost, gone ->
-        when {
-            gone -> LobbyExit.LEFT
-            snap?.meta?.status == LobbyStatus.CLOSED -> LobbyExit.CLOSED
-            lost -> LobbyExit.REMOVED
-            snap?.meta != null && snap.members.none { it.uid == me.uid } -> LobbyExit.REMOVED
-            else -> null
-        }
-    }.stateIn(scope, SharingStarted.Eagerly, null)
+    private val _exit = MutableStateFlow<LobbyExit?>(null)
+
+    /**
+     * Set once this phone is out of the lobby; a removed member loses read access, which also counts as removed.
+     *
+     * It is a plain flow fed by the lobby's data rather than a [stateIn] of it, because leaving cancels [scope] and
+     * the screen still has to be able to say why the lobby ended after that.
+     */
+    val exit: StateFlow<LobbyExit?> = _exit.asStateFlow()
 
     /**
      * Who counts as present right now ([isOnline]), this phone always among them. Everything that asks "is someone
@@ -204,6 +219,17 @@ class LobbySession internal constructor(
     }.stateIn(scope, SharingStarted.Eagerly, setOf(me.uid))
 
     init {
+        scope.launch {
+            combine(snapshot, lostAccess) { snap, lost ->
+                when {
+                    snap?.meta?.status == LobbyStatus.CLOSED -> LobbyExit.CLOSED
+                    lost -> LobbyExit.REMOVED
+                    snap?.meta != null && snap.members.none { it.uid == me.uid } -> LobbyExit.REMOVED
+                    else -> null
+                }
+            // Once this phone has left, [leave] has already said why, and the lobby's data must not talk over it.
+            }.collect { if (!left.value) _exit.value = it }
+        }
         scope.launch { quietly { repo.stayOnline(lobbyId, me.uid, isHost) } }
         if (isHost) {
             scope.launch { toPublish.filterNotNull().collect { quietly { repo.publish(lobbyId, it.session) } } }
@@ -274,16 +300,30 @@ class LobbySession internal constructor(
         if (clean.isNotEmpty()) write { repo.sendChat(lobbyId, me.uid, me.name, clean) }
     }
 
-    /** Leaves the lobby (the host closes it). Runs on the app's scope, so it finishes after the screen is gone. */
-    fun leave() {
+    /**
+     * Leaves the lobby (the host closes it). Runs on the app's scope, so it finishes after the screen is gone, and it
+     * waits for a connection if there is none: a close that quietly failed would leave the lobby open for everyone.
+     */
+    fun leave(afterOutage: Boolean = false) {
         if (left.value) return
+        _exit.value = if (afterOutage) LobbyExit.TIMED_OUT else LobbyExit.LEFT
         left.value = true
         onGone(this)
         parent.launch {
-            write { if (isHost) repo.close(lobbyId) else repo.leave(lobbyId, me.uid) }
+            if (!write { closeOrLeave() }) {
+                quietly {
+                    withTimeoutOrNull(CLOSE_WAIT_MILLIS) {
+                        repo.connected().first { it }
+                        write { closeOrLeave() }
+                    }
+                }
+            }
+            // Last, not first: [exit] lives on this scope, and the screen still has to say why the lobby ended.
             scope.cancel()
         }
     }
+
+    private suspend fun closeOrLeave() = if (isHost) repo.close(lobbyId) else repo.leave(lobbyId, me.uid)
 
     /** Applies [next], skips players who are offline, and queues it for publishing. Call with [mutex] held. */
     private fun update(next: SessionState) {
@@ -321,7 +361,7 @@ class LobbySession internal constructor(
             } else {
                 val since = lostAt
                 lostAt = null
-                if (since != null && clock() - since >= HOST_TIMEOUT_MILLIS) leave()
+                if (since != null && clock() - since >= HOST_TIMEOUT_MILLIS) leave(afterOutage = true)
             }
         }
     }

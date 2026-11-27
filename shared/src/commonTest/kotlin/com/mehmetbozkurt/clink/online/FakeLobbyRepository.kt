@@ -2,6 +2,7 @@ package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -37,6 +38,8 @@ class FakeLobbyRepository : LobbyRepository {
         val list = members.value[lobbyId].orEmpty()
         val joinedAt = list[me.uid]?.joinedAt ?: me.joinedAt
         members.value += lobbyId to (list + (me.uid to me.copy(joinedAt = joinedAt, online = true)))
+        // The real SDK queues the write and may never answer a caller whose connection is dying.
+        if (joinLandsWithoutAnswering) awaitCancellation()
         return true
     }
 
@@ -78,6 +81,7 @@ class FakeLobbyRepository : LobbyRepository {
     }
 
     override suspend fun close(lobbyId: String) {
+        if (hangWrites) awaitCancellation()
         val meta = metas.value[lobbyId] ?: return
         metas.value += lobbyId to meta.copy(status = LobbyStatus.CLOSED)
         codes.value -= meta.code
@@ -113,6 +117,14 @@ class FakeLobbyRepository : LobbyRepository {
     fun setHostOnline(lobbyId: String, online: Boolean, seenAt: Long?) {
         metas.value[lobbyId]?.let { metas.value += lobbyId to it.copy(hostOnline = online, hostSeenAt = seenAt) }
     }
+
+    /** The write lands but the caller never hears back, so a join can time out and still leave a member behind. */
+    var joinLandsWithoutAnswering = false
+
+    /** No connection: a write never completes. */
+    var hangWrites = false
+
+    fun memberUids(lobbyId: String): Set<String> = members.value[lobbyId].orEmpty().keys
 
     fun session(lobbyId: String): SessionState? = states.value[lobbyId]
     fun meta(lobbyId: String): LobbyMeta? = metas.value[lobbyId]

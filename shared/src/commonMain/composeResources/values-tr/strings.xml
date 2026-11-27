@@ -136,6 +136,7 @@
     <string name="lobby_remove_confirm">Çıkar</string>
     <string name="lobby_closed">Kurucu lobiyi kapattı.</string>
     <string name="lobby_removed">Lobiden çıkarıldın.</string>
+    <string name="lobby_outage_closed">Çok uzun süre bağlantısız kaldın, lobin kapandı.</string>
     <string name="lobby_host_gone">Kurucu geri dönmedi, lobi kapandı.</string>
     <string name="host_reconnecting">Kurucu yeniden bağlanıyor · %1$d</string>
     <string name="offline_banner">Bağlantı yok, yeniden bağlanılıyor…</string>

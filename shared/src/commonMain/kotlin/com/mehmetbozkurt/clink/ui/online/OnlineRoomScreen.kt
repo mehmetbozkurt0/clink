@@ -80,6 +80,7 @@ import com.mehmetbozkurt.clink.resources.lobby_invite_text
 import com.mehmetbozkurt.clink.resources.lobby_leave_confirm
 import com.mehmetbozkurt.clink.resources.lobby_leave_title
 import com.mehmetbozkurt.clink.resources.lobby_need_players
+import com.mehmetbozkurt.clink.resources.lobby_outage_closed
 import com.mehmetbozkurt.clink.resources.lobby_pick_pair
 import com.mehmetbozkurt.clink.resources.lobby_players
 import com.mehmetbozkurt.clink.resources.lobby_remove_confirm
@@ -162,6 +163,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
     val farewell: StringResource? = when {
         exit == LobbyExit.CLOSED && !session.isHost -> Res.string.lobby_closed
         exit == LobbyExit.REMOVED -> Res.string.lobby_removed
+        exit == LobbyExit.TIMED_OUT -> Res.string.lobby_outage_closed
         host == HostStatus.Gone -> Res.string.lobby_host_gone
         else -> null
     }
@@ -244,8 +246,9 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
             title = stringResource(farewell),
             confirmText = stringResource(Res.string.ok),
             cancelText = null,
-            onConfirm = { session.leave() },
-            onDismiss = { session.leave() },
+            // Leaving is idempotent, and a lobby that already closed itself would not fire the exit again.
+            onConfirm = { session.leave(); onExit() },
+            onDismiss = { session.leave(); onExit() },
         )
     } else if (askAdult) {
         AdultConfirmDialog(

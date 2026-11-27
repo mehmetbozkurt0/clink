@@ -136,6 +136,7 @@
     <string name="lobby_remove_confirm">Remove</string>
     <string name="lobby_closed">The host closed the lobby.</string>
     <string name="lobby_removed">You were removed from the lobby.</string>
+    <string name="lobby_outage_closed">You were offline too long, so your lobby closed.</string>
     <string name="lobby_host_gone">The host didn’t come back. The lobby is closed.</string>
     <string name="host_reconnecting">Host reconnecting · %1$d</string>
     <string name="offline_banner">No connection, reconnecting…</string>
