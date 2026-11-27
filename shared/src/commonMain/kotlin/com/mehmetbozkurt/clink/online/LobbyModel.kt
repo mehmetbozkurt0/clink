@@ -6,8 +6,22 @@ import com.mehmetbozkurt.clink.game.PlayerNames
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** Someone in a lobby. [uid] is the key of `members/{uid}`; [online] is kept up to date by presence. */
-data class Member(val uid: String, val name: String, val avatarId: String, val joinedAt: Long, val online: Boolean = true)
+/**
+ * Someone in a lobby. [uid] is the key of `members/{uid}`.
+ *
+ * [online] is the presence flag: their phone sets it, and the server clears it with `onDisconnect` when the connection
+ * ends. That is reliable but slow — a phone that dies without saying goodbye stays `true` until the server's own
+ * timeout runs out, about 100 s. [seenAt] is the heartbeat the phone refreshes every [MEMBER_HEARTBEAT_MILLIS], so a
+ * phone that went quiet can be noticed within [MEMBER_TIMEOUT_MILLIS]. Use [isOnline], never either field alone.
+ */
+data class Member(
+    val uid: String,
+    val name: String,
+    val avatarId: String,
+    val joinedAt: Long,
+    val online: Boolean = true,
+    val seenAt: Long? = null,
+)
 
 @Serializable
 enum class LobbyStatus {
@@ -34,6 +48,23 @@ data class ChatMessage(val id: String, val uid: String, val name: String, val te
 
 const val CHAT_MAX_LENGTH = 300
 const val HOST_TIMEOUT_MILLIS = 60_000L
+
+/** How often a phone refreshes its own `members/{uid}/seenAt`. */
+const val MEMBER_HEARTBEAT_MILLIS = 5_000L
+
+/** A member whose heartbeat is older than this counts as gone. Three missed beats, so one lost write is forgiven. */
+const val MEMBER_TIMEOUT_MILLIS = 15_000L
+
+/**
+ * Whether [member] counts as present at [now] (server time). The presence flag has to say so, and the heartbeat must
+ * not be stale. A member with no heartbeat at all has only just joined or is on an older build, so presence decides
+ * alone — that is the slow path this heartbeat exists to shorten, never a reason to drop someone.
+ */
+fun isOnline(member: Member, now: Long): Boolean {
+    if (!member.online) return false
+    val seenAt = member.seenAt ?: return true
+    return now - seenAt < MEMBER_TIMEOUT_MILLIS
+}
 
 sealed interface HostStatus {
     data object Online : HostStatus

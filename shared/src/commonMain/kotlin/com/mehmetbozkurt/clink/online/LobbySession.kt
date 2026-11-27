@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +20,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -54,6 +57,17 @@ const val OFFLINE_BANNER_DELAY_MILLIS = 2_000L
 @OptIn(ExperimentalTime::class)
 private fun systemNow(): Long = Clock.System.now().toEpochMilliseconds()
 
+/**
+ * Nudges a lobby to look at its members' heartbeats again. A member going quiet changes nothing in the lobby's data,
+ * so without this nobody would notice until the next write. Injected, so a test can drive it instead of waiting.
+ */
+fun heartbeatTicks(): Flow<Unit> = flow {
+    while (true) {
+        delay(MEMBER_HEARTBEAT_MILLIS)
+        emit(Unit)
+    }
+}
+
 /** Opens and joins lobbies; [active] is the lobby this phone is in, if any. */
 class LobbyLauncher(
     private val repo: LobbyRepository,
@@ -62,6 +76,7 @@ class LobbyLauncher(
     private val scope: CoroutineScope,
     private val clock: () -> Long = ::systemNow,
     private val newCode: () -> String = { RoomCode.generate(random) },
+    private val ticks: Flow<Unit> = heartbeatTicks(),
 ) {
     private val _active = MutableStateFlow<LobbySession?>(null)
     val active: StateFlow<LobbySession?> = _active.asStateFlow()
@@ -110,7 +125,7 @@ class LobbyLauncher(
     private suspend fun open(lobbyId: String, code: String, me: Member, isHost: Boolean): LobbySession {
         val offset = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.serverTimeOffset() } ?: 0L
         _active.value?.leave()
-        return LobbySession(repo, library, random, scope, clock, lobbyId, code, me, isHost, offset) { gone ->
+        return LobbySession(repo, library, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
             _active.compareAndSet(gone, null)
         }.also { _active.value = it }
     }
@@ -135,6 +150,7 @@ class LobbySession internal constructor(
     private val random: Random,
     private val parent: CoroutineScope,
     private val clock: () -> Long,
+    private val ticks: Flow<Unit>,
     val lobbyId: String,
     val code: String,
     val me: Member,
@@ -179,12 +195,22 @@ class LobbySession internal constructor(
         }
     }.stateIn(scope, SharingStarted.Eagerly, null)
 
+    /**
+     * Who counts as present right now ([isOnline]), this phone always among them. Everything that asks "is someone
+     * there?" reads this one flow, so the referee and every screen agree, and all of them react within a heartbeat.
+     */
+    val present: StateFlow<Set<String>> = combine(snapshot, ticks.onStart { emit(Unit) }) { snap, _ ->
+        snap?.members.orEmpty().filter { isOnline(it, now()) }.map { it.uid }.toSet() + me.uid
+    }.stateIn(scope, SharingStarted.Eagerly, setOf(me.uid))
+
     init {
         scope.launch { quietly { repo.stayOnline(lobbyId, me.uid, isHost) } }
         if (isHost) {
             scope.launch { toPublish.filterNotNull().collect { quietly { repo.publish(lobbyId, it.session) } } }
             scope.launch { applyMemberActions() }
             scope.launch { snapshot.filterNotNull().collect { mutex.withLock { current?.let { update(it) } } } }
+            // A member going quiet changes nothing in the lobby's data, so the referee is nudged by [present] too.
+            scope.launch { present.collect { mutex.withLock { current?.let { update(it) } } } }
             scope.launch { closeAfterLongOutage() }
         }
     }
@@ -202,7 +228,7 @@ class LobbySession internal constructor(
         if (!isHost) return false
         val snap = snapshot.value ?: return false
         val meta = snap.meta ?: return false
-        val ready = playerOrder(snap.members).filter { it.online || it.uid == me.uid }
+        val ready = playerOrder(snap.members).filter { it.uid in present.value }
         val chosen = if (players != null) ready.filter { it.uid in players } else ready
         val enough = if (meta.game == GameId.CUP_PONG) chosen.size == 2 else chosen.size >= meta.game.minPlayers
         if (!enough) return false
@@ -261,15 +287,11 @@ class LobbySession internal constructor(
 
     /** Applies [next], skips players who are offline, and queues it for publishing. Call with [mutex] held. */
     private fun update(next: SessionState) {
-        val online = onlineUids()
-        val settled = HostReferee.skipOffline(next, online, random) ?: next
+        val settled = HostReferee.skipOffline(next, present.value, random) ?: next
         if (settled == current) return
         current = settled
         toPublish.value = Pending(settled)
     }
-
-    private fun onlineUids(): Set<String> =
-        snapshot.value?.members.orEmpty().filter { it.online }.map { it.uid }.toSet() + me.uid
 
     private suspend fun applyMemberActions() {
         val handled = mutableSetOf<String>()

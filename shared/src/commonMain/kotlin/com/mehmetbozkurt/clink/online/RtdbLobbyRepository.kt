@@ -8,10 +8,13 @@ import dev.gitlive.firebase.database.DatabaseException
 import dev.gitlive.firebase.database.FirebaseDatabase
 import dev.gitlive.firebase.database.ServerValue
 import dev.gitlive.firebase.database.database
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 
 private const val CHAT_HISTORY = 100
 
@@ -150,22 +153,38 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
         lobby(lobbyId).child("chat").push().updateChildren(mapOf("uid" to uid, "name" to name, "text" to text, "at" to ServerValue.TIMESTAMP))
     }
 
-    override suspend fun stayOnline(lobbyId: String, uid: String, isHost: Boolean) {
-        val online = lobby(lobbyId).child("members/$uid/online")
+    override suspend fun stayOnline(lobbyId: String, uid: String, isHost: Boolean): Unit = coroutineScope {
+        val member = lobby(lobbyId).child("members/$uid")
+        val online = member.child("online")
         val meta = lobby(lobbyId).child("meta")
+        // The heartbeat the host reads to notice a phone that went quiet without disconnecting cleanly.
+        launch {
+            while (true) {
+                quietly { member.child("seenAt").setValue(ServerValue.TIMESTAMP) }
+                delay(MEMBER_HEARTBEAT_MILLIS)
+            }
+        }
         // Re-armed on every reconnect: the server drops onDisconnect handlers once they have run.
         connected().collect { connected ->
             if (!connected) return@collect
-            try {
+            quietly {
                 online.onDisconnect().setValue(false)
                 online.setValue(true)
+                member.child("seenAt").setValue(ServerValue.TIMESTAMP)
                 if (isHost) {
                     meta.onDisconnect().updateChildren(mapOf("hostOnline" to false, "hostSeenAt" to ServerValue.TIMESTAMP))
                     meta.updateChildren(mapOf("hostOnline" to true, "hostSeenAt" to null))
                 }
-            } catch (e: DatabaseException) {
-                // Removed or closed meanwhile: the rules refuse, and the lobby screen is already on its way out.
             }
+        }
+    }
+
+    /** Removed or closed meanwhile: the rules refuse, and the lobby screen is already on its way out. */
+    private suspend fun quietly(write: suspend () -> Unit) {
+        try {
+            write()
+        } catch (e: DatabaseException) {
+            // Ignored on purpose; see above.
         }
     }
 
@@ -211,6 +230,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
             avatarId = map["avatarId"] as? String ?: "",
             joinedAt = (map["joinedAt"] as? Number)?.toLong() ?: Long.MAX_VALUE,
             online = map["online"] as? Boolean ?: false,
+            seenAt = (map["seenAt"] as? Number)?.toLong(),
         )
     }
 

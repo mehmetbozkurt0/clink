@@ -104,6 +104,12 @@ class FakeLobbyRepository : LobbyRepository {
         list[uid]?.let { members.value += lobbyId to (list + (uid to it.copy(online = online))) }
     }
 
+    /** A heartbeat that landed at [seenAt]; the presence flag is left alone, as a silent phone leaves it. */
+    fun setSeenAt(lobbyId: String, uid: String, seenAt: Long) {
+        val list = members.value[lobbyId] ?: return
+        list[uid]?.let { members.value += lobbyId to (list + (uid to it.copy(seenAt = seenAt))) }
+    }
+
     fun setHostOnline(lobbyId: String, online: Boolean, seenAt: Long?) {
         metas.value[lobbyId]?.let { metas.value += lobbyId to it.copy(hostOnline = online, hostSeenAt = seenAt) }
     }

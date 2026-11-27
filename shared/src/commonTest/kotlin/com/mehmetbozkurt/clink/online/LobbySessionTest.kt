@@ -12,6 +12,7 @@ import com.mehmetbozkurt.clink.game.truthordare.TodPhase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -39,11 +40,14 @@ class LobbySessionTest {
 
     private var time = 10_000L
 
+    /** The heartbeat ticker, driven by the test: the real one never stops, so advanceUntilIdle() would never return. */
+    private val ticks = MutableSharedFlow<Unit>(extraBufferCapacity = 8)
+
     private fun TestScope.launcher(repo: LobbyRepository, codes: List<String> = listOf("ABC234")): LobbyLauncher {
         val queue = ArrayDeque(codes)
         // Not backgroundScope: advanceUntilIdle() stops once only background work is left, so the lobby would never update.
         val lobbyScope = CoroutineScope(coroutineContext + Job())
-        return LobbyLauncher(repo, library, Random(3), lobbyScope, clock = { time }, newCode = { queue.removeFirst() })
+        return LobbyLauncher(repo, library, Random(3), lobbyScope, clock = { time }, newCode = { queue.removeFirst() }, ticks = ticks)
     }
 
     @Test
@@ -141,6 +145,36 @@ class LobbySessionTest {
         repo.setOnline(hostSession.lobbyId, "b", false)
         advanceUntilIdle()
         assertEquals(2, repo.session(hostSession.lobbyId)!!.tod!!.currentPlayer)
+    }
+
+    /** The point of the heartbeat: a phone that goes quiet is skipped now, not when the server's own timeout expires. */
+    @Test
+    fun aQuietPlayerIsSkippedWithoutWaitingForTheDisconnect() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        launcher(repo).join("ABC234", guest)
+        launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))
+        advanceUntilIdle()
+        hostSession.startGame()
+        advanceUntilIdle()
+        hostSession.send(OnlineAction.Tod(TodAction.Pick(CardType.DARE)))
+        advanceUntilIdle()
+        hostSession.send(OnlineAction.Tod(TodAction.Done))
+        advanceUntilIdle()
+        assertEquals(1, repo.session(hostSession.lobbyId)!!.tod!!.currentPlayer)
+
+        // The guest's last heartbeat lands, and then its phone is gone without ever saying goodbye: presence still
+        // reads online and nothing is written any more, so only the clock moving on tells the host anything.
+        repo.setSeenAt(hostSession.lobbyId, "b", time)
+        advanceUntilIdle()
+        time += MEMBER_TIMEOUT_MILLIS + 1
+        advanceUntilIdle()
+        assertEquals(1, repo.session(hostSession.lobbyId)!!.tod!!.currentPlayer)
+
+        ticks.emit(Unit)
+        advanceUntilIdle()
+        assertEquals(2, repo.session(hostSession.lobbyId)!!.tod!!.currentPlayer)
+        assertFalse("b" in hostSession.present.value)
     }
 
     @Test

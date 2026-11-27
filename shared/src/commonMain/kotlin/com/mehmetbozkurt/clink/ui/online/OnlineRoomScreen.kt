@@ -133,6 +133,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
     val exit by session.exit.collectAsState()
     val offline by session.offline.collectAsState()
     val messages by session.chat.collectAsState()
+    val present by session.present.collectAsState()
     val scope = rememberCoroutineScope()
     var chatOpen by rememberSaveable { mutableStateOf(false) }
     // By id, not count: the chat keeps only the last 100 messages, so the count stops growing.
@@ -194,11 +195,10 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
                     GameId.TRUTH_OR_DARE -> OnlineTruthOrDare(game, me, send, onClose, chatButton)
                     GameId.SPIN_THE_BOTTLE -> OnlineSpinTheBottle(game, me, send, onClose, chatButton)
                     GameId.CUP_PONG -> {
-                        val online = snap.members.filter { it.online }.map { it.uid }.toSet()
                         OnlineCupPong(
                             session = game,
                             me = me,
-                            paused = isPaused(game, online),
+                            paused = isPaused(game, present),
                             send = send,
                             onBackToLobby = { scope.launch { session.endGame() } },
                             onClose = onClose,
@@ -287,14 +287,15 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
     val meta = snap.meta ?: return
     val scope = rememberCoroutineScope()
     val players = playerOrder(snap.members)
+    val present by session.present.collectAsState()
     var pair by rememberSaveable { mutableStateOf(listOf<String>()) }
     var removing by remember { mutableStateOf<Member?>(null) }
     var askAdult by remember { mutableStateOf(false) }
     var starting by remember { mutableStateOf(false) }
     var startFailed by remember { mutableStateOf(false) }
-    // Cup Pong: the two picked players, if both are still here and online.
-    val livePair = pair.filter { uid -> players.any { it.uid == uid && (it.online || it.uid == session.me.uid) } }
-    val ready = players.count { it.online || it.uid == session.me.uid }
+    // Cup Pong: the two picked players, if both are still here and present.
+    val livePair = pair.filter { uid -> players.any { it.uid == uid && it.uid in present } }
+    val ready = players.count { it.uid in present }
     val canStart =
         if (meta.game == GameId.CUP_PONG) livePair.size == 2 || (ready == 2 && pair.isEmpty()) else ready >= meta.game.minPlayers
     // The invite: the code and the link that opens the app (spec §5.1).
@@ -352,6 +353,7 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
                 val picked = member.uid in livePair
                 MemberRow(
                     member = member,
+                    online = member.uid in present,
                     isHost = member.uid == meta.hostUid,
                     isMe = member.uid == session.me.uid,
                     picked = picked,
@@ -437,6 +439,7 @@ internal fun CodeCard(code: String, onShare: () -> Unit) {
 @Composable
 internal fun MemberRow(
     member: Member,
+    online: Boolean = true,
     isHost: Boolean,
     isMe: Boolean,
     picked: Boolean,
@@ -457,10 +460,10 @@ internal fun MemberRow(
     ) {
         Box {
             AvatarBadge(avatarId = member.avatarId, name = member.name, size = 40.dp)
-            // Presence dot: acid when online, grey when the phone dropped.
+            // Presence dot: acid when present, grey when the phone dropped or its heartbeat went stale.
             Box(
                 Modifier.align(Alignment.BottomEnd).size(12.dp)
-                    .background(if (member.online || isMe) ClinkColors.Acid else ClinkColors.Muted, CircleShape)
+                    .background(if (online || isMe) ClinkColors.Acid else ClinkColors.Muted, CircleShape)
                     .border(2.dp, ClinkColors.WallRaised, CircleShape),
             )
         }

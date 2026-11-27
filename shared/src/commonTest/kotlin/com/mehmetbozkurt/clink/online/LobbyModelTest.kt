@@ -35,4 +35,34 @@ class LobbyModelTest {
         assertTrue(isFull(members, "u13"))
         assertFalse(isFull(members, "u3"))
     }
+
+    private fun present(online: Boolean, seenAt: Long?) = isOnline(Member("u", "A", "cat", 0, online, seenAt), now = 100_000)
+
+    @Test
+    fun aFreshHeartbeatCountsAsPresent() {
+        assertTrue(present(online = true, seenAt = 100_000 - MEMBER_TIMEOUT_MILLIS + 1))
+    }
+
+    @Test
+    fun aStaleHeartbeatCountsAsGone() {
+        assertFalse(present(online = true, seenAt = 100_000 - MEMBER_TIMEOUT_MILLIS))
+    }
+
+    @Test
+    fun presenceOffWinsOverAFreshHeartbeat() {
+        assertFalse(present(online = false, seenAt = 100_000))
+    }
+
+    /** No heartbeat yet means a fresh join or an older build, so presence decides alone rather than dropping them. */
+    @Test
+    fun noHeartbeatLeavesItToPresence() {
+        assertTrue(present(online = true, seenAt = null))
+        assertFalse(present(online = false, seenAt = null))
+    }
+
+    /** A clock that runs behind the server's must not read as a heartbeat from the future that never goes stale. */
+    @Test
+    fun aHeartbeatFromTheFutureIsStillPresent() {
+        assertTrue(present(online = true, seenAt = 200_000))
+    }
 }
