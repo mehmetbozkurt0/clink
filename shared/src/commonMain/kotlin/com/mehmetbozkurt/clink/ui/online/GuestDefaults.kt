@@ -10,8 +10,8 @@ import kotlin.random.Random
 data class GuestDefaults(val name: String, val avatarId: String)
 
 /**
- * The starting name and avatar on the Join screen: a signed-in profile wins, then the guest identity remembered from the
- * last join, then an empty name with a random avatar.
+ * The starting name and avatar on the Join screen: a signed-in profile wins, then the guest identity used earlier in this
+ * session, then an empty name with a random avatar.
  */
 fun guestDefaults(profile: Profile?, prefs: LocalPrefs, random: Random): GuestDefaults {
     if (profile != null) return GuestDefaults(profile.displayName, profile.avatarId)

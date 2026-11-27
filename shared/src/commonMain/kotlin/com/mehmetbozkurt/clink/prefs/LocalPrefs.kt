@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.json.Json
 
 /** Where the local preferences are stored on the phone, as text (the platform only reads and writes a file). */
@@ -13,13 +14,18 @@ interface LocalStore {
     suspend fun write(text: String)
 }
 
-/** Things the app remembers on this phone only: which tours were seen, the guest's name and avatar, and haptics on/off. */
+/**
+ * Things the app remembers on this phone only: which tours were seen and haptics on/off.
+ *
+ * The guest's name and avatar live here too, but only while the app is running: they are [Transient], so they are
+ * never written to the file and never read back from it. A guest identity lasts one session and is gone on restart.
+ */
 @Serializable
 data class LocalPrefs(
     val joinTourSeen: Boolean = false,
     val playTourSeen: Boolean = false,
-    val guestName: String? = null,
-    val guestAvatar: String? = null,
+    @Transient val guestName: String? = null,
+    @Transient val guestAvatar: String? = null,
     val hapticsOn: Boolean = true,
 )
 

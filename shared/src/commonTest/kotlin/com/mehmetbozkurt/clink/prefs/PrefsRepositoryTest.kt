@@ -3,6 +3,8 @@ package com.mehmetbozkurt.clink.prefs
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class PrefsRepositoryTest {
@@ -29,21 +31,41 @@ class PrefsRepositoryTest {
 
     @Test
     fun oldFileWithoutHapticsKeepsThemOn() = runTest {
-        val repository = PrefsRepository(FakeStore("""{"joinTourSeen":true,"guestName":"Ayşe"}"""))
+        val repository = PrefsRepository(FakeStore("""{"joinTourSeen":true}"""))
         repository.load()
         assertTrue(repository.prefs.value.hapticsOn)
-        assertEquals("Ayşe", repository.prefs.value.guestName)
     }
 
     @Test
     fun updateIsSavedAndReloaded() = runTest {
         val store = FakeStore()
-        PrefsRepository(store).update { it.copy(joinTourSeen = true, guestName = "Ayşe") }
+        PrefsRepository(store).update { it.copy(joinTourSeen = true) }
 
         val reloaded = PrefsRepository(store)
         reloaded.load()
         assertTrue(reloaded.prefs.value.joinTourSeen)
-        assertEquals("Ayşe", reloaded.prefs.value.guestName)
+    }
+
+    @Test
+    fun aGuestIdentityLastsOnlyThisSession() = runTest {
+        val store = FakeStore()
+        val repository = PrefsRepository(store)
+        repository.update { it.copy(guestName = "Ayşe", guestAvatar = "robot") }
+        assertEquals("Ayşe", repository.prefs.value.guestName)
+        assertFalse(store.text.orEmpty().contains("Ayşe"))
+
+        val restarted = PrefsRepository(store)
+        restarted.load()
+        assertNull(restarted.prefs.value.guestName)
+        assertNull(restarted.prefs.value.guestAvatar)
+    }
+
+    @Test
+    fun aGuestIdentityLeftInAnOldFileIsIgnored() = runTest {
+        val repository = PrefsRepository(FakeStore("""{"guestName":"Ayşe","guestAvatar":"robot"}"""))
+        repository.load()
+        assertNull(repository.prefs.value.guestName)
+        assertNull(repository.prefs.value.guestAvatar)
     }
 
     @Test
