@@ -116,18 +116,22 @@ fun SettingsScreen(
             ProfileCardView(profileCard(user, session.profile, prefs), onEdit = onEditProfile, enabled = !busy)
 
             SectionLabel(Res.string.settings_section_game)
-            Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(
-                    AppLanguage.SYSTEM to Res.string.language_system,
-                    AppLanguage.TURKISH to Res.string.language_tr,
-                    AppLanguage.ENGLISH to Res.string.language_en,
-                ).forEach { (option, label) ->
-                    WallChip(
-                        text = stringResource(label),
-                        selected = option == language,
-                        onClick = { if (option != language) container.language.set(option) },
-                    )
+            // Nothing to pick while the app offers one language, so the row is left out rather than shown dead.
+            if (AppLanguage.pinned == null) {
+                Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AppLanguage.offered.forEach { option ->
+                        val label = when (option) {
+                            AppLanguage.SYSTEM -> Res.string.language_system
+                            AppLanguage.TURKISH -> Res.string.language_tr
+                            AppLanguage.ENGLISH -> Res.string.language_en
+                        }
+                        WallChip(
+                            text = stringResource(label),
+                            selected = option == language,
+                            onClick = { if (option != language) container.language.set(option) },
+                        )
+                    }
                 }
             }
             // The whole row is one labelled switch, so screen readers hear "Haptics, on" and the text is tappable too.

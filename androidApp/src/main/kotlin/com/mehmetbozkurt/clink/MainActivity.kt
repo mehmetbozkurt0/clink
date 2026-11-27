@@ -22,13 +22,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // An invite link that started the app; a recreated activity has already handled it.
         if (savedInstanceState == null) incomingLinks.receive(intent?.dataString)
+        val language = AndroidLanguageSetting(this)
+        // While the app offers one language only, hold it there whatever the phone is set to.
+        language.applyPinnedLanguage()
         val platform = Platform(
             contentCache = FileContentCache(applicationContext),
             localStore = FileLocalStore(applicationContext),
             googleIdTokens = CredentialManagerGoogleIdTokenProvider(this),
             share = { text -> shareText(this, text) },
             incomingLinks = incomingLinks,
-            language = AndroidLanguageSetting(this),
+            language = language,
             versionName = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
             // "Remove animations" in the phone's accessibility settings sets this scale to 0.
             reduceMotion = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f,

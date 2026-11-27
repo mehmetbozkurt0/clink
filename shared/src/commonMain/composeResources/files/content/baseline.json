@@ -2,135 +2,771 @@
   "version": 1,
   "packs": [
     {
-      "id": "truth-casual-base", "type": "TRUTH", "level": "CASUAL", "access": "FREE",
+      "id": "truth-casual-base",
+      "type": "TRUTH",
+      "level": "CASUAL",
+      "access": "FREE",
       "cards": [
-        { "id": "truth-casual-001", "text": { "tr": "Bu odadaki kimin telefonuna bakmak isterdin?", "en": "Whose phone in this room would you most like to look through?" } },
-        { "id": "truth-casual-002", "text": { "tr": "En son ne zaman yalan söyledin ve neydi?", "en": "When did you last tell a lie, and what was it?" } },
-        { "id": "truth-casual-003", "text": { "tr": "Çocukken en garip korkun neydi?", "en": "What was your strangest fear as a child?" } }
+        {
+          "id": "truth-casual-101",
+          "text": {
+            "tr": "Herkesin bayıldığı ama senin gizliden gizliye hiç sevmediğin bir film, dizi ya da şarkı hangisi?",
+            "en": "What’s a super popular movie, show, or song that everyone loves, but you secretly can’t stand?"
+          }
+        },
+        {
+          "id": "truth-casual-102",
+          "text": {
+            "tr": "Çocukken gerçekten inandığın en saçma şey neydi?",
+            "en": "What’s the dumbest thing you genuinely believed as a kid?"
+          }
+        },
+        {
+          "id": "truth-casual-103",
+          "text": {
+            "tr": "Bu masadan biriyle bir hafta ıssız bir adada kalsan kimi seçerdin, kimi kesinlikle geride bırakırdın?",
+            "en": "If you were stranded on a desert island for a week with someone at this table, who would you pick—and who would you definitely leave behind?"
+          }
+        },
+        {
+          "id": "truth-casual-104",
+          "text": {
+            "tr": "O an sana tamamen mantıklı gelen ama hayatında verdiğin en kötü karar neydi?",
+            "en": "What’s the worst decision you’ve ever made that felt completely logical at the time?"
+          }
+        },
+        {
+          "id": "truth-casual-105",
+          "text": {
+            "tr": "Kimse seni görmezken yaptığın en tuhaf şey ne?",
+            "en": "What’s the weirdest habit you have when nobody is watching?"
+          }
+        },
+        {
+          "id": "truth-casual-106",
+          "text": {
+            "tr": "En son ne zaman küçük bir yalan söyledin ve konusu neydi?",
+            "en": "When was the last time you told a little white lie, and what was it about?"
+          }
+        }
       ]
     },
     {
-      "id": "truth-hard-base", "type": "TRUTH", "level": "HARD", "access": "FREE",
+      "id": "truth-hard-base",
+      "type": "TRUTH",
+      "level": "HARD",
+      "access": "FREE",
       "cards": [
-        { "id": "truth-hard-001", "text": { "tr": "Kimseye söylemediğin bir pişmanlığın var mı? Anlat.", "en": "Is there a regret you've never told anyone? Tell it." } },
-        { "id": "truth-hard-002", "text": { "tr": "Bu odadaki birinin seninle ilgili asla öğrenmesini istemediğin şey ne?", "en": "What is one thing you'd hate someone in this room to find out about you?" } },
-        { "id": "truth-hard-003", "text": { "tr": "En son kimi kıskandın ve neden?", "en": "Who did you last feel jealous of, and why?" } }
+        {
+          "id": "truth-hard-101",
+          "text": {
+            "tr": "Bu masadaki biri için edindiğin, asla yüksek sesle söylemediğin en acımasız ilk izlenim neydi?",
+            "en": "What’s the most brutal first impression you had of someone sitting at this table that you never admitted out loud?"
+          }
+        },
+        {
+          "id": "truth-hard-102",
+          "text": {
+            "tr": "Hayatında yaptığın, bugün hâlâ sonuna kadar değdiğini düşündüğün bencil bir hamle neydi?",
+            "en": "What’s a pretty selfish move you made in life that you still think was totally worth it?"
+          }
+        },
+        {
+          "id": "truth-hard-103",
+          "text": {
+            "tr": "Bir eskini ya da hoşlandığın birini gizliden takip ederken yakalanmaya en çok ne kadar yaklaştın, ya da yakalandın mı?",
+            "en": "What’s the closest you’ve ever come to getting caught (or actually getting caught) stalking an ex or a crush?"
+          }
+        },
+        {
+          "id": "truth-hard-104",
+          "text": {
+            "tr": "Bu masada gerçek bir sırrını asla emanet etmeyeceğin kim?",
+            "en": "Who at this table would you never trust with a real secret?"
+          }
+        },
+        {
+          "id": "truth-hard-105",
+          "text": {
+            "tr": "Bugünkü halinle 5 yıl önceki halin bu masada karşı karşıya otursa en çok ne konuda tartışırdınız?",
+            "en": "If your current self and your self from 5 years ago sat at this table, what would you argue about the most?"
+          }
+        },
+        {
+          "id": "truth-hard-106",
+          "text": {
+            "tr": "Sadece enerjini tükettiği ya da artık hayatına bir şey katmadığı için bir arkadaşını sessizce hayatından çıkardın mı?",
+            "en": "Have you ever quietly cut off a friend simply because they drained your energy or brought nothing good to your life anymore?"
+          }
+        }
       ]
     },
     {
-      "id": "truth-spicy-base", "type": "TRUTH", "level": "SPICY", "access": "FREE",
+      "id": "truth-spicy-base",
+      "type": "TRUTH",
+      "level": "SPICY",
+      "access": "FREE",
       "cards": [
-        { "id": "truth-spicy-001", "text": { "tr": "Bu odadaki kimi bir randevuya çıkarırdın?", "en": "Who in this room would you take on a date?" } },
-        { "id": "truth-spicy-002", "text": { "tr": "En unutulmaz ilk öpücüğünü anlat.", "en": "Describe your most memorable first kiss." } },
-        { "id": "truth-spicy-003", "text": { "tr": "Birinde seni en çok çeken özellik ne?", "en": "What attracts you most in a person?" } }
+        {
+          "id": "truth-spicy-101",
+          "text": {
+            "tr": "Bu masadan biriyle akşam yemeğine çıkmak zorunda olsan kimi seçerdin ve ona soracağın ilk şey ne olurdu?",
+            "en": "If you had to go on a dinner date with someone at this table, who would you choose and what’s the first thing you’d ask them?"
+          }
+        },
+        {
+          "id": "truth-spicy-102",
+          "text": {
+            "tr": "Unutamadığın en iyi flört anın, ya da en büyük fiyaskon neydi?",
+            "en": "What’s your most unforgettable flirting moment—or your absolute biggest disaster?"
+          }
+        },
+        {
+          "id": "truth-spicy-103",
+          "text": {
+            "tr": "Birinde ilk 5 saniyede seni anında çeken o tek detay ne?",
+            "en": "What’s one detail about someone that instantly hooks you within the first 5 seconds?"
+          }
+        },
+        {
+          "id": "truth-spicy-104",
+          "text": {
+            "tr": "Sadece çok çekici bulduğun için, hiçbir zihinsel bağ kurmadığın biriyle görüşmeye devam ettin mi?",
+            "en": "Have you ever kept seeing someone you had zero mental connection with, purely because you were super attracted to them?"
+          }
+        },
+        {
+          "id": "truth-spicy-105",
+          "text": {
+            "tr": "Bu masada sence en usta flörtçü kim, en umutsuz vaka kim?",
+            "en": "Who at this table do you think is the smoothest flirt, and who is the most hopeless one?"
+          }
+        },
+        {
+          "id": "truth-spicy-106",
+          "text": {
+            "tr": "Şu an hayatında (ya da bu odada), asla belli etmesen de arada aklına gelen biri var mı?",
+            "en": "Is there someone in your life right now (or in this room) who crosses your mind sometimes, even though you’d never let it show?"
+          }
+        }
       ]
     },
     {
-      "id": "dare-casual-base", "type": "DARE", "level": "CASUAL", "access": "FREE",
+      "id": "dare-casual-base",
+      "type": "DARE",
+      "level": "CASUAL",
+      "access": "FREE",
       "cards": [
-        { "id": "dare-casual-001", "text": { "tr": "Sağındaki kişiyi 30 saniye boyunca taklit et.", "en": "Imitate the person on your right for 30 seconds." } },
-        { "id": "dare-casual-002", "text": { "tr": "En sevdiğin şarkının nakaratını yüksek sesle söyle.", "en": "Sing the chorus of your favorite song out loud." } },
-        { "id": "dare-casual-003", "text": { "tr": "Bir sonraki turuna kadar robot gibi konuş.", "en": "Talk like a robot until your next turn." } }
+        {
+          "id": "dare-casual-101",
+          "text": {
+            "tr": "Galerindeki en son fotoğrafı herkese göster (ekran görüntüleri de sayılır).",
+            "en": "Show the table the very last photo in your camera roll (screenshots included)."
+          }
+        },
+        {
+          "id": "dare-casual-102",
+          "text": {
+            "tr": "Google ya da YouTube'da en son yaptığın 3 aramayı yüksek sesle oku.",
+            "en": "Read your last 3 Google or YouTube searches out loud."
+          }
+        },
+        {
+          "id": "dare-casual-103",
+          "text": {
+            "tr": "Solundaki kişi seni telefonuna hangi isimle kaydetmiş, tahmin et. Yanlış bilirsen bu turun sonuna kadar sana takacağı lakabı o seçer.",
+            "en": "Guess what name the person to your left has you saved under in their phone. If you get it wrong, they pick a nickname for you for the rest of this round."
+          }
+        }
       ]
     },
     {
-      "id": "dare-hard-base", "type": "DARE", "level": "HARD", "access": "FREE",
+      "id": "dare-hard-base",
+      "type": "DARE",
+      "level": "HARD",
+      "access": "FREE",
       "cards": [
-        { "id": "dare-hard-001", "text": { "tr": "Telefonundaki son fotoğrafı herkese göster.", "en": "Show everyone the last photo on your phone." } },
-        { "id": "dare-hard-002", "text": { "tr": "Grubun seçtiği birine \"Seni özledim\" diye mesaj at.", "en": "Text \"I miss you\" to someone the group picks." } },
-        { "id": "dare-hard-003", "text": { "tr": "En son aradığın kişiyi ara ve ona bir şarkı söyle.", "en": "Call the last person you phoned and sing them a song." } }
+        {
+          "id": "dare-hard-101",
+          "text": {
+            "tr": "Instagram'da en son aradığın 3 profili herkese göster.",
+            "en": "Show the table the last 3 profiles you searched on Instagram."
+          }
+        },
+        {
+          "id": "dare-hard-102",
+          "text": {
+            "tr": "En son gönderdiğin sesli mesajı herkesin duyacağı şekilde çal.",
+            "en": "Play the last voice note you sent out loud for the table."
+          }
+        },
+        {
+          "id": "dare-hard-103",
+          "text": {
+            "tr": "Masada en az yakın olduğun (ya da en çok çekindiğin) kişiye dön ve ona hep merak ettiğin gerçekten zor bir soru sor.",
+            "en": "Turn to the person at the table you’re least close to (or most intimidated by) and ask them one genuinely tough question you’ve always wondered about."
+          }
+        }
       ]
     },
     {
-      "id": "dare-spicy-base", "type": "DARE", "level": "SPICY", "access": "FREE",
+      "id": "dare-spicy-base",
+      "type": "DARE",
+      "level": "SPICY",
+      "access": "FREE",
       "cards": [
-        { "id": "dare-spicy-001", "text": { "tr": "Odadaki birine en güzel iltifatını fısılda.", "en": "Whisper your best compliment to someone in the room." } },
-        { "id": "dare-spicy-002", "text": { "tr": "Seçtiğin biriyle gülmeden 10 saniye göz göze bak.", "en": "Hold eye contact with someone you choose for 10 seconds without laughing." } },
-        { "id": "dare-spicy-003", "text": { "tr": "Grubun seçtiği kişiye en iyi tavlama repliğini söyle.", "en": "Say your best pick-up line to someone the group chooses." } }
+        {
+          "id": "dare-spicy-101",
+          "text": {
+            "tr": "Sağındaki kişinin kulağına gerçekten hoşuna gidecek ama biraz da utandıracak bir iltifat fısılda.",
+            "en": "Whisper a genuinely flattering—yet slightly embarrassing—compliment into the ear of the person to your right."
+          }
+        },
+        {
+          "id": "dare-spicy-102",
+          "text": {
+            "tr": "Telefonundaki en flörtöz yazışmadan tek bir satırı, isim vermeden, dramatik bir sesle oku.",
+            "en": "Read a single line from the flirtiest text thread on your phone out loud in a dramatic voice—no names revealed."
+          }
+        },
+        {
+          "id": "dare-spicy-103",
+          "text": {
+            "tr": "Masadan birine bak ve onunla hayatında ilk kez karşılaşıyormuş gibi davran. Onu etkilemek için 15 saniyen var.",
+            "en": "Look at someone at the table and pretend you’re meeting them for the very first time—you have 15 seconds to try and win them over."
+          }
+        }
       ]
     },
     {
-      "id": "penalty-casual-base", "type": "PENALTY", "level": "CASUAL", "access": "FREE",
+      "id": "penalty-casual-base",
+      "type": "PENALTY",
+      "level": "CASUAL",
+      "access": "FREE",
       "cards": [
-        { "id": "penalty-casual-001", "text": { "tr": "10 squat yap.", "en": "Do 10 squats." } },
-        { "id": "penalty-casual-002", "text": { "tr": "Bir sonraki turuna kadar bir aksanla konuş.", "en": "Speak in an accent until your next turn." } },
-        { "id": "penalty-casual-003", "text": { "tr": "Tavuk gibi gıdaklayarak odada bir tur at.", "en": "Walk a lap of the room clucking like a chicken." } }
+        {
+          "id": "penalty-casual-101",
+          "text": {
+            "tr": "Bir sonraki turuna kadar her kelimeyi fısıldayarak söyle. Sesini yükseltirsen bir ceza daha çekersin.",
+            "en": "Whisper every word until your next turn; if you raise your voice, take another penalty."
+          }
+        },
+        {
+          "id": "penalty-casual-102",
+          "text": {
+            "tr": "Masadaki herkesi en belirgin özelliğiyle tek bir kelimede anlat.",
+            "en": "Describe everyone at the table using one word for their most obvious trait."
+          }
+        },
+        {
+          "id": "penalty-casual-103",
+          "text": {
+            "tr": "Masadan rastgele bir eşya seç ve bir dakika boyunca onu bize satmaya çalışan bir reklam yap.",
+            "en": "Pick any random object on the table and give a 1-minute commercial trying to sell it to us."
+          }
+        }
       ]
     },
     {
-      "id": "penalty-hard-base", "type": "PENALTY", "level": "HARD", "access": "FREE",
+      "id": "penalty-hard-base",
+      "type": "PENALTY",
+      "level": "HARD",
+      "access": "FREE",
       "cards": [
-        { "id": "penalty-hard-001", "text": { "tr": "30 saniye plank yap.", "en": "Hold a plank for 30 seconds." } },
-        { "id": "penalty-hard-002", "text": { "tr": "Bir sonraki turuna kadar grubun seçtiği bir kelimeyi her cümlende kullan.", "en": "Use a word the group picks in every sentence until your next turn." } },
-        { "id": "penalty-hard-003", "text": { "tr": "Grubun seçtiği profil fotoğrafını 10 dakika kullan.", "en": "Use a profile picture the group picks for 10 minutes." } }
+        {
+          "id": "penalty-hard-101",
+          "text": {
+            "tr": "Telefonunun kilidini aç ve iki tur boyunca masanın ortasında ekranı yukarı bakacak şekilde bırak. Hangi bildirim düşerse herkes görecek.",
+            "en": "Unlock your phone and leave it face-up in the middle of the table for 2 rounds—whatever notification pops up, everyone sees."
+          }
+        },
+        {
+          "id": "penalty-hard-102",
+          "text": {
+            "tr": "Sağındaki kişi telefonundan bir kişi seçsin. Ona “Konuşmamız lazım, müsait misin?” diye mesaj at ve 5 dakika boyunca telefonuna dokunma.",
+            "en": "Let the person to your right pick a contact from your phone. Text them “We need to talk, are you free?” and don’t touch your phone for 5 minutes."
+          }
+        },
+        {
+          "id": "penalty-hard-103",
+          "text": {
+            "tr": "Masadan biri galerinden 2 yıldan eski bir fotoğraf seçsin ve o fotoğrafı 10 dakika boyunca hikâyende paylaş.",
+            "en": "Let someone at the table pick a photo from your gallery that’s over 2 years old and post it to your story for 10 minutes."
+          }
+        }
       ]
     },
     {
-      "id": "penalty-spicy-base", "type": "PENALTY", "level": "SPICY", "access": "FREE",
+      "id": "penalty-spicy-base",
+      "type": "PENALTY",
+      "level": "SPICY",
+      "access": "FREE",
       "cards": [
-        { "id": "penalty-spicy-001", "text": { "tr": "Grubun seçtiği kişiye 20 saniyelik bir serenat yap.", "en": "Serenade someone the group picks for 20 seconds." } },
-        { "id": "penalty-spicy-002", "text": { "tr": "Odadaki birinin omuzlarına 30 saniye masaj yap.", "en": "Give someone in the room a 30-second shoulder massage." } },
-        { "id": "penalty-spicy-003", "text": { "tr": "Bir sonraki turuna kadar solundaki kişinin elini tut.", "en": "Hold hands with the person on your left until your next turn." } }
+        {
+          "id": "penalty-spicy-101",
+          "text": {
+            "tr": "Masadan birini seç ve 20 saniye boyunca gülmeden, bakışını kaçırmadan gözlerinin içine bak. İlk gülen bir ceza daha çeker.",
+            "en": "Pick someone at the table and lock eyes with them for 20 seconds without smiling or looking away. First one to laugh takes another penalty."
+          }
+        },
+        {
+          "id": "penalty-spicy-102",
+          "text": {
+            "tr": "Bildiğin en berbat, en basmakalıp muhabbet açma cümlesini karşındaki kişiye hiç gülmeden söyle.",
+            "en": "Deliver the cheesiest, worst pickup line you know to the person across from you with a completely deadpan face."
+          }
+        },
+        {
+          "id": "penalty-spicy-103",
+          "text": {
+            "tr": "Bir sonraki turuna kadar solundaki kişiyle el ele tutuş ya da başını omzuna yasla.",
+            "en": "Hold hands with (or lean your head on the shoulder of) the person to your left until your next turn."
+          }
+        }
       ]
     },
     {
-      "id": "mostlikely-casual-base", "type": "MOST_LIKELY", "level": "CASUAL", "access": "FREE",
+      "id": "mostlikely-casual-base",
+      "type": "MOST_LIKELY",
+      "level": "CASUAL",
+      "access": "FREE",
       "cards": [
-        { "id": "mostlikely-casual-001", "text": { "tr": "Kim bu gece ilk uyuyakalır?", "en": "Who falls asleep first tonight?" } },
-        { "id": "mostlikely-casual-002", "text": { "tr": "Kim bir buluşmaya en geç kalır?", "en": "Who shows up latest to everything?" } },
-        { "id": "mostlikely-casual-003", "text": { "tr": "Kim telefonunu en sık kaybeder?", "en": "Who loses their phone the most?" } },
-        { "id": "mostlikely-casual-004", "text": { "tr": "Kim bir filmin sonunu ağlamadan izleyemez?", "en": "Who cries at the end of every film?" } },
-        { "id": "mostlikely-casual-005", "text": { "tr": "Kim en kötü şoför?", "en": "Who is the worst driver?" } },
-        { "id": "mostlikely-casual-006", "text": { "tr": "Kim bir yemeği fotoğraflamadan yiyemez?", "en": "Who can't eat a meal without photographing it?" } },
-        { "id": "mostlikely-casual-007", "text": { "tr": "Kim bir tartışmayı asla kaybetmeyi kabul etmez?", "en": "Who never admits they lost an argument?" } },
-        { "id": "mostlikely-casual-008", "text": { "tr": "Kim ünlü olur?", "en": "Who becomes famous?" } },
-        { "id": "mostlikely-casual-009", "text": { "tr": "Kim en çok dizi izler?", "en": "Who watches the most TV?" } },
-        { "id": "mostlikely-casual-010", "text": { "tr": "Kim alarmı on kez erteler?", "en": "Who hits snooze ten times?" } },
-        { "id": "mostlikely-casual-011", "text": { "tr": "Kim bir kediyi görünce yolunu değiştirir?", "en": "Who crosses the street to pet a cat?" } },
-        { "id": "mostlikely-casual-012", "text": { "tr": "Kim en kötü şarkı söyler?", "en": "Who is the worst singer?" } },
-        { "id": "mostlikely-casual-013", "text": { "tr": "Kim bir tatilde her şeyi önceden planlar?", "en": "Who plans every hour of a holiday?" } },
-        { "id": "mostlikely-casual-014", "text": { "tr": "Kim en çok para harcar?", "en": "Who spends the most money?" } },
-        { "id": "mostlikely-casual-015", "text": { "tr": "Kim bir sırrı en uzun süre saklar?", "en": "Who keeps a secret the longest?" } }
+        {
+          "id": "mostlikely-casual-001",
+          "text": {
+            "tr": "Kim bu gece ilk uyuyakalır?",
+            "en": "Who falls asleep first tonight?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-002",
+          "text": {
+            "tr": "Kim bir buluşmaya en geç kalır?",
+            "en": "Who shows up latest to everything?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-003",
+          "text": {
+            "tr": "Kim telefonunu en sık kaybeder?",
+            "en": "Who loses their phone the most?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-004",
+          "text": {
+            "tr": "Kim bir filmin sonunu ağlamadan izleyemez?",
+            "en": "Who cries at the end of every film?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-005",
+          "text": {
+            "tr": "Kim en kötü şoför?",
+            "en": "Who is the worst driver?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-006",
+          "text": {
+            "tr": "Kim bir yemeği fotoğraflamadan yiyemez?",
+            "en": "Who can't eat a meal without photographing it?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-007",
+          "text": {
+            "tr": "Kim bir tartışmayı asla kaybetmeyi kabul etmez?",
+            "en": "Who never admits they lost an argument?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-008",
+          "text": {
+            "tr": "Kim ünlü olur?",
+            "en": "Who becomes famous?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-009",
+          "text": {
+            "tr": "Kim en çok dizi izler?",
+            "en": "Who watches the most TV?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-010",
+          "text": {
+            "tr": "Kim alarmı on kez erteler?",
+            "en": "Who hits snooze ten times?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-011",
+          "text": {
+            "tr": "Kim bir kediyi görünce yolunu değiştirir?",
+            "en": "Who crosses the street to pet a cat?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-012",
+          "text": {
+            "tr": "Kim en kötü şarkı söyler?",
+            "en": "Who is the worst singer?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-013",
+          "text": {
+            "tr": "Kim bir tatilde her şeyi önceden planlar?",
+            "en": "Who plans every hour of a holiday?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-014",
+          "text": {
+            "tr": "Kim en çok para harcar?",
+            "en": "Who spends the most money?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-015",
+          "text": {
+            "tr": "Kim bir sırrı en uzun süre saklar?",
+            "en": "Who keeps a secret the longest?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-016",
+          "text": {
+            "tr": "Kim zombi kıyametinin ilk 10 dakikasında elenir?",
+            "en": "Who’s most likely to get eliminated in the first 10 minutes of a zombie apocalypse?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-017",
+          "text": {
+            "tr": "Kim piyangoyu vurup kimseye haber vermeden ortadan kaybolur?",
+            "en": "Who’s most likely to win the lottery and disappear without telling a soul?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-018",
+          "text": {
+            "tr": "Kim dedikoduyu yanlış gruba atıp “telefonumu hacklediler” der?",
+            "en": "Who’s most likely to send gossip to the wrong group chat and claim their phone got hacked?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-019",
+          "text": {
+            "tr": "Kim 5 dakika uzaklıktaki yere “yoldayım” yazarak 30 dakika geç gelir?",
+            "en": "Who’s most likely to show up 30 minutes late to a place that’s 5 minutes away while texting “on my way”?"
+          }
+        },
+        {
+          "id": "mostlikely-casual-020",
+          "text": {
+            "tr": "Kim tartışmada tamamen yanıldığını anladıktan sonra bile fikrini savunmaya devam eder?",
+            "en": "Who’s most likely to keep defending their point in an argument even after realizing they’re totally wrong?"
+          }
+        }
       ]
     },
     {
-      "id": "mostlikely-hard-base", "type": "MOST_LIKELY", "level": "HARD", "access": "FREE",
+      "id": "mostlikely-hard-base",
+      "type": "MOST_LIKELY",
+      "level": "HARD",
+      "access": "FREE",
       "cards": [
-        { "id": "mostlikely-hard-001", "text": { "tr": "Kimin telefonunu karıştırmak en çok şaşırtır?", "en": "Whose phone would surprise you the most?" } },
-        { "id": "mostlikely-hard-002", "text": { "tr": "Kim buradaki birine söylemediği bir şey saklıyor?", "en": "Who is keeping something from someone in this room?" } },
-        { "id": "mostlikely-hard-003", "text": { "tr": "Kim bir arkadaşının sırrını ağzından kaçırır?", "en": "Who would let a friend's secret slip?" } },
-        { "id": "mostlikely-hard-004", "text": { "tr": "Kim bu gruptan birini uzun süre görmezden gelebilir?", "en": "Who could ignore someone here for weeks?" } },
-        { "id": "mostlikely-hard-005", "text": { "tr": "Kim bir işten ilk kovulur?", "en": "Who gets fired first?" } },
-        { "id": "mostlikely-hard-006", "text": { "tr": "Kim en çok kıskanır ama belli etmez?", "en": "Who gets jealous but never shows it?" } },
-        { "id": "mostlikely-hard-007", "text": { "tr": "Kim bir kavgayı yıllarca unutmaz?", "en": "Who holds a grudge for years?" } },
-        { "id": "mostlikely-hard-008", "text": { "tr": "Kim bir arkadaşına yalan söyledi ve hâlâ anlatmadı?", "en": "Who lied to a friend and never owned up?" } },
-        { "id": "mostlikely-hard-009", "text": { "tr": "Kim bir ilişkiyi mesajla bitirir?", "en": "Who ends a relationship by text?" } },
-        { "id": "mostlikely-hard-010", "text": { "tr": "Kim en çok dedikodu yapar?", "en": "Who gossips the most?" } },
-        { "id": "mostlikely-hard-011", "text": { "tr": "Kim zor bir günde kimseyi aramaz?", "en": "Who tells nobody when they're having a bad day?" } },
-        { "id": "mostlikely-hard-012", "text": { "tr": "Kim bir arkadaşının parasını geri vermeyi unutur?", "en": "Who forgets to pay a friend back?" } },
-        { "id": "mostlikely-hard-013", "text": { "tr": "Kim buradaki biri hakkında en çok şey biliyor?", "en": "Who knows the most about someone in this room?" } },
-        { "id": "mostlikely-hard-014", "text": { "tr": "Kim özür dilemekte en çok zorlanır?", "en": "Who finds it hardest to apologise?" } },
-        { "id": "mostlikely-hard-015", "text": { "tr": "Kim her şeyi ailesine anlatır?", "en": "Who tells their family everything?" } }
+        {
+          "id": "mostlikely-hard-001",
+          "text": {
+            "tr": "Kimin telefonunu karıştırmak en çok şaşırtır?",
+            "en": "Whose phone would surprise you the most?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-002",
+          "text": {
+            "tr": "Kim buradaki birine söylemediği bir şey saklıyor?",
+            "en": "Who is keeping something from someone in this room?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-003",
+          "text": {
+            "tr": "Kim bir arkadaşının sırrını ağzından kaçırır?",
+            "en": "Who would let a friend's secret slip?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-004",
+          "text": {
+            "tr": "Kim bu gruptan birini uzun süre görmezden gelebilir?",
+            "en": "Who could ignore someone here for weeks?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-005",
+          "text": {
+            "tr": "Kim bir işten ilk kovulur?",
+            "en": "Who gets fired first?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-006",
+          "text": {
+            "tr": "Kim en çok kıskanır ama belli etmez?",
+            "en": "Who gets jealous but never shows it?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-007",
+          "text": {
+            "tr": "Kim bir kavgayı yıllarca unutmaz?",
+            "en": "Who holds a grudge for years?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-008",
+          "text": {
+            "tr": "Kim bir arkadaşına yalan söyledi ve hâlâ anlatmadı?",
+            "en": "Who lied to a friend and never owned up?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-009",
+          "text": {
+            "tr": "Kim bir ilişkiyi mesajla bitirir?",
+            "en": "Who ends a relationship by text?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-010",
+          "text": {
+            "tr": "Kim en çok dedikodu yapar?",
+            "en": "Who gossips the most?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-011",
+          "text": {
+            "tr": "Kim zor bir günde kimseyi aramaz?",
+            "en": "Who tells nobody when they're having a bad day?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-012",
+          "text": {
+            "tr": "Kim bir arkadaşının parasını geri vermeyi unutur?",
+            "en": "Who forgets to pay a friend back?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-013",
+          "text": {
+            "tr": "Kim buradaki biri hakkında en çok şey biliyor?",
+            "en": "Who knows the most about someone in this room?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-014",
+          "text": {
+            "tr": "Kim özür dilemekte en çok zorlanır?",
+            "en": "Who finds it hardest to apologise?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-015",
+          "text": {
+            "tr": "Kim her şeyi ailesine anlatır?",
+            "en": "Who tells their family everything?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-016",
+          "text": {
+            "tr": "Kim sabahın 3'ünde eskisine mesaj atıp sabah pişman olur?",
+            "en": "Who’s most likely to text their ex at 3:00 AM and regret it by morning?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-017",
+          "text": {
+            "tr": "Kim bu masada konuşulan bir sırrı 24 saat içinde dışarıya taşır?",
+            "en": "Who’s most likely to spill a secret from this table in under 24 hours?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-018",
+          "text": {
+            "tr": "Kim yoktan bir mesele çıkarıp sonra arkasına yaylanıp seyreder?",
+            "en": "Who’s most likely to stir up drama out of nowhere and then sit back just to watch?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-019",
+          "text": {
+            "tr": "Kim bir ilişkideki bütün alarm zillerini görüp yine de “ben onu düzeltirim” der?",
+            "en": "Who’s most likely to spot every red flag in a relationship and still think, “I can fix them”?"
+          }
+        },
+        {
+          "id": "mostlikely-hard-020",
+          "text": {
+            "tr": "Kim birbirinden tamamen ayrı iki arkadaş grubu arasında dedikodu taşır?",
+            "en": "Who’s most likely to carry gossip back and forth between two completely different friend groups?"
+          }
+        }
       ]
     },
     {
-      "id": "mostlikely-spicy-base", "type": "MOST_LIKELY", "level": "SPICY", "access": "FREE",
+      "id": "mostlikely-spicy-base",
+      "type": "MOST_LIKELY",
+      "level": "SPICY",
+      "access": "FREE",
       "cards": [
-        { "id": "mostlikely-spicy-001", "text": { "tr": "Kim bu gece bir eskisine mesaj atar?", "en": "Who texts an ex tonight?" } },
-        { "id": "mostlikely-spicy-002", "text": { "tr": "Kim bir yabancıya ilk adımı atar?", "en": "Who makes the first move on a stranger?" } },
-        { "id": "mostlikely-spicy-003", "text": { "tr": "Kim buradaki birine gizlice ilgi duymuştur?", "en": "Who has had a crush on someone in this room?" } },
-        { "id": "mostlikely-spicy-004", "text": { "tr": "Kim bir tatilde tanıştığı biriyle hâlâ yazışıyor?", "en": "Who still texts someone they met on holiday?" } },
-        { "id": "mostlikely-spicy-005", "text": { "tr": "Kim bir randevuda en çok kendini övdü?", "en": "Who oversells themselves on a date?" } },
-        { "id": "mostlikely-spicy-006", "text": { "tr": "Kim bir buluşmadan sabaha karşı döner?", "en": "Who comes home at sunrise?" } },
-        { "id": "mostlikely-spicy-007", "text": { "tr": "Kim en çok flört mesajı siler?", "en": "Who deletes the most flirty messages?" } },
-        { "id": "mostlikely-spicy-008", "text": { "tr": "Kim iki kişiyle aynı anda yazışır?", "en": "Who texts two people at once?" } },
-        { "id": "mostlikely-spicy-009", "text": { "tr": "Kim bir arkadaşının eskisiyle çıkar?", "en": "Who dates a friend's ex?" } },
-        { "id": "mostlikely-spicy-010", "text": { "tr": "Kim bir ilişkide daha çok emek verir?", "en": "Who puts more into a relationship?" } },
-        { "id": "mostlikely-spicy-011", "text": { "tr": "Kim bakarak flört eder, tek kelime etmez?", "en": "Who flirts with a look and never a word?" } },
-        { "id": "mostlikely-spicy-012", "text": { "tr": "Kim tanıştığı gün âşık olur?", "en": "Who falls in love on day one?" } },
-        { "id": "mostlikely-spicy-013", "text": { "tr": "Kim bir eskisinin profiline en çok bakar?", "en": "Who checks an ex's profile the most?" } },
-        { "id": "mostlikely-spicy-014", "text": { "tr": "Kim bir öpücüğü en çok abartır?", "en": "Who makes the biggest deal out of a kiss?" } },
-        { "id": "mostlikely-spicy-015", "text": { "tr": "Kim bir gecede âşık olduğunu söyler?", "en": "Who says ‘I love you’ after one night?" } }
+        {
+          "id": "mostlikely-spicy-001",
+          "text": {
+            "tr": "Kim bu gece bir eskisine mesaj atar?",
+            "en": "Who texts an ex tonight?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-002",
+          "text": {
+            "tr": "Kim bir yabancıya ilk adımı atar?",
+            "en": "Who makes the first move on a stranger?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-003",
+          "text": {
+            "tr": "Kim buradaki birine gizlice ilgi duymuştur?",
+            "en": "Who has had a crush on someone in this room?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-004",
+          "text": {
+            "tr": "Kim bir tatilde tanıştığı biriyle hâlâ yazışıyor?",
+            "en": "Who still texts someone they met on holiday?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-005",
+          "text": {
+            "tr": "Kim bir randevuda en çok kendini övdü?",
+            "en": "Who oversells themselves on a date?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-006",
+          "text": {
+            "tr": "Kim bir buluşmadan sabaha karşı döner?",
+            "en": "Who comes home at sunrise?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-007",
+          "text": {
+            "tr": "Kim en çok flört mesajı siler?",
+            "en": "Who deletes the most flirty messages?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-008",
+          "text": {
+            "tr": "Kim iki kişiyle aynı anda yazışır?",
+            "en": "Who texts two people at once?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-009",
+          "text": {
+            "tr": "Kim bir arkadaşının eskisiyle çıkar?",
+            "en": "Who dates a friend's ex?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-010",
+          "text": {
+            "tr": "Kim bir ilişkide daha çok emek verir?",
+            "en": "Who puts more into a relationship?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-011",
+          "text": {
+            "tr": "Kim bakarak flört eder, tek kelime etmez?",
+            "en": "Who flirts with a look and never a word?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-012",
+          "text": {
+            "tr": "Kim tanıştığı gün âşık olur?",
+            "en": "Who falls in love on day one?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-013",
+          "text": {
+            "tr": "Kim bir eskisinin profiline en çok bakar?",
+            "en": "Who checks an ex's profile the most?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-014",
+          "text": {
+            "tr": "Kim bir öpücüğü en çok abartır?",
+            "en": "Who makes the biggest deal out of a kiss?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-015",
+          "text": {
+            "tr": "Kim bir gecede âşık olduğunu söyler?",
+            "en": "Who says ‘I love you’ after one night?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-016",
+          "text": {
+            "tr": "Kim ilk buluşmada “işte bu o” deyip 3 gün sonra ilgisini kaybeder?",
+            "en": "Who’s most likely to think “this is the one” on the first date and lose interest 3 days later?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-017",
+          "text": {
+            "tr": "Kim odanın öbür ucundaki birini tek bir bakışla etkiler?",
+            "en": "Who’s most likely to win over someone from across the room with just a single look?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-018",
+          "text": {
+            "tr": "Kim yasak ya da imkânsız bir aşka balıklama atlar?",
+            "en": "Who’s most likely to dive headfirst into a forbidden or impossible crush?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-019",
+          "text": {
+            "tr": "Kim birinden hoşlandığında tuhaflaşıp anında belli eder?",
+            "en": "Who’s most likely to act totally awkward and give it away immediately whenever they like someone?"
+          }
+        },
+        {
+          "id": "mostlikely-spicy-020",
+          "text": {
+            "tr": "Kim ayrıldıktan yıllar sonra bile eskisinin aklından çıkmaz?",
+            "en": "Who’s most likely to stay rent-free in their ex’s head for years after a breakup?"
+          }
+        }
       ]
     }
   ]

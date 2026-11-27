@@ -36,6 +36,17 @@ class AndroidLanguageSetting(private val activity: Activity) : LanguageSetting {
         }
     }
 
+    /**
+     * Puts the app in the one language it offers ([AppLanguage.pinned]), since a phone set to Turkish would otherwise
+     * still be served the Turkish translations. Does nothing once the app is already there, and nothing at all once
+     * there is a language to choose again.
+     */
+    fun applyPinnedLanguage() {
+        val pinned = AppLanguage.pinned ?: return
+        // Below Android 13 the first frame is already pinned by [wrap], so changing it here would only recreate it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) set(pinned)
+    }
+
     companion object {
         private const val PREFS = "clink_language"
         private const val KEY = "tag"
@@ -45,7 +56,7 @@ class AndroidLanguageSetting(private val activity: Activity) : LanguageSetting {
         /** Below Android 13: the activity's context in the saved language, or the phone's language when none is saved. */
         fun wrap(base: Context): Context {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-            val tag = savedTag(base)
+            val tag = AppLanguage.pinned?.tag ?: savedTag(base)
             if (tag.isNullOrBlank()) {
                 // Back to the phone's language: undo a default set earlier in this process.
                 Locale.setDefault(Resources.getSystem().configuration.locales[0])
