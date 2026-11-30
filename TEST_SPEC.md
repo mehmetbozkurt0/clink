@@ -1,0 +1,75 @@
+# TEST_SPEC.md — live (two-device) flows
+
+Manual spec. These four flows cannot be covered by unit tests or the emulator: they need two
+real phones, a real Firebase project and a real network drop. Nothing here is automated.
+
+## Setup
+
+- Devices: phone A (host) and phone B (guest), both on the release-signed build
+  (`sha256` in `hosting/public/.well-known/assetlinks.json`), both signed in or playing as guests.
+- Backend: the live Firebase project, rules as in `firebase/database.rules.json`.
+- Invite links need `clink-game.com` already bound in Firebase Hosting and
+  `https://clink-game.com/.well-known/assetlinks.json` served as `application/json`
+  (headers rule in `firebase.json`). Group 3 is blocked until that is done.
+- Have a stopwatch for group 1.
+
+## Targets
+
+| What | Where |
+| --- | --- |
+| Host timeout (60 s) | `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/online/LobbyModel.kt` (`HOST_TIMEOUT_MILLIS`, `MEMBER_HEARTBEAT_MILLIS`, `hostStatus`) |
+| Guest view of host loss | `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/ui/online/OnlineRoomScreen.kt` |
+| Spicy 18+ gate | `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/ui/components/AdultConfirmDialog.kt`, `.../ui/online/JoinScreen.kt:257`, `.../ui/online/OnlineRoomScreen.kt:161` |
+| Invite link | `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/online/RoomCode.kt` (`inviteLink`, `codeFromLink`), `androidApp/src/main/AndroidManifest.xml:28` |
+| Bottle with absent players | `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/online/LobbySession.kt` |
+
+---
+
+## Group 1 — host goes offline (60 s)
+
+1. A hosts a lobby, B joins, game starts. → Both show the same round, B's presence dot acid.
+2. Put A in airplane mode mid-round, start the stopwatch. → B keeps the last state, no crash.
+3. At ~15 s on B. → Host still counted as present (within `HOST_TIMEOUT_MILLIS`).
+4. At ~65 s on B. → B shows "host gone" and is offered the way out of the lobby.
+5. Turn A's network back on before 60 s (repeat from step 2). → B never shows "host gone";
+   play continues without a rejoin.
+6. Turn A's network back on after B saw "host gone". → No duplicate seat for A, no ghost round;
+   state matches what B shows.
+
+## Group 2 — Spicy 18+ confirmation
+
+1. A hosts a lobby at level Spicy; B joins by typed code. → B gets the 18+ dialog
+   (`adult_title` / `adult_body` / `adult_yes`) before the seat is taken.
+2. B dismisses the dialog. → B does not join; no seat appears on A.
+3. B confirms. → B joins and sees the lobby.
+4. A hosts at a non-Spicy level, B joins. → No dialog.
+5. A switches the level to Spicy while B is already in the room. → B gets the dialog in the room;
+   dismissing it takes B out, confirming keeps B in.
+6. B confirms, leaves, rejoins the same Spicy lobby. → Dialog shown again (consent is per session).
+7. A (host) at Spicy. → Host sees no dialog in the room (host already confirmed at creation).
+
+## Group 3 — real invite link (needs the domain live)
+
+1. A hosts, taps invite, shares the link. → Link reads `https://clink-game.com/join/<CODE>`.
+2. Open the link on B with the app installed. → App opens straight on the lobby, code filled in,
+   no browser and no chooser (App Links verified).
+3. Open the same link on B with the app uninstalled. → `hosting/public/join/index.html` opens and
+   shows the code plus the store link.
+4. Tap the same link on B while already in that lobby. → Seat kept, no leave-and-rejoin.
+5. Open `https://clink-game.com/join/BADCOD` on B. → Join screen with an invalid-code message,
+   no crash.
+6. On B: `adb shell pm get-app-links com.mehmetbozkurt.clink`. → `clink-game.com: verified`.
+
+## Group 4 — Spin the Bottle, three players online
+
+1. A hosts, B and C join, Spin the Bottle, game starts. → All three in the circle on every phone.
+2. Tap the bottle on the phone whose turn it is. → Same spin and same target on all three.
+3. Tap the bottle on a phone whose turn it is not. → Nothing happens.
+4. C puts the phone in airplane mode; wait ~20 s (three missed heartbeats). → C's seat greys out on
+   A and B and C is no longer picked as a target.
+5. Keep spinning with A and B. → Targets only ever A or B, no empty seat, no stuck round.
+6. C comes back. → C's seat lights up again and C is pickable again, with no restart.
+
+---
+
+Delete this file once all four groups pass.
