@@ -77,4 +77,20 @@ real phones, a real Firebase project and a real network drop. Nothing here is au
 
 ---
 
-Delete this file once all four groups pass.
+## Group 5 — invite link with an invalid code (unit)
+
+Target: `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/online/RoomCodeTest.kt`. No mocks, no emulator.
+
+`fun codeFromLink(url: String): String?` (`.../online/RoomCode.kt`): a valid code comes back normalized, an invalid
+one as written, an empty one or a foreign link as null.
+
+1. `https://clink-game.com/join/BADCOD` → `"BADCOD"`
+2. `https://clink-game.com/join/abc/?utm=x` → `"abc"`
+3. `https://clink-game.com/join/` → `null`
+4. `https://clink-game.com/join/?utm=x` → `null`
+
+Run: `./gradlew :shared:testAndroidHostTest --tests 'com.mehmetbozkurt.clink.online.RoomCodeTest' -q`
+
+---
+
+Delete this file once all five groups pass.

@@ -176,7 +176,7 @@ fun JoinScreen(initialCode: String?, profile: Profile?, onJoined: () -> Unit, on
     // An invite link opens straight on the lobby, once the tour (if any) is out of the way. A replay does not look it up
     // again after a failed first try.
     LaunchedEffect(initialCode, touring, leaving) {
-        if (!touring && !leaving && lobby == null && error == null && initialCode != null && RoomCode.normalize(initialCode) != null) findLobby()
+        if (!touring && !leaving && lobby == null && error == null && initialCode != null) findLobby()
     }
 
     if (touring) {

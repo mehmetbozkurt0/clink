@@ -22,8 +22,12 @@ private const val INVITE_PREFIX = "https://clink-game.com/join/"
 
 fun inviteLink(code: String): String = INVITE_PREFIX + code
 
-/** The code in an invite link, or null for any other link. */
+/**
+ * The code in an invite link, or null for any other link. A code that isn't valid comes back as written, so the join
+ * screen can say so instead of the link doing nothing.
+ */
 fun codeFromLink(url: String): String? {
     if (!url.startsWith(INVITE_PREFIX, ignoreCase = true)) return null
-    return RoomCode.normalize(url.substring(INVITE_PREFIX.length).substringBefore('?').substringBefore('/'))
+    val written = url.substring(INVITE_PREFIX.length).substringBefore('?').substringBefore('/')
+    return RoomCode.normalize(written) ?: written.takeIf { it.isNotEmpty() }
 }

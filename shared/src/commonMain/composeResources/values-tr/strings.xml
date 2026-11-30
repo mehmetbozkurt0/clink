@@ -146,7 +146,7 @@
     <string name="join_continue">Devam</string>
     <string name="join_button">Katıl</string>
     <string name="join_lobby_of">Kurucu: %1$s · %2$s</string>
-    <string name="err_code_invalid">Kod 6 karakter olmalı</string>
+    <string name="err_code_invalid">Geçersiz kod. 6 karakteri kontrol et</string>
     <string name="err_lobby_not_found">Bu kodla açık bir lobi yok</string>
     <string name="err_lobby_full">Lobi dolu (en fazla 12 oyuncu)</string>
     <string name="err_lobby_refused">Bu lobiye katılamazsın</string>
