@@ -20,6 +20,12 @@ captures/
 docs/firebase-setup.md
 docs/firebase-setup.md
 
+# The rules test suite's dependencies; the lockfile beside them is committed
+firebase/rules-test/node_modules/
+
+# The database emulator's log, written where it is started
+database-debug.log
+
 # Firebase CLI project link and the app-link fingerprint file: kept local, deployed from this machine
 .firebaserc
 hosting/public/.well-known/assetlinks.json

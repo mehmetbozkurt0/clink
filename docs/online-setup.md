@@ -56,6 +56,9 @@ Bu komut üç şeyi yükler:
 
 Kuralları değiştirdiğimde aynı komutu tekrar çalıştırman yeterli.
 
+`database.rules.json`'ın otomatik testleri var; emülatörde gerçek kurallara karşı koşuyorlar. Yüklemeden önce
+`firebase/rules-test` klasöründe `npm test` demen yeterli (ilk çalıştırmada emülatörü indirir).
+
 ## 5. `clink-game.com` alan adını bağla
 
 1. Alan adını bir kayıt firmasından al (henüz almadıysan).

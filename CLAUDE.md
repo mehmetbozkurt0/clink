@@ -10,6 +10,7 @@
 - Talk to Mehmet in Turkish. Code, identifiers, comments and commit messages in English.
 - Use numbers, but don't drown the explanation in them. First explain in plain language what happened and what it means, then give the few key numbers that back it up. Long tables and raw metric dumps only when he asks.
 - Explain the reasoning behind decisions; mention alternatives briefly when there is a real trade-off.
+- Besides the real challenging stuff and commit messages, use ultra simple language and real short answers like "Caveman" style.
 
 ## Coding principles (adapted from the Karpathy guidelines)
 - **Think before coding.** State your assumptions. If something is unclear, ask instead of guessing. If a request has more than one reasonable reading, show the options instead of picking one silently. If there is a simpler way, say so.
