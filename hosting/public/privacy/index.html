@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clink — Privacy</title>
+  <meta name="description" content="What Clink collects, where it is kept, and how to get rid of it.">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <main class="doc">
+    <div class="langbar">
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-set-lang="tr" aria-pressed="false">Türkçe</button>
+    </div>
+
+    <a href="/" class="wordmark" style="font-size:40px;text-decoration:none;display:inline-block">clink<span>.</span></a>
+
+    <h1 data-lang="en">Privacy</h1>
+    <h1 data-lang="tr">Gizlilik</h1>
+    <p class="updated" data-lang="en">Last updated: 30 November 2026</p>
+    <p class="updated" data-lang="tr">Son güncelleme: 30 Kasım 2026</p>
+
+    <p data-lang="en">Clink is a party game app made by Mehmet Bozkurt. This page says what the app collects, where it is kept, who can see it and how to get rid of it. It describes what the app actually does — nothing here is a promise about something that is not built.</p>
+    <p data-lang="tr">Clink, Mehmet Bozkurt tarafından yapılan bir parti oyunu uygulamasıdır. Bu sayfa uygulamanın ne topladığını, nerede tutulduğunu, kimin görebildiğini ve nasıl sileceğinizi anlatır. Anlattığı şey uygulamanın gerçekten yaptığıdır; burada yazmayan bir şey için söz verilmiyor.</p>
+
+    <h2 data-lang="en">Signing in</h2>
+    <h2 data-lang="tr">Giriş yapmak</h2>
+    <p data-lang="en">To host a game you sign in with a Google account, through Firebase Authentication (Google). Firebase holds the account identifier and what Google returns for that account. Clink never sees or stores your password.</p>
+    <p data-lang="tr">Oyun kurmak için Google hesabınızla, Firebase Authentication (Google) üzerinden giriş yaparsınız. Firebase, hesap kimliğini ve Google'ın o hesap için döndürdüğü bilgileri tutar. Clink parolanızı hiçbir zaman görmez, saklamaz.</p>
+
+    <h2 data-lang="en">Your profile</h2>
+    <h2 data-lang="tr">Profiliniz</h2>
+    <p data-lang="en">A Clink profile is two things: a display name you choose and one of twelve preset avatar icons. There is no photo upload, and no field for anything else. It is stored in Firestore under your account's identifier.</p>
+    <p data-lang="tr">Clink profili iki şeyden ibarettir: seçtiğiniz bir görünen ad ve on iki hazır avatar simgesinden biri. Fotoğraf yükleme yoktur, başka bir alan da yoktur. Hesap kimliğinizin altında Firestore'da tutulur.</p>
+
+    <h2 data-lang="en">Playing online</h2>
+    <h2 data-lang="tr">Online oynamak</h2>
+    <p data-lang="en">When a lobby is open, these are written to the Realtime Database so that every phone in the room sees the same game:</p>
+    <p data-lang="tr">Bir lobi açıkken, odadaki her telefonun aynı oyunu görebilmesi için şunlar Realtime Database'e yazılır:</p>
+    <ul data-lang="en">
+      <li>the room code, with the host's display name and account identifier;</li>
+      <li>for each player: their display name, avatar, the time they joined and the time they were last seen;</li>
+      <li>the moves of the game itself;</li>
+      <li>chat messages typed in the lobby.</li>
+    </ul>
+    <ul data-lang="tr">
+      <li>oda kodu, kuran kişinin görünen adı ve hesap kimliğiyle;</li>
+      <li>her oyuncu için: görünen adı, avatarı, katıldığı an ve en son görüldüğü an;</li>
+      <li>oyunun hamleleri;</li>
+      <li>lobide yazılan sohbet mesajları.</li>
+    </ul>
+    <p data-lang="en">Everyone in that lobby can see these while they play. Nobody outside the lobby can.</p>
+    <p data-lang="tr">Bunları, oyun sürerken o lobideki herkes görebilir. Lobinin dışındaki kimse göremez.</p>
+
+    <h2 data-lang="en">Playing as a guest</h2>
+    <h2 data-lang="tr">Misafir olarak oynamak</h2>
+    <p data-lang="en">You can join someone else's lobby without an account. The app signs you in anonymously, and the name and avatar you pick are used for that session only — they are not kept on your phone after the app closes.</p>
+    <p data-lang="tr">Başkasının lobisine hesapsız katılabilirsiniz. Uygulama sizi anonim olarak oturum açtırır; seçtiğiniz ad ve avatar yalnızca o oturum için kullanılır, uygulama kapandıktan sonra telefonunuzda saklanmaz.</p>
+
+    <h2 data-lang="en">What Clink does not do</h2>
+    <h2 data-lang="tr">Clink'in yapmadıkları</h2>
+    <p data-lang="en">There is no analytics, no crash reporting, no advertising and no third-party tracking in the app. The project has no such library in it. This website has no analytics and no cookie banner either, because there is nothing to consent to.</p>
+    <p data-lang="tr">Uygulamada analitik, çökme raporlama, reklam ya da üçüncü taraf takip yoktur. Projede böyle bir kütüphane bulunmuyor. Bu sitede de analitik yok, çerez uyarısı da yok — onay verilecek bir şey olmadığı için.</p>
+
+    <h2 data-lang="en">How long things are kept</h2>
+    <h2 data-lang="tr">Ne kadar süre saklanır</h2>
+    <p data-lang="en">Your profile is kept until you delete your account. Lobby data is kept until the lobby is closed. There is no automatic cleanup job running yet, so this page does not promise one; when there is, this page will say so.</p>
+    <p data-lang="tr">Profiliniz hesabınızı silene kadar saklanır. Lobi verisi lobi kapanana kadar durur. Şu anda çalışan otomatik bir temizlik işi yok, bu yüzden bu sayfa öyle bir söz vermiyor; olduğunda burada yazacak.</p>
+
+    <h2 data-lang="en">Deleting your account</h2>
+    <h2 data-lang="tr">Hesabınızı silmek</h2>
+    <p data-lang="en">You can delete your Clink account from inside the app, which removes your profile and the sign-in itself. <a href="/delete-data">How to delete your data</a> walks through it step by step.</p>
+    <p data-lang="tr">Clink hesabınızı uygulamanın içinden silebilirsiniz; bu, profilinizi ve girişinizin kendisini kaldırır. <a href="/delete-data">Verilerinizi nasıl silersiniz</a> sayfası adım adım anlatıyor.</p>
+
+    <h2 data-lang="en">Age</h2>
+    <h2 data-lang="tr">Yaş</h2>
+    <p data-lang="en">Clink is not aimed at children under 13. The Spicy level is for adults, and the app asks you to confirm you are 18 or over before it is used.</p>
+    <p data-lang="tr">Clink 13 yaşın altındaki çocuklara yönelik değildir. Spicy seviyesi yetişkinler içindir ve uygulama kullanılmadan önce 18 yaşından büyük olduğunuzu onaylamanızı ister.</p>
+
+    <div data-needs-contact hidden>
+      <h2 data-lang="en">Getting in touch</h2>
+      <h2 data-lang="tr">İletişim</h2>
+      <p data-lang="en">Questions about this page, or about your data: <a data-contact href="#"></a></p>
+      <p data-lang="tr">Bu sayfayla ya da verilerinizle ilgili sorular için: <a data-contact href="#"></a></p>
+    </div>
+
+    <footer>
+      <nav>
+        <a href="/" data-lang="en">Home</a>
+        <a href="/" data-lang="tr">Ana sayfa</a>
+        <a href="/delete-data" data-lang="en">Delete my data</a>
+        <a href="/delete-data" data-lang="tr">Verilerimi sil</a>
+      </nav>
+      <p data-lang="en">Clink · made by Mehmet Bozkurt</p>
+      <p data-lang="tr">Clink · Mehmet Bozkurt tarafından yapıldı</p>
+    </footer>
+  </main>
+  <script src="/site.js"></script>
+</body>
+</html>

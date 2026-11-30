@@ -1,27 +1,40 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clink lobisine katıl</title>
-  <style>
-    :root { --wall: #1C1C1F; --raised: #26262A; --paper: #F4EFE3; --acid: #C6FF00; --pink: #FF2E88; --muted: #A8A49A; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--wall); color: var(--paper); font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-    main { max-width: 420px; width: 100%; }
-    h1 { font-size: 40px; margin: 0 0 8px; color: var(--acid); }
-    .code { font-size: 44px; font-weight: 800; letter-spacing: 8px; background: var(--raised); border: 2px solid var(--acid); border-radius: 14px; padding: 16px; text-align: center; margin: 20px 0; word-break: break-all; }
-    p { line-height: 1.5; }
-    .muted { color: var(--muted); font-size: 14px; }
-  </style>
+  <title>Join a Clink lobby</title>
+  <meta name="description" content="Open this invite in Clink, or type the room code in the app.">
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
-  <main>
-    <h1>Lobiye katıl</h1>
-    <p>Clink yüklüyse bu link uygulamayı açar. Açmadıysa uygulamada <b>Kodla katıl</b>'a dokunup bu kodu yaz:</p>
+  <main class="doc">
+    <div class="langbar">
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-set-lang="tr" aria-pressed="false">Türkçe</button>
+    </div>
+
+    <a href="/" class="wordmark" style="font-size:40px;text-decoration:none;display:inline-block">clink<span>.</span></a>
+
+    <h1 data-lang="en">Join the lobby</h1>
+    <h1 data-lang="tr">Lobiye katıl</h1>
+
+    <p data-lang="en">If Clink is installed, this link opens it. If not, tap <b>Join with a code</b> in the app and type this code:</p>
+    <p data-lang="tr">Clink yüklüyse bu link uygulamayı açar. Açmadıysa uygulamada <b>Kodla katıl</b>'a dokunup bu kodu yazın:</p>
+
     <div class="code" id="code">······</div>
-    <p class="muted">Join the lobby: if Clink is installed, this link opens it. If not, tap <b>Join with code</b> in the app and type the code above.</p>
-    <p class="muted">Clink yakında Google Play'de. · Coming soon on Google Play.</p>
+
+    <p class="muted" data-lang="en">Clink is coming soon on Google Play.</p>
+    <p class="muted" data-lang="tr">Clink yakında Google Play'de.</p>
+
+    <footer>
+      <nav>
+        <a href="/" data-lang="en">Home</a>
+        <a href="/" data-lang="tr">Ana sayfa</a>
+        <a href="/privacy" data-lang="en">Privacy</a>
+        <a href="/privacy" data-lang="tr">Gizlilik</a>
+      </nav>
+    </footer>
   </main>
   <script>
     // The code is the last part of /join/<code>; only letters and digits are shown.
@@ -29,5 +42,6 @@
     var code = part.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
     if (code.length === 6) document.getElementById('code').textContent = code;
   </script>
+  <script src="/site.js"></script>
 </body>
 </html>
