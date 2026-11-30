@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) incomingLinks.receive(intent?.dataString)
         val language = AndroidLanguageSetting(this)
         // While the app offers one language only, hold it there whatever the phone is set to.
-        language.applyPinnedLanguage()
+        language.applyDefaultLanguage()
         val platform = Platform(
             contentCache = FileContentCache(applicationContext),
             localStore = FileLocalStore(applicationContext),

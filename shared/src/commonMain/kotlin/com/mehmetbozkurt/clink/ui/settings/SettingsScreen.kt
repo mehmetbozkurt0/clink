@@ -116,22 +116,21 @@ fun SettingsScreen(
             ProfileCardView(profileCard(user, session.profile, prefs), onEdit = onEditProfile, enabled = !busy)
 
             SectionLabel(Res.string.settings_section_game)
-            // Nothing to pick while the app offers one language, so the row is left out rather than shown dead.
-            if (AppLanguage.pinned == null) {
-                Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    AppLanguage.offered.forEach { option ->
-                        val label = when (option) {
-                            AppLanguage.SYSTEM -> Res.string.language_system
-                            AppLanguage.TURKISH -> Res.string.language_tr
-                            AppLanguage.ENGLISH -> Res.string.language_en
-                        }
-                        WallChip(
-                            text = stringResource(label),
-                            selected = option == language,
-                            onClick = { if (option != language) container.language.set(option) },
-                        )
+            Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Nothing chosen yet reads as SYSTEM, and the app is in the default until something is: mark that one.
+                val chosen = language.takeIf { it != AppLanguage.SYSTEM } ?: AppLanguage.DEFAULT
+                AppLanguage.offered.forEach { option ->
+                    val label = when (option) {
+                        AppLanguage.SYSTEM -> Res.string.language_system
+                        AppLanguage.TURKISH -> Res.string.language_tr
+                        AppLanguage.ENGLISH -> Res.string.language_en
                     }
+                    WallChip(
+                        text = stringResource(label),
+                        selected = option == chosen,
+                        onClick = { if (option != chosen) container.language.set(option) },
+                    )
                 }
             }
             // The whole row is one labelled switch, so screen readers hear "Haptics, on" and the text is tappable too.

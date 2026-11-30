@@ -9,23 +9,19 @@ enum class AppLanguage(val tag: String) {
 
     companion object {
         /**
-         * The languages the app offers. Turkish is fully translated and stays in the app, but it is not offered for
-         * now (Mehmet, 2026-11-27): the first release is English only.
+         * The languages settings offers, in the order it shows them (Mehmet, 2026-11-30). A new language joins this
+         * list and nothing else changes: settings builds its choices from it, and [DEFAULT] is unaffected.
          *
-         * **To offer Turkish again, put this list back to `listOf(SYSTEM, TURKISH, ENGLISH)`.** Nothing else has to
-         * change: settings builds its choices from this list, and [pinned] stops forcing a language on its own.
+         * [SYSTEM] is deliberately not here. Following the phone is the behaviour this replaced — a Turkish phone
+         * opening a Turkish app — so it is a state the app may start from, never something anyone can pick.
          */
-        val offered: List<AppLanguage> = listOf(ENGLISH)
+        val offered: List<AppLanguage> = listOf(ENGLISH, TURKISH)
 
         /**
-         * The single language the app is held in while [offered] leaves nothing to choose. Without this the phone's
-         * own language would still come through, because the translations are all still in the app. Null as soon as
-         * there is a real choice again, and then nobody is forced into anything.
+         * The language the app uses when nothing has been chosen. It has to be written in rather than assumed: on
+         * Android 13+ an empty per-app locale list means *follow the phone*, and the translations are all in the app.
          */
-        val pinned: AppLanguage? = pinnedIn(offered)
-
-        /** The language a list of [offered] ones leaves no choice about, or null when there is something to pick. */
-        fun pinnedIn(offered: List<AppLanguage>): AppLanguage? = offered.singleOrNull()?.takeIf { it != SYSTEM }
+        val DEFAULT: AppLanguage = ENGLISH
 
         /** The choice for a stored or system tag: only the language part counts ("tr-TR" is Turkish); anything else follows the phone. */
         fun fromTag(tag: String?): AppLanguage {

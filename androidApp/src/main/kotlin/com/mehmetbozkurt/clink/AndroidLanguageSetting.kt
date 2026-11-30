@@ -4,7 +4,6 @@ import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
-import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import com.mehmetbozkurt.clink.prefs.AppLanguage
@@ -37,14 +36,13 @@ class AndroidLanguageSetting(private val activity: Activity) : LanguageSetting {
     }
 
     /**
-     * Puts the app in the one language it offers ([AppLanguage.pinned]), since a phone set to Turkish would otherwise
-     * still be served the Turkish translations. Does nothing once the app is already there, and nothing at all once
-     * there is a language to choose again.
+     * Writes [AppLanguage.DEFAULT] in when nothing has been chosen, so a phone set to Turkish still opens the app in
+     * English. An empty locale list is the only state that means "nothing chosen"; a stored choice is left alone, and
+     * below Android 13 the first frame has already been built in [wrap].
      */
-    fun applyPinnedLanguage() {
-        val pinned = AppLanguage.pinned ?: return
-        // Below Android 13 the first frame is already pinned by [wrap], so changing it here would only recreate it.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) set(pinned)
+    fun applyDefaultLanguage() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        if (activity.getSystemService(LocaleManager::class.java).applicationLocales.isEmpty) set(AppLanguage.DEFAULT)
     }
 
     companion object {
@@ -53,15 +51,10 @@ class AndroidLanguageSetting(private val activity: Activity) : LanguageSetting {
 
         private fun savedTag(context: Context): String? = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, null)
 
-        /** Below Android 13: the activity's context in the saved language, or the phone's language when none is saved. */
+        /** Below Android 13: the activity's context in the saved language, or [AppLanguage.DEFAULT] when none is saved. */
         fun wrap(base: Context): Context {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return base
-            val tag = AppLanguage.pinned?.tag ?: savedTag(base)
-            if (tag.isNullOrBlank()) {
-                // Back to the phone's language: undo a default set earlier in this process.
-                Locale.setDefault(Resources.getSystem().configuration.locales[0])
-                return base
-            }
+            val tag = savedTag(base)?.takeIf { it.isNotBlank() } ?: AppLanguage.DEFAULT.tag
             val locale = Locale.forLanguageTag(tag)
             Locale.setDefault(locale)
             val config = Configuration(base.resources.configuration).apply { setLocale(locale) }

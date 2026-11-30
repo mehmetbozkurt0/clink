@@ -2,6 +2,7 @@ package com.mehmetbozkurt.clink.prefs
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class AppLanguageTest {
@@ -18,19 +19,16 @@ class AppLanguageTest {
     }
 
     @Test
-    fun oneOfferedLanguageIsPinned() =
-        assertEquals(AppLanguage.ENGLISH, AppLanguage.pinnedIn(listOf(AppLanguage.ENGLISH)))
+    fun englishIsTheDefault() = assertEquals(AppLanguage.ENGLISH, AppLanguage.DEFAULT)
 
     @Test
-    fun aRealChoicePinsNothing() =
-        assertEquals(null, AppLanguage.pinnedIn(listOf(AppLanguage.SYSTEM, AppLanguage.TURKISH, AppLanguage.ENGLISH)))
+    fun bothLanguagesAreOffered() = assertEquals(listOf(AppLanguage.ENGLISH, AppLanguage.TURKISH), AppLanguage.offered)
 
-    /** Following the phone is not a language to hold the app in, so it never pins. */
+    /** The phone's language is a state the app starts from, never something to choose. */
     @Test
-    fun followingThePhoneIsNotAPin() =
-        assertEquals(null, AppLanguage.pinnedIn(listOf(AppLanguage.SYSTEM)))
+    fun followingThePhoneIsNeverOffered() = assertFalse(AppLanguage.SYSTEM in AppLanguage.offered)
 
-    /** The app offers something, whatever it is; an empty list would leave settings with nothing and pin nothing. */
+    /** Settings builds its choices from [AppLanguage.offered], so the default has to be one of them. */
     @Test
-    fun theAppOffersAtLeastOneLanguage() = assertTrue(AppLanguage.offered.isNotEmpty())
+    fun theDefaultIsOffered() = assertTrue(AppLanguage.DEFAULT in AppLanguage.offered)
 }
