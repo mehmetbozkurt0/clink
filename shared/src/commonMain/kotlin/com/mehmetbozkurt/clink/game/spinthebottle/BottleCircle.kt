@@ -48,6 +48,16 @@ fun sectorAt(angleDegrees: Float, count: Int): Int {
     return (normalized(angleDegrees + 90f + sector / 2f) / sector).toInt() % count
 }
 
+/**
+ * The seats the circle is drawn from, in seat order: everyone who is not in [absentSeats]. With fewer than two left it
+ * falls back to every seat — a circle of one would make every spin land on the spinner and the room would be stuck.
+ * The reducer picks its target through this same list, so the angle it stores and the angle drawn here agree.
+ */
+fun presentSeats(playerCount: Int, absentSeats: Set<Int>): List<Int> {
+    val present = (0 until playerCount).filter { it !in absentSeats }
+    return if (present.size < 2) (0 until playerCount).toList() else present
+}
+
 data class SpinMotion(val turns: Int, val durationMillis: Int)
 
 /** A flick below [MIN_FLICK_DP_PER_SECOND] does nothing; faster flicks spin longer, linearly up to 8 turns and 3.2 s. */

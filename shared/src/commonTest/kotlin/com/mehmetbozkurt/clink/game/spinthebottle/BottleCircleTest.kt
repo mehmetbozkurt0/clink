@@ -67,5 +67,25 @@ class BottleCircleTest {
         assertEquals(0, sectorAt(centre + 15f, 12))
     }
 
+    @Test
+    fun presentSeatsKeepSeatOrder() = assertEquals(listOf(0, 2, 4), presentSeats(5, setOf(1, 3)))
+
+    @Test
+    fun noAbsentSeatsIsEverySeat() = assertEquals(listOf(0, 1, 2, 3), presentSeats(4, emptySet()))
+
+    @Test
+    fun oneSeatLeftFallsBackToEveryone() = assertEquals(listOf(0, 1, 2, 3), presentSeats(4, setOf(0, 1, 2)))
+
+    @Test
+    fun everySeatAbsentFallsBackToEveryone() = assertEquals(listOf(0, 1), presentSeats(2, setOf(0, 1)))
+
+    @Test
+    fun presentSectorCentresMapBackToTheirSeat() {
+        val seats = presentSeats(6, setOf(1, 4))
+        for ((k, seat) in seats.withIndex()) {
+            assertEquals(seat, seats[sectorAt(playerAngleDegrees(k, seats.size), seats.size)])
+        }
+    }
+
     private fun normalized(degrees: Float) = ((degrees % 360f) + 360f) % 360f
 }

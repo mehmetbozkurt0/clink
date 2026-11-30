@@ -127,4 +127,30 @@ class SpinTheBottleReducerTest {
         assertEquals(playerAngleDegrees(2, players.size), old.stopAngle())
         assertNull(start.stopAngle())
     }
+
+    @Test
+    fun spinNeverLandsOnAnAbsentSeat() {
+        val five = initialSpinState(players + "Ece", Level.CASUAL, withPenalty).copy(absentSeats = setOf(1, 3))
+        val random = Random(3)
+        repeat(500) {
+            val state = five.after(random, SpinAction.Spin)
+            assertEquals(false, state.lastTarget in setOf(1, 3), "landed on ${state.lastTarget} at ${state.lastAngle}")
+        }
+    }
+
+    @Test
+    fun spinWithOneSeatLeftStillLandsOnSelf() {
+        // Three of four gone: the circle falls back to every seat, so 270° is the spinner's own sector as ever.
+        val alone = start.copy(absentSeats = setOf(1, 2, 3))
+        assertEquals(SpinPhase.ReadyToSpin(landedOnSelf = true), alone.after(SequenceRandom(2700), SpinAction.Spin).phase)
+        assertEquals(2, alone.after(SequenceRandom(900), SpinAction.Spin).lastTarget)
+    }
+
+    @Test
+    fun absentSeatsDoNotMoveTheSpinner() {
+        // Seat 1 gone: the circle is seats 0, 2, 3, so 30° is the second sector — seat 2.
+        val state = start.copy(absentSeats = setOf(1)).after(SequenceRandom(300), SpinAction.Spin)
+        assertEquals(SpinPhase.Asking(0, 2), state.phase)
+        assertEquals(2, state.after(Random(0), SpinAction.Answered).spinner)
+    }
 }

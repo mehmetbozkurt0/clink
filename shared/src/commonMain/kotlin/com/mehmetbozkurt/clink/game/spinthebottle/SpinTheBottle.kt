@@ -21,6 +21,8 @@ data class SpinState(
     val lastTarget: Int?,
     val notice: SpinNotice?,
     val lastAngle: Float? = null,
+    /** Seats whose player is not present, in full seat-index terms. Online only: the host fills it, local play never does. */
+    val absentSeats: Set<Int> = emptySet(),
 )
 
 @Serializable
@@ -49,7 +51,10 @@ sealed interface SpinAction {
 }
 
 /** Where the bottle points after the last spin; states from before stop angles point at the picked player's centre. */
-fun SpinState.stopAngle(): Float? = lastAngle ?: lastTarget?.let { playerAngleDegrees(it, players.size) }
+fun SpinState.stopAngle(): Float? = lastAngle ?: lastTarget?.let { target ->
+    val seats = presentSeats(players.size, absentSeats)
+    seats.indexOf(target).takeIf { it >= 0 }?.let { playerAngleDegrees(it, seats.size) }
+}
 
 fun initialSpinState(players: List<String>, level: Level, library: ContentLibrary) = SpinState(
     players = players,

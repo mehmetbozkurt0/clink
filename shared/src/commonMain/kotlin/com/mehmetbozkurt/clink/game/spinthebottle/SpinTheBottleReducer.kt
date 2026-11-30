@@ -25,7 +25,9 @@ object SpinTheBottleReducer : Reducer<SpinState, SpinAction> {
     private fun spin(state: SpinState, random: Random): SpinState {
         // A truly random stop anywhere on the circle (0.1° steps); whoever's sector it points into answers.
         val angle = random.nextInt(STOP_ANGLE_STEPS) / 10f
-        val target = sectorAt(angle, state.players.size)
+        // The circle is drawn from the players who are there, so the bottle cannot point at someone who has dropped.
+        val seats = presentSeats(state.players.size, state.absentSeats)
+        val target = seats[sectorAt(angle, seats.size)]
         val phase = if (target == state.spinner) SpinPhase.ReadyToSpin(landedOnSelf = true) else SpinPhase.Asking(state.spinner, target)
         return state.copy(phase = phase, spinCount = state.spinCount + 1, lastTarget = target, lastAngle = angle, notice = null)
     }
