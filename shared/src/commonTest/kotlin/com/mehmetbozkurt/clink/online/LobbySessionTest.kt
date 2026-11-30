@@ -7,8 +7,10 @@ import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.game.GameId
+import com.mehmetbozkurt.clink.game.spinthebottle.SpinAction
 import com.mehmetbozkurt.clink.game.truthordare.TodAction
 import com.mehmetbozkurt.clink.game.truthordare.TodPhase
+import com.mehmetbozkurt.clink.ui.components.needsAdultConfirmation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
@@ -330,6 +332,101 @@ class LobbySessionTest {
         repo.setHostOnline(hostSession.lobbyId, online = false, seenAt = time - 15_000)
         advanceUntilIdle()
         assertEquals(HostStatus.Reconnecting(45), guestSession.hostStatus(guestSession.snapshot.value!!))
+    }
+
+    // The join screen asks "18+?" from what the code says, before any seat is taken.
+    @Test
+    fun peekingASpicyLobbyAsksForAgeWithoutTakingASeat() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.SPICY))
+        val found = assertIs<Peek.Found>(launcher(repo).peek("ABC234"))
+        assertTrue(found.info.level.needsAdultConfirmation())
+        assertEquals(setOf(host.uid), repo.memberUids(hostSession.lobbyId))
+    }
+
+    @Test
+    fun aMemberSeesTheHostSwitchToSpicy() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
+        advanceUntilIdle()
+        hostSession.setGame(GameId.TRUTH_OR_DARE, Level.SPICY)
+        advanceUntilIdle()
+        assertEquals(Level.SPICY, guestSession.snapshot.value?.meta?.level)
+        assertFalse(guestSession.adultConfirmed)
+    }
+
+    // Saying no to "18+?" in the room leaves it.
+    @Test
+    fun aLeavingMemberFreesTheSeat() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.SPICY))
+        val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
+        advanceUntilIdle()
+        guestSession.leave()
+        advanceUntilIdle()
+        assertEquals(setOf(host.uid), repo.memberUids(hostSession.lobbyId))
+        assertEquals(LobbyExit.LEFT, guestSession.exit.value)
+    }
+
+    @Test
+    fun rejoiningASpicyLobbyForgetsTheAgeConfirmation() = runTest {
+        val repo = FakeLobbyRepository()
+        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.SPICY))
+        val guestLauncher = launcher(repo)
+        val first = assertIs<JoinResult.Joined>(guestLauncher.join("ABC234", guest)).session
+        first.adultConfirmed = true
+        first.leave()
+        advanceUntilIdle()
+        val again = assertIs<JoinResult.Joined>(guestLauncher.join("ABC234", guest)).session
+        advanceUntilIdle()
+        assertFalse(again.adultConfirmed)
+    }
+
+    @Test
+    fun everyPhoneSeesTheSameSpinAndOnlyTheSpinnerCanSpin() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, Level.CASUAL))
+        val second = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
+        val third = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))).session
+        advanceUntilIdle()
+        assertTrue(hostSession.startGame())
+        advanceUntilIdle()
+        val started = repo.session(hostSession.lobbyId)
+
+        second.send(OnlineAction.Spin(SpinAction.Spin))
+        advanceUntilIdle()
+        assertEquals(started, repo.session(hostSession.lobbyId))
+
+        hostSession.send(OnlineAction.Spin(SpinAction.Spin))
+        advanceUntilIdle()
+        val spun = assertNotNull(repo.session(hostSession.lobbyId)?.spin)
+        assertEquals(1, spun.spinCount)
+        listOf(hostSession, second, third).forEach { assertEquals(spun, it.snapshot.value?.session?.spin) }
+    }
+
+    @Test
+    fun aQuietPlayerLeavesTheBottleCircleAndComesBack() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, Level.CASUAL))
+        val second = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
+        launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))
+        advanceUntilIdle()
+        assertTrue(hostSession.startGame())
+        advanceUntilIdle()
+
+        repo.setSeenAt(hostSession.lobbyId, "c", time)
+        advanceUntilIdle()
+        time += MEMBER_TIMEOUT_MILLIS + 1
+        ticks.emit(Unit)
+        advanceUntilIdle()
+        assertEquals(setOf(2), second.snapshot.value?.session?.spin?.absentSeats)
+        assertFalse("c" in second.present.value)
+
+        repo.setSeenAt(hostSession.lobbyId, "c", time)
+        advanceUntilIdle()
+        assertEquals(emptySet(), second.snapshot.value?.session?.spin?.absentSeats)
+        assertTrue("c" in second.present.value)
     }
 
     /** A database that never answers (no connection, or no database at all). */

@@ -31,7 +31,10 @@ class RoomCodeTest {
     }
 
     @Test
-    fun linkRoundTrip() = assertEquals("ABC234", codeFromLink(inviteLink("ABC234")))
+    fun inviteLinkPointsAtTheJoinPage() = assertEquals("https://clink-game.com/join/ABC234", inviteLink("ABC234"))
+
+    @Test
+    fun linkRoundTrip()= assertEquals("ABC234", codeFromLink(inviteLink("ABC234")))
 
     @Test
     fun linkWithQueryAndSlashWorks() = assertEquals("ABC234", codeFromLink("https://clink-game.com/join/abc234/?utm=x"))
