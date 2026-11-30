@@ -133,6 +133,8 @@ fun SpinTheBottleScreen(players: List<String>, level: Level, onEnd: () -> Unit) 
                     rotation = rotation.value,
                     flickEnabled = !spinning && phase is SpinPhase.ReadyToSpin,
                     onFlick = ::flick,
+                    onTap = { flick(tapSpeed(container.random)) },
+                    absentSeats = state.absentSeats,
                     modifier = Modifier.aspectRatio(1f, matchHeightConstraintsFirst = true),
                 )
             }

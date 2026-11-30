@@ -100,7 +100,26 @@ object HostReferee {
             val moved = skipOnce(next, online, random) ?: return@repeat
             next = moved
         }
+        // Last, and only between rounds: the skipping above is what closes an open round, and the circle may only
+        // change once it has (see [syncAbsentSeats]).
+        next = next.syncAbsentSeats(online)
         return next.takeIf { it != session }?.copy(seq = session.seq + 1)
+    }
+
+    /**
+     * Spin the Bottle's circle is drawn from the players who are there, so the seats of the ones who are not have to
+     * travel with the state: a member may only redraw from what the host published, never from its own view of who is
+     * online, or two phones would show the bottle pointing at different people.
+     *
+     * Only between rounds. [SpinState.lastAngle] is stored in the circle that existed when the bottle was spun, so
+     * re-laying the circle out mid-round would leave the bottle pointing at a different name than the one the host
+     * picked — and a player whose round is open would watch the names slide away while they answer. A drop that the
+     * round does depend on is closed by [skipOnce] first, and the circle follows on that same pass.
+     */
+    private fun SessionState.syncAbsentSeats(online: Set<String>): SessionState {
+        val spin = spin?.takeIf { it.phase is SpinPhase.ReadyToSpin } ?: return this
+        val absent = playerUids.indices.filter { playerUids[it] !in online }.toSet()
+        return if (spin.absentSeats == absent) this else copy(spin = spin.copy(absentSeats = absent))
     }
 
     private fun skipOnce(session: SessionState, online: Set<String>, random: Random): SessionState? {

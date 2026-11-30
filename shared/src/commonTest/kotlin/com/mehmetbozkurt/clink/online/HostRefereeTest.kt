@@ -145,6 +145,61 @@ class HostRefereeTest {
         assertEquals(2, skipped.spinner)
     }
 
+    @Test
+    fun spinAbsentSeatsFollowPresence() {
+        val s = start(GameId.SPIN_THE_BOTTLE, a, b, c)
+        assertEquals(setOf(1), assertNotNull(HostReferee.skipOffline(s, setOf("a", "c"), random)).spin!!.absentSeats)
+    }
+
+    @Test
+    fun spinAbsentSeatsClearWhenEveryoneIsBack() {
+        val s = start(GameId.SPIN_THE_BOTTLE, a, b, c)
+        val whileAway = s.copy(spin = s.spin!!.copy(absentSeats = setOf(1)))
+        val back = assertNotNull(HostReferee.skipOffline(whileAway, setOf("a", "b", "c"), random))
+        assertEquals(emptySet(), back.spin!!.absentSeats)
+    }
+
+    @Test
+    fun spinAbsentSeatsBumpTheSequence() {
+        // Presence alone is worth publishing: without a new seq the members never redraw the circle.
+        val s = start(GameId.SPIN_THE_BOTTLE, a, b, c)
+        assertEquals(s.seq + 1, assertNotNull(HostReferee.skipOffline(s, setOf("a", "c"), random)).seq)
+    }
+
+    @Test
+    fun spinTheHostNeverPicksAnAbsentSeat() {
+        val synced = assertNotNull(HostReferee.skipOffline(start(GameId.SPIN_THE_BOTTLE, a, b, c, d), setOf("a", "b", "c"), random))
+        var state = synced
+        repeat(50) {
+            val spun = assertNotNull(state.act(state.playerUids[state.spin!!.spinner], OnlineAction.Spin(SpinAction.Spin)))
+            assertFalse(spun.spin!!.lastTarget == 3, "landed on the absent seat at ${spun.spin!!.lastAngle}")
+            // Back to ReadyToSpin so the next Spin is accepted, keeping the absent set the host synced.
+            state = synced.copy(spin = synced.spin!!.copy(spinner = spun.spin!!.lastTarget!!.takeIf { it != 3 } ?: 0))
+        }
+    }
+
+    @Test
+    fun spinAbsentSeatsWaitForTheRoundToClose() {
+        // Seat 2 is neither asker nor answerer, so the round stays open — and the circle must not move under it,
+        // or the stored stop angle would describe a circle nobody is drawing any more.
+        assertNull(HostReferee.skipOffline(asking(), setOf("a", "b"), random))
+    }
+
+    @Test
+    fun spinAbsentSeatsSyncOnThePassThatClosesTheRound() {
+        val closed = assertNotNull(HostReferee.skipOffline(asking(), setOf("a", "c"), random)).spin!!
+        assertIs<SpinPhase.ReadyToSpin>(closed.phase)
+        assertEquals(setOf(1), closed.absentSeats)
+    }
+
+    @Test
+    fun spinAbsentSeatsSurviveTheWire() {
+        // A member only ever sees the host's set, so it has to survive encoding.
+        val s = start(GameId.SPIN_THE_BOTTLE, a, b, c)
+        val away = s.copy(spin = s.spin!!.copy(absentSeats = setOf(1)))
+        assertEquals(setOf(1), decodeSession(encodeSession(away)).spin!!.absentSeats)
+    }
+
     // Cup Pong
 
     @Test

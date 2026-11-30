@@ -1,7 +1,9 @@
 package com.mehmetbozkurt.clink.game.spinthebottle
 
+import kotlin.random.Random
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -85,6 +87,22 @@ class BottleCircleTest {
         for ((k, seat) in seats.withIndex()) {
             assertEquals(seat, seats[sectorAt(playerAngleDegrees(k, seats.size), seats.size)])
         }
+    }
+
+    @Test
+    fun tapSpeedAlwaysSpins() {
+        val random = Random(11)
+        repeat(500) {
+            val speed = tapSpeed(random)
+            assertTrue(speed in MIN_FLICK_DP_PER_SECOND..MAX_FLICK_DP_PER_SECOND, "$speed")
+            assertNotNull(flickToSpin(speed), "$speed")
+        }
+    }
+
+    @Test
+    fun tapSpeedVaries() {
+        val random = Random(11)
+        assertTrue(List(20) { tapSpeed(random) }.distinct().size > 1)
     }
 
     private fun normalized(degrees: Float) = ((degrees % 360f) + 360f) % 360f

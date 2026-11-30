@@ -261,6 +261,12 @@ internal fun OnlineSpinTheBottle(
                             send(OnlineAction.Spin(SpinAction.Spin))
                         }
                     },
+                    // No speed to draw: the host fixes the spin's length online, so a tap just asks for the spin.
+                    onTap = {
+                        awaitingSpin = true
+                        send(OnlineAction.Spin(SpinAction.Spin))
+                    },
+                    absentSeats = state.absentSeats,
                     modifier = Modifier.aspectRatio(1f, matchHeightConstraintsFirst = true),
                 )
             }
