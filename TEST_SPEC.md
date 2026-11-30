@@ -8,9 +8,14 @@ real phones, a real Firebase project and a real network drop. Nothing here is au
 - Devices: phone A (host) and phone B (guest), both on the release-signed build
   (`sha256` in `hosting/public/.well-known/assetlinks.json`), both signed in or playing as guests.
 - Backend: the live Firebase project, rules as in `firebase/database.rules.json`.
-- Invite links need `clink-game.com` already bound in Firebase Hosting and
+- Invite links need `clink-game.com` bound in Firebase Hosting (done: DNS points at Firebase and
+  the `hosting-site=clink-3b585` TXT record is in place) and
   `https://clink-game.com/.well-known/assetlinks.json` served as `application/json`
-  (headers rule in `firebase.json`). Group 3 is blocked until that is done.
+  (headers rule in `firebase.json`).
+- Run group 3 on mobile data, not on the home/office Wi-Fi: that network's filter answers
+  `clink-game.com` with a "Web Page Blocked — Category: high-risk" page. Android verifies App Links
+  by fetching `assetlinks.json` over the live network, so on that Wi-Fi verification fails for
+  reasons that have nothing to do with the app.
 - Have a stopwatch for group 1.
 
 ## Targets

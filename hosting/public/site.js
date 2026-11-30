@@ -13,9 +13,9 @@
  *  nowhere. On release day this one line becomes the Play URL and the button turns into the real link. */
 var PLAY_URL = "";
 
-/** Where the deletion page sends someone who can no longer open the app. Empty for now, so that paragraph is
- *  not shown at all rather than pointing at a blank. */
-var CONTACT_EMAIL = "";
+/** Where the deletion page sends someone who can no longer open the app. Empty hides that paragraph rather
+ *  than pointing at a blank. */
+var CONTACT_EMAIL = "support@clink-game.com";
 
 (function () {
   var STORAGE_KEY = "clink-lang";
