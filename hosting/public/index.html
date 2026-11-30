@@ -1,26 +1,114 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Clink</title>
-  <style>
-    :root { --wall: #1C1C1F; --paper: #F4EFE3; --ink: #141414; --acid: #C6FF00; --pink: #FF2E88; --muted: #A8A49A; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--wall); color: var(--paper); font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; padding: 24px 16px; }
-    main { max-width: 420px; width: 100%; }
-    h1 { font-size: 64px; margin: 0; color: var(--acid); letter-spacing: -1px; }
-    h1 span { color: var(--pink); }
-    p { line-height: 1.5; }
-    .muted { color: var(--muted); font-size: 14px; }
-  </style>
+  <title>Clink — party games for everyone at the table</title>
+  <meta name="description" content="Clink is a party game app for the table: Truth or Dare, Spin the Bottle, Cup Pong and Most Likely To. On one phone, or each on their own.">
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body>
   <main>
-    <h1>clink<span>.</span></h1>
-    <p>Masadaki herkes için parti oyunları. Tek telefonla ya da herkes kendi telefonundan.</p>
-    <p class="muted">Party games for everyone at the table. On one phone, or each on their own.</p>
-    <p class="muted">Yakında Google Play'de. · Coming soon on Google Play.</p>
+    <div class="langbar">
+      <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+      <button type="button" data-set-lang="tr" aria-pressed="false">Türkçe</button>
+    </div>
+
+    <h1 class="wordmark">clink<span>.</span></h1>
+    <p class="tape" data-lang="en">For everyone at the table.</p>
+    <p class="tape" data-lang="tr">Masadaki herkes için.</p>
+
+    <p class="lede" data-lang="en">Four party games for the table. Play on one phone and pass it round, or everyone on their own phone in the same room.</p>
+    <p class="lede" data-lang="tr">Masa için dört parti oyunu. Tek telefonu elden ele dolaştırın ya da herkes aynı odada kendi telefonundan oynasın.</p>
+
+    <div class="posters">
+      <article class="poster">
+        <!-- Artwork from the app's poster_tod.xml: two tilted cards, "?" and "!". -->
+        <svg viewBox="0 0 100 80" role="img" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <title data-lang="en">Two cards, one asking, one daring</title>
+          <g transform="rotate(-10 30 40)">
+            <path d="M19,14 H41 A5,5 0 0 1 46,19 V61 A5,5 0 0 1 41,66 H19 A5,5 0 0 1 14,61 V19 A5,5 0 0 1 19,14 Z"/>
+            <path d="M23,32 C23,24 37,24 37,32 C37,37 30,37 30,44"/>
+            <path d="M28.2,52 A1.8,1.8 0 1,0 31.8,52 A1.8,1.8 0 1,0 28.2,52 Z" fill="#141414" stroke="none"/>
+          </g>
+          <g transform="rotate(10 70 40)">
+            <path d="M59,14 H81 A5,5 0 0 1 86,19 V61 A5,5 0 0 1 81,66 H59 A5,5 0 0 1 54,61 V19 A5,5 0 0 1 59,14 Z"/>
+            <path d="M70,26 V43"/>
+            <path d="M68.2,52 A1.8,1.8 0 1,0 71.8,52 A1.8,1.8 0 1,0 68.2,52 Z" fill="#141414" stroke="none"/>
+          </g>
+        </svg>
+        <h2 data-lang="en">Truth or <mark>Dare</mark></h2>
+        <h2 data-lang="tr">Doğruluk mu <mark>Cesaret</mark> mi</h2>
+        <span class="players" data-lang="en">2–12 players</span>
+        <span class="players" data-lang="tr">2–12 kişi</span>
+      </article>
+
+      <article class="poster">
+        <!-- Artwork from the app's poster_spin.xml: a tilted bottle between two spin arrows. -->
+        <svg viewBox="0 0 100 80" role="img" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <title data-lang="en">A bottle spinning between two arrows</title>
+          <g transform="rotate(-24 50 40)">
+            <path d="M21,29 H49 A7,7 0 0 1 56,36 V44 A7,7 0 0 1 49,51 H21 A7,7 0 0 1 14,44 V36 A7,7 0 0 1 21,29 Z"/>
+            <path d="M56,34 L66,37 H78 V43 H66 L56,46"/>
+            <path d="M78,35 H83 V45 H78 Z"/>
+            <path d="M22,35 V45"/>
+          </g>
+          <path d="M12,18 A40,26 0 0 1 42,7 M38,3 L43,7 L39,12"/>
+          <path d="M88,62 A40,26 0 0 1 58,73 M62,77 L57,73 L61,68"/>
+        </svg>
+        <h2 data-lang="en"><mark>Spin</mark> the Bottle</h2>
+        <h2 data-lang="tr"><mark>Şişe</mark> Çevirmece</h2>
+        <span class="players" data-lang="en">2–12 players</span>
+        <span class="players" data-lang="tr">2–12 kişi</span>
+      </article>
+
+      <article class="poster">
+        <!-- Artwork from the app's poster_pong.xml: a ball's dotted arc into three cups. -->
+        <svg viewBox="0 0 100 80" role="img" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <title data-lang="en">A ball arcing into three cups</title>
+          <path fill="#141414" stroke="none" d="M7.4,50 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z M11.4,40 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z M17.4,31 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z M24.4,24 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z M32.4,20 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z M40.4,19 a1.6,1.6 0 1,0 3.2,0 a1.6,1.6 0 1,0 -3.2,0 Z"/>
+          <path d="M46,25 A4.5,4.5 0 1,0 55,25 A4.5,4.5 0 1,0 46,25 Z"/>
+          <path d="M22,46 L25,70 H37 L40,46 Z M41,46 L44,70 H56 L59,46 Z M60,46 L63,70 H75 L78,46 Z"/>
+        </svg>
+        <h2 data-lang="en">Cup <mark>Pong</mark></h2>
+        <h2 data-lang="tr">Cup <mark>Pong</mark></h2>
+        <span class="players" data-lang="en">1v1</span>
+        <span class="players" data-lang="tr">1'e 1</span>
+      </article>
+
+      <article class="poster">
+        <!-- Artwork from the app's poster_mostlikely.xml: three hands pointing at one person. -->
+        <svg viewBox="0 0 100 80" role="img" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <title data-lang="en">Three hands pointing at one person</title>
+          <path d="M44,34 A6,6 0 1,0 56,34 A6,6 0 1,0 44,34 Z"/>
+          <path d="M42,52 C42,44 58,44 58,52 L58,62 H42 Z"/>
+          <g transform="rotate(-18 18 40)"><path d="M6,36 H24 M8,44 h14 a6,6 0 0 0 6,-6 v-4 a5,5 0 0 0 -5,-5 h-9 a4,4 0 0 0 -4,4 v3"/></g>
+          <g transform="rotate(18 82 40)"><path d="M94,36 H76 M92,44 H78 a6,6 0 0 1 -6,-6 v-4 a5,5 0 0 1 5,-5 h9 a4,4 0 0 1 4,4 v3"/></g>
+          <g transform="rotate(-80 50 72)"><path d="M38,68 H56 M40,76 h14 a6,6 0 0 0 6,-6 v-4 a5,5 0 0 0 -5,-5 h-9 a4,4 0 0 0 -4,4 v3"/></g>
+        </svg>
+        <h2 data-lang="en">Most <mark>Likely</mark> To</h2>
+        <h2 data-lang="tr">Kim <mark>Daha</mark> Çok</h2>
+        <span class="players" data-lang="en">3–12 players</span>
+        <span class="players" data-lang="tr">3–12 kişi</span>
+      </article>
+    </div>
+
+    <span id="download" class="download" data-state="soon">
+      <span data-lang="en" data-live-label="Get it on Google Play">Coming soon on Google Play</span>
+      <span data-lang="tr" data-live-label="Google Play'den indir">Yakında Google Play'de</span>
+    </span>
+
+    <footer>
+      <nav>
+        <a href="/privacy" data-lang="en">Privacy</a>
+        <a href="/privacy" data-lang="tr">Gizlilik</a>
+        <a href="/delete-data" data-lang="en">Delete my data</a>
+        <a href="/delete-data" data-lang="tr">Verilerimi sil</a>
+      </nav>
+      <p data-lang="en">Clink · made by Mehmet Bozkurt</p>
+      <p data-lang="tr">Clink · Mehmet Bozkurt tarafından yapıldı</p>
+    </footer>
   </main>
+  <script src="/site.js"></script>
 </body>
 </html>

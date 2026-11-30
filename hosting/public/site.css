@@ -1,0 +1,206 @@
+/*
+ * clink-game.com — one sheet for every page. The palette is the app's (ClinkColors.kt).
+ *
+ * Language: every page carries both languages, each element tagged [data-lang]. English is what shows, by CSS, so a
+ * reader with JavaScript off gets a correct English page; site.js only ever changes <html lang>.
+ */
+
+:root {
+  --wall: #1C1C1F;
+  --wall-raised: #26262A;
+  --paper: #F4EFE3;
+  --ink: #141414;
+  --ink-muted: #5A564D;
+  --muted: #A8A49A;
+  --acid: #C6FF00;
+  --pink: #FF2E88;
+  --amber: #FFB020;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  /* The texture is a light brick photo; the app composites it over the wall colour, and so does this. */
+  background: linear-gradient(rgba(28, 28, 31, 0.86), rgba(28, 28, 31, 0.86)), var(--wall) url("/img/wall.jpg") repeat;
+  color: var(--paper);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+/* Only the current language is shown. The document is <html lang="en"> until site.js says otherwise. */
+:root[lang="en"] [data-lang="tr"],
+:root[lang="tr"] [data-lang="en"] { display: none; }
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+}
+
+/* --- the wordmark ------------------------------------------------------ */
+
+.wordmark {
+  font-size: clamp(56px, 16vw, 104px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin: 8px 0 0;
+  color: var(--acid);
+}
+.wordmark span { color: var(--pink); }
+
+.tape {
+  display: inline-block;
+  background: #D9D0BC;
+  color: var(--ink);
+  font-weight: 600;
+  padding: 5px 12px;
+  margin-top: 14px;
+  transform: rotate(-1.5deg);
+}
+
+.lede { color: var(--paper); font-size: 17px; max-width: 46ch; }
+.muted { color: var(--muted); font-size: 14px; }
+
+/* --- the language switcher --------------------------------------------- */
+
+.langbar { display: flex; justify-content: flex-end; gap: 8px; }
+
+.langbar button {
+  background: transparent;
+  border: 1px solid #3A3A40;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.langbar button[aria-pressed="true"] { background: var(--acid); border-color: var(--acid); color: var(--ink); font-weight: 700; }
+
+/* --- the poster wall ---------------------------------------------------- */
+
+.posters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 18px;
+  margin: 32px 0;
+}
+
+.poster {
+  position: relative;
+  border-radius: 3px;
+  padding: 14px 14px 18px;
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+.poster:nth-child(1) { background: var(--paper); transform: rotate(-1.6deg); }
+.poster:nth-child(2) { background: var(--acid); transform: rotate(1.4deg); }
+.poster:nth-child(3) { background: var(--pink); transform: rotate(-1deg); }
+.poster:nth-child(4) { background: var(--amber); transform: rotate(1.8deg); }
+
+/* The strip of tape holding each poster to the wall. */
+.poster::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 72px;
+  height: 20px;
+  margin-left: -36px;
+  background: rgba(217, 208, 188, 0.85);
+  transform: rotate(-2deg);
+}
+
+.poster h2 { font-size: 17px; font-weight: 800; letter-spacing: -0.01em; margin: 6px 0 10px; text-transform: uppercase; }
+.poster h2 mark { background: var(--ink); color: var(--paper); padding: 0 4px; }
+.poster svg { display: block; width: 100%; height: auto; }
+.poster .players {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  margin-top: 10px;
+  text-transform: uppercase;
+}
+
+/* --- the download button ------------------------------------------------ */
+
+.download {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  font: inherit;
+  font-weight: 800;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  padding: 16px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+/* Until there is a Play URL the button is a dead <span>: no pointer, no link, visibly unavailable. */
+.download[data-state="soon"] { background: var(--wall-raised); color: var(--muted); border: 1px dashed #4A4A50; cursor: default; }
+.download[data-state="live"] { background: var(--acid); color: var(--ink); border: 1px solid var(--acid); }
+
+/* --- the legal pages ---------------------------------------------------- */
+
+.doc h1 { font-size: clamp(30px, 7vw, 42px); font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 4px; }
+.doc h2 { font-size: 19px; font-weight: 800; margin: 30px 0 6px; color: var(--acid); }
+.doc p, .doc li { font-size: 16px; color: #DDD8CC; }
+.doc ul { padding-left: 20px; }
+.doc a { color: var(--acid); }
+.doc .updated { color: var(--muted); font-size: 14px; }
+
+.steps { counter-reset: step; list-style: none; padding-left: 0; }
+.steps li { position: relative; padding-left: 38px; margin-bottom: 12px; }
+.steps li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--acid);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- the room code (join) ----------------------------------------------- */
+
+.code {
+  font-size: clamp(34px, 11vw, 48px);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-align: center;
+  background: var(--wall-raised);
+  border: 2px solid var(--acid);
+  border-radius: 14px;
+  padding: 18px 10px;
+  margin: 22px 0;
+  word-break: break-all;
+}
+
+/* --- the footer --------------------------------------------------------- */
+
+footer {
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid #33333A;
+  font-size: 14px;
+  color: var(--muted);
+}
+footer a { color: var(--muted); }
+footer nav { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 8px; }
