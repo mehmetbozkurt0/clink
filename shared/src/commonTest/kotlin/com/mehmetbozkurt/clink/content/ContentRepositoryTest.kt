@@ -31,6 +31,8 @@ class ContentRepositoryTest {
             packsCalls++
             return packs
         }
+        override suspend fun themes(): List<Theme> = emptyList()
+        override suspend fun packCards(packId: String): List<Card> = error("no paid cards")
     }
 
     private fun repository(cache: ContentCache, remote: ContentRemote = FakeRemote(0, emptyList())) =

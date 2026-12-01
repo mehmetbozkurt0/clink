@@ -46,3 +46,28 @@ Cases:
 7. `isWinBack`: plus=false, plusExpired=true → true; plus=false, plusExpired=false → false; plus=true, plusExpired=true → false.
 8. `deckAccess(CASUAL, null, NONE)` → Open; `(SPICY, null, NONE)` → Teaser; `(SPICY, null, plus)` → Open.
 9. `deckAccess(HARD, office, NONE)` → Locked; with plus and picks=[] → Pickable; with plus and picks=[office] → Open; owned={office} → Open; plus=false, picks=[office] → Locked.
+
+## Group 3 — Paid content download and ContentStore (Task 3)
+
+Targets:
+- `content/ContentRepository.kt`: `current(): ParsedContent`, `refresh()`, `fetchPaid(packIds: Collection<String>): Map<String, List<Card>>`
+- `content/ContentStore.kt`: `ContentStore.create(repo, entitlements: StateFlow<Entitlements>, scope): ContentStore`,
+  `library: StateFlow<ContentLibrary>`, `unlock(packIds: Collection<String>)`
+
+Mocks: extend the existing `FakeCache` / `FakeRemote` in `ContentRepositoryTest` (FakeRemote gets configurable
+`themes` and a `paid: Map<String, List<Card>>`; `packCards(id)` throws for ids not in it). `ContentStore` tests use
+`runTest` with `backgroundScope` and a `MutableStateFlow<Entitlements>`. New test: `content/ContentStoreTest.kt`.
+Cards always have `tr` and `en`.
+
+Cases:
+1. Cache v1 with PLUS pack `truth-spicy` (no cards); `fetchPaid(["truth-spicy"])` with remote paid `{truth-spicy: [c1, c2]}` → returns that map; cache now has `truth-spicy` with `[c1, c2]`.
+2. `fetchPaid(["a", "b"])` where only `a` is in `paid` → returns only `a`; no exception.
+3. `fetchPaid(["a"])` where `paid[a]` has a card without `en` → returns empty map; cache unchanged.
+4. `fetchPaid` with no valid cache → returns the fetched cards, writes nothing.
+5. Cache v1 with PLUS `truth-spicy` holding `[c1]`; remote v2 lists `truth-spicy` without cards → after `refresh()`, cache v2 `truth-spicy` still has `[c1]`.
+6. Same as 5 but remote v2 no longer lists `truth-spicy` → it is gone from the cache.
+7. `refresh()` stores `remote.themes()` in the cache; `current().themes` returns them.
+8. `current()` with no cache → bundled packs, empty themes.
+9. `ContentStore` with cache holding FREE `[f1]` and PLUS `truth-spicy` `[s1]`, entitlements NONE → `library.value.cardIds(TRUTH, SPICY)` is empty (FREE pack is CASUAL) and `cardIds(TRUTH, CASUAL)` = `[f1]`; switch to `plus=true` → `cardIds(TRUTH, SPICY)` = `[s1]`.
+10. `ContentStore` with PLUS pack lacking cards and remote paid holding them; switch entitlements to plus → after `advanceUntilIdle()`, `library.value.cardIds(TRUTH, SPICY)` contains the fetched ids.
+11. `unlock(["x"])` when remote denies `x` → `library.value` unchanged, no exception.

@@ -74,7 +74,7 @@ fun heartbeatTicks(): Flow<Unit> = flow {
 /** Opens and joins lobbies; [active] is the lobby this phone is in, if any. */
 class LobbyLauncher(
     private val repo: LobbyRepository,
-    private val library: ContentLibrary,
+    private val library: () -> ContentLibrary,
     private val random: Random,
     private val scope: CoroutineScope,
     private val clock: () -> Long = ::systemNow,
@@ -162,7 +162,8 @@ class LobbyLauncher(
  */
 class LobbySession internal constructor(
     private val repo: LobbyRepository,
-    private val library: ContentLibrary,
+    /** The host's playable cards when a game starts (they grow after a purchase). */
+    private val library: () -> ContentLibrary,
     private val random: Random,
     private val parent: CoroutineScope,
     private val clock: () -> Long,
@@ -261,7 +262,7 @@ class LobbySession internal constructor(
         val enough = if (meta.game == GameId.CUP_PONG) chosen.size == 2 else chosen.size >= meta.game.minPlayers
         if (!enough) return false
         mutex.withLock {
-            val next = HostReferee.start(meta.game, meta.level, chosen, library, random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid)
+            val next = HostReferee.start(meta.game, meta.level, chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid)
             if (!write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.PLAYING) }) return false
             update(next)
         }

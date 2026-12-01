@@ -49,7 +49,7 @@ class LobbySessionTest {
         val queue = ArrayDeque(codes)
         // Not backgroundScope: advanceUntilIdle() stops once only background work is left, so the lobby would never update.
         val lobbyScope = CoroutineScope(coroutineContext + Job())
-        return LobbyLauncher(repo, library, Random(3), lobbyScope, clock = { time }, newCode = { queue.removeFirst() }, ticks = ticks)
+        return LobbyLauncher(repo, { library }, Random(3), lobbyScope, clock = { time }, newCode = { queue.removeFirst() }, ticks = ticks)
     }
 
     @Test

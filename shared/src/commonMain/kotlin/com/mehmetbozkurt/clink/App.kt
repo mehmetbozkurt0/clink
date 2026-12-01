@@ -29,7 +29,10 @@ import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.theme.ClinkFonts
 import com.mehmetbozkurt.clink.ui.theme.ClinkTheme
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.ContentStore
+import com.mehmetbozkurt.clink.purchase.Entitlements
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlin.random.Random
@@ -40,15 +43,16 @@ fun App(platform: Platform) {
         WallBackground {
             val container by produceState<AppContainer?>(initialValue = null) {
                 val content = ContentRepository(platform.contentCache, FirestoreContentRemote(), ::loadBundledPacks)
-                val library = content.load()
+                // Until purchases are wired up (plan 2026-12-01-clink-plus, Task 6) nobody has paid rights.
+                val store = ContentStore.create(content, MutableStateFlow(Entitlements.NONE), this)
                 // Loaded before the container is published, so screens never see default prefs by mistake.
                 val prefs = PrefsRepository(platform.localStore).also { it.load() }
                 value = AppContainer(
-                    library = library,
+                    content = store,
                     auth = FirebaseAuthService(scope = this),
                     profiles = FirestoreProfileRepository(),
                     googleIdTokens = platform.googleIdTokens,
-                    lobbies = OnlineProcess.launcher(library),
+                    lobbies = OnlineProcess.launcher { store.library.value },
                     share = platform.share,
                     incomingLinks = platform.incomingLinks,
                     prefs = prefs,
@@ -88,7 +92,12 @@ fun App(platform: Platform) {
 private object OnlineProcess {
     private var launcher: LobbyLauncher? = null
 
-    fun launcher(library: ContentLibrary): LobbyLauncher =
-        launcher ?: LobbyLauncher(RtdbLobbyRepository(), library, Random.Default, CoroutineScope(SupervisorJob() + Dispatchers.Main))
+    /** The newest composition's cards: the launcher outlives the composition that created it. */
+    private var library: () -> ContentLibrary = { ContentLibrary(emptyList()) }
+
+    fun launcher(library: () -> ContentLibrary): LobbyLauncher {
+        this.library = library
+        return launcher ?: LobbyLauncher(RtdbLobbyRepository(), { this.library() }, Random.Default, CoroutineScope(SupervisorJob() + Dispatchers.Main))
             .also { launcher = it }
+    }
 }

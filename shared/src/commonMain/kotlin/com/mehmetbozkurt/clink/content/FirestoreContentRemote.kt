@@ -7,8 +7,9 @@ import dev.gitlive.firebase.firestore.firestore
 import kotlinx.serialization.Serializable
 
 /**
- * Reads `meta/content` and `packs/{id}` as written by tools/content-import (reads need a signed-in user). Both reads
- * go to the server: Firestore's own cache could hand back a partial set of packs when the connection drops.
+ * Reads `meta/content`, `packs/{id}`, `themes/{id}` and `packCards/{id}` as written by tools/content-import (reads
+ * need a signed-in user). All reads go to the server: Firestore's own cache could hand back a partial set of packs
+ * when the connection drops.
  */
 class FirestoreContentRemote(private val db: FirebaseFirestore = Firebase.firestore) : ContentRemote {
 
@@ -24,6 +25,32 @@ class FirestoreContentRemote(private val db: FirebaseFirestore = Firebase.firest
             val fields = doc.data<PackDocument>()
             packOrNull(doc.id, fields.type, fields.level, fields.access, fields.cards, fields.theme)
         }
+
+    /** Like [packs], a theme this version can't read (unknown level or card type) is skipped. */
+    override suspend fun themes(): List<Theme> =
+        db.collection("themes").get(Source.SERVER).documents.mapNotNull { doc ->
+            val fields = doc.data<ThemeDocument>()
+            Theme(
+                id = doc.id,
+                name = fields.name,
+                description = fields.description,
+                icon = fields.icon,
+                level = enumOrNull<Level>(fields.level) ?: return@mapNotNull null,
+                types = fields.types.map { enumOrNull<CardType>(it) ?: return@mapNotNull null },
+            )
+        }
+
+    override suspend fun packCards(packId: String): List<Card> =
+        db.collection("packCards").document(packId).get(Source.SERVER).get<List<Card>>("cards")
+
+    @Serializable
+    private class ThemeDocument(
+        val name: Map<String, String>,
+        val description: Map<String, String>,
+        val icon: String,
+        val level: String,
+        val types: List<String>,
+    )
 
     /** A pack document: the pack's fields without its id, which is the document id. Enums stay text until checked. */
     @Serializable

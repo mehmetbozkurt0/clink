@@ -5,6 +5,7 @@ import com.mehmetbozkurt.clink.account.AuthService
 import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.account.ProfileRepository
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.ContentStore
 import com.mehmetbozkurt.clink.online.LobbyLauncher
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
 import com.mehmetbozkurt.clink.prefs.PrefsRepository
@@ -16,7 +17,7 @@ import kotlin.random.Random
  * take [language] and [versionName]; the home screen keeps still when [reduceMotion].
  */
 class AppContainer(
-    val library: ContentLibrary,
+    val content: ContentStore,
     val auth: AuthService,
     val profiles: ProfileRepository,
     val googleIdTokens: GoogleIdTokenProvider,
@@ -28,6 +29,9 @@ class AppContainer(
     val versionName: String,
     val reduceMotion: Boolean,
     val random: Random = Random.Default,
-)
+) {
+    /** The cards playable right now; read it when a game starts, it changes after a purchase. */
+    val library: ContentLibrary get() = content.library.value
+}
 
 val LocalAppContainer = staticCompositionLocalOf<AppContainer> { error("AppContainer not provided") }
