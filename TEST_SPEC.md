@@ -143,4 +143,22 @@ Manual (one phone, signed in):
 
 ---
 
-Delete this file once all seven groups pass.
+## Group 8 — unknown content and one-phone games online (manual)
+
+No unit target: the pack mapping lives inside `FirestoreContentRemote.packs()` (needs Firestore), and the online guard
+inside `LobbySession.startGame` / `OnlineRoomScreen` (needs RTDB). Don't write to the live project for these.
+
+Under test:
+- `FirestoreContentRemote.packs(): List<Pack>` — a pack whose `type`, `level` or `access` is unknown is skipped.
+- `LobbySession.startGame(players: List<String>? = null): Boolean` — false when `!meta.game.playsOnline`.
+- `OnlineRoomScreen` `playing` — false when the session's game doesn't play online (room stays a lobby).
+
+1. After `./gradlew :tools:content-import:run`, start the app twice, signed in →
+   `adb shell run-as com.mehmetbozkurt.clink cat files/content-cache.json` holds `NEVER_HAVE_I_EVER` packs, and
+   "Ben Hiç…" shows cards.
+2. (Firebase emulator only) A `packs/x` document with `"type": "FUTURE_TYPE"` → the cache still fills with every other
+   pack.
+
+---
+
+Delete this file once all eight groups pass.

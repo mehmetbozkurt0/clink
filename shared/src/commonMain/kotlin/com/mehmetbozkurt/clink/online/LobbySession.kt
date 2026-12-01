@@ -254,6 +254,8 @@ class LobbySession internal constructor(
         if (!isHost) return false
         val snap = snapshot.value ?: return false
         val meta = snap.meta ?: return false
+        // A one-phone game can't be refereed; only a lobby written by another app version could name one.
+        if (!meta.game.playsOnline) return false
         val ready = playerOrder(snap.members).filter { it.uid in present.value }
         val chosen = if (players != null) ready.filter { it.uid in players } else ready
         val enough = if (meta.game == GameId.CUP_PONG) chosen.size == 2 else chosen.size >= meta.game.minPlayers

@@ -15,13 +15,25 @@ class FirestoreContentRemote(private val db: FirebaseFirestore = Firebase.firest
     override suspend fun version(): Int =
         db.collection("meta").document("content").get(Source.SERVER).get<Long?>("version")?.toInt() ?: 0
 
+    /**
+     * A pack whose type, level or access this version doesn't know (added for a newer game) is skipped, so the rest
+     * of the content still arrives instead of the whole download failing.
+     */
     override suspend fun packs(): List<Pack> =
-        db.collection("packs").get(Source.SERVER).documents.map { doc ->
+        db.collection("packs").get(Source.SERVER).documents.mapNotNull { doc ->
             val fields = doc.data<PackDocument>()
-            Pack(doc.id, fields.type, fields.level, fields.access, fields.cards)
+            Pack(
+                doc.id,
+                enumOrNull<CardType>(fields.type) ?: return@mapNotNull null,
+                enumOrNull<Level>(fields.level) ?: return@mapNotNull null,
+                enumOrNull<Access>(fields.access) ?: return@mapNotNull null,
+                fields.cards,
+            )
         }
 
-    /** A pack document: the pack's fields without its id, which is the document id. */
+    /** A pack document: the pack's fields without its id, which is the document id. Enums stay text until checked. */
     @Serializable
-    private class PackDocument(val type: CardType, val level: Level, val access: Access, val cards: List<Card>)
+    private class PackDocument(val type: String, val level: String, val access: String, val cards: List<Card>)
+
+    private inline fun <reified E : Enum<E>> enumOrNull(raw: String): E? = enumValues<E>().firstOrNull { it.name == raw }
 }

@@ -154,7 +154,8 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
     val snap = snapshot
     val meta = snap?.meta
     val host = if (meta == null || session.isHost) HostStatus.Online else hostStatus(meta.hostOnline, meta.hostSeenAt, now)
-    val playing = meta?.status == LobbyStatus.PLAYING && snap.session != null
+    // A one-phone game (possible only from another app version) is never shown as running: the room stays a lobby.
+    val playing = meta?.status == LobbyStatus.PLAYING && snap.session != null && snap.session.game.playsOnline
 
     LaunchedEffect(exit) { if (exit == LobbyExit.LEFT) onExit() }
     // A member already in the room is asked "18+?" too when the host switches to Spicy; saying no leaves.
@@ -215,7 +216,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
                             onBackToLobby = { scope.launch { session.endGame() } },
                             topBarExtras = chatButton,
                         )
-                    // playsOnline = false keeps it out of every lobby.
+                    // Never reached: `playing` is false for a game that doesn't play online.
                     GameId.NEVER_HAVE_I_EVER -> error("${game.game} is not played online")
                 }
             }
