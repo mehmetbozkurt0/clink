@@ -10,6 +10,9 @@ import kotlin.random.Random
 @Serializable
 data class Deck(val all: List<String>, val remaining: List<String>, val last: String?) {
 
+    /** Every card has been drawn this round; the next draw starts over. */
+    val exhausted: Boolean get() = all.isNotEmpty() && remaining.isEmpty()
+
     fun draw(random: Random): Pair<String, Deck>? {
         if (all.isEmpty()) return null
         val pool = remaining.ifEmpty { all }

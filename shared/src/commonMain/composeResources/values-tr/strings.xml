@@ -229,4 +229,8 @@
     <string name="pick_title">%1$s için bir seçim hakkı kullanılsın mı?</string>
     <string name="pick_body">2 Clink+ seçim hakkından %1$d tane kaldı. Seçimler kalıcıdır.</string>
     <string name="pick_confirm">Seçimi kullan</string>
-    <string name="pick_failed">Seçimin kaydedilemedi. Bağlantını kontrol edip tekrar dene.</string></resources>
+    <string name="pick_failed">Seçimin kaydedilemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="teaser_end_title">Ücretsiz Spicy önizlemesi bu kadar</string>
+    <string name="teaser_end_body">Tüm Spicy kartları Clink+ ile açılır.</string>
+    <string name="teaser_end_see">Clink+’a bak</string>
+    <string name="teaser_end_keep">Devam et</string></resources>

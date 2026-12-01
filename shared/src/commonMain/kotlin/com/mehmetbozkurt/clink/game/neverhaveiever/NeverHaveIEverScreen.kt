@@ -42,14 +42,16 @@ import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
+import com.mehmetbozkurt.clink.ui.purchase.TeaserEndOffer
 import org.jetbrains.compose.resources.stringResource
 
 /** One card in the middle; tapping it or "Next card" draws the next (spec 2026-12-01-never-have-i-ever). */
 @Composable
-fun NeverHaveIEverScreen(level: Level, onEnd: () -> Unit, theme: String? = null) {
+fun NeverHaveIEverScreen(level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val viewModel = viewModel { NeverHaveIEverViewModel(level, container.library, container.random, theme) }
     val state by viewModel.state.collectAsState()
+    TeaserEndOffer(level, theme, listOf(state.deck), onSeePlus)
     var confirmEnd by remember { mutableStateOf(false) }
     // Keyed on the deck, not the card: with a one-card level the card id never changes, but the deck does.
     val tapGuard = rememberPhaseTapGuard(state.deck)

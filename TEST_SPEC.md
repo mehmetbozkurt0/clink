@@ -185,3 +185,14 @@ Cases:
 2. `purchaseGate(AuthUser("u", isAnonymous = true, googleName = null))` → `SignIn`.
 3. `purchaseGate(AuthUser("u", isAnonymous = false, googleName = "A"))` → `Buy`.
 4. `themePackIds("office")` → `["truth-office", "dare-office"]` (cards not downloaded yet); `themePackIds("ghost")` → empty.
+
+## Group 9 — Deck exhaustion (Task 9)
+
+Target: `content/Deck.kt`: `val exhausted: Boolean` (`all.isNotEmpty() && remaining.isEmpty()`).
+
+Mocks: none; `Random(1)`. Add to the existing `DeckTest`.
+
+Cases:
+1. `Deck.of(emptyList()).exhausted` → false.
+2. `Deck.of(["a"]).exhausted` → false; after one `draw` → true; after a second `draw` (refill) → false.
+3. `Deck.of(["a","b","c"])`: after 2 draws → false; after 3 → true; after 4 → false and `remaining.size == 2`.

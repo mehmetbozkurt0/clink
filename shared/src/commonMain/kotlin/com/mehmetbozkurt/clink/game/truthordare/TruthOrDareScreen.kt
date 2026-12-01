@@ -76,15 +76,17 @@ import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.theme.ClinkFonts
+import com.mehmetbozkurt.clink.ui.purchase.TeaserEndOffer
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun TruthOrDareScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null) {
+fun TruthOrDareScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val viewModel = viewModel { TruthOrDareViewModel(players, level, container.library, container.random, theme) }
     val state by viewModel.state.collectAsState()
+    TeaserEndOffer(level, theme, listOf(state.truthDeck, state.dareDeck), onSeePlus)
     val haptics = LocalHapticFeedback.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()

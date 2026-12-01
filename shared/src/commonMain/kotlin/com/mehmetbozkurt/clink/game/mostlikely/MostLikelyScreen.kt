@@ -60,6 +60,7 @@ import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
+import com.mehmetbozkurt.clink.ui.purchase.TeaserEndOffer
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -68,10 +69,11 @@ import org.jetbrains.compose.resources.stringResource
  * game ends on a summary of who was picked most.
  */
 @Composable
-fun MostLikelyScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null) {
+fun MostLikelyScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
     val viewModel = viewModel { MostLikelyViewModel(players, level, container.library, container.random, theme) }
     val state by viewModel.state.collectAsState()
+    TeaserEndOffer(level, theme, listOf(state.promptDeck), onSeePlus)
     val haptics = LocalHapticFeedback.current
     var confirmEnd by remember { mutableStateOf(false) }
     val tapGuard = rememberPhaseTapGuard(state.phase)
