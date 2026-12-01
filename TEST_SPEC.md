@@ -97,3 +97,27 @@ Cases (`contentDocs` uses small inline JSON unless stated):
 10. `contentDocs` over the real `baseline.json` and `content/paid.json` → does not throw.
 11. `PaidContentFileTest`: every card in `content/paid.json` has TR and EN, no blank text, and no banned word (same regex as `BaselineContentFileTest.noCardMentionsDrinking`).
 12. `BaselineContentFileTest`: no pack has access PLUS or THEME; every `*-spicy-teaser` pack has between 3 and 15 cards.
+
+## Group 5 — Firestore rules (Task 5)
+
+Target: `firebase/firestore.rules` (collections `packCards`, `themes`, `plusPicks`; claim `revenueCatEntitlements`).
+
+Setup: new `firebase/rules-test/firestore.rules.test.js`, same style as `database.rules.test.js`
+(`@firebase/rules-unit-testing`, `initializeTestEnvironment` with `firestore: { rules: readFileSync('firebase/firestore.rules') }`).
+Add a script `"test:firestore": "cd ../.. && firebase emulators:exec --only firestore --project clink-rules-test \"node --test firebase/rules-test/firestore.rules.test.js\""`.
+Seed with `withSecurityRulesDisabled`: `packs/truth-spicy {access:'PLUS'}`, `packs/truth-office {access:'THEME', theme:'office'}`,
+`packCards/truth-spicy {cards:[]}`, `packCards/truth-office {cards:[]}`, `themes/office`, `themes/couples`, `themes/night2am`.
+Users: `authenticatedContext(uid, { revenueCatEntitlements: [...], firebase: { sign_in_provider: 'google.com' } })`;
+guest: `sign_in_provider: 'anonymous'`.
+
+Cases:
+1. `packCards/truth-spicy` read: no claims → denied; `['plus']` → allowed; unauthenticated → denied.
+2. `packCards/truth-office` read: `['pack_office']` → allowed; `['plus']` + `plusPicks/{uid} {themeIds:['office']}` → allowed; `['plus']` + picks `[]` → denied; no claims + picks `['office']` → denied.
+3. `themes/office` read signed in → allowed; any write → denied.
+4. Create `plusPicks/{uid} {themeIds:['office','couples']}` with `['plus']` → allowed; `['office','couples','night2am']` → denied; without `plus` → denied; `['office','office']` → denied; `['ghost']` → denied; extra key → denied.
+5. Create picks `['office']` with `['plus','pack_office']` → denied (already owned).
+6. Update `['office','couples']` → `['couples']` with `['plus']` → denied; with `['plus','pack_office']` → allowed; with only `['pack_office']` (lapsed) → allowed.
+7. Update `['office']` → `['office','couples']` with `['plus']` → allowed; same without `plus` → denied.
+8. Update `['office','couples']` → `['night2am','couples']` with `['plus']` → denied (a pick can't be swapped).
+9. Delete `plusPicks/{uid}` by owner → denied.
+10. Read `plusPicks/{other}` → denied; guest create with `['plus']` → denied.

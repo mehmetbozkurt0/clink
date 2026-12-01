@@ -14,6 +14,94 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if false;
     }
+    match /themes/{themeId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // ---- Clink+ and theme packs (spec 2026-12-01-clink-plus) ----
+    // The RevenueCat Firebase extension puts the user's active entitlements in the ID token as a list:
+    // 'plus' for Clink+ (monthly or lifetime) and 'pack_<themeId>' for each theme bought on its own.
+
+    function entitlements() {
+      return request.auth.token.get('revenueCatEntitlements', []);
+    }
+
+    function hasPlus() {
+      return 'plus' in entitlements();
+    }
+
+    function ownsTheme(themeId) {
+      return ('pack_' + themeId) in entitlements();
+    }
+
+    function isGuest() {
+      return request.auth.token.firebase.sign_in_provider == 'anonymous';
+    }
+
+    function picksPath() {
+      return /databases/$(database)/documents/plusPicks/$(request.auth.uid);
+    }
+
+    // A theme counts as picked only while Clink+ is active (checked by the caller).
+    function pickedTheme(themeId) {
+      return exists(picksPath()) && themeId in get(picksPath()).data.themeIds;
+    }
+
+    // Paid cards: full Spicy needs Clink+; a theme's cards need the theme bought, or Clink+ with the theme picked.
+    function canReadPaidCards(packId) {
+      let pack = get(/databases/$(database)/documents/packs/$(packId)).data;
+      return (pack.access == 'PLUS' && hasPlus())
+        || (pack.access == 'THEME'
+          && (ownsTheme(pack.theme) || (hasPlus() && pickedTheme(pack.theme))));
+    }
+
+    match /packCards/{packId} {
+      allow read: if request.auth != null && canReadPaidCards(packId);
+      allow write: if false;
+    }
+
+    function themeExists(themeId) {
+      return exists(/databases/$(database)/documents/themes/$(themeId));
+    }
+
+    // At most two distinct, existing themes, and nothing else in the document.
+    function validPicks() {
+      let ids = request.resource.data.themeIds;
+      return request.resource.data.keys().hasOnly(['themeIds'])
+        && ids is list
+        && ids.size() <= 2
+        && ids.toSet().size() == ids.size()
+        && (ids.size() < 1 || themeExists(ids[0]))
+        && (ids.size() < 2 || themeExists(ids[1]));
+    }
+
+    // New picks need an active Clink+ and must not be themes the user already owns.
+    function addedPicksAllowed(added) {
+      return added.size() == 0
+        || (hasPlus()
+          && (added.size() < 1 || !ownsTheme(added[0]))
+          && (added.size() < 2 || !ownsTheme(added[1])));
+    }
+
+    // A pick may only go away once its theme was bought on its own: that frees the pick (Mehmet, 2026-12-01).
+    function removedPicksAllowed(removed) {
+      return (removed.size() < 1 || ownsTheme(removed[0]))
+        && (removed.size() < 2 || ownsTheme(removed[1]));
+    }
+
+    // Clink+ picks. Never deleted from the app, so picks can't be reset; kept after Clink+ lapses for win-back offers.
+    match /plusPicks/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid && !isGuest()
+        && validPicks()
+        && addedPicksAllowed(request.resource.data.themeIds);
+      allow update: if request.auth != null && request.auth.uid == uid && !isGuest()
+        && validPicks()
+        && addedPicksAllowed(request.resource.data.themeIds.removeAll(resource.data.themeIds))
+        && removedPicksAllowed(resource.data.themeIds.removeAll(request.resource.data.themeIds));
+      allow delete: if false;
+    }
 
     // A profile belongs to its user only: name 1–20 characters and a preset avatar id, nothing else.
     match /users/{uid} {
