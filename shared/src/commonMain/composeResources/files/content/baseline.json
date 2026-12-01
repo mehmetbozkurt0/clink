@@ -102,7 +102,7 @@
       ]
     },
     {
-      "id": "truth-spicy-base",
+      "id": "truth-spicy-teaser",
       "type": "TRUTH",
       "level": "SPICY",
       "access": "FREE",
@@ -210,7 +210,7 @@
       ]
     },
     {
-      "id": "dare-spicy-base",
+      "id": "dare-spicy-teaser",
       "type": "DARE",
       "level": "SPICY",
       "access": "FREE",
@@ -297,7 +297,7 @@
       ]
     },
     {
-      "id": "penalty-spicy-base",
+      "id": "penalty-spicy-teaser",
       "type": "PENALTY",
       "level": "SPICY",
       "access": "FREE",
@@ -622,7 +622,7 @@
       ]
     },
     {
-      "id": "mostlikely-spicy-base",
+      "id": "mostlikely-spicy-teaser",
       "type": "MOST_LIKELY",
       "level": "SPICY",
       "access": "FREE",
@@ -731,41 +731,6 @@
             "tr": "Kim bir gecede âşık olduğunu söyler?",
             "en": "Who says ‘I love you’ after one night?"
           }
-        },
-        {
-          "id": "mostlikely-spicy-016",
-          "text": {
-            "tr": "Kim ilk buluşmada “işte bu o” deyip 3 gün sonra ilgisini kaybeder?",
-            "en": "Who’s most likely to think “this is the one” on the first date and lose interest 3 days later?"
-          }
-        },
-        {
-          "id": "mostlikely-spicy-017",
-          "text": {
-            "tr": "Kim odanın öbür ucundaki birini tek bir bakışla etkiler?",
-            "en": "Who’s most likely to win over someone from across the room with just a single look?"
-          }
-        },
-        {
-          "id": "mostlikely-spicy-018",
-          "text": {
-            "tr": "Kim yasak ya da imkânsız bir aşka balıklama atlar?",
-            "en": "Who’s most likely to dive headfirst into a forbidden or impossible crush?"
-          }
-        },
-        {
-          "id": "mostlikely-spicy-019",
-          "text": {
-            "tr": "Kim birinden hoşlandığında tuhaflaşıp anında belli eder?",
-            "en": "Who’s most likely to act totally awkward and give it away immediately whenever they like someone?"
-          }
-        },
-        {
-          "id": "mostlikely-spicy-020",
-          "text": {
-            "tr": "Kim ayrıldıktan yıllar sonra bile eskisinin aklından çıkmaz?",
-            "en": "Who’s most likely to stay rent-free in their ex’s head for years after a breakup?"
-          }
         }
       ]
     },
@@ -828,7 +793,7 @@
       ]
     },
     {
-      "id": "never-spicy-base",
+      "id": "never-spicy-teaser",
       "type": "NEVER_HAVE_I_EVER",
       "level": "SPICY",
       "access": "FREE",

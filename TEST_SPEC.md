@@ -71,3 +71,29 @@ Cases:
 9. `ContentStore` with cache holding FREE `[f1]` and PLUS `truth-spicy` `[s1]`, entitlements NONE → `library.value.cardIds(TRUTH, SPICY)` is empty (FREE pack is CASUAL) and `cardIds(TRUTH, CASUAL)` = `[f1]`; switch to `plus=true` → `cardIds(TRUTH, SPICY)` = `[s1]`.
 10. `ContentStore` with PLUS pack lacking cards and remote paid holding them; switch entitlements to plus → after `advanceUntilIdle()`, `library.value.cardIds(TRUTH, SPICY)` contains the fetched ids.
 11. `unlock(["x"])` when remote denies `x` → `library.value` unchanged, no exception.
+
+## Group 4 — Content files and import tool (Task 4)
+
+Targets:
+- `tools/content-import/src/main/kotlin/ContentImport.kt`: `contentDocs(freeJson: String, paidJson: String): ContentDocs`
+  (`packs`, `packCards`, `themes`: `Map<String, Map<String, Any?>>`), `importPlan(local, remote)`
+- `shared/src/androidHostTest/.../content/BaselineContentFileTest.kt` (existing)
+- `content/paid.json`
+
+Mocks: none. Tool tests go in `tools/content-import/src/test/kotlin/` (new `ContentDocsTest.kt`, new
+`PaidContentFileTest.kt` reading `../../content/paid.json` relative to the module dir — check the working dir).
+Run tool tests with `.\gradlew.bat :tools:content-import:test --quiet`.
+
+Cases (`contentDocs` uses small inline JSON unless stated):
+1. Free FREE pack `p1` + paid PLUS pack `s1` with cards → `packs` has `p1` with `cards` and `s1` without `cards`; `packCards["s1"]["cards"]` holds the cards.
+2. Paid THEME pack (theme `office`, level CASUAL) + theme `office` level CASUAL types [TRUTH] → `themes["office"]` has every field except `id`.
+3. Free file with a PLUS pack → throws `IllegalArgumentException`.
+4. Free FREE pack with `"theme"` → throws.
+5. THEME pack whose level differs from its theme's → throws.
+6. THEME pack naming an unknown theme → throws.
+7. Theme `types=[TRUTH, DARE]` but only a TRUTH pack → throws.
+8. Same card id in free and paid → throws. Same pack id in both → throws.
+9. Paid PLUS pack with `"theme"` → throws.
+10. `contentDocs` over the real `baseline.json` and `content/paid.json` → does not throw.
+11. `PaidContentFileTest`: every card in `content/paid.json` has TR and EN, no blank text, and no banned word (same regex as `BaselineContentFileTest.noCardMentionsDrinking`).
+12. `BaselineContentFileTest`: no pack has access PLUS or THEME; every `*-spicy-teaser` pack has between 3 and 15 cards.

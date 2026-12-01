@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "night2am",
+      "name": { "tr": "Gece 02:00", "en": "2 AM" },
+      "description": { "tr": "Gece ilerledikçe açılan itiraflar.", "en": "Confessions that come out late at night." },
+      "icon": "moon",
+      "level": "HARD",
+      "types": ["TRUTH", "DARE", "PENALTY", "MOST_LIKELY", "NEVER_HAVE_I_EVER"]
+    },
+    {
+      "id": "office",
+      "name": { "tr": "Ofis", "en": "Office" },
+      "description": { "tr": "İş arkadaşlarınla güvenle oynanır.", "en": "Safe to play with your coworkers." },
+      "icon": "briefcase",
+      "level": "CASUAL",
+      "types": ["TRUTH", "DARE", "PENALTY", "MOST_LIKELY", "NEVER_HAVE_I_EVER"]
+    },
+    {
+      "id": "couples",
+      "name": { "tr": "Çiftler", "en": "Couples" },
+      "description": { "tr": "Sevgilinle ya da çiftlerle oynanır.", "en": "For you and your partner, or a room of couples." },
+      "icon": "heart",
+      "level": "SPICY",
+      "types": ["TRUTH", "DARE", "PENALTY", "NEVER_HAVE_I_EVER"]
+    }
+  ],
+  "packs": [
+    {
+      "id": "truth-spicy", "type": "TRUTH", "level": "SPICY", "access": "PLUS",
+      "cards": [
+        { "id": "truth-spicy-201", "text": { "tr": "En son kimden hoşlandığını itiraf et.", "en": "Confess who you last had a crush on." } },
+        { "id": "truth-spicy-202", "text": { "tr": "Bu odada kiminle bir gün sevgili olmak isterdin?", "en": "Who in this room would you date for a day?" } },
+        { "id": "truth-spicy-203", "text": { "tr": "En cesur flört hamlen neydi?", "en": "What was your boldest flirting move?" } }
+      ]
+    },
+    {
+      "id": "dare-spicy", "type": "DARE", "level": "SPICY", "access": "PLUS",
+      "cards": [
+        { "id": "dare-spicy-201", "text": { "tr": "Sağındaki kişiye en iyi iltifatını fısılda.", "en": "Whisper your best compliment to the person on your right." } },
+        { "id": "dare-spicy-202", "text": { "tr": "Odadaki birine 10 saniye göz kırp.", "en": "Wink at someone in the room for 10 seconds." } },
+        { "id": "dare-spicy-203", "text": { "tr": "En etkileyici bakışını grup karşısında göster.", "en": "Show the group your most charming look." } }
+      ]
+    },
+    {
+      "id": "penalty-spicy", "type": "PENALTY", "level": "SPICY", "access": "PLUS",
+      "cards": [
+        { "id": "penalty-spicy-201", "text": { "tr": "Grubun seçtiği birine romantik bir şiir oku.", "en": "Read a romantic poem to someone the group picks." } },
+        { "id": "penalty-spicy-202", "text": { "tr": "Bir tur boyunca herkese \"aşkım\" diye hitap et.", "en": "Call everyone \"darling\" for one round." } },
+        { "id": "penalty-spicy-203", "text": { "tr": "Son mesajlaştığın kişiye kalp emojisi gönder.", "en": "Send a heart emoji to the last person you texted." } }
+      ]
+    },
+    {
+      "id": "mostlikely-spicy", "type": "MOST_LIKELY", "level": "SPICY", "access": "PLUS",
+      "cards": [
+        { "id": "mostlikely-spicy-016", "text": { "tr": "Kim ilk buluşmada “işte bu o” deyip 3 gün sonra ilgisini kaybeder?", "en": "Who’s most likely to think “this is the one” on the first date and lose interest 3 days later?" } },
+        { "id": "mostlikely-spicy-017", "text": { "tr": "Kim odanın öbür ucundaki birini tek bir bakışla etkiler?", "en": "Who’s most likely to win over someone from across the room with just a single look?" } },
+        { "id": "mostlikely-spicy-018", "text": { "tr": "Kim yasak ya da imkânsız bir aşka balıklama atlar?", "en": "Who’s most likely to dive headfirst into a forbidden or impossible crush?" } },
+        { "id": "mostlikely-spicy-019", "text": { "tr": "Kim birinden hoşlandığında tuhaflaşıp anında belli eder?", "en": "Who’s most likely to act totally awkward and give it away immediately whenever they like someone?" } },
+        { "id": "mostlikely-spicy-020", "text": { "tr": "Kim ayrıldıktan yıllar sonra bile eskisinin aklından çıkmaz?", "en": "Who’s most likely to stay rent-free in their ex’s head for years after a breakup?" } }
+      ]
+    },
+    {
+      "id": "never-spicy", "type": "NEVER_HAVE_I_EVER", "level": "SPICY", "access": "PLUS",
+      "cards": [
+        { "id": "never-spicy-201", "text": { "tr": "Ben hiç ilk buluşmada öpüşmedim.", "en": "Never have I ever kissed on a first date." } },
+        { "id": "never-spicy-202", "text": { "tr": "Ben hiç bir arkadaşımın eskisinden hoşlanmadım.", "en": "Never have I ever had a crush on a friend's ex." } },
+        { "id": "never-spicy-203", "text": { "tr": "Ben hiç yanlış kişiye flörtöz bir mesaj atmadım.", "en": "Never have I ever sent a flirty text to the wrong person." } }
+      ]
+    },
+
+    {
+      "id": "truth-night2am", "type": "TRUTH", "level": "HARD", "access": "THEME", "theme": "night2am",
+      "cards": [
+        { "id": "night2am-truth-001", "text": { "tr": "Gece uyuyamadığında aklına gelen ilk kişi kim?", "en": "Who is the first person on your mind when you can't sleep?" } },
+        { "id": "night2am-truth-002", "text": { "tr": "Kimseye söylemediğin bir korkun ne?", "en": "What's a fear you've never told anyone?" } },
+        { "id": "night2am-truth-003", "text": { "tr": "Pişman olduğun bir gece mesajı anlat.", "en": "Tell us about a late-night text you regret." } }
+      ]
+    },
+    {
+      "id": "dare-night2am", "type": "DARE", "level": "HARD", "access": "THEME", "theme": "night2am",
+      "cards": [
+        { "id": "night2am-dare-001", "text": { "tr": "Telefonundaki son aramaya sesli mesaj bırak: \"Seni düşünüyordum.\"", "en": "Leave a voice note for your last call: \"I was thinking about you.\"" } },
+        { "id": "night2am-dare-002", "text": { "tr": "Işıkları kıs ve bir dakika boyunca fısıldayarak konuş.", "en": "Dim the lights and talk only in whispers for a minute." } },
+        { "id": "night2am-dare-003", "text": { "tr": "Gruba en garip rüyanı canlandır.", "en": "Act out your weirdest dream for the group." } }
+      ]
+    },
+    {
+      "id": "penalty-night2am", "type": "PENALTY", "level": "HARD", "access": "THEME", "theme": "night2am",
+      "cards": [
+        { "id": "night2am-penalty-001", "text": { "tr": "Bir tur boyunca sadece fısıldayarak konuş.", "en": "Speak only in whispers for one round." } },
+        { "id": "night2am-penalty-002", "text": { "tr": "Grubun seçtiği bir şarkıyı ninni gibi söyle.", "en": "Sing a song the group picks as a lullaby." } },
+        { "id": "night2am-penalty-003", "text": { "tr": "Bir sonraki tura kadar gözlerin kapalı otur.", "en": "Sit with your eyes closed until the next round." } }
+      ]
+    },
+    {
+      "id": "mostlikely-night2am", "type": "MOST_LIKELY", "level": "HARD", "access": "THEME", "theme": "night2am",
+      "cards": [
+        { "id": "night2am-mostlikely-001", "text": { "tr": "Kim gece 3'te eskisine yazar?", "en": "Who’s most likely to text their ex at 3 AM?" } },
+        { "id": "night2am-mostlikely-002", "text": { "tr": "Kim sabaha kadar derin sohbet eder?", "en": "Who’s most likely to have deep talks until sunrise?" } },
+        { "id": "night2am-mostlikely-003", "text": { "tr": "Kim gece yarısı buzdolabına baskın yapar?", "en": "Who’s most likely to raid the fridge at midnight?" } }
+      ]
+    },
+    {
+      "id": "never-night2am", "type": "NEVER_HAVE_I_EVER", "level": "HARD", "access": "THEME", "theme": "night2am",
+      "cards": [
+        { "id": "night2am-never-001", "text": { "tr": "Ben hiç sabaha kadar biriyle telefonda konuşmadım.", "en": "Never have I ever talked on the phone with someone until morning." } },
+        { "id": "night2am-never-002", "text": { "tr": "Ben hiç gece yazdığım mesajı sabah silmedim.", "en": "Never have I ever deleted a late-night text the next morning." } },
+        { "id": "night2am-never-003", "text": { "tr": "Ben hiç gece yarısı ani bir yolculuğa çıkmadım.", "en": "Never have I ever gone on a spontaneous midnight trip." } }
+      ]
+    },
+
+    {
+      "id": "truth-office", "type": "TRUTH", "level": "CASUAL", "access": "THEME", "theme": "office",
+      "cards": [
+        { "id": "office-truth-001", "text": { "tr": "Toplantıda en son ne zaman uyuyakaldın?", "en": "When did you last nod off in a meeting?" } },
+        { "id": "office-truth-002", "text": { "tr": "İşte en sevdiğin bahane hangisi?", "en": "What's your favorite excuse at work?" } },
+        { "id": "office-truth-003", "text": { "tr": "Hayalindeki iş ne olurdu?", "en": "What would your dream job be?" } }
+      ]
+    },
+    {
+      "id": "dare-office", "type": "DARE", "level": "CASUAL", "access": "THEME", "theme": "office",
+      "cards": [
+        { "id": "office-dare-001", "text": { "tr": "Patronunu taklit ederek bir duyuru yap.", "en": "Make an announcement as your boss would." } },
+        { "id": "office-dare-002", "text": { "tr": "30 saniyede kendine yeni bir unvan uydur ve sun.", "en": "Invent yourself a new job title and pitch it in 30 seconds." } },
+        { "id": "office-dare-003", "text": { "tr": "En resmi sesinle bir pizza siparişi canlandır.", "en": "Act out ordering a pizza in your most formal voice." } }
+      ]
+    },
+    {
+      "id": "penalty-office", "type": "PENALTY", "level": "CASUAL", "access": "THEME", "theme": "office",
+      "cards": [
+        { "id": "office-penalty-001", "text": { "tr": "Bir tur boyunca her cümleye \"Toplantı notu:\" diye başla.", "en": "Start every sentence with \"Meeting note:\" for one round." } },
+        { "id": "office-penalty-002", "text": { "tr": "Herkese bir \"ayın çalışanı\" ödülü ver.", "en": "Give everyone an \"employee of the month\" award." } },
+        { "id": "office-penalty-003", "text": { "tr": "Bir sonraki tura kadar sadece kurumsal dille konuş.", "en": "Speak only in corporate jargon until the next round." } }
+      ]
+    },
+    {
+      "id": "mostlikely-office", "type": "MOST_LIKELY", "level": "CASUAL", "access": "THEME", "theme": "office",
+      "cards": [
+        { "id": "office-mostlikely-001", "text": { "tr": "Kim toplantıya en son gelir?", "en": "Who’s most likely to be last to the meeting?" } },
+        { "id": "office-mostlikely-002", "text": { "tr": "Kim \"herkese yanıtla\" tuşuna yanlışlıkla basar?", "en": "Who’s most likely to hit \"reply all\" by mistake?" } },
+        { "id": "office-mostlikely-003", "text": { "tr": "Kim bir gün şirketin patronu olur?", "en": "Who’s most likely to run the company one day?" } }
+      ]
+    },
+    {
+      "id": "never-office", "type": "NEVER_HAVE_I_EVER", "level": "CASUAL", "access": "THEME", "theme": "office",
+      "cards": [
+        { "id": "office-never-001", "text": { "tr": "Ben hiç kamerası kapalı toplantıda pijamayla oturmadım.", "en": "Never have I ever sat through a camera-off meeting in pajamas." } },
+        { "id": "office-never-002", "text": { "tr": "Ben hiç iş arkadaşımın yemeğini yanlışlıkla yemedim.", "en": "Never have I ever eaten a coworker's lunch by mistake." } },
+        { "id": "office-never-003", "text": { "tr": "Ben hiç meşgul görünmek için boş bir dosyaya bakmadım.", "en": "Never have I ever stared at an empty file just to look busy." } }
+      ]
+    },
+
+    {
+      "id": "truth-couples", "type": "TRUTH", "level": "SPICY", "access": "THEME", "theme": "couples",
+      "cards": [
+        { "id": "couples-truth-001", "text": { "tr": "Sevgilinde ilk dikkatini çeken şey neydi?", "en": "What was the first thing you noticed about your partner?" } },
+        { "id": "couples-truth-002", "text": { "tr": "Birlikte en romantik anınız hangisiydi?", "en": "What was your most romantic moment together?" } },
+        { "id": "couples-truth-003", "text": { "tr": "Sevgilinin en sevdiğin alışkanlığı ne?", "en": "What's your favorite habit of your partner's?" } }
+      ]
+    },
+    {
+      "id": "dare-couples", "type": "DARE", "level": "SPICY", "access": "THEME", "theme": "couples",
+      "cards": [
+        { "id": "couples-dare-001", "text": { "tr": "Sevgiline 20 saniye gözlerinin içine bakarak iltifat et.", "en": "Compliment your partner while holding eye contact for 20 seconds." } },
+        { "id": "couples-dare-002", "text": { "tr": "İlk buluşmanızı 30 saniyede canlandır.", "en": "Act out your first date in 30 seconds." } },
+        { "id": "couples-dare-003", "text": { "tr": "Sevgilinin kulağına bir sır fısılda.", "en": "Whisper a secret in your partner's ear." } }
+      ]
+    },
+    {
+      "id": "penalty-couples", "type": "PENALTY", "level": "SPICY", "access": "THEME", "theme": "couples",
+      "cards": [
+        { "id": "couples-penalty-001", "text": { "tr": "Sevgiline bir tur boyunca sadece takma adla hitap et.", "en": "Call your partner only by a pet name for one round." } },
+        { "id": "couples-penalty-002", "text": { "tr": "Sevgiline bir aşk şarkısının nakaratını söyle.", "en": "Sing the chorus of a love song to your partner." } },
+        { "id": "couples-penalty-003", "text": { "tr": "Sevgiline üç güzel özelliğini sesli söyle.", "en": "Tell your partner three things you love about them, out loud." } }
+      ]
+    },
+    {
+      "id": "never-couples", "type": "NEVER_HAVE_I_EVER", "level": "SPICY", "access": "THEME", "theme": "couples",
+      "cards": [
+        { "id": "couples-never-001", "text": { "tr": "Ben hiç sevgilimin telefonunu gizlice karıştırmadım.", "en": "Never have I ever secretly gone through my partner's phone." } },
+        { "id": "couples-never-002", "text": { "tr": "Ben hiç yıldönümümüzü unutmadım.", "en": "Never have I ever forgotten our anniversary." } },
+        { "id": "couples-never-003", "text": { "tr": "Ben hiç sevgilimi kıskandırmak için birine ilgi göstermedim.", "en": "Never have I ever flirted with someone just to make my partner jealous." } }
+      ]
+    }
+  ]
+}

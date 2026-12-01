@@ -89,6 +89,13 @@ Uygulama kartları Firestore'dan da indirir. Bu yüzden dosyayı değiştirince 
 (Bu bilgisayarda PowerShell'den: `.\gradlew.bat :tools:content-import:run`.)
 
 - Komut önce yukarıdaki testleri çalıştırır. Bir test başarısız olursa hiçbir şey gönderilmez.
-- Dosyadaki her paketi Firestore'a yazar. Dosyadan çıkardığın paketleri Firestore'dan da siler. İçerik sürümünü bir artırır.
+- İki dosyayı birlikte okur: `baseline.json` (ücretsiz) ve `content/paid.json` (Spicy'nin tamamı ve tema paketleri, uygulamaya girmez).
+- Önce kontrol eder. Bir sorun bulursa hiçbir şey göndermez. Kontrol ettikleri:
+  - ücretsiz dosyada sadece `FREE` paket var mı,
+  - tema paketinin seviyesi temasınınkiyle aynı mı,
+  - temanın `types` listesi paketlerinin tipleriyle aynı mı,
+  - aynı paket ya da kart ID'si iki kez kullanılmış mı.
+- Her paketi `packs` koleksiyonuna yazar. Ücretli paketler buraya kartsız gider, kartları `packCards`'a yazılır. Temalar `themes`'e yazılır.
+- Dosyalardan çıkardığın şeyleri Firestore'dan da siler. İçerik sürümünü bir artırır.
 - Telefonlar yeni kartları **bir sonraki açılışta** indirir ve ondan sonraki açılışta kullanır. Böylece oyunun ortasında kartlar değişmez.
 - Yönetici anahtarı `secrets/firebase-admin.json` dosyasında olmalı (bkz. `docs/firebase-setup.md`, adım 6). Bu dosya git'e girmez.
