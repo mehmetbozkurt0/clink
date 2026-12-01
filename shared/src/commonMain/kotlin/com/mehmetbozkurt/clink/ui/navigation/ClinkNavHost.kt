@@ -54,6 +54,7 @@ import com.mehmetbozkurt.clink.ui.online.guestDefaults
 import com.mehmetbozkurt.clink.ui.screens.GameListScreen
 import com.mehmetbozkurt.clink.ui.screens.GameOverScreen
 import com.mehmetbozkurt.clink.ui.screens.LevelSelectScreen
+import com.mehmetbozkurt.clink.ui.purchase.PaywallScreen
 import com.mehmetbozkurt.clink.ui.screens.ModeSelectScreen
 import com.mehmetbozkurt.clink.ui.screens.PlayerSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.ProfileSetupScreen
@@ -231,6 +232,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onSignedOut = { navController.popBackStack(WelcomeRoute, inclusive = false) },
                 onDeleted = { navController.popBackStack(WelcomeRoute, inclusive = false) },
                 onBack = { entry.back() },
+                onClinkPlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
             )
         }
         composable<GuestProfileRoute> { entry ->
@@ -297,8 +299,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             LevelSelectScreen(
                 game = route.game,
                 onChoice = { level, theme -> entry.ifResumed { create(level, theme) } },
-                // The Clink+ screen arrives in plan 2026-12-01-clink-plus, Task 10; until then a locked theme stays shut.
-                onPaywall = {},
+                onPaywall = { theme -> entry.ifResumed { navController.navigate(PaywallRoute(theme)) } },
                 onBack = { entry.back() },
             )
             failedChoice?.let { (level, theme) ->
@@ -337,8 +338,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             LevelSelectScreen(
                 game = route.game,
                 onChoice = { level, theme -> entry.ifResumed { startGame(route.game, route.players, level, theme = theme) } },
-                // The Clink+ screen arrives in plan 2026-12-01-clink-plus, Task 10; until then a locked theme stays shut.
-                onPaywall = {},
+                onPaywall = { theme -> entry.ifResumed { navController.navigate(PaywallRoute(theme)) } },
                 onBack = { entry.back() },
             )
         }
@@ -348,6 +348,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = route.players,
                 level = route.level,
                 theme = route.theme,
+                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.MOST_LIKELY_TO, route.players, route.level, theme = route.theme)) {
@@ -363,6 +364,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = route.players,
                 level = route.level,
                 theme = route.theme,
+                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.TRUTH_OR_DARE, route.players, route.level, theme = route.theme)) {
@@ -378,6 +380,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = route.players,
                 level = route.level,
                 theme = route.theme,
+                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.SPIN_THE_BOTTLE, route.players, route.level, theme = route.theme)) {
@@ -432,6 +435,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             NeverHaveIEverScreen(
                 level = route.level,
                 theme = route.theme,
+                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.level, theme = route.theme)) {
@@ -439,6 +443,16 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                         }
                     }
                 },
+            )
+        }
+        composable<PaywallRoute> { entry ->
+            val route = entry.toRoute<PaywallRoute>()
+            PaywallScreen(
+                themeId = route.themeId,
+                onSignIn = { entry.ifResumed { navController.navigate(SignInRoute) } },
+                // Not entry.back(): the store's purchase sheet may still be closing, so the screen isn't resumed yet.
+                onDone = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                onBack = { entry.back() },
             )
         }
         composable<GameOverRoute> { entry ->

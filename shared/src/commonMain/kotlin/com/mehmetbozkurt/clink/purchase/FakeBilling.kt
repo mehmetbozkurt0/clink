@@ -22,10 +22,7 @@ class FakeBilling(initial: CustomerInfo = CustomerInfo.EMPTY) : Billing {
     override suspend fun products(ids: List<String>): List<StoreProduct> = ids.map { StoreProduct(it, samplePrice(it)) }
 
     override suspend fun purchase(productId: String): PurchaseResult {
-        val entitlement = when {
-            productId.startsWith("clink_plus") -> EntitlementIds.PLUS
-            else -> productId.removeSuffix("_winback")
-        }
+        val entitlement = entitlementOf(productId)
         _customer.value = _customer.value.let {
             it.copy(
                 active = it.active + entitlement,

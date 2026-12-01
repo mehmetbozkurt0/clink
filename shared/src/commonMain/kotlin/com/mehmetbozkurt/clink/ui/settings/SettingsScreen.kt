@@ -67,6 +67,18 @@ import com.mehmetbozkurt.clink.resources.settings_section_help
 import com.mehmetbozkurt.clink.resources.settings_signed_in_google
 import com.mehmetbozkurt.clink.resources.settings_title
 import com.mehmetbozkurt.clink.resources.settings_version
+import com.mehmetbozkurt.clink.resources.settings_plus_get
+import com.mehmetbozkurt.clink.resources.settings_plus_lifetime
+import com.mehmetbozkurt.clink.resources.settings_plus_manage
+import com.mehmetbozkurt.clink.resources.settings_plus_monthly
+import com.mehmetbozkurt.clink.resources.settings_plus_picks
+import com.mehmetbozkurt.clink.resources.settings_restore
+import com.mehmetbozkurt.clink.resources.settings_restore_done
+import com.mehmetbozkurt.clink.resources.settings_restore_failed
+import com.mehmetbozkurt.clink.resources.settings_section_plus
+import com.mehmetbozkurt.clink.purchase.PLUS_PICKS
+import com.mehmetbozkurt.clink.purchase.picksLeft
+import androidx.compose.ui.platform.LocalUriHandler
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
 import com.mehmetbozkurt.clink.ui.components.Poster
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
@@ -82,6 +94,9 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
+/** Google Play's page for managing this app's subscription. */
+private const val SUBSCRIPTIONS_URL = "https://play.google.com/store/account/subscriptions?package=com.mehmetbozkurt.clink"
+
 /**
  * Settings (spec 2026-11-24-home-and-settings §5): the profile card, language and haptics, the two tours, and — for a
  * Google account only — sign out and delete (moved unchanged from the old account screen: deleting asks first, then
@@ -96,11 +111,16 @@ fun SettingsScreen(
     onSignedOut: () -> Unit,
     onDeleted: () -> Unit,
     onBack: () -> Unit,
+    onClinkPlus: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
+    val uriHandler = LocalUriHandler.current
     val user by container.auth.user.collectAsState()
     val prefs by container.prefs.prefs.collectAsState()
+    val entitlements by container.entitlements.collectAsState()
+    val customer by container.billing.customer.collectAsState()
+    var restoreResult by remember { mutableStateOf<Boolean?>(null) }
     val language = remember { container.language.current() }
     var busy by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }
@@ -167,6 +187,41 @@ fun SettingsScreen(
             SectionLabel(Res.string.settings_section_help)
             LinkRow(Res.string.how_to_play, onPlayTour)
             LinkRow(Res.string.settings_how_to_join, onJoinTour)
+
+            SectionLabel(Res.string.settings_section_plus)
+            val status = when {
+                entitlements.plus && customer.lifetime -> Res.string.settings_plus_lifetime
+                entitlements.plus -> Res.string.settings_plus_monthly
+                else -> Res.string.settings_plus_get
+            }
+            // A monthly subscriber manages the plan in Google Play; anyone else opens the Clink+ screen.
+            LinkRow(status) {
+                if (entitlements.plus && !customer.lifetime) uriHandler.openUri(SUBSCRIPTIONS_URL) else onClinkPlus()
+            }
+            if (entitlements.plus) {
+                Text(
+                    stringResource(Res.string.settings_plus_picks, PLUS_PICKS - entitlements.picksLeft),
+                    color = ClinkColors.Muted,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                if (!customer.lifetime) LinkRow(Res.string.settings_plus_manage) { uriHandler.openUri(SUBSCRIPTIONS_URL) }
+            }
+            LinkRow(Res.string.settings_restore) {
+                if (!busy) {
+                    busy = true
+                    scope.launch {
+                        restoreResult = runCatching { container.billing.restore() }.getOrDefault(false)
+                        busy = false
+                    }
+                }
+            }
+            restoreResult?.let { ok ->
+                Text(
+                    stringResource(if (ok) Res.string.settings_restore_done else Res.string.settings_restore_failed),
+                    color = if (ok) ClinkColors.Muted else ClinkColors.Amber,
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+            }
 
             if (showsAccountSection(user)) {
                 SectionLabel(Res.string.settings_section_account)

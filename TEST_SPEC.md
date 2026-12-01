@@ -196,3 +196,21 @@ Cases:
 1. `Deck.of(emptyList()).exhausted` → false.
 2. `Deck.of(["a"]).exhausted` → false; after one `draw` → true; after a second `draw` (refill) → false.
 3. `Deck.of(["a","b","c"])`: after 2 draws → false; after 3 → true; after 4 → false and `remaining.size == 2`.
+
+## Group 10 — Paywall model (Task 10)
+
+Targets (`purchase/PaywallModel.kt`): `paywallOffers(e: Entitlements, themeId: String?, lifetime: Boolean = false): List<String>`,
+`entitlementOf(productId: String): String`, `themeOf(productId: String): String?`; `ContentStore.plusPackIds(): List<String>`.
+
+Mocks: none (pure); `ContentStore` with Group 3 fakes for the last case. New test: `purchase/PaywallModelTest.kt`.
+
+Cases:
+1. `paywallOffers(NONE, null)` → `[clink_plus_monthly, clink_plus_lifetime]`.
+2. `paywallOffers(NONE, "office")` → `[clink_plus_monthly, clink_plus_lifetime, pack_office]`.
+3. NONE with `ownedThemes={office}`, themeId "office" → `[clink_plus_monthly, clink_plus_lifetime]`.
+4. Win-back (plus=false, plusExpired=true), picks `[office, couples]`, owned `{couples}`, themeId null → `[clink_plus_lifetime_winback, pack_office_winback]`.
+5. Win-back, picks `[office]`, themeId "night2am" → `[clink_plus_lifetime_winback, pack_night2am]`; themeId "office" → `[clink_plus_lifetime_winback, pack_office_winback]`.
+6. plus=true, lifetime=false, themeId null → `[clink_plus_lifetime]`; themeId "office" → `[clink_plus_lifetime, pack_office]`.
+7. plus=true, lifetime=true, themeId null → `[]`; themeId "office" → `[pack_office]`.
+8. `entitlementOf("clink_plus_monthly")`, `("clink_plus_lifetime_winback")` → `plus`; `("pack_office_winback")` → `pack_office`; `themeOf("pack_office")` → `office`; `themeOf("clink_plus_lifetime")` → null.
+9. `plusPackIds()` with cache packs PLUS `truth-spicy`, FREE `truth-casual`, THEME `truth-office` → `["truth-spicy"]`.

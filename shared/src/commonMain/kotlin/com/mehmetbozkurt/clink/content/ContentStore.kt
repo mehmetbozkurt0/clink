@@ -38,6 +38,9 @@ class ContentStore private constructor(
         }
     }
 
+    /** The ids of every pack Clink+ unlocks (full Spicy), downloaded or not. */
+    fun plusPackIds(): List<String> = content.value.packs.filter { it.access == Access.PLUS }.map { it.id }
+
     /** The ids of every pack of [themeId], downloaded or not. */
     fun themePackIds(themeId: String): List<String> = content.value.packs.filter { it.theme == themeId }.map { it.id }
 
