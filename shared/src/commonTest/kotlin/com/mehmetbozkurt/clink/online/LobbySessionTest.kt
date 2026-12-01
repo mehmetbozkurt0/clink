@@ -122,6 +122,16 @@ class LobbySessionTest {
     }
 
     @Test
+    fun aOnePhoneGameWillNotStart() = runTest {
+        val repo = FakeLobbyRepository()
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.NEVER_HAVE_I_EVER, Level.CASUAL))
+        assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest))
+        advanceUntilIdle()
+        assertFalse(hostSession.startGame())
+        assertNull(repo.session(hostSession.lobbyId))
+    }
+
+    @Test
     fun theSameLobbyStartsTruthOrDareWithTwo() = runTest {
         val repo = FakeLobbyRepository()
         val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))

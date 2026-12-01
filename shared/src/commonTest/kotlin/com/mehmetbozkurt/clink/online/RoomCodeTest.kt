@@ -41,4 +41,18 @@ class RoomCodeTest {
 
     @Test
     fun foreignLinkIsNull() = assertNull(codeFromLink("https://example.com/join/ABC234"))
+
+    @Test
+    fun invalidCodeComesBackAsWritten() =
+        assertEquals("BADCOD", codeFromLink("https://clink-game.com/join/BADCOD"))
+
+    @Test
+    fun invalidCodeWithQueryAndSlashComesBackAsWritten() =
+        assertEquals("abc", codeFromLink("https://clink-game.com/join/abc/?utm=x"))
+
+    @Test
+    fun emptyCodeIsNull() = assertNull(codeFromLink("https://clink-game.com/join/"))
+
+    @Test
+    fun emptyCodeWithQueryIsNull() = assertNull(codeFromLink("https://clink-game.com/join/?utm=x"))
 }
