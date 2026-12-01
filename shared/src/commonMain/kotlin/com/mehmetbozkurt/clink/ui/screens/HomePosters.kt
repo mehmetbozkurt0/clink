@@ -11,6 +11,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -36,8 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
@@ -48,19 +48,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.unit.sp
 import com.mehmetbozkurt.clink.game.GameId
-import com.mehmetbozkurt.clink.resources.Res
-import com.mehmetbozkurt.clink.resources.cd_home_posters
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringResource
 
 private val PosterShape = RoundedCornerShape(4.dp)
 
 /**
- * Each poster's tilt, background and sway phase, in the order of the approved sketch (spec §4): top left, top right,
- * bottom; plus the highlight band and its text color, and whether the stamp sits bottom-right (spec
- * 2026-11-24-home-poster-text: the top-right poster's bottom-left corner is under the bottom poster).
+ * Each poster's tilt, background and sway phase, in the order of the 2×2 sketch (spec 2026-12-01-home-poster-tap):
+ * top left, top right, bottom left, bottom right; plus the highlight band and its text color, and whether the stamp
+ * sits bottom-right.
  */
 private data class PosterLook(
     val tilt: Float,
@@ -74,30 +71,36 @@ private data class PosterLook(
 private val Looks = listOf(
     PosterLook(-6f, ClinkColors.Paper, 0, band = ClinkColors.Pink, accentText = ClinkColors.Ink, stampEnd = false),
     PosterLook(5f, ClinkColors.Acid, 1_300, band = ClinkColors.Ink, accentText = ClinkColors.Acid, stampEnd = true),
-    PosterLook(-2f, ClinkColors.Pink, 2_400, band = ClinkColors.Acid, accentText = ClinkColors.Ink, stampEnd = false),
+    PosterLook(4f, ClinkColors.Pink, 2_400, band = ClinkColors.Acid, accentText = ClinkColors.Ink, stampEnd = false),
+    PosterLook(-3f, ClinkColors.Amber, 3_100, band = ClinkColors.Ink, accentText = ClinkColors.Amber, stampEnd = true),
 )
 
 /** Poster height ÷ width (the sketch's 118 × 150). */
 private const val ASPECT = 150f / 118f
 
 /**
- * The home screen's three featured games as taped posters (spec 2026-11-24-home-and-settings §4): two on top, one below
- * in the middle overlapping both. Decoration only — not tappable; screen readers hear one line with the game names.
- * They fill the space they are given, shrinking so all three always fit; [animated] lets each sway ±1° every ~4 s.
+ * The home screen's featured games as taped posters in a 2×2 cluster (spec 2026-12-01-home-poster-tap), the bottom row
+ * slightly over the top one. Tapping a poster calls [onGame]; screen readers hear each poster as its own button.
+ * They fill the space they are given, shrinking so all four always fit; [animated] lets each sway ±1° every ~4 s.
  */
 @Composable
-fun HomePosters(games: List<GameId>, animated: Boolean, modifier: Modifier = Modifier) {
+fun HomePosters(games: List<GameId>, animated: Boolean, onGame: (GameId) -> Unit, modifier: Modifier = Modifier) {
     val titles = games.map { it.title() }
-    val label = stringResource(Res.string.cd_home_posters, titles.joinToString(", "))
-    BoxWithConstraints(modifier = modifier.clearAndSetSemantics { contentDescription = label }) {
-        // The cluster is 2.12 poster widths wide and 1.95 poster heights tall.
-        val width = min(maxWidth * 0.40f, maxHeight / (1.95f * ASPECT + 0.1f))
+    BoxWithConstraints(modifier = modifier) {
+        // The cluster is 2.14 poster widths wide and 2.08 poster heights tall; the rows overlap less than each
+        // poster's padding, so no stamp is covered.
+        val width = min(maxWidth * 0.42f, maxHeight / (2.08f * ASPECT + 0.1f))
         val height = width * ASPECT
-        val left = (maxWidth - width * 2.12f) / 2f
-        val top = (maxHeight - height * 1.95f) / 2f
-        val places = listOf(left to top, left + width * 1.12f to top + height * 0.09f, left + width * 0.56f to top + height * 0.95f)
+        val left = (maxWidth - width * 2.14f) / 2f
+        val top = (maxHeight - height * 2.08f) / 2f
+        val places = listOf(
+            left to top,
+            left + width * 1.12f to top + height * 0.06f,
+            left + width * 0.04f to top + height * 1.02f,
+            left + width * 1.14f to top + height * 1.08f,
+        )
         val sway = if (animated) rememberInfiniteTransition() else null
-        games.take(3).forEachIndexed { i, game ->
+        games.take(Looks.size).forEachIndexed { i, game ->
             val look = Looks[i]
             val angle = sway?.animateFloat(
                 -1f,
@@ -112,6 +115,7 @@ fun HomePosters(games: List<GameId>, animated: Boolean, modifier: Modifier = Mod
                 look = look,
                 width = width,
                 rotation = { look.tilt + (angle?.value ?: 0f) },
+                onClick = { onGame(game) },
                 modifier = Modifier.offset(places[i].first, places[i].second),
             )
         }
@@ -131,9 +135,17 @@ private fun GamePoster(
     look: PosterLook,
     width: Dp,
     rotation: () -> Float,
+    onClick: () -> Unit,
     modifier: Modifier,
 ) {
-    Box(modifier = modifier.size(width, width * ASPECT).rotateBy(rotation)) {
+    // The click sits inside the rotation layer, so the tap area tilts with the poster; no ripple, which would draw
+    // an upright rectangle. The poster's texts (title, players) become the button's label.
+    Box(
+        modifier = modifier
+            .size(width, width * ASPECT)
+            .rotateBy(rotation)
+            .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick),
+    ) {
         Column(
             modifier = Modifier
                 .size(width, width * ASPECT)
@@ -152,8 +164,6 @@ private fun GamePoster(
                 text = players.toUpperCase(Locale.current),
                 modifier = Modifier
                     .align(if (look.stampEnd) Alignment.End else Alignment.Start)
-                    // The bottom poster covers the lowest ~14 % of the top-right one; keep its stamp above that.
-                    .padding(bottom = if (look.stampEnd) width * ASPECT * 0.14f else 0.dp)
                     .rotate(-5f)
                     // Scales with the poster (≈ 2.5 dp on a phone-sized one), so small posters keep a readable stamp.
                     .border(width * 0.017f, ClinkColors.Ink)

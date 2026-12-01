@@ -116,14 +116,17 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         }
     }
 
-    /** Opens what [AccountSession.gate] decides; [popUpTo] removes the screen that asked (sign-in, setup). */
-    fun goByGate(popUpTo: (NavOptionsBuilder.() -> Unit) = {}) {
+    /**
+     * Opens what [AccountSession.gate] decides; [popUpTo] removes the screen that asked (sign-in, setup). With [game]
+     * (a home poster) a ready player lands on that game's mode screen instead of the game list.
+     */
+    fun goByGate(game: GameId? = null, popUpTo: (NavOptionsBuilder.() -> Unit) = {}) {
         if (gating?.isActive == true) return
         gating = scope.launch {
             when (session.gate()) {
                 PlayGate.SignIn -> navController.navigate(SignInRoute, popUpTo)
                 PlayGate.SetUpProfile -> navController.navigate(ProfileSetupRoute(editing = false), popUpTo)
-                PlayGate.Play -> navController.navigate(GameListRoute, popUpTo)
+                PlayGate.Play -> navController.navigate(if (game != null) ModeRoute(game) else GameListRoute, popUpTo)
             }
         }
     }
@@ -144,6 +147,13 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onPlay = {
                     entry.ifResumed {
                         if (container.prefs.prefs.value.playTourSeen) goByGate() else navController.navigate(PlayTourRoute(replay = false))
+                    }
+                },
+                // A poster goes the same way as PLAY; only a ready player skips the game list. The first run still
+                // ends on the game list (spec 2026-12-01-home-poster-tap).
+                onGame = { game ->
+                    entry.ifResumed {
+                        if (container.prefs.prefs.value.playTourSeen) goByGate(game = game) else navController.navigate(PlayTourRoute(replay = false))
                     }
                 },
                 onJoin = { entry.ifResumed { navController.navigate(JoinRoute()) } },

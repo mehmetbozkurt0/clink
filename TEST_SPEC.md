@@ -93,4 +93,23 @@ Run: `./gradlew :shared:testAndroidHostTest --tests 'com.mehmetbozkurt.clink.onl
 
 ---
 
-Delete this file once all five groups pass.
+## Group 6 — four home posters (unit + one manual check)
+
+Target: `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/game/FeaturedGamesTest.kt`. No mocks, no emulator.
+
+`object FeaturedGames { val ids: List<GameId> }` (`.../game/FeaturedGames.kt`) now lists four games. The existing
+test `threeDistinctRealGames` asserts 3 and fails; replace it.
+
+1. `fourDistinctRealGames`: `FeaturedGames.ids.distinct().size` → `4`; `GameId.entries.containsAll(FeaturedGames.ids)` → `true`
+2. `featuredOrder`: `FeaturedGames.ids` → `[TRUTH_OR_DARE, SPIN_THE_BOTTLE, CUP_PONG, MOST_LIKELY_TO]`
+
+Run: `./gradlew :shared:testAndroidHostTest --tests 'com.mehmetbozkurt.clink.game.FeaturedGamesTest' -q`
+
+Manual (one phone, signed in, profile set, Play tour seen):
+
+3. Tap each of the four home posters. → That game's mode screen opens; back returns to home.
+4. Double-tap a poster quickly. → One mode screen, not two.
+
+---
+
+Delete this file once all six groups pass.

@@ -51,14 +51,15 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * Welcome (spec 2026-11-24-home-and-settings §4): the settings gear top-right, the spray logo and tape tagline, the
- * game count sprayed on the wall, the three featured games as taped posters (decoration only), and PLAY / JOIN at the
- * bottom. The wall behind it has faint tags and a passing light, and its glows breathe while this screen shows —
+ * game count sprayed on the wall, the four featured games as taped posters (a tap opens that game), and PLAY / JOIN
+ * at the bottom. The wall behind it has faint tags and a passing light, and its glows breathe while this screen shows —
  * all still when [animated] is false (the phone's animations are off).
  */
 @Composable
 fun WelcomeScreen(
     animated: Boolean,
     onPlay: () -> Unit,
+    onGame: (GameId) -> Unit,
     onJoin: () -> Unit,
     onSettings: () -> Unit,
 ) {
@@ -104,7 +105,7 @@ fun WelcomeScreen(
             Spacer(Modifier.height(10.dp))
             TapeLabel(stringResource(Res.string.tagline))
             Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                // Only a count, not a link: OYNA is the way to the games.
+                // Only a count, not a link: PLAY leads to the full game list.
                 Text(
                     text = stringResource(Res.string.home_game_count, GameId.entries.size),
                     modifier = Modifier.align(Alignment.TopEnd).padding(top = 6.dp, end = 4.dp).rotate(-3f),
@@ -114,6 +115,7 @@ fun WelcomeScreen(
                 HomePosters(
                     games = FeaturedGames.ids,
                     animated = animated,
+                    onGame = onGame,
                     modifier = Modifier.fillMaxSize().padding(top = 34.dp, bottom = 12.dp),
                 )
             }
