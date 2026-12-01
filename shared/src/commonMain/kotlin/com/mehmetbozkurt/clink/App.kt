@@ -30,7 +30,11 @@ import com.mehmetbozkurt.clink.ui.theme.ClinkFonts
 import com.mehmetbozkurt.clink.ui.theme.ClinkTheme
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.ContentStore
+import com.mehmetbozkurt.clink.content.ContentParser
+import com.mehmetbozkurt.clink.content.ParsedContent
 import com.mehmetbozkurt.clink.purchase.Billing
+import com.mehmetbozkurt.clink.purchase.CustomerInfo
+import com.mehmetbozkurt.clink.purchase.EntitlementIds
 import com.mehmetbozkurt.clink.purchase.EntitlementsSource
 import com.mehmetbozkurt.clink.purchase.FakeBilling
 import com.mehmetbozkurt.clink.purchase.FirestorePicksRepository
@@ -49,11 +53,16 @@ fun App(platform: Platform) {
             val container by produceState<AppContainer?>(initialValue = null) {
                 val content = ContentRepository(platform.contentCache, FirestoreContentRemote(), ::loadBundledPacks)
                 val auth = FirebaseAuthService(scope = this)
+                // The unlocked build: the app's own free cards plus every paid card, with everything bought.
+                val unlocked = platform.unlockedContent?.let(ContentParser::parseContent)
                 // The in-memory store until the app is on Google Play (plan 2026-12-01-clink-plus, Task 11).
-                val billing: Billing = FakeBilling()
+                val billing: Billing = if (unlocked == null) FakeBilling() else FakeBilling(everythingBought(unlocked))
                 val picks = FirestorePicksRepository(auth.user, this)
                 val rights = EntitlementsSource(billing, picks, this)
-                val store = ContentStore.create(content, rights.entitlements, this)
+                val store = ContentStore.create(
+                    content, rights.entitlements, this,
+                    initial = unlocked?.let { ParsedContent(loadBundledPacks() + it.packs, it.themes) },
+                )
                 // Purchases belong to the Firebase uid; guests can't buy.
                 launch {
                     auth.user.map { it?.takeUnless { u -> u.isAnonymous }?.uid }.distinctUntilChanged().collect { uid ->
@@ -78,8 +87,9 @@ fun App(platform: Platform) {
                     picks = picks,
                     entitlements = rights.entitlements,
                 )
-                // Newer content is downloaded in the background and used from the next start on.
-                content.refresh()
+                // Newer content is downloaded in the background and used from the next start on (not in the unlocked
+                // build, which never reads it).
+                if (unlocked == null) content.refresh()
             }
             val loaded = container
             if (loaded == null) {
@@ -102,6 +112,13 @@ fun App(platform: Platform) {
         }
     }
 }
+
+/** Lifetime Clink+ and every theme of [content], as the unlocked build's fake store starts. */
+private fun everythingBought(content: ParsedContent) = CustomerInfo(
+    active = setOf(EntitlementIds.PLUS) + content.themes.map { EntitlementIds.pack(it.id) },
+    expired = emptySet(),
+    lifetime = true,
+)
 
 /**
  * One lobby launcher for the whole process. The Activity (and this composition) is rebuilt on a theme, language or

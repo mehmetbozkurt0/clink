@@ -30,6 +30,20 @@ android {
         }
     }
 
+    // "unlocked": a debug build for Mehmet's own phone with every card open. Clink+ and every theme count as bought (in
+    // a fake store), and content/paid.json ships inside it, so it needs nothing from Firestore. Never uploaded to Play.
+    // Build with `.\gradlew.bat :androidApp:installUnlocked`.
+    buildTypes {
+        create("unlocked") {
+            initWith(getByName("debug"))
+            matchingFallbacks += listOf("debug")
+            versionNameSuffix = "-unlocked"
+        }
+    }
+    sourceSets {
+        getByName("unlocked") { assets.directories.add(rootProject.file("content").path) }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

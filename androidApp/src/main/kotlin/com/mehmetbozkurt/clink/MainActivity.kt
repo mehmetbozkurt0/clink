@@ -35,6 +35,8 @@ class MainActivity : ComponentActivity() {
             versionName = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
             // "Remove animations" in the phone's accessibility settings sets this scale to 0.
             reduceMotion = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f,
+            // Only the "unlocked" build type ships this file (androidApp/build.gradle.kts).
+            unlockedContent = runCatching { assets.open("paid.json").bufferedReader().use { it.readText() } }.getOrNull(),
         )
         setContent { App(platform) }
     }

@@ -52,8 +52,13 @@ class ContentStore private constructor(
     }
 
     companion object {
-        suspend fun create(repo: ContentRepository, entitlements: StateFlow<Entitlements>, scope: CoroutineScope): ContentStore =
-            ContentStore(repo, repo.current(), entitlements, scope)
+        /** [initial] replaces what [repo] holds (the unlocked build brings all its cards with it). */
+        suspend fun create(
+            repo: ContentRepository,
+            entitlements: StateFlow<Entitlements>,
+            scope: CoroutineScope,
+            initial: ParsedContent? = null,
+        ): ContentStore = ContentStore(repo, initial ?: repo.current(), entitlements, scope)
 
         private fun build(c: ParsedContent, e: Entitlements) = ContentLibrary(e.playablePacks(c.packs), c.themes)
     }

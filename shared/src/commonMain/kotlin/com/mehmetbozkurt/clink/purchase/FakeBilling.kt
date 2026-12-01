@@ -9,14 +9,15 @@ import kotlinx.coroutines.flow.asStateFlow
  * succeeds at once and grants the entitlement on this phone only. The Firestore rules still see no claims, so paid
  * cards stay locked; the screens around purchases can be built and tried with it.
  */
-class FakeBilling(initial: CustomerInfo = CustomerInfo.EMPTY) : Billing {
+class FakeBilling(private val initial: CustomerInfo = CustomerInfo.EMPTY) : Billing {
     private val _customer = MutableStateFlow(initial)
     override val customer: StateFlow<CustomerInfo> = _customer.asStateFlow()
 
     override suspend fun logIn(uid: String) = Unit
 
+    /** Back to what it started with: nothing, or everything in the unlocked build. */
     override suspend fun logOut() {
-        _customer.value = CustomerInfo.EMPTY
+        _customer.value = initial
     }
 
     override suspend fun products(ids: List<String>): List<StoreProduct> = ids.map { StoreProduct(it, samplePrice(it)) }

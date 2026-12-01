@@ -22,6 +22,11 @@ class Platform(
     val language: LanguageSetting,
     val versionName: String,
     val reduceMotion: Boolean,
+    /**
+     * The paid content file (content/paid.json) in the "unlocked" build for Mehmet's own phone, null in every other
+     * build. When present, everything is open and the cards come from the app itself.
+     */
+    val unlockedContent: String? = null,
 )
 
 /** The latest invite link the app was opened with, until the app has acted on it. */
