@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Clear glass bottle pointing up (the neck is the pointer), no label and nothing inside (design §7). Placeholder
-     until the illustration arrives. Paper outline on faint clear glass, white shine, acid cap so the pointing end
-     reads at a glance. art_spin.xml and poster_spin.xml use the same shape. -->
+<!-- Glass bottle pointing up (the neck is the pointer), no label and nothing inside (design §7). Placeholder until the
+     illustration arrives. Paper outline on faint glass, acid cap so the pointing end reads at a glance, acid/pink
+     glints. art_spin.xml and poster_spin.xml use the same shape. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp"
     android:height="120dp"
@@ -9,66 +9,42 @@
     android:viewportHeight="120">
     <!-- Glass body and neck -->
     <path
-        android:fillColor="#CFEFFF"
-        android:fillAlpha="0.18"
-        android:pathData="M15.5,14 V36 C15.5,47 6,51 6,62 V111 A5,5 0 0 0 11,116 H29 A5,5 0 0 0 34,111 V62 C34,51 24.5,47 24.5,36 V14 Z" />
-    <!-- Thick glass base -->
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.4"
-        android:strokeAlpha="0.55"
+        android:fillColor="#F4EFE3"
+        android:fillAlpha="0.16"
+        android:strokeColor="#F4EFE3"
+        android:strokeWidth="2.4"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M11,112.5 C15,109.5 25,109.5 29,112.5" />
+        android:pathData="M15.5,14 V36 C15.5,47 6,51 6,62 V111 A5,5 0 0 0 11,116 H29 A5,5 0 0 0 34,111 V62 C34,51 24.5,47 24.5,36 V14 Z" />
+    <!-- Acid glints along the body and the neck -->
     <path
-        android:strokeColor="#F4EFE3"
+        android:strokeColor="#C6FF00"
+        android:strokeAlpha="0.85"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M10.5,68 V106" />
+    <path
+        android:strokeColor="#C6FF00"
+        android:strokeAlpha="0.7"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M18,18 V32" />
+    <!-- Pink glint on the shoulder -->
+    <path
+        android:strokeColor="#FF2E88"
         android:strokeWidth="2.2"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M15.5,14 V36 C15.5,47 6,51 6,62 V111 A5,5 0 0 0 11,116 H29 A5,5 0 0 0 34,111 V62 C34,51 24.5,47 24.5,36 V14 Z" />
-    <!-- Shine on the glass -->
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2.6"
-        android:strokeAlpha="0.9"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M10.5,70 V106" />
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="2"
-        android:strokeAlpha="0.9"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M10.5,66 C10.5,60 12,56.5 14,54.5" />
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.8"
-        android:strokeAlpha="0.8"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M18,18 V33" />
-    <path
-        android:strokeColor="#FFFFFF"
-        android:strokeWidth="1.6"
-        android:strokeAlpha="0.5"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M29,64 V70" />
+        android:pathData="M26,54 C28,56 29,59 29,64" />
     <!-- Neck ring and cap -->
     <path
-        android:fillColor="#CFEFFF"
-        android:fillAlpha="0.36"
+        android:fillColor="#F4EFE3"
+        android:fillAlpha="0.25"
         android:strokeColor="#F4EFE3"
-        android:strokeWidth="2.2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
+        android:strokeWidth="2"
         android:pathData="M14,9.5 H26 A1.2,1.2 0 0 1 27.2,10.7 V13.3 A1.2,1.2 0 0 1 26,14.5 H14 A1.2,1.2 0 0 1 12.8,13.3 V10.7 A1.2,1.2 0 0 1 14,9.5 Z" />
     <path
         android:fillColor="#C6FF00"
         android:strokeColor="#F4EFE3"
-        android:strokeWidth="2.2"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
+        android:strokeWidth="2"
         android:pathData="M15,3 H25 A1.5,1.5 0 0 1 26.5,4.5 V9.5 H13.5 V4.5 A1.5,1.5 0 0 1 15,3 Z" />
 </vector>
