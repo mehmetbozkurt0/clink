@@ -26,3 +26,23 @@ Cases:
 8. `parseContent` with `themes=[office]` and a pack `theme="ghost"` → throws `IllegalArgumentException`.
 9. `parseContent` with no `themes` and a pack `theme="ghost"` → succeeds (remote metadata arrives separately).
 10. `packOrNull(access="THEME", theme="office")` → pack with `access == THEME`, `theme == "office"`; `access="PLUS"` → `PLUS`; `access="GOLD"` → null.
+
+## Group 2 — Entitlements (Task 2)
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/purchase/Entitlements.kt`:
+`Entitlements(plus, plusExpired, ownedThemes, picks)`, `Entitlements.NONE`, `unlocks(pack: Pack): Boolean`,
+`playablePacks(packs: List<Pack>): List<Pack>`, `picksLeft: Int`, `canPick(themeId: String): Boolean`,
+`freedPicks: List<String>`, `isWinBack: Boolean`, `deckAccess(level: Level, theme: Theme?, e: Entitlements): DeckAccess`.
+
+Mocks: none (pure). New test: `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/purchase/EntitlementsTest.kt`.
+
+Cases:
+1. `NONE.unlocks(FREE pack)` → true; `NONE.unlocks(PLUS pack)` → false; `plus=true` → `unlocks(PLUS pack)` true.
+2. THEME pack theme="office": picks=[office], plus=false → false; plus=true → true; ownedThemes={office}, plus=false → true.
+3. `playablePacks` with plus=false over [FREE pack, PLUS pack with cards] → only the FREE pack.
+4. `picksLeft`: plus, picks=[] → 2; picks=[a,b] → 0; picks=[a,b], owned={a} → 1; plus=false → 0.
+5. `canPick("a")` with plus, picks=[], owned={a} → false; picks=[a,b] → `canPick("c")` false; picks=[a] → `canPick("a")` false, `canPick("c")` true.
+6. `freedPicks`: picks=[a,b], owned={b} → [b].
+7. `isWinBack`: plus=false, plusExpired=true → true; plus=false, plusExpired=false → false; plus=true, plusExpired=true → false.
+8. `deckAccess(CASUAL, null, NONE)` → Open; `(SPICY, null, NONE)` → Teaser; `(SPICY, null, plus)` → Open.
+9. `deckAccess(HARD, office, NONE)` → Locked; with plus and picks=[] → Pickable; with plus and picks=[office] → Open; owned={office} → Open; plus=false, picks=[office] → Locked.
