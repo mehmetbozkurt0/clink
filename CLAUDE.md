@@ -20,5 +20,7 @@
 ## Testing (strict)
 - NEVER write or run tests during feature implementation.
 - After finishing implementation and giving the commit summary, write a concise `TEST_SPEC.md` containing: target file paths, exact function/rule signatures, required mocks/emulators, and numbered test cases (input -> expected output).
+- `TEST_SPEC.md` holds ONLY cases Claude can automate and run (unit tests, fakes, local emulators). No manual steps in it.
+- Anything that can only be checked by hand (real devices, live Firebase, sign-in, store/App Links): list it for Mehmet in the chat after the commit summary, as short numbered steps with the expected result.
 - When Mehmet starts a test session (with Sonnet): DO NOT explore the codebase. Read ONLY `TEST_SPEC.md` (and the exact target file if needed for imports).
 - Implement and run ONLY ONE test group at a time using silent/minimal output flags (`--silent`, `--reporter=dot`), then stop for commit. Delete `TEST_SPEC.md` after all tests pass.
