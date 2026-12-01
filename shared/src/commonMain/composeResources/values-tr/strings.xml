@@ -220,4 +220,13 @@
     <string name="game_never_players">2–12 kişi</string>
     <string name="game_never_accent">Hiç</string>
     <string name="never_next">Sonraki kart</string>
-    <string name="never_no_cards">Bu seviyede henüz kart yok</string></resources>
+    <string name="never_no_cards">Bu seviyede henüz kart yok</string>
+    <string name="level_free_preview">Ücretsiz önizleme</string>
+    <string name="theme_packs">Tema paketleri</string>
+    <string name="theme_locked">Kilitli</string>
+    <string name="theme_pickable">Clink+ seçimi</string>
+    <string name="theme_unlocked">Açık</string>
+    <string name="pick_title">%1$s için bir seçim hakkı kullanılsın mı?</string>
+    <string name="pick_body">2 Clink+ seçim hakkından %1$d tane kaldı. Seçimler kalıcıdır.</string>
+    <string name="pick_confirm">Seçimi kullan</string>
+    <string name="pick_failed">Seçimin kaydedilemedi. Bağlantını kontrol edip tekrar dene.</string></resources>

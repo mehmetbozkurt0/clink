@@ -275,32 +275,39 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<OnlineLevelRoute> { entry ->
             val route = entry.toRoute<OnlineLevelRoute>()
             var creating by remember { mutableStateOf(false) }
-            var failedLevel by remember { mutableStateOf<Level?>(null) }
+            // The level and theme (null for a base level) whose lobby couldn't be created.
+            var failedChoice by remember { mutableStateOf<Pair<Level, String?>?>(null) }
             // The host is signed in with a profile here: the game list is behind the account gate.
-            fun create(level: Level) {
+            fun create(level: Level, theme: String?) {
                 val uid = user?.uid
                 val profile = session.profile
                 if (creating || uid == null || profile == null) return
                 creating = true
                 scope.launch {
                     val host = Member(uid, profile.displayName, profile.avatarId, joinedAt = 0)
-                    val lobby = container.lobbies.create(host, route.game, level)
+                    val lobby = container.lobbies.create(host, route.game, level, theme)
                     creating = false
                     if (lobby == null) {
-                        failedLevel = level
+                        failedChoice = level to theme
                     } else {
                         entry.ifResumed { navController.navigate(OnlineRoomRoute) { popUpTo<OnlineLevelRoute> { inclusive = true } } }
                     }
                 }
             }
-            LevelSelectScreen(onLevel = { level -> entry.ifResumed { create(level) } }, onBack = { entry.back() })
-            failedLevel?.let { level ->
+            LevelSelectScreen(
+                game = route.game,
+                onChoice = { level, theme -> entry.ifResumed { create(level, theme) } },
+                // The Clink+ screen arrives in plan 2026-12-01-clink-plus, Task 10; until then a locked theme stays shut.
+                onPaywall = {},
+                onBack = { entry.back() },
+            )
+            failedChoice?.let { (level, theme) ->
                 PosterDialog(
                     title = stringResource(Res.string.err_lobby_create),
                     confirmText = stringResource(Res.string.try_again),
                     cancelText = stringResource(Res.string.cancel),
-                    onConfirm = { failedLevel = null; create(level) },
-                    onDismiss = { failedLevel = null },
+                    onConfirm = { failedChoice = null; create(level, theme) },
+                    onDismiss = { failedChoice = null },
                 )
             }
         }
@@ -328,7 +335,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<LevelRoute> { entry ->
             val route = entry.toRoute<LevelRoute>()
             LevelSelectScreen(
-                onLevel = { level -> entry.ifResumed { startGame(route.game, route.players, level) } },
+                game = route.game,
+                onChoice = { level, theme -> entry.ifResumed { startGame(route.game, route.players, level, theme = theme) } },
+                // The Clink+ screen arrives in plan 2026-12-01-clink-plus, Task 10; until then a locked theme stays shut.
+                onPaywall = {},
                 onBack = { entry.back() },
             )
         }

@@ -220,4 +220,13 @@
     <string name="game_never_players">2–12 players</string>
     <string name="game_never_accent">Never</string>
     <string name="never_next">Next card</string>
-    <string name="never_no_cards">No cards at this level yet</string></resources>
+    <string name="never_no_cards">No cards at this level yet</string>
+    <string name="level_free_preview">Free preview</string>
+    <string name="theme_packs">Theme packs</string>
+    <string name="theme_locked">Locked</string>
+    <string name="theme_pickable">Clink+ pick</string>
+    <string name="theme_unlocked">Unlocked</string>
+    <string name="pick_title">Use a pick on %1$s?</string>
+    <string name="pick_body">You have %1$d of 2 Clink+ picks left. Picks are permanent.</string>
+    <string name="pick_confirm">Use pick</string>
+    <string name="pick_failed">Couldn’t save your pick. Check your connection and try again.</string></resources>

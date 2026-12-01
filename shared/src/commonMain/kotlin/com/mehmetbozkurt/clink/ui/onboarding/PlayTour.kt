@@ -41,7 +41,7 @@ fun playTourCards(): List<TourCard> = listOf(
         PhoneFrame { ModeSelectScreen(GameId.TRUTH_OR_DARE, {}, {}, {}) }
     },
     TourCard(Res.string.tour_play_3_title, Res.string.tour_play_3_body) {
-        PhoneFrame { LevelSelectScreen({}, {}) }
+        PhoneFrame { LevelSelectScreen(GameId.TRUTH_OR_DARE, onChoice = { _, _ -> }, onPaywall = {}, onBack = {}) }
     },
     TourCard(Res.string.tour_play_4_title, Res.string.tour_play_4_body) {
         PhoneFrame { HostPreview() }

@@ -170,3 +170,18 @@ Cases:
 7. `LobbySessionTest`: `setGame(SPIN_THE_BOTTLE, CASUAL)` after a themed lobby → meta theme null.
 8. `decodeSession` of a JSON written before this change (no `cardTexts`) → `cardTexts` empty, no error.
 9. RTDB rules test: host creates `codes/{code}` with and without `theme` → both allowed; host updates `lobbies/{id}/meta/theme` → allowed; a member writing `meta/theme` → denied.
+
+## Group 8 — Level screen helpers (Task 8)
+
+Targets:
+- `purchase/PurchaseGate.kt`: `purchaseGate(user: AuthUser?): PurchaseGate` (`SignIn` / `Buy`)
+- `content/ContentStore.kt`: `themePackIds(themeId: String): List<String>`
+
+Mocks: none for the gate; `ContentStore` with the Group 3 fakes (cache holding THEME packs `truth-office`,
+`dare-office` without cards and a FREE pack). New test: `purchase/PurchaseGateTest.kt`; add to `ContentStoreTest`.
+
+Cases:
+1. `purchaseGate(null)` → `SignIn`.
+2. `purchaseGate(AuthUser("u", isAnonymous = true, googleName = null))` → `SignIn`.
+3. `purchaseGate(AuthUser("u", isAnonymous = false, googleName = "A"))` → `Buy`.
+4. `themePackIds("office")` → `["truth-office", "dare-office"]` (cards not downloaded yet); `themePackIds("ghost")` → empty.

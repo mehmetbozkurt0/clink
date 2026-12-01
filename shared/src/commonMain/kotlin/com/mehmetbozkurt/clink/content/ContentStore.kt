@@ -38,6 +38,9 @@ class ContentStore private constructor(
         }
     }
 
+    /** The ids of every pack of [themeId], downloaded or not. */
+    fun themePackIds(themeId: String): List<String> = content.value.packs.filter { it.theme == themeId }.map { it.id }
+
     /** Downloads the cards of [packIds] (paid packs the user may now read) and adds them to [library]. */
     suspend fun unlock(packIds: Collection<String>) {
         val fetched = repo.fetchPaid(packIds)
