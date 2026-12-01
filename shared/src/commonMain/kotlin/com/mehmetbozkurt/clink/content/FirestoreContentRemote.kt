@@ -22,18 +22,21 @@ class FirestoreContentRemote(private val db: FirebaseFirestore = Firebase.firest
     override suspend fun packs(): List<Pack> =
         db.collection("packs").get(Source.SERVER).documents.mapNotNull { doc ->
             val fields = doc.data<PackDocument>()
-            Pack(
-                doc.id,
-                enumOrNull<CardType>(fields.type) ?: return@mapNotNull null,
-                enumOrNull<Level>(fields.level) ?: return@mapNotNull null,
-                enumOrNull<Access>(fields.access) ?: return@mapNotNull null,
-                fields.cards,
-            )
+            packOrNull(doc.id, fields.type, fields.level, fields.access, fields.cards)
         }
 
     /** A pack document: the pack's fields without its id, which is the document id. Enums stay text until checked. */
     @Serializable
     private class PackDocument(val type: String, val level: String, val access: String, val cards: List<Card>)
-
-    private inline fun <reified E : Enum<E>> enumOrNull(raw: String): E? = enumValues<E>().firstOrNull { it.name == raw }
 }
+
+/** The pack, or null when this version doesn't know its [type], [level] or [access]. */
+internal fun packOrNull(id: String, type: String, level: String, access: String, cards: List<Card>): Pack? = Pack(
+    id,
+    enumOrNull<CardType>(type) ?: return null,
+    enumOrNull<Level>(level) ?: return null,
+    enumOrNull<Access>(access) ?: return null,
+    cards,
+)
+
+private inline fun <reified E : Enum<E>> enumOrNull(raw: String): E? = enumValues<E>().firstOrNull { it.name == raw }

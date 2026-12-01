@@ -55,11 +55,13 @@ import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.PlayerNames
 import com.mehmetbozkurt.clink.online.HostStatus
 import com.mehmetbozkurt.clink.online.LobbyExit
+import com.mehmetbozkurt.clink.online.LobbyMeta
 import com.mehmetbozkurt.clink.online.LobbySession
 import com.mehmetbozkurt.clink.online.LobbySnapshot
 import com.mehmetbozkurt.clink.online.LobbyStatus
 import com.mehmetbozkurt.clink.online.Member
 import com.mehmetbozkurt.clink.online.OnlineAction
+import com.mehmetbozkurt.clink.online.SessionState
 import com.mehmetbozkurt.clink.online.hostStatus
 import com.mehmetbozkurt.clink.online.inviteLink
 import com.mehmetbozkurt.clink.online.isPaused
@@ -154,8 +156,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
     val snap = snapshot
     val meta = snap?.meta
     val host = if (meta == null || session.isHost) HostStatus.Online else hostStatus(meta.hostOnline, meta.hostSeenAt, now)
-    // A one-phone game (possible only from another app version) is never shown as running: the room stays a lobby.
-    val playing = meta?.status == LobbyStatus.PLAYING && snap.session != null && snap.session.game.playsOnline
+    val playing = isPlaying(meta, snap?.session)
 
     LaunchedEffect(exit) { if (exit == LobbyExit.LEFT) onExit() }
     // A member already in the room is asked "18+?" too when the host switches to Spicy; saying no leaves.
@@ -489,3 +490,9 @@ internal fun MemberRow(
     }
 }
 
+/**
+ * True when the room shows a running game. A one-phone game (possible only from another app version) is never shown
+ * as running: the room stays a lobby.
+ */
+internal fun isPlaying(meta: LobbyMeta?, session: SessionState?): Boolean =
+    meta?.status == LobbyStatus.PLAYING && session != null && session.game.playsOnline
