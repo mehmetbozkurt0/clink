@@ -25,9 +25,33 @@ Kartlar tek bir JSON dosyasında durur:
 - **Paket** (`packs` içindeki her öğe): Tek bir kart tipi ve tek bir seviyedeki kartları bir arada tutar.
   - `type`: `TRUTH`, `DARE`, `PENALTY`, `MOST_LIKELY` veya `NEVER_HAVE_I_EVER`.
   - `level`: `CASUAL`, `HARD` veya `SPICY`.
-  - `access`: v1'de her zaman `FREE`. İleride ücretli paketler buradan ayrılacak.
+  - `access`: paketi kimin oynayabileceğini belirler.
+    - `FREE`: Herkes. Casual ve Hard paketlerin hepsi, bir de Spicy'nin tadımlık paketleri bu tiptedir.
+    - `PLUS`: Sadece Clink+ sahipleri. Spicy'nin tamamı bu tiptedir.
+    - `THEME`: Tema paketinin kartları. O temayı satın alan ya da Clink+ ile seçen kullanıcılar oynar.
+  - `theme` (isteğe bağlı): Paketin ait olduğu temanın `id`'si. Temel seviyelerdeki paketlerde bu alan yazılmaz.
   - Aynı tip ve seviyede birden fazla paket olabilir. Uygulama bunların kartlarını birleştirir.
 - **Kart**: `id` ve `text` alanlarından oluşur. `text` içinde dil kodu ile o dildeki metin eşleşir (`tr`, `en`).
+- **Tema** (isteğe bağlı `themes` dizisi): Her tema şu alanlardan oluşur:
+  - `id`
+  - `name` ve `description`: dile göre metin
+  - `icon`
+  - `level`: temanın tonu. `SPICY` ise oyuncudan 18+ onayı istenir.
+  - `types`: temanın paketlerinin kapsadığı kart tipleri
+
+  Bir temanın her paketi temanın `level` değerini taşır. Tema, bir oyunun ihtiyaç duyduğu bütün tipleri kapsıyorsa o oyunun seviye ekranında görünür:
+  - Truth or Dare: TRUTH, DARE ve PENALTY
+  - Spin the Bottle ve Cup Pong: PENALTY
+  - Most Likely To: MOST_LIKELY ve PENALTY
+  - Never Have I Ever: NEVER_HAVE_I_EVER
+
+  `themes` dizisi doluysa, her paketin `theme` değeri bu dizideki temalardan biri olmalı.
+
+## Ücretsiz ve ücretli kartlar
+
+- **`baseline.json` uygulamanın içine gömülür.** Bu yüzden içinde sadece `FREE` paketler olur. Ücretli kartlar (`PLUS`, `THEME`) sadece Firestore'a gönderilen ayrı bir dosyada durur ve uygulamaya hiç girmez.
+- **Spicy tadımlık paketleri** `<tip>-spicy-teaser` adını taşır ve `FREE`'dir. İçlerindeki kartlar sabittir, oyuncu her girişte aynı kartları görür.
+- **Spicy'nin geri kalanı** `PLUS` paketlerdir.
 
 ## Kurallar
 

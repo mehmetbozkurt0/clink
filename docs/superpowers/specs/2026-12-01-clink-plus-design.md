@@ -103,14 +103,15 @@ description in TR/EN, an icon id and one `level` for its tone. A theme is made o
 all with the theme's level (the import tool checks this). A SPICY theme gets the existing 18+ dialog and the Spicy
 tag. (Claude's call: one level per theme keeps `Level` meaningful everywhere it's used today.)
 
-**Teaser packs are per card type, not per game** (Claude's call): `Pack` has no game, and Truth or Dare, Spin the
-Bottle and Cup Pong already share the TRUTH/DARE/PENALTY packs. So "about 15 per game" means, for example, teaser
-packs of TRUTH 8, DARE 7, MOST_LIKELY 15, NEVER_HAVE_I_EVER 15, and a few spicy PENALTY cards. All spicy PENALTY cards
-may be free.
+**Teaser packs are per card type, not per game** (Claude's call): `Pack` has no game, and games share packs of the
+same type. Spin the Bottle and Cup Pong draw only PENALTY cards (corrected while planning). So "about 15 per game"
+means teaser packs of TRUTH 8, DARE 7, MOST_LIKELY 15, NEVER_HAVE_I_EVER 15 and PENALTY 10. Spicy PENALTY has a
+teaser too, or Spicy would be fully free in Spin the Bottle and Cup Pong.
 
 A theme appears in a game's level screen only if it has **every card type that game needs**:
 
-- Truth or Dare, Spin the Bottle and Cup Pong: TRUTH, DARE and PENALTY
+- Truth or Dare: TRUTH, DARE and PENALTY
+- Spin the Bottle and Cup Pong: PENALTY
 - Most Likely To: MOST_LIKELY and PENALTY
 - Never Have I Ever: NEVER_HAVE_I_EVER
 
@@ -159,8 +160,9 @@ Pick a level
 ```
 
 - Spicy keeps its 18+ confirmation. Without Clink+ it plays the teaser.
-- **End of teaser:** when a main teaser deck runs out (TRUTH or DARE, MOST_LIKELY, NEVER_HAVE_I_EVER; never
-  PENALTY), a Clink+ offer appears. Declining reshuffles the same teaser.
+- **End of teaser:** when a main teaser deck runs out, a Clink+ offer appears. Declining reshuffles the same
+  teaser. The main deck is TRUTH or DARE in Truth or Dare, MOST_LIKELY in Most Likely To, NEVER_HAVE_I_EVER in Never
+  Have I Ever, and PENALTY in Spin the Bottle and Cup Pong.
 - **Tapping a locked theme:**
   - Clink+ user with picks left: "Use one of your 2 picks on Office? Picks are permanent."
   - Everyone else: the paywall for that pack.

@@ -1,11 +1,14 @@
 package com.mehmetbozkurt.clink.content
 
-class ContentLibrary(private val packs: List<Pack>) {
+class ContentLibrary(private val packs: List<Pack>, val themes: List<Theme> = emptyList()) {
     private val cardsById: Map<String, Card> = packs.flatMap { it.cards }.associateBy { it.id }
 
-    /** All card ids of [type] and [level] across packs, in file order. */
-    fun cardIds(type: CardType, level: Level): List<String> =
-        packs.filter { it.type == type && it.level == level }.flatMap { pack -> pack.cards.map { it.id } }
+    /**
+     * All card ids of [type] and [level] across packs, in file order. With [theme] null only the base packs count;
+     * otherwise only that theme's packs.
+     */
+    fun cardIds(type: CardType, level: Level, theme: String? = null): List<String> =
+        packs.filter { it.type == type && it.level == level && it.theme == theme }.flatMap { pack -> pack.cards.map { it.id } }
 
     /** Text in [language], falling back to English, then to any available text. */
     fun text(cardId: String, language: String): String {
