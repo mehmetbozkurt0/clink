@@ -1,18 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A raised open hand, drawn for Clink ("Ben Hiç…"). Tinted in code. -->
+<!-- Ionicons v5 "hand-right-outline", MIT License (512 x 512, drawn thicker here to match the Phosphor Bold icons);
+     the same hand as art_never.xml. Tinted in code. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="256"
     android:viewportHeight="256">
-    <!-- Four fingers and the thumb -->
-    <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="26"
-        android:strokeLineCap="round"
-        android:pathData="M84,130 V70 M118,130 V44 M152,130 V52 M184,140 V88 M78,182 L44,144" />
-    <!-- Palm -->
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M70,120 H198 V176 C198,214 168,240 134,240 C100,240 70,214 70,176 Z" />
+    <group android:translateX="13" android:translateY="10" android:scaleX="0.46" android:scaleY="0.46">
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M432,320V144a32,32,0,0,0-32-32h0a32,32,0,0,0-32,32V256" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M368,256V80a32,32,0,0,0-32-32h0a32,32,0,0,0-32,32V240" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M240,241V96a32,32,0,0,0-32-32h0a32,32,0,0,0-32,32V320" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M304,240V48a32,32,0,0,0-32-32h0a32,32,0,0,0-32,32V240" />
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M432,320c0,117.4-64,176-152,176s-123.71-39.6-144-88L83.33,264c-6.66-18.05-3.64-34.79,11.87-43.6h0c15.52-8.82,35.91-4.28,44.31,11.68L176,320" />
+    </group>
 </vector>
