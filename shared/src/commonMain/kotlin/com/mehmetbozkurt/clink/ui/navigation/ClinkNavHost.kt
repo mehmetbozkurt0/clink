@@ -467,7 +467,14 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                         }
                     }
                 },
-                onBackToGames = { entry.ifResumed { navController.popBackStack(GameListRoute, inclusive = false) } },
+                onBackToGames = {
+                    entry.ifResumed {
+                        // A home poster opens its game without the game list underneath; then put the list on home.
+                        if (!navController.popBackStack(GameListRoute, inclusive = false)) {
+                            navController.navigate(GameListRoute) { popUpTo<WelcomeRoute> { inclusive = false } }
+                        }
+                    }
+                },
             )
         }
     }
