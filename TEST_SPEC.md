@@ -121,3 +121,26 @@ Cases:
 8. Update `['office','couples']` → `['night2am','couples']` with `['plus']` → denied (a pick can't be swapped).
 9. Delete `plusPicks/{uid}` by owner → denied.
 10. Read `plusPicks/{other}` → denied; guest create with `['plus']` → denied.
+
+## Group 6 — Billing, picks, entitlements (Task 6)
+
+Targets (`shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/purchase/`):
+- `EntitlementsSource(billing: Billing, picks: PicksRepository, scope)`, `entitlements: StateFlow<Entitlements>`,
+  `EntitlementsSource.entitlementsOf(customer: CustomerInfo, picks: List<String>): Entitlements`
+- `unlockAfterPurchase(auth: AuthService, entitlement: String, content: ContentStore, packIds: List<String>, tries: Int = 6, waitMillis: Long = 1_500): UnlockResult`
+- `FakeBilling(initial: CustomerInfo)`
+
+Mocks: `FakeBilling` (real class), a `FakePicks : PicksRepository` (MutableStateFlow, records `clearFreed` calls),
+a fake `AuthService` whose `refreshClaims()` returns a scripted sequence and counts calls, a `ContentStore` built
+with the Group 3 fakes (or check `library` growth). Use `runTest` + `backgroundScope`; `delay` is virtual.
+New tests: `purchase/EntitlementsSourceTest.kt`, `purchase/UnlockTest.kt`, `purchase/FakeBillingTest.kt`.
+
+Cases:
+1. `entitlementsOf(CustomerInfo(active={plus, pack_office}, expired={}), [])` → plus=true, ownedThemes={office}, plusExpired=false.
+2. `entitlementsOf(CustomerInfo(active={}, expired={plus}), [couples])` → plus=false, plusExpired=true, picks=[couples].
+3. `EntitlementsSource` with picks [office] and customer active {pack_office} → after `advanceUntilIdle()`, `FakePicks.clearFreed` was called with [office] (once, since FakePicks then drops it).
+4. `unlockAfterPurchase` with claims sequence [{}, {}, {plus}] → `Unlocked`, `refreshClaims` called 3 times, the pack ids are unlocked.
+5. Claims never contain the entitlement, `tries = 4` → `Pending`, `refreshClaims` called 4 times, no unlock.
+6. `refreshClaims` throws on the first call then returns {plus} → `Unlocked`.
+7. `FakeBilling.purchase("pack_office_winback")` → `customer.value.active` contains `pack_office`; `purchase("clink_plus_lifetime")` → active contains `plus`, `lifetime == true`; `purchase("clink_plus_monthly")` → `lifetime == false`.
+8. `FakeBilling.products(["a","b"])` → two products with ids a, b in that order.

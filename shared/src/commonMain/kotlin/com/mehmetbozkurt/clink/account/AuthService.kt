@@ -20,4 +20,10 @@ interface AuthService {
     suspend fun reauthenticateWithGoogle(idToken: String)
     suspend fun deleteUser()
     suspend fun signOut()
+
+    /**
+     * Fetches a fresh ID token and returns the entitlement ids the RevenueCat extension put in it
+     * (`revenueCatEntitlements`). Empty for a signed-out user or an auth without such claims.
+     */
+    suspend fun refreshClaims(): Set<String> = emptySet()
 }

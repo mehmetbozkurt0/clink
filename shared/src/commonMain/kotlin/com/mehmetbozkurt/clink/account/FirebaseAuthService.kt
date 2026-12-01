@@ -42,6 +42,11 @@ class FirebaseAuthService(scope: CoroutineScope, private val auth: FirebaseAuth 
 
     override suspend fun signOut() = guarded { auth.signOut() }
 
+    override suspend fun refreshClaims(): Set<String> {
+        val claims = auth.currentUser?.getIdTokenResult(true)?.claims ?: return emptySet()
+        return (claims[ENTITLEMENTS_CLAIM] as? List<*>)?.filterIsInstance<String>()?.toSet() ?: emptySet()
+    }
+
     private fun current(): FirebaseUser = auth.currentUser ?: throw AuthException(AuthFailure.OTHER)
 
     /** Maps Firebase errors to [AuthFailure]; cancellation passes through. */
@@ -63,5 +68,8 @@ class FirebaseAuthService(scope: CoroutineScope, private val auth: FirebaseAuth 
 }
 
 private const val USER_WAIT_MILLIS = 5_000L
+
+/** The custom claim the RevenueCat Firebase extension sets; firebase/firestore.rules reads the same name. */
+private const val ENTITLEMENTS_CLAIM = "revenueCatEntitlements"
 
 private fun FirebaseUser.toAuthUser() = AuthUser(uid = uid, isAnonymous = isAnonymous, googleName = displayName)

@@ -30,9 +30,14 @@ import com.mehmetbozkurt.clink.ui.theme.ClinkFonts
 import com.mehmetbozkurt.clink.ui.theme.ClinkTheme
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.ContentStore
-import com.mehmetbozkurt.clink.purchase.Entitlements
+import com.mehmetbozkurt.clink.purchase.Billing
+import com.mehmetbozkurt.clink.purchase.EntitlementsSource
+import com.mehmetbozkurt.clink.purchase.FakeBilling
+import com.mehmetbozkurt.clink.purchase.FirestorePicksRepository
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlin.random.Random
@@ -43,13 +48,23 @@ fun App(platform: Platform) {
         WallBackground {
             val container by produceState<AppContainer?>(initialValue = null) {
                 val content = ContentRepository(platform.contentCache, FirestoreContentRemote(), ::loadBundledPacks)
-                // Until purchases are wired up (plan 2026-12-01-clink-plus, Task 6) nobody has paid rights.
-                val store = ContentStore.create(content, MutableStateFlow(Entitlements.NONE), this)
+                val auth = FirebaseAuthService(scope = this)
+                // The in-memory store until the app is on Google Play (plan 2026-12-01-clink-plus, Task 11).
+                val billing: Billing = FakeBilling()
+                val picks = FirestorePicksRepository(auth.user, this)
+                val rights = EntitlementsSource(billing, picks, this)
+                val store = ContentStore.create(content, rights.entitlements, this)
+                // Purchases belong to the Firebase uid; guests can't buy.
+                launch {
+                    auth.user.map { it?.takeUnless { u -> u.isAnonymous }?.uid }.distinctUntilChanged().collect { uid ->
+                        runCatching { if (uid != null) billing.logIn(uid) else billing.logOut() }
+                    }
+                }
                 // Loaded before the container is published, so screens never see default prefs by mistake.
                 val prefs = PrefsRepository(platform.localStore).also { it.load() }
                 value = AppContainer(
                     content = store,
-                    auth = FirebaseAuthService(scope = this),
+                    auth = auth,
                     profiles = FirestoreProfileRepository(),
                     googleIdTokens = platform.googleIdTokens,
                     lobbies = OnlineProcess.launcher { store.library.value },
@@ -59,6 +74,9 @@ fun App(platform: Platform) {
                     language = platform.language,
                     versionName = platform.versionName,
                     reduceMotion = platform.reduceMotion,
+                    billing = billing,
+                    picks = picks,
+                    entitlements = rights.entitlements,
                 )
                 // Newer content is downloaded in the background and used from the next start on.
                 content.refresh()

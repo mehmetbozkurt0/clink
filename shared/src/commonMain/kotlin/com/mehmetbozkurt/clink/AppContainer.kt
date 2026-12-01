@@ -9,12 +9,17 @@ import com.mehmetbozkurt.clink.content.ContentStore
 import com.mehmetbozkurt.clink.online.LobbyLauncher
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
 import com.mehmetbozkurt.clink.prefs.PrefsRepository
+import com.mehmetbozkurt.clink.purchase.Billing
+import com.mehmetbozkurt.clink.purchase.Entitlements
+import com.mehmetbozkurt.clink.purchase.PicksRepository
+import kotlinx.coroutines.flow.StateFlow
 import kotlin.random.Random
 
 /**
  * App-wide singletons. Game ViewModels take [library] and [random] from here; account screens take the account parts;
  * online play takes [lobbies], [share] (the share sheet) and [incomingLinks] (invite links that opened the app); settings
- * take [language] and [versionName]; the home screen keeps still when [reduceMotion].
+ * take [language] and [versionName]; the home screen keeps still when [reduceMotion]. Clink+ screens take [billing],
+ * [picks] and [entitlements] (what the user may play).
  */
 class AppContainer(
     val content: ContentStore,
@@ -28,6 +33,9 @@ class AppContainer(
     val language: LanguageSetting,
     val versionName: String,
     val reduceMotion: Boolean,
+    val billing: Billing,
+    val picks: PicksRepository,
+    val entitlements: StateFlow<Entitlements>,
     val random: Random = Random.Default,
 ) {
     /** The cards playable right now; read it when a game starts, it changes after a purchase. */
