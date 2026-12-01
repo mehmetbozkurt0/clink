@@ -1,31 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home poster drawing for Spin the Bottle, drawn for Clink: a tilted bottle between two spin arrows. Ink lines only. -->
+<!-- Home poster drawing for Spin the Bottle, drawn for Clink: the glass bottle from bottle.xml, tilted, between two spin
+     arrows. Ink lines only. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="100dp"
     android:height="80dp"
     android:viewportWidth="100"
     android:viewportHeight="80">
-    <group android:rotation="-24" android:pivotX="50" android:pivotY="40">
+    <group
+        android:pivotX="20"
+        android:pivotY="60"
+        android:rotation="66"
+        android:scaleX="0.64"
+        android:scaleY="0.64"
+        android:translateX="30"
+        android:translateY="-20">
         <path
             android:strokeColor="#141414"
-            android:strokeWidth="2.6"
-            android:strokeLineJoin="round"
-            android:pathData="M21,29 H49 A7,7 0 0 1 56,36 V44 A7,7 0 0 1 49,51 H21 A7,7 0 0 1 14,44 V36 A7,7 0 0 1 21,29 Z" />
-        <path
-            android:strokeColor="#141414"
-            android:strokeWidth="2.6"
-            android:strokeLineJoin="round"
-            android:pathData="M56,34 L66,37 H78 V43 H66 L56,46" />
-        <path
-            android:strokeColor="#141414"
-            android:strokeWidth="2.6"
-            android:strokeLineJoin="round"
-            android:pathData="M78,35 H83 V45 H78 Z" />
-        <path
-            android:strokeColor="#141414"
-            android:strokeWidth="2.6"
+            android:strokeWidth="4.1"
             android:strokeLineCap="round"
-            android:pathData="M22,35 V45" />
+            android:strokeLineJoin="round"
+            android:pathData="M15.5,14 V36 C15.5,47 6,51 6,62 V111 A5,5 0 0 0 11,116 H29 A5,5 0 0 0 34,111 V62 C34,51 24.5,47 24.5,36 V14 Z" />
+        <path
+            android:strokeColor="#141414"
+            android:strokeWidth="4.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M15,3 H25 A1.5,1.5 0 0 1 26.5,4.5 V9.5 H13.5 V4.5 A1.5,1.5 0 0 1 15,3 Z" />
+        <path
+            android:strokeColor="#141414"
+            android:strokeWidth="4.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M14,9.5 H26 A1.2,1.2 0 0 1 27.2,10.7 V13.3 A1.2,1.2 0 0 1 26,14.5 H14 A1.2,1.2 0 0 1 12.8,13.3 V10.7 A1.2,1.2 0 0 1 14,9.5 Z" />
+        <path
+            android:strokeColor="#141414"
+            android:strokeWidth="4.1"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M10.5,70 V106 M18,18 V33" />
     </group>
     <path
         android:strokeColor="#141414"
