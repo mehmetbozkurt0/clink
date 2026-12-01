@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A raised open hand, drawn for Clink ("Ben Hiç…"). Tinted in code. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="256"
+    android:viewportHeight="256">
+    <!-- Four fingers and the thumb -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="26"
+        android:strokeLineCap="round"
+        android:pathData="M84,130 V70 M118,130 V44 M152,130 V52 M184,140 V88 M78,182 L44,144" />
+    <!-- Palm -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M70,120 H198 V176 C198,214 168,240 134,240 C100,240 70,214 70,176 Z" />
+</vector>

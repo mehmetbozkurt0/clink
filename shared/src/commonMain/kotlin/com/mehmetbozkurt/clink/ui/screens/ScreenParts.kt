@@ -26,6 +26,12 @@ import com.mehmetbozkurt.clink.resources.art_spin
 import com.mehmetbozkurt.clink.resources.art_tod
 import com.mehmetbozkurt.clink.resources.game_cuppong
 import com.mehmetbozkurt.clink.resources.game_ml_accent
+import com.mehmetbozkurt.clink.resources.art_never
+import com.mehmetbozkurt.clink.resources.ic_game_never
+import com.mehmetbozkurt.clink.resources.game_never
+import com.mehmetbozkurt.clink.resources.game_never_meta
+import com.mehmetbozkurt.clink.resources.game_never_players
+import com.mehmetbozkurt.clink.resources.game_never_accent
 import com.mehmetbozkurt.clink.resources.game_ml_meta
 import com.mehmetbozkurt.clink.resources.game_ml_players
 import com.mehmetbozkurt.clink.resources.game_mostlikely
@@ -93,6 +99,7 @@ internal fun GameId.icon(): DrawableResource = when (this) {
     GameId.SPIN_THE_BOTTLE -> Res.drawable.ic_game_spin
     GameId.CUP_PONG -> Res.drawable.ic_game_pong
     GameId.MOST_LIKELY_TO -> Res.drawable.ic_game_mostlikely
+    GameId.NEVER_HAVE_I_EVER -> Res.drawable.ic_game_never
 }
 
 /** The game's illustration on its poster (design §7; placeholders until the commissioned art arrives). */
@@ -101,6 +108,7 @@ internal fun GameId.art(): DrawableResource = when (this) {
     GameId.SPIN_THE_BOTTLE -> Res.drawable.art_spin
     GameId.CUP_PONG -> Res.drawable.art_pong
     GameId.MOST_LIKELY_TO -> Res.drawable.art_mostlikely
+    GameId.NEVER_HAVE_I_EVER -> Res.drawable.art_never
 }
 
 /** The game's ink line drawing on its home poster (spec 2026-11-24-home-poster-text §Design 2). */
@@ -109,6 +117,8 @@ internal fun GameId.posterArt(): DrawableResource = when (this) {
     GameId.SPIN_THE_BOTTLE -> Res.drawable.poster_spin
     GameId.CUP_PONG -> Res.drawable.poster_pong
     GameId.MOST_LIKELY_TO -> Res.drawable.poster_mostlikely
+    // Not on the home wall (spec 2026-12-01-never-have-i-ever), so no poster drawing of its own.
+    GameId.NEVER_HAVE_I_EVER -> Res.drawable.art_never
 }
 
 /** Players and a one-line rule, e.g. "2–12 kişi · Kart çek, yap ya da ceza". */
@@ -119,6 +129,7 @@ internal fun GameId.meta(): String = stringResource(
         GameId.SPIN_THE_BOTTLE -> Res.string.game_spin_meta
         GameId.CUP_PONG -> Res.string.game_pong_meta
         GameId.MOST_LIKELY_TO -> Res.string.game_ml_meta
+        GameId.NEVER_HAVE_I_EVER -> Res.string.game_never_meta
     },
 )
 
@@ -130,6 +141,7 @@ internal fun GameId.players(): String = stringResource(
         GameId.SPIN_THE_BOTTLE -> Res.string.game_spin_players
         GameId.CUP_PONG -> Res.string.game_pong_players
         GameId.MOST_LIKELY_TO -> Res.string.game_ml_players
+        GameId.NEVER_HAVE_I_EVER -> Res.string.game_never_players
     },
 )
 
@@ -141,6 +153,7 @@ internal fun GameId.accent(): String = stringResource(
         GameId.SPIN_THE_BOTTLE -> Res.string.game_spin_accent
         GameId.CUP_PONG -> Res.string.game_pong_accent
         GameId.MOST_LIKELY_TO -> Res.string.game_ml_accent
+        GameId.NEVER_HAVE_I_EVER -> Res.string.game_never_accent
     },
 )
 
@@ -169,5 +182,6 @@ internal fun GameId.title(): String = stringResource(
         GameId.SPIN_THE_BOTTLE -> Res.string.game_spin
         GameId.CUP_PONG -> Res.string.game_cuppong
         GameId.MOST_LIKELY_TO -> Res.string.game_mostlikely
+        GameId.NEVER_HAVE_I_EVER -> Res.string.game_never
     },
 )

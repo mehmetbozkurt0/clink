@@ -6,7 +6,7 @@ import kotlinx.serialization.Serializable
 enum class Level { CASUAL, HARD, SPICY }
 
 @Serializable
-enum class CardType { TRUTH, DARE, PENALTY, MOST_LIKELY }
+enum class CardType { TRUTH, DARE, PENALTY, MOST_LIKELY, NEVER_HAVE_I_EVER }
 
 @Serializable
 enum class Access { FREE }

@@ -60,6 +60,10 @@ data class SpinTheBottleRoute(val players: List<String>, val level: Level)
 @Serializable
 data class MostLikelyRoute(val players: List<String>, val level: Level)
 
+/** "Ben Hiç…" keeps no players, only the level. */
+@Serializable
+data class NeverHaveIEverRoute(val level: Level)
+
 /** Picking the two match players when there are more than two (indexes into [players]). */
 @Serializable
 data class CupPongSetupRoute(

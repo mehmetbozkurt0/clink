@@ -57,6 +57,8 @@ object HostReferee {
                     mostLikely = initialMostLikelyState(names, level, library, random, voting = true),
                 )
             }
+            // playsOnline = false keeps it out of every lobby.
+            GameId.NEVER_HAVE_I_EVER -> error("$game is not played online")
         }
     }
 

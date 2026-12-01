@@ -215,6 +215,8 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
                             onBackToLobby = { scope.launch { session.endGame() } },
                             topBarExtras = chatButton,
                         )
+                    // playsOnline = false keeps it out of every lobby.
+                    GameId.NEVER_HAVE_I_EVER -> error("${game.game} is not played online")
                 }
             }
             else -> Lobby(session, snap, chatButton, onLeave = { confirmLeave = true })

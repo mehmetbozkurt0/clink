@@ -214,4 +214,10 @@
     <string name="game_tod_accent">Cesaret</string>
     <string name="game_spin_accent">Şişe</string>
     <string name="game_pong_accent">Pong</string>
-    <string name="game_ml_accent">Kim</string></resources>
+    <string name="game_ml_accent">Kim</string>
+    <string name="game_never">Ben Hiç…</string>
+    <string name="game_never_meta">2–12 kişi · Ortadan kart çek</string>
+    <string name="game_never_players">2–12 kişi</string>
+    <string name="game_never_accent">Hiç</string>
+    <string name="never_next">Sonraki kart</string>
+    <string name="never_no_cards">Bu seviyede henüz kart yok</string></resources>

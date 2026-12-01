@@ -112,4 +112,35 @@ Manual (one phone, signed in, profile set, Play tour seen):
 
 ---
 
-Delete this file once all six groups pass.
+## Group 7 — Never Have I Ever (unit + manual)
+
+Target: `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/game/neverhaveiever/NeverHaveIEverReducerTest.kt` (new).
+No mocks, no emulator. Build the library like `MostLikelyReducerTest`:
+`Pack(id, type, level, Access.FREE, ids.map { Card(it, mapOf("en" to it)) })`, `Random(0)`.
+
+Under test (`.../game/neverhaveiever/NeverHaveIEver.kt`, `NeverHaveIEverReducer.kt`):
+- `fun initialNeverHaveIEverState(level: Level, library: ContentLibrary, random: Random): NeverHaveIEverState`
+- `data class NeverHaveIEverState(val level: Level, val deck: Deck, val cardId: String?)`
+- `object NeverHaveIEverReducer : Reducer<NeverHaveIEverState, NeverAction>`, action `NeverAction.Next`
+
+1. Library with `NEVER_HAVE_I_EVER`/CASUAL `n1, n2, n3`; initial at CASUAL → `cardId` in `{n1,n2,n3}`.
+2. Same; initial + `Next` ×2 → the three shown ids are all different.
+3. Same; initial + `Next` ×3 → the fourth id differs from the third (deck refills without a repeat).
+4. Library with only a TRUTH pack; initial at CASUAL → `cardId == null`; after `Next` → state unchanged.
+5. Library with `NEVER_HAVE_I_EVER` only at HARD; initial at CASUAL → `cardId == null` (levels don't mix).
+
+Run: `./gradlew :shared:testAndroidHostTest --tests 'com.mehmetbozkurt.clink.game.neverhaveiever.*' -q`
+
+Then the existing content tests (they now also cover the new type in `baseline.json`):
+`./gradlew :shared:testAndroidHostTest --tests 'com.mehmetbozkurt.clink.content.*' -q`
+
+Manual (one phone, signed in):
+
+6. Game list → "Never Have I Ever" → mode screen: Online greyed out; One phone → level screen (no names screen).
+7. Pick Casual → a card; tap the card → next card; tap "Next card" → next card.
+8. Spicy → 18+ dialog first, as for every game.
+9. ✕ or system back → end-game dialog → Game Over; "Play again" → a new card at the same level.
+
+---
+
+Delete this file once all seven groups pass.

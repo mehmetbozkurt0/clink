@@ -768,6 +768,93 @@
           }
         }
       ]
+    },
+    {
+      "id": "never-casual-base",
+      "type": "NEVER_HAVE_I_EVER",
+      "level": "CASUAL",
+      "access": "FREE",
+      "cards": [
+        {
+          "id": "never-casual-001",
+          "text": {
+            "tr": "Ben hiç bir filmi sonunu bilmeden yarıda bırakmadım.",
+            "en": "Never have I ever walked out of a movie before the ending."
+          }
+        },
+        {
+          "id": "never-casual-002",
+          "text": {
+            "tr": "Ben hiç birine yanlış isimle seslenmedim.",
+            "en": "Never have I ever called someone by the wrong name."
+          }
+        },
+        {
+          "id": "never-casual-003",
+          "text": {
+            "tr": "Ben hiç alarmı kapatıp tekrar uyumadım.",
+            "en": "Never have I ever turned off my alarm and gone back to sleep."
+          }
+        }
+      ]
+    },
+    {
+      "id": "never-hard-base",
+      "type": "NEVER_HAVE_I_EVER",
+      "level": "HARD",
+      "access": "FREE",
+      "cards": [
+        {
+          "id": "never-hard-001",
+          "text": {
+            "tr": "Ben hiç bir arkadaşımın sırrını başkasına anlatmadım.",
+            "en": "Never have I ever told a friend's secret to someone else."
+          }
+        },
+        {
+          "id": "never-hard-002",
+          "text": {
+            "tr": "Ben hiç birini sosyal medyada gizlice stalklamadım.",
+            "en": "Never have I ever secretly stalked someone on social media."
+          }
+        },
+        {
+          "id": "never-hard-003",
+          "text": {
+            "tr": "Ben hiç işten ya da okuldan kaçmak için hasta numarası yapmadım.",
+            "en": "Never have I ever faked being sick to skip work or school."
+          }
+        }
+      ]
+    },
+    {
+      "id": "never-spicy-base",
+      "type": "NEVER_HAVE_I_EVER",
+      "level": "SPICY",
+      "access": "FREE",
+      "cards": [
+        {
+          "id": "never-spicy-001",
+          "text": {
+            "tr": "Ben hiç ilk buluşmada öpüşmedim.",
+            "en": "Never have I ever kissed someone on a first date."
+          }
+        },
+        {
+          "id": "never-spicy-002",
+          "text": {
+            "tr": "Ben hiç bir eskime gece yarısı mesaj atmadım.",
+            "en": "Never have I ever texted an ex after midnight."
+          }
+        },
+        {
+          "id": "never-spicy-003",
+          "text": {
+            "tr": "Ben hiç bu odadaki birinden hoşlanmadım.",
+            "en": "Never have I ever had a crush on someone in this room."
+          }
+        }
+      ]
     }
   ]
 }

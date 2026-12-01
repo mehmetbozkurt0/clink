@@ -24,7 +24,7 @@ object TruthOrDareReducer : Reducer<TruthOrDareState, TodAction> {
             CardType.TRUTH -> state.truthDeck
             CardType.DARE -> state.dareDeck
             // Truth or Dare only draws these two; any other type is not an action this game can take.
-            CardType.PENALTY, CardType.MOST_LIKELY -> return state
+            CardType.PENALTY, CardType.MOST_LIKELY, CardType.NEVER_HAVE_I_EVER -> return state
         }
         val (cardId, rest) = deck.draw(random)
             ?: return state.copy(notice = if (type == CardType.TRUTH) TodNotice.NO_TRUTH_CARDS else TodNotice.NO_DARE_CARDS)

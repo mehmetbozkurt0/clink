@@ -33,6 +33,7 @@ import com.mehmetbozkurt.clink.game.cuppong.CupPongSetupScreen
 import com.mehmetbozkurt.clink.game.cuppong.suggestedMatchup
 import com.mehmetbozkurt.clink.game.spinthebottle.SpinTheBottleScreen
 import com.mehmetbozkurt.clink.game.mostlikely.MostLikelyScreen
+import com.mehmetbozkurt.clink.game.neverhaveiever.NeverHaveIEverScreen
 import com.mehmetbozkurt.clink.game.truthordare.TruthOrDareScreen
 import com.mehmetbozkurt.clink.online.Member
 import com.mehmetbozkurt.clink.online.codeFromLink
@@ -80,6 +81,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             GameId.TRUTH_OR_DARE -> TruthOrDareRoute(players, level)
             GameId.SPIN_THE_BOTTLE -> SpinTheBottleRoute(players, level)
             GameId.MOST_LIKELY_TO -> MostLikelyRoute(players, level)
+            GameId.NEVER_HAVE_I_EVER -> NeverHaveIEverRoute(level)
             GameId.CUP_PONG -> if (players.size == 2) {
                 val matchup = suggestedMatchup(2, matchWinner, matchLoser)
                 CupPongRoute(players, level, matchup.first, matchup.second)
@@ -259,7 +261,12 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             val route = entry.toRoute<ModeRoute>()
             ModeSelectScreen(
                 game = route.game,
-                onLocal = { entry.ifResumed { navController.navigate(PlayersRoute(route.game)) } },
+                onLocal = {
+                    entry.ifResumed {
+                        // A game that never shows a player skips the names (spec 2026-12-01-never-have-i-ever).
+                        navController.navigate(if (route.game.needsNames) PlayersRoute(route.game) else LevelRoute(route.game, emptyList()))
+                    }
+                },
                 onOnline = { entry.ifResumed { navController.navigate(OnlineLevelRoute(route.game)) } },
                 onBack = { entry.back() },
             )
@@ -400,6 +407,19 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.CUP_PONG, route.players, route.level)) {
                             popUpTo<CupPongRoute> { inclusive = true }
+                        }
+                    }
+                },
+            )
+        }
+        composable<NeverHaveIEverRoute> { entry ->
+            val route = entry.toRoute<NeverHaveIEverRoute>()
+            NeverHaveIEverScreen(
+                level = route.level,
+                onEnd = {
+                    entry.ifResumed {
+                        navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.level)) {
+                            popUpTo<NeverHaveIEverRoute> { inclusive = true }
                         }
                     }
                 },

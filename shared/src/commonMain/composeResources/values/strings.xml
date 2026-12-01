@@ -214,4 +214,10 @@
     <string name="game_tod_accent">Dare</string>
     <string name="game_spin_accent">Spin</string>
     <string name="game_pong_accent">Pong</string>
-    <string name="game_ml_accent">Most</string></resources>
+    <string name="game_ml_accent">Most</string>
+    <string name="game_never">Never Have I Ever</string>
+    <string name="game_never_meta">2–12 players · Draw a card from the middle</string>
+    <string name="game_never_players">2–12 players</string>
+    <string name="game_never_accent">Never</string>
+    <string name="never_next">Next card</string>
+    <string name="never_no_cards">No cards at this level yet</string></resources>

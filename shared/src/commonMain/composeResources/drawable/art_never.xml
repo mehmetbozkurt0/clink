@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Placeholder (design §7) until the commissioned illustration arrives: a raised open hand. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+    <!-- Acid disc behind the hand -->
+    <path
+        android:fillColor="#C6FF00"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:pathData="M60,18 A44,44 0 1,0 60,106 A44,44 0 1,0 60,18 Z" />
+    <!-- Fingers -->
+    <path
+        android:fillColor="#F4EFE3"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M38.5,68 V36 A5.5,5.5 0 0,1 49.5,36 V68 Z" />
+    <path
+        android:fillColor="#F4EFE3"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M50.5,68 V28 A5.5,5.5 0 0,1 61.5,28 V68 Z" />
+    <path
+        android:fillColor="#F4EFE3"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M62.5,68 V32 A5.5,5.5 0 0,1 73.5,32 V68 Z" />
+    <path
+        android:fillColor="#F4EFE3"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M74.5,70 V44 A5.5,5.5 0 0,1 85.5,44 V70 Z" />
+    <!-- Thumb -->
+    <path
+        android:fillColor="#F4EFE3"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M40,88 L25,70 A5.5,5.5 0 0,1 33.5,63 L46,78 Z" />
+    <!-- Palm -->
+    <path
+        android:fillColor="#F4EFE3"
+        android:strokeColor="#141414"
+        android:strokeWidth="2.5"
+        android:strokeLineJoin="round"
+        android:pathData="M37,64 H87 V84 C87,98 76,106 62,106 C48,106 37,98 37,84 Z" />
+    <!-- Pink motion marks -->
+    <path
+        android:strokeColor="#FF2E88"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M30,30 L22,24 M92,28 L100,22 M96,46 L105,44" />
+</vector>
