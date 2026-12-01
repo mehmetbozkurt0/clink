@@ -77,14 +77,30 @@
       </article>
 
       <article class="poster">
-        <!-- Artwork from the app's poster_mostlikely.xml: three hands pointing at one person. -->
+        <!-- Three hands pointing at one person; the same drawing as the app's poster_mostlikely.xml. -->
         <svg viewBox="0 0 100 80" role="img" fill="none" stroke="#141414" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <title data-lang="en">Three hands pointing at one person</title>
-          <path d="M44,34 A6,6 0 1,0 56,34 A6,6 0 1,0 44,34 Z"/>
-          <path d="M42,52 C42,44 58,44 58,52 L58,62 H42 Z"/>
-          <g transform="rotate(-18 18 40)"><path d="M6,36 H24 M8,44 h14 a6,6 0 0 0 6,-6 v-4 a5,5 0 0 0 -5,-5 h-9 a4,4 0 0 0 -4,4 v3"/></g>
-          <g transform="rotate(18 82 40)"><path d="M94,36 H76 M92,44 H78 a6,6 0 0 1 -6,-6 v-4 a5,5 0 0 1 5,-5 h9 a4,4 0 0 1 4,4 v3"/></g>
-          <g transform="rotate(-80 50 72)"><path d="M38,68 H56 M40,76 h14 a6,6 0 0 0 6,-6 v-4 a5,5 0 0 0 -5,-5 h-9 a4,4 0 0 0 -4,4 v3"/></g>
+          <defs>
+            <!-- One pointing hand, drawn at 1763 x 980 with its fingertip at (1597,340); filled with paper so it reads as a glove. -->
+            <g id="pointing-hand" stroke-width="70">
+              <g transform="translate(-1597,-340)">
+                <path d="M180,255 H440 L458,308 H565 C640,200 800,118 910,118 C975,118 1012,175 1035,240 H1525 A72,72 0 0 1 1525,414 H1300 V500 L1262,600 V645 L1224,740 V800 C1224,835 1200,860 1162,860 H840 C700,862 615,835 565,760 H458 L440,815 H180 C207,620 207,460 180,255 Z" fill="#F4EFE3" stroke="none"/>
+                <path d="M180,255 H440 C468,370 476,460 475,540 C476,620 468,710 440,815 H180 C202,710 207,620 207,540 C207,460 202,370 180,255 Z"/>
+                <path d="M458,308 H565 C640,200 800,118 910,118 C975,118 1012,175 1022,210 L1092,400 C1100,435 1080,462 1045,466 C1000,470 962,455 932,420 L866,323"/>
+                <path d="M866,323 C870,470 790,552 635,555"/>
+                <path d="M1050,267 H1525 A72,72 0 0 1 1525,414 H1092"/>
+                <path d="M1092,414 H1240 C1280,414 1300,445 1300,480 V500 C1300,540 1270,564 1235,564 H990 C950,564 922,535 922,500 V480 C922,465 926,452 932,440"/>
+                <path d="M990,564 H1200 C1240,564 1262,595 1262,628 V645 C1262,685 1235,711 1198,711 H1010 C975,711 946,685 946,648 V628 C946,598 962,577 985,566"/>
+                <path d="M1030,711 H1165 C1200,711 1224,740 1224,772 V800 C1224,835 1200,860 1162,860 H1030 C995,860 968,835 968,800 V772 C968,742 985,720 1010,711"/>
+                <path d="M458,760 H565 C615,835 700,862 840,861 H1030"/>
+              </g>
+            </g>
+          </defs>
+          <path d="M43,19 A7,7 0 1,0 57,19 A7,7 0 1,0 43,19 Z"/>
+          <path d="M37.5,43 C37.5,30 62.5,30 62.5,43"/>
+          <use href="#pointing-hand" transform="translate(37,28) rotate(-10) scale(0.0225,0.0225)"/>
+          <use href="#pointing-hand" transform="translate(63,28) rotate(10) scale(-0.0225,0.0225)"/>
+          <use href="#pointing-hand" transform="translate(50,47) rotate(-90) scale(0.0225,0.0225)"/>
         </svg>
         <h2 data-lang="en">Most <mark>Likely</mark> To</h2>
         <h2 data-lang="tr">Kim <mark>Daha</mark> Çok</h2>
@@ -105,8 +121,6 @@
         <a href="/delete-data" data-lang="en">Delete my data</a>
         <a href="/delete-data" data-lang="tr">Verilerimi sil</a>
       </nav>
-      <p data-lang="en">Clink · made by Mehmet Bozkurt</p>
-      <p data-lang="tr">Clink · Mehmet Bozkurt tarafından yapıldı</p>
     </footer>
   </main>
   <script src="/site.js"></script>
