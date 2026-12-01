@@ -51,18 +51,20 @@ data class JoinRoute(val code: String? = null)
 @Serializable
 data class LevelRoute(val game: GameId, val players: List<String>)
 
-@Serializable
-data class TruthOrDareRoute(val players: List<String>, val level: Level)
+// Every game route carries a [theme]: null plays the base level, otherwise that theme pack (its level is [level]).
 
 @Serializable
-data class SpinTheBottleRoute(val players: List<String>, val level: Level)
+data class TruthOrDareRoute(val players: List<String>, val level: Level, val theme: String? = null)
 
 @Serializable
-data class MostLikelyRoute(val players: List<String>, val level: Level)
+data class SpinTheBottleRoute(val players: List<String>, val level: Level, val theme: String? = null)
+
+@Serializable
+data class MostLikelyRoute(val players: List<String>, val level: Level, val theme: String? = null)
 
 /** "Ben Hiç…" keeps no players, only the level. */
 @Serializable
-data class NeverHaveIEverRoute(val level: Level)
+data class NeverHaveIEverRoute(val level: Level, val theme: String? = null)
 
 /** Picking the two match players when there are more than two (indexes into [players]). */
 @Serializable
@@ -71,11 +73,12 @@ data class CupPongSetupRoute(
     val level: Level,
     val previousWinner: Int? = null,
     val previousLoser: Int? = null,
+    val theme: String? = null,
 )
 
 /** One Cup Pong match: [first] and [second] index into the full session list [players]; [first] throws first. */
 @Serializable
-data class CupPongRoute(val players: List<String>, val level: Level, val first: Int, val second: Int)
+data class CupPongRoute(val players: List<String>, val level: Level, val first: Int, val second: Int, val theme: String? = null)
 
 /** [matchWinner] and [matchLoser] (indexes into [players]) let Cup Pong's "Play again" keep the winner on. */
 @Serializable
@@ -85,6 +88,7 @@ data class GameOverRoute(
     val level: Level,
     val matchWinner: Int? = null,
     val matchLoser: Int? = null,
+    val theme: String? = null,
 )
 
 /** The Play onboarding tour (spec §5.4); [replay] when opened from "How to play?" rather than the first Play tap. */

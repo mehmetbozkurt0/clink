@@ -9,9 +9,11 @@ import com.mehmetbozkurt.clink.game.truthordare.TruthOrDareState
 import kotlinx.serialization.Serializable
 
 /**
- * What the host publishes at `lobbies/{id}/state` (spec §10.4): the running game's state (card ids only, never text),
- * which member uid sits in which player seat, and Spin the Bottle's typed texts. [seq] goes up on every change.
+ * What the host publishes at `lobbies/{id}/state` (spec §10.4): the running game's state (card ids), which member uid
+ * sits in which player seat, and Spin the Bottle's typed texts. [seq] goes up on every change.
  * For Cup Pong [playerUids] are the two match players; everyone else watches.
+ * [cardTexts] is the one exception to "ids only": the TR/EN text of the paid cards on screen, since guests may not own
+ * them (spec 2026-12-01-clink-plus: the host's rights cover the room).
  */
 @Serializable
 data class SessionState(
@@ -27,6 +29,7 @@ data class SessionState(
     val spinAnswer: String? = null,
     val cupPong: CupPongState? = null,
     val mostLikely: MostLikelyState? = null,
+    val cardTexts: Map<String, Map<String, String>> = emptyMap(),
 )
 
 fun encodeSession(session: SessionState): String = OnlineJson.encodeToString(SessionState.serializer(), session)

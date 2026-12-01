@@ -144,3 +144,29 @@ Cases:
 6. `refreshClaims` throws on the first call then returns {plus} → `Unlocked`.
 7. `FakeBilling.purchase("pack_office_winback")` → `customer.value.active` contains `pack_office`; `purchase("clink_plus_lifetime")` → active contains `plus`, `lifetime == true`; `purchase("clink_plus_monthly")` → `lifetime == false`.
 8. `FakeBilling.products(["a","b"])` → two products with ids a, b in that order.
+
+## Group 7 — Theme decks in games and online (Task 7)
+
+Targets:
+- `game/*/…kt`: `initialTruthOrDareState(players, level, library, theme: String? = null)`, `initialSpinState(…, theme)`,
+  `initialCupPongState(…, theme)`, `initialMostLikelyState(…, voting, theme)`, `initialNeverHaveIEverState(level, library, random, theme)`
+- `content/ContentLibrary.kt`: `isPaid(cardId): Boolean`, `cardText(cardId): Map<String, String>?`
+- `online/HostReferee.kt`: `start(…, theme: String? = null)`, `withPaidTexts(session: SessionState, library: ContentLibrary): SessionState`
+- `online/LobbySession.kt`: `LobbyLauncher.create(host, game, level, theme)`, `LobbySession.setGame(game, level, theme)`
+- `online/SessionState.kt`: `cardTexts`, `encodeSession` / `decodeSession`
+- `firebase/database.rules.json` (unchanged; `theme` is an optional extra child)
+
+Mocks: existing `FakeLobbyRepository` (now stores `theme` in meta and code info), libraries built from inline packs
+(a FREE base pack and a THEME pack `office`, PLUS pack). Extend `HostRefereeTest`, `LobbySessionTest`,
+`ContentLibraryTest`, the game reducer tests, and `firebase/rules-test/database.rules.test.js`.
+
+Cases:
+1. `initialTruthOrDareState(players, HARD, lib, theme="office")` → `truthDeck.all`, `dareDeck.all`, `penaltyDeck.all` hold only office ids; with `theme=null` → only base ids.
+2. Same for `initialSpinState`, `initialCupPongState` (penalty deck), `initialMostLikelyState` (prompt + penalty), `initialNeverHaveIEverState`.
+3. `ContentLibrary.isPaid`: FREE card → false; THEME/PLUS card → true; unknown id → false. `cardText` of a known id → its map; unknown → null.
+4. `withPaidTexts` on a TOD session whose `truthDeck.last` is a THEME card and `penaltyDeck.last` a FREE card → `cardTexts` has only the THEME card, with tr and en.
+5. `withPaidTexts` on a session with no paid cards drawn → `cardTexts` empty and the same instance returned.
+6. `LobbySessionTest`: host `create(host, TRUTH_OR_DARE, HARD, "office")` → fake meta and code info have `theme == "office"`; `startGame()` → published session's tod decks hold office ids; after a draw of an office card, the published `cardTexts` contains it.
+7. `LobbySessionTest`: `setGame(SPIN_THE_BOTTLE, CASUAL)` after a themed lobby → meta theme null.
+8. `decodeSession` of a JSON written before this change (no `cardTexts`) → `cardTexts` empty, no error.
+9. RTDB rules test: host creates `codes/{code}` with and without `theme` → both allowed; host updates `lobbies/{id}/meta/theme` → allowed; a member writing `meta/theme` → denied.

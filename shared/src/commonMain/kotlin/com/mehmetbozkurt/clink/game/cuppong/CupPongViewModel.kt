@@ -13,8 +13,9 @@ class CupPongViewModel(
     level: Level,
     library: ContentLibrary,
     random: Random,
+    theme: String? = null,
 ) : ViewModel() {
-    private val store = Store(initialCupPongState(players, level, library), CupPongReducer, random)
+    private val store = Store(initialCupPongState(players, level, library, theme), CupPongReducer, random)
 
     val state: StateFlow<CupPongState> = store.state
 

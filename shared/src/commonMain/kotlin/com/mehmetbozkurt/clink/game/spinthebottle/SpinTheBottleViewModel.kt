@@ -13,8 +13,9 @@ class SpinTheBottleViewModel(
     level: Level,
     library: ContentLibrary,
     random: Random,
+    theme: String? = null,
 ) : ViewModel() {
-    private val store = Store(initialSpinState(players, level, library), SpinTheBottleReducer, random)
+    private val store = Store(initialSpinState(players, level, library, theme), SpinTheBottleReducer, random)
 
     val state: StateFlow<SpinState> = store.state
 

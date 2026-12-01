@@ -40,21 +40,23 @@ object HostReferee {
         random: Random,
         seq: Int = 1,
         hostUid: String = "",
+        /** Null plays the base [level]; otherwise that theme's cards. */
+        theme: String? = null,
     ): SessionState {
         val names = players.map { it.name }
         val uids = players.map { it.uid }
         return when (game) {
-            GameId.TRUTH_OR_DARE -> SessionState(seq, game, level, uids, hostUid, tod = initialTruthOrDareState(names, level, library))
-            GameId.SPIN_THE_BOTTLE -> SessionState(seq, game, level, uids, hostUid, spin = initialSpinState(names, level, library))
+            GameId.TRUTH_OR_DARE -> SessionState(seq, game, level, uids, hostUid, tod = initialTruthOrDareState(names, level, library, theme))
+            GameId.SPIN_THE_BOTTLE -> SessionState(seq, game, level, uids, hostUid, spin = initialSpinState(names, level, library, theme))
             GameId.CUP_PONG -> {
                 require(players.size == 2) { "Cup Pong is 1v1" }
-                SessionState(seq, game, level, uids, hostUid, cupPong = initialCupPongState(names, level, library))
+                SessionState(seq, game, level, uids, hostUid, cupPong = initialCupPongState(names, level, library, theme))
             }
             GameId.MOST_LIKELY_TO -> {
                 require(players.size >= GameId.MOST_LIKELY_TO.minPlayers) { "$game needs ${GameId.MOST_LIKELY_TO.minPlayers} players" }
                 SessionState(
                     seq, game, level, uids, hostUid,
-                    mostLikely = initialMostLikelyState(names, level, library, random, voting = true),
+                    mostLikely = initialMostLikelyState(names, level, library, random, voting = true, theme = theme),
                 )
             }
             // Never reached: LobbySession.startGame refuses a game that doesn't play online.
@@ -89,6 +91,23 @@ object HostReferee {
             is MlAction.Pick, MlAction.WrongPerson -> null
         } ?: return null
         return session.copy(mostLikely = MostLikelyReducer.reduce(state, allowed, random))
+    }
+
+    /**
+     * [session] with the TR/EN text of every paid card it can show, so guests without the pack can read it (spec
+     * 2026-12-01-clink-plus: the host's rights cover the room). A card on screen is always the last one drawn from one
+     * of the decks, so those are the only ones sent; free cards stay ids only.
+     */
+    fun withPaidTexts(session: SessionState, library: ContentLibrary): SessionState {
+        val decks = listOfNotNull(
+            session.tod?.truthDeck, session.tod?.dareDeck, session.tod?.penaltyDeck,
+            session.spin?.penaltyDeck,
+            session.cupPong?.penaltyDeck,
+            session.mostLikely?.promptDeck, session.mostLikely?.penaltyDeck,
+        )
+        val texts = decks.mapNotNull { it.last }.filter(library::isPaid)
+            .mapNotNull { id -> library.cardText(id)?.let { id to it } }.toMap()
+        return if (texts == session.cardTexts) session else session.copy(cardTexts = texts)
     }
 
     /**

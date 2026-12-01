@@ -28,7 +28,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
 
     private fun lobby(id: String) = db.reference("lobbies/$id")
 
-    override suspend fun createLobby(host: Member, game: GameId, level: Level, code: String): String? {
+    override suspend fun createLobby(host: Member, game: GameId, level: Level, code: String, theme: String?): String? {
         val id = db.reference("lobbies").push().key ?: return null
         // Meta and code first: the member rule needs the lobby to exist, and the host may write everything after.
         val claimed = permitted {
@@ -36,11 +36,11 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
                 mapOf(
                     "codes/$code" to mapOf(
                         "lobbyId" to id, "game" to game.name, "level" to level.name, "hostName" to host.name, "hostUid" to host.uid,
-                    ),
+                    ).withTheme(theme),
                     "lobbies/$id/meta" to mapOf(
                         "hostUid" to host.uid, "code" to code, "game" to game.name, "level" to level.name,
                         "status" to LobbyStatus.LOBBY.wire, "hostOnline" to true,
-                    ),
+                    ).withTheme(theme),
                 ),
             )
         }
@@ -56,6 +56,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
             game = enumOrNull<GameId>(raw["game"]) ?: return null,
             level = enumOrNull<Level>(raw["level"]) ?: return null,
             hostName = raw["hostName"] as? String ?: "",
+            theme = raw["theme"] as? String,
         )
     }
 
@@ -112,16 +113,19 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
         if (session == null) state.removeValue() else state.updateChildren(mapOf("seq" to session.seq, "json" to encodeSession(session)))
     }
 
-    override suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus) {
+    override suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus, theme: String?) {
         val code = lobby(lobbyId).child("meta/code").get().value as? String
+        // A null theme removes the field: back to a base level.
         val update = mutableMapOf<String, Any?>(
             "lobbies/$lobbyId/meta/game" to game.name,
             "lobbies/$lobbyId/meta/level" to level.name,
             "lobbies/$lobbyId/meta/status" to status.wire,
+            "lobbies/$lobbyId/meta/theme" to theme,
         )
         if (code != null) {
             update["codes/$code/game"] = game.name
             update["codes/$code/level"] = level.name
+            update["codes/$code/theme"] = theme
         }
         db.reference().updateChildren(update)
     }
@@ -202,6 +206,9 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
             if (e.message?.contains("permission", ignoreCase = true) == true) false else throw e
         }
 
+    /** A new node only gets a theme field when there is one (base levels have none). */
+    private fun Map<String, Any>.withTheme(theme: String?): Map<String, Any> = if (theme == null) this else this + ("theme" to theme)
+
     private fun memberFields(member: Member, firstJoin: Boolean): Map<String, Any?> {
         val fields = mutableMapOf<String, Any?>("name" to member.name, "avatarId" to member.avatarId, "online" to true)
         // Server time, so the seat order doesn't depend on how each phone's clock is set.
@@ -219,6 +226,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
             status = LobbyStatus.entries.firstOrNull { it.wire == map["status"] } ?: LobbyStatus.LOBBY,
             hostOnline = map["hostOnline"] as? Boolean ?: true,
             hostSeenAt = (map["hostSeenAt"] as? Number)?.toLong(),
+            theme = map["theme"] as? String,
         )
     }
 

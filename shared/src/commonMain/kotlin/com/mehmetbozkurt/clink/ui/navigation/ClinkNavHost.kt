@@ -75,18 +75,19 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         level: Level,
         matchWinner: Int? = null,
         matchLoser: Int? = null,
+        theme: String? = null,
         options: NavOptionsBuilder.() -> Unit = {},
     ) {
         val route: Any = when (game) {
-            GameId.TRUTH_OR_DARE -> TruthOrDareRoute(players, level)
-            GameId.SPIN_THE_BOTTLE -> SpinTheBottleRoute(players, level)
-            GameId.MOST_LIKELY_TO -> MostLikelyRoute(players, level)
-            GameId.NEVER_HAVE_I_EVER -> NeverHaveIEverRoute(level)
+            GameId.TRUTH_OR_DARE -> TruthOrDareRoute(players, level, theme)
+            GameId.SPIN_THE_BOTTLE -> SpinTheBottleRoute(players, level, theme)
+            GameId.MOST_LIKELY_TO -> MostLikelyRoute(players, level, theme)
+            GameId.NEVER_HAVE_I_EVER -> NeverHaveIEverRoute(level, theme)
             GameId.CUP_PONG -> if (players.size == 2) {
                 val matchup = suggestedMatchup(2, matchWinner, matchLoser)
-                CupPongRoute(players, level, matchup.first, matchup.second)
+                CupPongRoute(players, level, matchup.first, matchup.second, theme)
             } else {
-                CupPongSetupRoute(players, level, matchWinner, matchLoser)
+                CupPongSetupRoute(players, level, matchWinner, matchLoser, theme)
             }
         }
         navController.navigate(route, options)
@@ -336,9 +337,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             MostLikelyScreen(
                 players = route.players,
                 level = route.level,
+                theme = route.theme,
                 onEnd = {
                     entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.MOST_LIKELY_TO, route.players, route.level)) {
+                        navController.navigate(GameOverRoute(GameId.MOST_LIKELY_TO, route.players, route.level, theme = route.theme)) {
                             popUpTo<MostLikelyRoute> { inclusive = true }
                         }
                     }
@@ -350,9 +352,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             TruthOrDareScreen(
                 players = route.players,
                 level = route.level,
+                theme = route.theme,
                 onEnd = {
                     entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.TRUTH_OR_DARE, route.players, route.level)) {
+                        navController.navigate(GameOverRoute(GameId.TRUTH_OR_DARE, route.players, route.level, theme = route.theme)) {
                             popUpTo<TruthOrDareRoute> { inclusive = true }
                         }
                     }
@@ -364,9 +367,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             SpinTheBottleScreen(
                 players = route.players,
                 level = route.level,
+                theme = route.theme,
                 onEnd = {
                     entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.SPIN_THE_BOTTLE, route.players, route.level)) {
+                        navController.navigate(GameOverRoute(GameId.SPIN_THE_BOTTLE, route.players, route.level, theme = route.theme)) {
                             popUpTo<SpinTheBottleRoute> { inclusive = true }
                         }
                     }
@@ -381,7 +385,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 previousWinner = route.previousWinner,
                 onStart = { matchup ->
                     entry.ifResumed {
-                        navController.navigate(CupPongRoute(route.players, route.level, matchup.first, matchup.second)) {
+                        navController.navigate(CupPongRoute(route.players, route.level, matchup.first, matchup.second, route.theme)) {
                             popUpTo<CupPongSetupRoute> { inclusive = true }
                         }
                     }
@@ -396,16 +400,17 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = matchIndexes.map { route.players[it] },
                 playerIndexes = matchIndexes,
                 level = route.level,
+                theme = route.theme,
                 onMatchOver = { winner, loser ->
                     entry.ifResumed {
                         navController.navigate(
-                            GameOverRoute(GameId.CUP_PONG, route.players, route.level, matchIndexes[winner], matchIndexes[loser]),
+                            GameOverRoute(GameId.CUP_PONG, route.players, route.level, matchIndexes[winner], matchIndexes[loser], route.theme),
                         ) { popUpTo<CupPongRoute> { inclusive = true } }
                     }
                 },
                 onEnd = {
                     entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.CUP_PONG, route.players, route.level)) {
+                        navController.navigate(GameOverRoute(GameId.CUP_PONG, route.players, route.level, theme = route.theme)) {
                             popUpTo<CupPongRoute> { inclusive = true }
                         }
                     }
@@ -416,9 +421,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             val route = entry.toRoute<NeverHaveIEverRoute>()
             NeverHaveIEverScreen(
                 level = route.level,
+                theme = route.theme,
                 onEnd = {
                     entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.level)) {
+                        navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.level, theme = route.theme)) {
                             popUpTo<NeverHaveIEverRoute> { inclusive = true }
                         }
                     }
@@ -432,7 +438,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 level = route.level,
                 onPlayAgain = {
                     entry.ifResumed {
-                        startGame(route.game, route.players, route.level, route.matchWinner, route.matchLoser) {
+                        startGame(route.game, route.players, route.level, route.matchWinner, route.matchLoser, route.theme) {
                             popUpTo<GameOverRoute> { inclusive = true }
                         }
                     }

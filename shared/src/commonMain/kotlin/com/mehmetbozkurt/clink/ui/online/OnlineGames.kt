@@ -138,10 +138,17 @@ private val OnlineSpin = SpinMotion(turns = 5, durationMillis = 2600)
 /** This phone's place in a running online game: [seat] in [SessionState.playerUids], null for a spectator. */
 internal class OnlineSeat(val seat: Int?, val isHost: Boolean)
 
-/** A card's text on this phone, in its own language (spec §10.4: only card ids are shared). */
+/**
+ * A card's text in this phone's language (spec §10.4: card ids are shared): from this phone's cards, or, for a paid
+ * card this phone doesn't have, the text the host sent along ([SessionState.cardTexts]).
+ */
 @Composable
-private fun cardText(cardId: String): String =
-    LocalAppContainer.current.library.textOrNull(cardId, Locale.current.language) ?: stringResource(Res.string.card_missing)
+private fun cardText(cardId: String, session: SessionState): String {
+    val language = Locale.current.language
+    return LocalAppContainer.current.library.textOrNull(cardId, language)
+        ?: session.cardTexts[cardId]?.let { it[language] ?: it["en"] ?: it.values.firstOrNull() }
+        ?: stringResource(Res.string.card_missing)
+}
 
 @Composable
 internal fun OnlineTruthOrDare(
@@ -180,7 +187,7 @@ internal fun OnlineTruthOrDare(
                 is TodPhase.ShowingCard -> ShowingCard(
                     level = state.level,
                     type = phase.type,
-                    text = cardText(phase.cardId),
+                    text = cardText(phase.cardId, session),
                     slapKey = phase,
                     onDone = { act(TodAction.Done) },
                     onRefuse = { act(TodAction.Refuse) },
@@ -188,7 +195,7 @@ internal fun OnlineTruthOrDare(
                 )
                 is TodPhase.ShowingPenalty -> ShowingPenalty(
                     level = state.level,
-                    text = cardText(phase.cardId),
+                    text = cardText(phase.cardId, session),
                     slapKey = phase,
                     onDone = { act(TodAction.PenaltyDone) },
                     waitingFor = waitingFor,
@@ -341,7 +348,7 @@ private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction
                     style = MaterialTheme.typography.headlineSmall,
                 )
                 Text(
-                    text = "${state.players[phase.answerer]}: ${cardText(phase.cardId)}",
+                    text = "${state.players[phase.answerer]}: ${cardText(phase.cardId, session)}",
                     modifier = Modifier.padding(top = 8.dp),
                     color = ClinkColors.Ink,
                     style = cardTextStyle(),
@@ -488,7 +495,7 @@ internal fun OnlineCupPong(
                 winner = state.players[over.winner],
                 loser = state.players[over.loser],
                 level = state.level,
-                penaltyText = over.penaltyCardId?.let { cardText(it) },
+                penaltyText = over.penaltyCardId?.let { cardText(it, session) },
                 onDone = if (me.isHost) ({ tapGuard(onBackToLobby) }) else null,
                 modifier = Modifier.weight(1f),
             )
@@ -555,7 +562,7 @@ internal fun OnlineMostLikely(
             is MlPhase.ShowingPrompt -> WaitingLabel(stringResource(Res.string.ml_pick))
             is MlPhase.Voting -> OnlineVoting(
                 level = state.level,
-                text = cardText(phase.cardId),
+                text = cardText(phase.cardId, session),
                 players = state.players,
                 myVote = me.seat?.let { phase.votes.getOrNull(it) },
                 voted = phase.votes.count { it != null },
@@ -571,7 +578,7 @@ internal fun OnlineMostLikely(
                 players = state.players,
                 counts = phase.counts,
                 takers = phase.picked,
-                text = phase.cardId?.let { cardText(it) },
+                text = phase.cardId?.let { cardText(it, session) },
                 slapKey = phase,
                 mine = me.seat in phase.picked || me.isHost,
                 onDone = { act(MlAction.PenaltyDone) },

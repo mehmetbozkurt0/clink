@@ -117,8 +117,10 @@ fun initialMostLikelyState(
     library: ContentLibrary,
     random: Random,
     voting: Boolean = false,
+    /** Null plays the base [level]; otherwise that theme's cards. */
+    theme: String? = null,
 ): MostLikelyState {
-    val promptDeck = Deck.of(library.cardIds(CardType.MOST_LIKELY, level))
+    val promptDeck = Deck.of(library.cardIds(CardType.MOST_LIKELY, level, theme))
     val drawn = promptDeck.draw(random)
     val empty = List<Int?>(players.size) { null }
     return MostLikelyState(
@@ -130,7 +132,7 @@ fun initialMostLikelyState(
             else -> MlPhase.ShowingPrompt(drawn.first)
         },
         promptDeck = drawn?.second ?: promptDeck,
-        penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level)),
+        penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
         picks = List(players.size) { 0 },
         voting = voting,
     )

@@ -78,9 +78,10 @@ fun CupPongScreen(
     onMatchOver: (winner: Int, loser: Int) -> Unit,
     onEnd: () -> Unit,
     playerIndexes: List<Int>,
+    theme: String? = null,
 ) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { CupPongViewModel(players, level, container.library, container.random) }
+    val viewModel = viewModel { CupPongViewModel(players, level, container.library, container.random, theme) }
     val state by viewModel.state.collectAsState()
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()

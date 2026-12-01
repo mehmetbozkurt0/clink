@@ -81,9 +81,9 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun TruthOrDareScreen(players: List<String>, level: Level, onEnd: () -> Unit) {
+fun TruthOrDareScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { TruthOrDareViewModel(players, level, container.library, container.random) }
+    val viewModel = viewModel { TruthOrDareViewModel(players, level, container.library, container.random, theme) }
     val state by viewModel.state.collectAsState()
     val haptics = LocalHapticFeedback.current
     val snackbar = remember { SnackbarHostState() }

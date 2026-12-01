@@ -13,8 +13,9 @@ class TruthOrDareViewModel(
     level: Level,
     library: ContentLibrary,
     random: Random,
+    theme: String? = null,
 ) : ViewModel() {
-    private val store = Store(initialTruthOrDareState(players, level, library), TruthOrDareReducer, random)
+    private val store = Store(initialTruthOrDareState(players, level, library, theme), TruthOrDareReducer, random)
 
     val state: StateFlow<TruthOrDareState> = store.state
 

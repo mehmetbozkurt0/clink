@@ -56,12 +56,13 @@ fun SpinState.stopAngle(): Float? = lastAngle ?: lastTarget?.let { target ->
     seats.indexOf(target).takeIf { it >= 0 }?.let { playerAngleDegrees(it, seats.size) }
 }
 
-fun initialSpinState(players: List<String>, level: Level, library: ContentLibrary) = SpinState(
+/** [theme] null plays the base [level]; otherwise that theme's cards. */
+fun initialSpinState(players: List<String>, level: Level, library: ContentLibrary, theme: String? = null) = SpinState(
     players = players,
     level = level,
     spinner = 0,
     phase = SpinPhase.ReadyToSpin(landedOnSelf = false),
-    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level)),
+    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
     spinCount = 0,
     lastTarget = null,
     notice = null,

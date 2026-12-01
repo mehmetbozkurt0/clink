@@ -21,11 +21,11 @@ class FakeLobbyRepository : LobbyRepository {
     var publishCount = 0
         private set
 
-    override suspend fun createLobby(host: Member, game: GameId, level: Level, code: String): String? {
+    override suspend fun createLobby(host: Member, game: GameId, level: Level, code: String, theme: String?): String? {
         if (code in codes.value) return null
         val id = "lobby${nextId++}"
-        codes.value += code to (host.uid to CodeInfo(id, game, level, host.name))
-        metas.value += id to LobbyMeta(host.uid, code, game, level, LobbyStatus.LOBBY, hostOnline = true, hostSeenAt = null)
+        codes.value += code to (host.uid to CodeInfo(id, game, level, host.name, theme))
+        metas.value += id to LobbyMeta(host.uid, code, game, level, LobbyStatus.LOBBY, hostOnline = true, hostSeenAt = null, theme = theme)
         members.value += id to mapOf(host.uid to host)
         return id
     }
@@ -73,11 +73,11 @@ class FakeLobbyRepository : LobbyRepository {
         states.value += lobbyId to session
     }
 
-    override suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus) {
+    override suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus, theme: String?) {
         val meta = metas.value.getValue(lobbyId)
-        metas.value += lobbyId to meta.copy(game = game, level = level, status = status)
+        metas.value += lobbyId to meta.copy(game = game, level = level, status = status, theme = theme)
         val code = meta.code
-        codes.value[code]?.let { (host, info) -> codes.value += code to (host to info.copy(game = game, level = level)) }
+        codes.value[code]?.let { (host, info) -> codes.value += code to (host to info.copy(game = game, level = level, theme = theme)) }
     }
 
     override suspend fun close(lobbyId: String) {

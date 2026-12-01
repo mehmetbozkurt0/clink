@@ -12,8 +12,9 @@ class NeverHaveIEverViewModel(
     level: Level,
     library: ContentLibrary,
     random: Random,
+    theme: String? = null,
 ) : ViewModel() {
-    private val store = Store(initialNeverHaveIEverState(level, library, random), NeverHaveIEverReducer, random)
+    private val store = Store(initialNeverHaveIEverState(level, library, random, theme), NeverHaveIEverReducer, random)
 
     val state: StateFlow<NeverHaveIEverState> = store.state
 

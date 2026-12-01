@@ -2,6 +2,13 @@ package com.mehmetbozkurt.clink.content
 
 class ContentLibrary(private val packs: List<Pack>, val themes: List<Theme> = emptyList()) {
     private val cardsById: Map<String, Card> = packs.flatMap { it.cards }.associateBy { it.id }
+    private val paidIds: Set<String> = packs.filter { it.access != Access.FREE }.flatMap { pack -> pack.cards.map { it.id } }.toSet()
+
+    /** True for a card of a PLUS or THEME pack: online guests may not have it, so the host sends its text. */
+    fun isPaid(cardId: String): Boolean = cardId in paidIds
+
+    /** All texts of a card by language, or null for a card this phone doesn't have. */
+    fun cardText(cardId: String): Map<String, String>? = cardsById[cardId]?.text
 
     /**
      * All card ids of [type] and [level] across packs, in file order. With [theme] null only the base packs count;

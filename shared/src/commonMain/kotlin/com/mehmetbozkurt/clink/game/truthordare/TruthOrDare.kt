@@ -44,13 +44,14 @@ sealed interface TodAction {
     data object PenaltyDone : TodAction
 }
 
-fun initialTruthOrDareState(players: List<String>, level: Level, library: ContentLibrary) = TruthOrDareState(
+/** [theme] null plays the base [level]; otherwise that theme's cards ([level] is then the theme's level). */
+fun initialTruthOrDareState(players: List<String>, level: Level, library: ContentLibrary, theme: String? = null) = TruthOrDareState(
     players = players,
     level = level,
     currentPlayer = 0,
     phase = TodPhase.Choosing,
-    truthDeck = Deck.of(library.cardIds(CardType.TRUTH, level)),
-    dareDeck = Deck.of(library.cardIds(CardType.DARE, level)),
-    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level)),
+    truthDeck = Deck.of(library.cardIds(CardType.TRUTH, level, theme)),
+    dareDeck = Deck.of(library.cardIds(CardType.DARE, level, theme)),
+    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
     notice = null,
 )

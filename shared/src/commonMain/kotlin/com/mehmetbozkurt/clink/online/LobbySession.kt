@@ -84,11 +84,11 @@ class LobbyLauncher(
     private val _active = MutableStateFlow<LobbySession?>(null)
     val active: StateFlow<LobbySession?> = _active.asStateFlow()
 
-    /** A new lobby with [host] in it, or null when it couldn't be created (no connection). */
-    suspend fun create(host: Member, game: GameId, level: Level): LobbySession? = guarded(null) {
+    /** A new lobby with [host] in it, or null when it couldn't be created (no connection). [theme] null is a base level. */
+    suspend fun create(host: Member, game: GameId, level: Level, theme: String? = null): LobbySession? = guarded(null) {
         repeat(CODE_ATTEMPTS) {
             val code = newCode()
-            val id = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.createLobby(host, game, level, code) } ?: return@repeat
+            val id = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.createLobby(host, game, level, code, theme) } ?: return@repeat
             return@guarded open(id, code, host, isHost = true)
         }
         null
@@ -262,8 +262,10 @@ class LobbySession internal constructor(
         val enough = if (meta.game == GameId.CUP_PONG) chosen.size == 2 else chosen.size >= meta.game.minPlayers
         if (!enough) return false
         mutex.withLock {
-            val next = HostReferee.start(meta.game, meta.level, chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid)
-            if (!write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.PLAYING) }) return false
+            val next = HostReferee.start(
+                meta.game, meta.level, chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid, theme = meta.theme,
+            )
+            if (!write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.PLAYING, meta.theme) }) return false
             update(next)
         }
         return true
@@ -276,14 +278,14 @@ class LobbySession internal constructor(
         mutex.withLock {
             current = null
             toPublish.value = Pending(null)
-            write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.LOBBY) }
+            write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.LOBBY, meta.theme) }
         }
     }
 
-    /** Host, between games: picks the next game and level. */
-    suspend fun setGame(game: GameId, level: Level) {
+    /** Host, between games: picks the next game and level ([theme] null for a base level). */
+    suspend fun setGame(game: GameId, level: Level, theme: String? = null) {
         if (!isHost || current != null) return
-        write { repo.setMeta(lobbyId, game, level, LobbyStatus.LOBBY) }
+        write { repo.setMeta(lobbyId, game, level, LobbyStatus.LOBBY, theme) }
     }
 
     suspend fun send(action: OnlineAction) {
@@ -333,7 +335,7 @@ class LobbySession internal constructor(
         val settled = HostReferee.skipOffline(next, present.value, random) ?: next
         if (settled == current) return
         current = settled
-        toPublish.value = Pending(settled)
+        toPublish.value = Pending(HostReferee.withPaidTexts(settled, library()))
     }
 
     private suspend fun applyMemberActions() {

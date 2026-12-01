@@ -41,7 +41,8 @@ sealed interface CpAction {
     data class Throw(val input: ThrowInput) : CpAction
 }
 
-fun initialCupPongState(players: List<String>, level: Level, library: ContentLibrary) = CupPongState(
+/** [theme] null plays the base [level]; otherwise that theme's cards. */
+fun initialCupPongState(players: List<String>, level: Level, library: ContentLibrary, theme: String? = null) = CupPongState(
     players = players,
     level = level,
     thrower = 0,
@@ -49,6 +50,6 @@ fun initialCupPongState(players: List<String>, level: Level, library: ContentLib
     phase = CpPhase.Aiming,
     throwCount = 0,
     lastThrow = null,
-    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level)),
+    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
     notice = null,
 )

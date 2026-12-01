@@ -30,7 +30,7 @@ enum class LobbyStatus {
     @SerialName("closed") CLOSED,
 }
 
-/** `lobbies/{id}/meta`: written by the host only. */
+/** `lobbies/{id}/meta`: written by the host only. [theme] is the theme pack played, null for a base level. */
 data class LobbyMeta(
     val hostUid: String,
     val code: String,
@@ -39,10 +39,11 @@ data class LobbyMeta(
     val status: LobbyStatus,
     val hostOnline: Boolean,
     val hostSeenAt: Long?,
+    val theme: String? = null,
 )
 
 /** `codes/{code}`: what a joiner sees before joining (the lobby itself is readable only by members). */
-data class CodeInfo(val lobbyId: String, val game: GameId, val level: Level, val hostName: String)
+data class CodeInfo(val lobbyId: String, val game: GameId, val level: Level, val hostName: String, val theme: String? = null)
 
 data class ChatMessage(val id: String, val uid: String, val name: String, val text: String, val at: Long)
 

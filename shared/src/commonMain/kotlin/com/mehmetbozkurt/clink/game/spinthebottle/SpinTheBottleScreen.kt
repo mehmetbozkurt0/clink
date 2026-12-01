@@ -68,9 +68,9 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun SpinTheBottleScreen(players: List<String>, level: Level, onEnd: () -> Unit) {
+fun SpinTheBottleScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { SpinTheBottleViewModel(players, level, container.library, container.random) }
+    val viewModel = viewModel { SpinTheBottleViewModel(players, level, container.library, container.random, theme) }
     val state by viewModel.state.collectAsState()
     val haptics = LocalHapticFeedback.current
     val snackbar = remember { SnackbarHostState() }

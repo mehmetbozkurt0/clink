@@ -13,8 +13,9 @@ class MostLikelyViewModel(
     level: Level,
     library: ContentLibrary,
     random: Random,
+    theme: String? = null,
 ) : ViewModel() {
-    private val store = Store(initialMostLikelyState(players, level, library, random), MostLikelyReducer, random)
+    private val store = Store(initialMostLikelyState(players, level, library, random, theme = theme), MostLikelyReducer, random)
 
     val state: StateFlow<MostLikelyState> = store.state
 
