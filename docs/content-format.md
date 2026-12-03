@@ -3,7 +3,7 @@
 Kartlar tek bir JSON dosyasında durur:
 `shared/src/commonMain/composeResources/files/content/baseline.json`
 
-Şu an içinde test için 27 örnek kart var: 3 tip (Truth, Dare, Penalty) × 3 seviye (Casual, Hard, Spicy), her birinde 3 kart. Gerçek kartlar hazır olunca bunların yerine geçecek.
+İçinde ücretsiz kartlar var: her tip için Casual ve Hard kartları, bir de Spicy tadımlık kartları. Ücretli kartlar `content/paid.json` dosyasında durur (aşağıya bak).
 
 ## Format
 

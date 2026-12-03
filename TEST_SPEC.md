@@ -214,3 +214,18 @@ Cases:
 7. plus=true, lifetime=true, themeId null → `[]`; themeId "office" → `[pack_office]`.
 8. `entitlementOf("clink_plus_monthly")`, `("clink_plus_lifetime_winback")` → `plus`; `("pack_office_winback")` → `pack_office`; `themeOf("pack_office")` → `office`; `themeOf("clink_plus_lifetime")` → null.
 9. `plusPackIds()` with cache packs PLUS `truth-spicy`, FREE `truth-casual`, THEME `truth-office` → `["truth-spicy"]`.
+
+## Group 11 — Real card content
+
+Targets: `shared/src/commonMain/composeResources/files/content/baseline.json`, `content/paid.json`,
+existing `BaselineContentFileTest`, `PaidContentFileTest`, `ContentDocsTest` (Group 4), `game/DeckNeeds.kt`.
+
+Mocks: none. Add the new cases to `BaselineContentFileTest` and `PaidContentFileTest`.
+
+Cases:
+1. Group 4 cases 10–12 pass on the new files.
+2. Every `NEVER_HAVE_I_EVER` card (both files): `tr` starts with "Ben hiç", `en` starts with "Never have I ever".
+3. Every `MOST_LIKELY` card (both files): `en` ends with "?".
+4. Every card text (both files, both languages) is at most 140 characters.
+5. `content/paid.json` theme `couples` has `MOST_LIKELY` in `types` and a pack `mostlikely-couples` exists; parsed theme `.availableIn(MOST_LIKELY_TO)` → true.
+6. Spicy teaser counts in `baseline.json`: truth 8, dare 7, penalty 10, mostlikely 15, never 15.
