@@ -10,7 +10,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -119,7 +119,7 @@ private val RowsSaver = listSaver<SnapshotStateList<PlayerRow>, Any>(
 private val RowShape = RoundedCornerShape(12.dp)
 private val RowSpacing = 8.dp
 
-/** Players (design §4, §6): long-press the handle and drag to reorder; × removes; counter "n / 12". */
+/** Players (design §4, §6): drag the handle to reorder; × removes; counter "n / 12". */
 @Composable
 fun PlayerSetupScreen(onContinue: (List<String>) -> Unit, onBack: () -> Unit, minPlayers: Int = PlayerNames.MIN) {
     // One empty row per player the game needs, so a game that wants three does not look like it wants two.
@@ -375,13 +375,14 @@ private fun AddPlayerButton(onClick: () -> Unit) {
 /** Long-press then drag; reports vertical movement only. */
 private fun Modifier.pointerInputDrag(key: Any, onStart: () -> Unit, onDrag: (Float) -> Unit, onEnd: () -> Unit): Modifier =
     pointerInput(key) {
-        detectDragGesturesAfterLongPress(
+        // The handle exists only to drag, so it moves at once; a long-press first read as "reordering is broken".
+        detectVerticalDragGestures(
             onDragStart = { onStart() },
             onDragEnd = onEnd,
             onDragCancel = onEnd,
-            onDrag = { change, amount ->
+            onVerticalDrag = { change, dy ->
                 change.consume()
-                onDrag(amount.y)
+                onDrag(dy)
             },
         )
     }

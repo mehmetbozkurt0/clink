@@ -100,8 +100,8 @@ sealed interface MlAction {
 }
 
 /**
- * Smaller name chips once the list is long, so twelve of them still fit above the buttons without scrolling.
- * Eight is where two columns of full-size chips stop fitting on a 360 dp wide screen.
+ * Smaller name tiles in three columns once the list is long, so twelve of them still fit above the buttons.
+ * Past eight, two columns of full-size tiles take too much height on a phone.
  */
 internal fun compactChips(playerCount: Int): Boolean = playerCount > 8
 

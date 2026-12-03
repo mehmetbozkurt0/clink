@@ -4,8 +4,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -55,7 +53,6 @@ import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SlapPoster
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
-import com.mehmetbozkurt.clink.ui.components.WallChip
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
@@ -131,7 +128,6 @@ fun MostLikelyScreen(players: List<String>, level: Level, onEnd: () -> Unit, the
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColumnScope.Prompt(
     level: Level,
@@ -164,19 +160,7 @@ private fun ColumnScope.Prompt(
         color = ClinkColors.Acid,
         style = MaterialTheme.typography.titleMedium,
     )
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        players.forEachIndexed { index, name ->
-            val count = picks.getOrElse(index) { 0 }
-            WallChip(
-                text = name,
-                compact = compactChips(players.size),
-                role = Role.Button,
-                // Its own element, so a long name is what gives way, not the count.
-                badge = if (count > 0) count.toString() else null,
-                onClick = { onPick(index) },
-            )
-        }
-    }
+    VoteGrid(players = players, counts = picks, onPick = onPick)
     TextAction(stringResource(Res.string.ml_pass), onPass)
 }
 

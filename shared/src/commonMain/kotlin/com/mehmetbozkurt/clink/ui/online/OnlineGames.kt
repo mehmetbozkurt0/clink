@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import com.mehmetbozkurt.clink.content.Level
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -50,7 +48,7 @@ import com.mehmetbozkurt.clink.game.cuppong.Flight
 import com.mehmetbozkurt.clink.game.cuppong.MatchOverPanel
 import com.mehmetbozkurt.clink.game.mostlikely.MlAction
 import com.mehmetbozkurt.clink.game.mostlikely.MlPhase
-import com.mehmetbozkurt.clink.game.mostlikely.compactChips
+import com.mehmetbozkurt.clink.game.mostlikely.VoteGrid
 import com.mehmetbozkurt.clink.game.mostlikely.tapGuardKey
 import com.mehmetbozkurt.clink.game.spinthebottle.BottleCircle
 import com.mehmetbozkurt.clink.game.spinthebottle.SpinAction
@@ -119,7 +117,6 @@ import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.components.LevelTag
-import com.mehmetbozkurt.clink.ui.components.WallChip
 import com.mehmetbozkurt.clink.ui.components.WaitingLabel
 import com.mehmetbozkurt.clink.ui.screens.title
 import androidx.compose.foundation.clickable
@@ -588,7 +585,6 @@ internal fun OnlineMostLikely(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ColumnScope.OnlineVoting(
     level: Level,
@@ -613,16 +609,12 @@ private fun ColumnScope.OnlineVoting(
         }
         Text(text = stringResource(Res.string.ml_pick), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium)
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        players.forEachIndexed { index, name ->
-            WallChip(
-                text = name,
-                compact = compactChips(players.size),
-                selected = myVote == index,
-                onClick = if (mySeat != null) ({ onVote(mySeat, index) }) else null,
-            )
-        }
-    }
+    VoteGrid(
+        players = players,
+        vote = true,
+        selected = myVote,
+        onPick = if (mySeat != null) ({ onVote(mySeat, it) }) else null,
+    )
     Text(
         text = stringResource(Res.string.ml_voted, voted, players.size),
         modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
