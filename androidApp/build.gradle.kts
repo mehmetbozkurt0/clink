@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.androidApplication)
     alias(libs.plugins.composeCompiler)
@@ -28,12 +30,25 @@ android {
                 keyPassword = "android"
             }
         }
+        // Release builds are signed with the Play upload key; its passwords live in secrets/release-signing.properties
+        // (git-ignored). Without that file, release builds come out unsigned.
+        val releaseProps = rootProject.file("secrets/release-signing.properties")
+        if (releaseProps.exists()) {
+            val props = Properties().apply { releaseProps.inputStream().use { load(it) } }
+            create("release") {
+                storeFile = rootProject.file("secrets/" + props.getProperty("storeFile"))
+                storePassword = props.getProperty("storePassword")
+                keyAlias = props.getProperty("keyAlias")
+                keyPassword = props.getProperty("keyPassword")
+            }
+        }
     }
 
     // "unlocked": a debug build for Mehmet's own phone with every card open. Clink+ and every theme count as bought (in
     // a fake store), and content/paid.json ships inside it, so it needs nothing from Firestore. Never uploaded to Play.
     // Build with `.\gradlew.bat :androidApp:installUnlocked`.
     buildTypes {
+        getByName("release") { signingConfig = signingConfigs.findByName("release") }
         create("unlocked") {
             initWith(getByName("debug"))
             matchingFallbacks += listOf("debug")
