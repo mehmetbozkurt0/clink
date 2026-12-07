@@ -1,6 +1,8 @@
 package com.mehmetbozkurt.clink.ui.settings
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -30,8 +33,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.LocalAppContainer
@@ -42,6 +48,8 @@ import com.mehmetbozkurt.clink.account.GoogleIdToken
 import com.mehmetbozkurt.clink.account.ReauthResult
 import com.mehmetbozkurt.clink.account.deleteAccount
 import com.mehmetbozkurt.clink.prefs.AppLanguage
+import com.mehmetbozkurt.clink.purchase.PLUS_PICKS
+import com.mehmetbozkurt.clink.purchase.picksLeft
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.account_delete
 import com.mehmetbozkurt.clink.resources.account_sign_out
@@ -51,6 +59,7 @@ import com.mehmetbozkurt.clink.resources.delete_body
 import com.mehmetbozkurt.clink.resources.delete_confirm
 import com.mehmetbozkurt.clink.resources.delete_title
 import com.mehmetbozkurt.clink.resources.err_delete_failed
+import com.mehmetbozkurt.clink.resources.home_plus_badge
 import com.mehmetbozkurt.clink.resources.how_to_play
 import com.mehmetbozkurt.clink.resources.ic_edit
 import com.mehmetbozkurt.clink.resources.language_en
@@ -61,12 +70,6 @@ import com.mehmetbozkurt.clink.resources.settings_guest_name
 import com.mehmetbozkurt.clink.resources.settings_haptics
 import com.mehmetbozkurt.clink.resources.settings_how_to_join
 import com.mehmetbozkurt.clink.resources.settings_language
-import com.mehmetbozkurt.clink.resources.settings_section_account
-import com.mehmetbozkurt.clink.resources.settings_section_game
-import com.mehmetbozkurt.clink.resources.settings_section_help
-import com.mehmetbozkurt.clink.resources.settings_signed_in_google
-import com.mehmetbozkurt.clink.resources.settings_title
-import com.mehmetbozkurt.clink.resources.settings_version
 import com.mehmetbozkurt.clink.resources.settings_plus_get
 import com.mehmetbozkurt.clink.resources.settings_plus_lifetime
 import com.mehmetbozkurt.clink.resources.settings_plus_manage
@@ -75,10 +78,13 @@ import com.mehmetbozkurt.clink.resources.settings_plus_picks
 import com.mehmetbozkurt.clink.resources.settings_restore
 import com.mehmetbozkurt.clink.resources.settings_restore_done
 import com.mehmetbozkurt.clink.resources.settings_restore_failed
+import com.mehmetbozkurt.clink.resources.settings_section_account
+import com.mehmetbozkurt.clink.resources.settings_section_game
+import com.mehmetbozkurt.clink.resources.settings_section_help
 import com.mehmetbozkurt.clink.resources.settings_section_plus
-import com.mehmetbozkurt.clink.purchase.PLUS_PICKS
-import com.mehmetbozkurt.clink.purchase.picksLeft
-import androidx.compose.ui.platform.LocalUriHandler
+import com.mehmetbozkurt.clink.resources.settings_signed_in_google
+import com.mehmetbozkurt.clink.resources.settings_title
+import com.mehmetbozkurt.clink.resources.settings_version
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
 import com.mehmetbozkurt.clink.ui.components.Poster
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
@@ -133,7 +139,7 @@ fun SettingsScreen(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            ProfileCardView(profileCard(user, session.profile, prefs), onEdit = onEditProfile, enabled = !busy)
+            ProfileCardView(profileCard(user, session.profile, prefs), plus = entitlements.plus, onEdit = onEditProfile, enabled = !busy)
 
             SectionLabel(Res.string.settings_section_game)
             Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
@@ -305,9 +311,12 @@ fun SettingsScreen(
     }
 }
 
-/** Avatar and name on a poster, with who this is underneath and a pencil to edit. */
+/**
+ * Avatar and name on a poster, with who this is underneath and a pencil to edit. A Clink+ owner's card gets a gold
+ * border and the gold badge under the name (spec 2026-12-07-store).
+ */
 @Composable
-private fun ProfileCardView(card: ProfileCard, onEdit: () -> Unit, enabled: Boolean) {
+private fun ProfileCardView(card: ProfileCard, plus: Boolean, onEdit: () -> Unit, enabled: Boolean) {
     val name: String
     val avatar: String?
     val subtitle: StringResource
@@ -323,7 +332,12 @@ private fun ProfileCardView(card: ProfileCard, onEdit: () -> Unit, enabled: Bool
             subtitle = Res.string.settings_guest
         }
     }
-    Poster(modifier = Modifier.fillMaxWidth(), rotation = -1f) {
+    val goldBorder = if (plus) {
+        Modifier.rotate(-1f).border(3.dp, ClinkColors.Gold, RoundedCornerShape(6.dp)).padding(5.dp)
+    } else {
+        Modifier
+    }
+    Poster(modifier = goldBorder.fillMaxWidth(), rotation = if (plus) 0f else -1f) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             // A guest without a chosen avatar gets the first one, dimmed.
             AvatarBadge(
@@ -334,6 +348,17 @@ private fun ProfileCardView(card: ProfileCard, onEdit: () -> Unit, enabled: Bool
             )
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = name, color = ClinkColors.Ink, style = MaterialTheme.typography.headlineSmall, maxLines = 1)
+                if (plus) {
+                    Text(
+                        text = stringResource(Res.string.home_plus_badge),
+                        color = ClinkColors.Ink,
+                        style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Black),
+                        modifier = Modifier
+                            .padding(vertical = 3.dp)
+                            .background(ClinkColors.Gold, RoundedCornerShape(12.dp))
+                            .padding(horizontal = 8.dp, vertical = 2.dp),
+                    )
+                }
                 Text(text = stringResource(subtitle), color = ClinkColors.InkMuted, style = MaterialTheme.typography.bodyMedium)
             }
             val label = stringResource(Res.string.cd_edit_profile)

@@ -6,6 +6,7 @@
       "name": { "tr": "Gece 02:00", "en": "2 AM" },
       "description": { "tr": "Gece ilerledikçe açılan itiraflar.", "en": "Confessions that come out late at night." },
       "icon": "moon",
+      "sample": { "tr": "Kim uykusu kaçtığında bu gruptan birini arayıp sabaha kadar dertleşir?", "en": "Who's most likely to call someone here when they can't sleep and talk until sunrise?" },
       "level": "HARD",
       "types": ["TRUTH", "DARE", "PENALTY", "MOST_LIKELY", "NEVER_HAVE_I_EVER"]
     },
@@ -14,6 +15,7 @@
       "name": { "tr": "Ofis", "en": "Office" },
       "description": { "tr": "İş arkadaşlarınla güvenle oynanır.", "en": "Safe to play with your coworkers." },
       "icon": "briefcase",
+      "sample": { "tr": "Kim \"ekranımı paylaşayım\" deyip yanlışlıkla alışveriş sepetini gösterir?", "en": "Who's most likely to accidentally share their shopping cart during a screen share?" },
       "level": "CASUAL",
       "types": ["TRUTH", "DARE", "PENALTY", "MOST_LIKELY", "NEVER_HAVE_I_EVER"]
     },
@@ -22,6 +24,7 @@
       "name": { "tr": "Çiftler", "en": "Couples" },
       "description": { "tr": "Sevgilinle ya da çiftlerle oynanır.", "en": "For you and your partner, or a room of couples." },
       "icon": "heart",
+      "sample": { "tr": "Kim sevgilisinin gömleğini ya da sweatshirt'ünü alıp bir daha geri vermez?", "en": "Who steals their partner's hoodie or shirt and officially claims it forever?" },
       "level": "SPICY",
       "types": ["TRUTH", "DARE", "PENALTY", "MOST_LIKELY", "NEVER_HAVE_I_EVER"]
     }

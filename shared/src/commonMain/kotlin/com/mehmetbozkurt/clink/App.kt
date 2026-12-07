@@ -19,6 +19,7 @@ import com.mehmetbozkurt.clink.account.FirebaseAuthService
 import com.mehmetbozkurt.clink.account.FirestoreProfileRepository
 import com.mehmetbozkurt.clink.content.ContentRepository
 import com.mehmetbozkurt.clink.content.FirestoreContentRemote
+import com.mehmetbozkurt.clink.content.loadBundledCatalog
 import com.mehmetbozkurt.clink.content.loadBundledPacks
 import com.mehmetbozkurt.clink.online.LobbyLauncher
 import com.mehmetbozkurt.clink.online.RtdbLobbyRepository
@@ -52,7 +53,7 @@ fun App(platform: Platform) {
     ClinkTheme {
         WallBackground {
             val container by produceState<AppContainer?>(initialValue = null) {
-                val content = ContentRepository(platform.contentCache, FirestoreContentRemote(), ::loadBundledPacks)
+                val content = ContentRepository(platform.contentCache, FirestoreContentRemote(), ::loadBundledPacks, ::loadBundledCatalog)
                 val auth = FirebaseAuthService(scope = this)
                 // The unlocked build: the app's own free cards plus every paid card, with everything bought.
                 val unlocked = platform.unlockedContent?.let(ContentParser::parseContent)

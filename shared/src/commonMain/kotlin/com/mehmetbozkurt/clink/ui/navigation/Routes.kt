@@ -91,9 +91,13 @@ data class GameOverRoute(
     val theme: String? = null,
 )
 
-/** The Clink+ screen; [themeId] is the locked theme it was opened from, if any. */
+/** The store; [themeId] is the locked theme it was opened from, if any (its deck shows first). */
 @Serializable
-data class PaywallRoute(val themeId: String? = null)
+data class StoreRoute(val themeId: String? = null)
+
+/** Pick the Clink+ theme packs, right after buying Clink+. */
+@Serializable
+data object PickPacksRoute
 
 /** The Play onboarding tour (spec §5.4); [replay] when opened from "How to play?" rather than the first Play tap. */
 @Serializable

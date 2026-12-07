@@ -257,4 +257,32 @@
     <string name="settings_plus_manage">Aboneliği yönet</string>
     <string name="settings_restore">Satın alımları geri yükle</string>
     <string name="settings_restore_done">Satın alımlar geri yüklendi</string>
-    <string name="settings_restore_failed">Mağazaya ulaşılamadı</string></resources>
+    <string name="settings_restore_failed">Mağazaya ulaşılamadı</string>
+    <string name="store_title">Mağaza</string>
+    <string name="cd_store">Mağaza</string>
+    <string name="store_theme_packs">Tema paketleri</string>
+    <string name="store_plus_active">CLINK+ ✓</string>
+    <string name="store_plus_monthly">Clink+ sende (aylık)</string>
+    <string name="store_plus_lifetime">Ömür boyu — tüm Spicy kartlar senin</string>
+    <plurals name="store_picks_left">
+        <item quantity="one">%1$d seçim hakkın var — aşağıdan istediğin paketi seç</item>
+        <item quantity="other">%1$d seçim hakkın var — aşağıdan istediğin paketi seç</item>
+    </plurals>
+    <string name="store_picks_used">Seçilenler: %1$s</string>
+    <string name="store_upgrade_lifetime">Ömür boyuna geç · %1$s</string>
+    <string name="store_get_it">Al · %1$s</string>
+    <string name="store_pick_free">Bu paketi seç (ücretsiz)</string>
+    <string name="store_owned">SENİN</string>
+    <string name="store_play_it">Oyna</string>
+    <string name="store_cards">%1$s · %2$d kart</string>
+    <string name="pick_packs_title">%1$d paketini seç</string>
+    <string name="pick_packs_body">Clink+ artık sende. Açmak için %1$d tema paketi seç — Clink+ ile birlikte senin.</string>
+    <string name="pick_packs_button">Bu paketi seç (%1$d/%2$d)</string>
+    <string name="pick_packs_later">Sonra</string>
+    <string name="home_plus_banner">Tüm Spicy + 2 paket</string>
+    <string name="home_plus_badge">★ CLINK+</string>
+    <plurals name="home_plus_badge_picks">
+        <item quantity="one">★ CLINK+ · %1$d seçim hakkı</item>
+        <item quantity="other">★ CLINK+ · %1$d seçim hakkı</item>
+    </plurals>
+</resources>

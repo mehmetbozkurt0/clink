@@ -38,6 +38,8 @@ Kartlar tek bir JSON dosyasında durur:
   - `icon`
   - `level`: temanın tonu. `SPICY` ise oyuncudan 18+ onayı istenir.
   - `types`: temanın paketlerinin kapsadığı kart tipleri
+  - `sample`: dile göre metin (tr ve en zorunlu). Temanın kartlarından herkese gösterilebilecek bir cümle; mağazadaki destenin üst kartında görünür.
+  - `cardCount`: temanın paketlerindeki toplam kart sayısı. Elle yazılmaz; content-import Firestore'a yazarken hesaplar.
 
   Bir temanın her paketi temanın `level` değerini taşır. Tema, bir oyunun ihtiyaç duyduğu bütün tipleri kapsıyorsa o oyunun seviye ekranında görünür:
   - Truth or Dare: TRUTH, DARE ve PENALTY

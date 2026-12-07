@@ -69,6 +69,7 @@ data class ContentDocs(
  * - the free file holds only FREE packs without a theme;
  * - the paid file holds PLUS packs (no theme) and THEME packs naming one of its themes;
  * - a theme pack has its theme's level, and a theme's `types` are exactly its packs' types;
+ * - every theme has a `sample` line in Turkish and English; its document also gets `cardCount`, its packs' cards;
  * - pack ids and card ids are unique across both files.
  */
 fun contentDocs(freeJson: String, paidJson: String): ContentDocs {
@@ -98,6 +99,10 @@ fun contentDocs(freeJson: String, paidJson: String): ContentDocs {
         val declared = theme.getValue("types").jsonArray.map { it.jsonPrimitive.content }.toSet()
         val actual = paidPacks.filter { it["theme"]?.jsonPrimitive?.content == id }.map { it.text("type") }.toSet()
         require(declared == actual) { "Theme $id lists types $declared but its packs cover $actual" }
+        val sample = theme["sample"]?.jsonObject
+        require(listOf("tr", "en").all { !sample?.get(it)?.jsonPrimitive?.content.isNullOrBlank() }) {
+            "Theme $id needs a sample in tr and en"
+        }
     }
     val allPacks = freePacks + paidPacks
     val packIds = allPacks.map { it.text("id") }
@@ -109,7 +114,11 @@ fun contentDocs(freeJson: String, paidJson: String): ContentDocs {
         packs = freePacks.associate { it.text("id") to it.document() } +
             paidPacks.associate { it.text("id") to it.document(drop = setOf("cards")) },
         packCards = paidPacks.associate { it.text("id") to mapOf("cards" to toFirestore(it.getValue("cards"))) },
-        themes = themes.associate { it.text("id") to it.document() },
+        themes = themes.associate { theme ->
+            val id = theme.text("id")
+            val cardCount = paidPacks.filter { it["theme"]?.jsonPrimitive?.content == id }.sumOf { it["cards"]?.jsonArray?.size ?: 0 }
+            id to theme.document() + ("cardCount" to cardCount.toLong())
+        },
     )
 }
 

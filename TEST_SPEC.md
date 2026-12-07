@@ -229,3 +229,64 @@ Cases:
 4. Every card text (both files, both languages) is at most 140 characters.
 5. `content/paid.json` theme `couples` has `MOST_LIKELY` in `types` and a pack `mostlikely-couples` exists; parsed theme `.availableIn(MOST_LIKELY_TO)` → true.
 6. Spicy teaser counts in `baseline.json`: truth 8, dare 7, penalty 10, mostlikely 15, never 15.
+
+---
+
+# TEST_SPEC — Store (plan: docs/superpowers/plans/2026-12-07-store.md)
+
+Run: `.\gradlew.bat :shared:testAndroidHostTest --tests "<class>" --quiet`; content-import: `.\gradlew.bat :tools:content-import:test --quiet`
+
+## Group S1 — Store decisions
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/purchase/StoreModel.kt`
+- `deckButton(e: Entitlements, themeId: String, lifetime: Boolean): DeckButton?`
+- `homePlus(e: Entitlements): HomePlus`
+- `opensPickScreen(productId: String, hadPlusBefore: Boolean, result: UnlockResult, after: Entitlements): Boolean`
+
+Mocks: none (pure). New file `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/purchase/StoreModelTest.kt`.
+`E(plus, expired, owned, picks)` = `Entitlements(plus, plusExpired = expired, ownedThemes = owned, picks = picks)`.
+
+1. `deckButton(E(false,false,{},[]), "office", false)` → `Buy("pack_office")`.
+2. `deckButton(E(false,false,{"office"},[]), "office", false)` → `Owned`.
+3. `deckButton(E(true,false,{},[]), "office", false)` → `Pick`.
+4. `deckButton(E(true,false,{},["office"]), "office", false)` → `Owned`.
+5. `deckButton(E(true,false,{},["office","couples"]), "night2am", false)` → `Buy("pack_night2am")`.
+6. Win-back: `deckButton(E(false,true,{},["office"]), "office", false)` → `Buy("pack_office_winback")`; same entitlements, `"couples"` → `Buy("pack_couples")`.
+7. Lapsed pick is not owned: `deckButton(E(false,true,{},["office"]), "office", false)` is not `Owned`.
+8. Freed pick: `deckButton(E(true,false,{"office"},["office"]), "couples", false)` → `Pick` (picksLeft = 2).
+9. `homePlus(E(false,false,{},[]))` → `Banner`; `homePlus(E(false,true,{},["office"]))` → `Banner`.
+10. `homePlus(E(true,false,{},["office"]))` → `Badge(1)`; `homePlus(E(true,false,{},["a","b"]))` → `Badge(0)`.
+11. `opensPickScreen("clink_plus_monthly", false, Unlocked, E(false,false,{},[]))` → true (plus not echoed yet).
+12. `opensPickScreen("clink_plus_lifetime", true, Unlocked, E(true,false,{},[]))` → false (upgrade).
+13. `opensPickScreen("clink_plus_lifetime", false, Pending, E(true,false,{},[]))` → false.
+14. `opensPickScreen("pack_office", false, Unlocked, E(false,false,{"office"},[]))` → false.
+15. `opensPickScreen("clink_plus_lifetime_winback", false, Unlocked, E(true,true,{},["a","b"]))` → false (no picks left).
+
+## Group S2 — Bundled catalog in ContentRepository
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/content/ContentRepository.kt`:
+`ContentRepository(cache, remote, bundled: suspend () -> List<Pack>, catalog: suspend () -> ParsedContent)`, `suspend fun current(): ParsedContent`.
+
+Mocks: the existing fakes in `ContentRepositoryTest.kt` (cache, remote). Add cases there.
+Catalog fixture: themes `[office(sample={tr:"s",en:"s"}, cardCount=30)]`, packs `[truth-office(THEME, cards=[])]`.
+
+1. No cache, bundled `[free1]` → packs `[free1, truth-office]`, themes `[office]` with sample and cardCount 30.
+2. Valid cache with packs `[free1]` and no themes → packs `[free1, truth-office]`, themes from catalog.
+3. Valid cache with packs `[free1, truth-office(cards=[c1])]`, no themes → `truth-office` keeps `[c1]` (not duplicated).
+4. Valid cache with themes `[office(sample={}, cardCount=0)]` → that theme gets the catalog sample and cardCount 30; packs = cache packs only.
+5. Valid cache with themes `[office(sample={en:"x"}, cardCount=5)]` → sample `{en:"x"}`, cardCount 5 (server wins).
+6. Catalog loader throws → no cache gives bundled packs and empty themes; nothing throws.
+
+## Group S3 — content-import catalog and theme checks
+
+Target: `tools/content-import/src/main/kotlin/Catalog.kt` `catalogJson(freeJson: String, paidJson: String): String`;
+`ContentImport.kt` `contentDocs(freeJson, paidJson): ContentDocs`.
+
+Mocks: none. New file `tools/content-import/src/test/kotlin/CatalogTest.kt`; small inline JSON fixtures (one FREE pack, one PLUS pack with 2 cards, one theme `t` with a THEME pack of 3 cards and `sample` tr+en).
+
+1. `catalogJson` → parsed `packs` holds the PLUS and THEME packs only, each with `cards == []`.
+2. `catalogJson` → theme `t` has `cardCount == 3` and its `sample`.
+3. `contentDocs` → `themes["t"]["cardCount"] == 3L`.
+4. Theme without `sample` → `contentDocs` throws `IllegalArgumentException` naming the theme.
+5. Theme with `sample.en` blank → throws.
+6. `catalogJson` of the real `content/paid.json` + `baseline.json` → 3 themes, 20 packs, 0 cards in total.

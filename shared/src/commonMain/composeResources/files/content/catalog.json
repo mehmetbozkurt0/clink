@@ -1,0 +1,237 @@
+{
+    "version": 1,
+    "themes": [
+        {
+            "id": "night2am",
+            "name": {
+                "tr": "Gece 02:00",
+                "en": "2 AM"
+            },
+            "description": {
+                "tr": "Gece ilerledikçe açılan itiraflar.",
+                "en": "Confessions that come out late at night."
+            },
+            "icon": "moon",
+            "sample": {
+                "tr": "Kim uykusu kaçtığında bu gruptan birini arayıp sabaha kadar dertleşir?",
+                "en": "Who's most likely to call someone here when they can't sleep and talk until sunrise?"
+            },
+            "level": "HARD",
+            "types": [
+                "TRUTH",
+                "DARE",
+                "PENALTY",
+                "MOST_LIKELY",
+                "NEVER_HAVE_I_EVER"
+            ],
+            "cardCount": 140
+        },
+        {
+            "id": "office",
+            "name": {
+                "tr": "Ofis",
+                "en": "Office"
+            },
+            "description": {
+                "tr": "İş arkadaşlarınla güvenle oynanır.",
+                "en": "Safe to play with your coworkers."
+            },
+            "icon": "briefcase",
+            "sample": {
+                "tr": "Kim \"ekranımı paylaşayım\" deyip yanlışlıkla alışveriş sepetini gösterir?",
+                "en": "Who's most likely to accidentally share their shopping cart during a screen share?"
+            },
+            "level": "CASUAL",
+            "types": [
+                "TRUTH",
+                "DARE",
+                "PENALTY",
+                "MOST_LIKELY",
+                "NEVER_HAVE_I_EVER"
+            ],
+            "cardCount": 140
+        },
+        {
+            "id": "couples",
+            "name": {
+                "tr": "Çiftler",
+                "en": "Couples"
+            },
+            "description": {
+                "tr": "Sevgilinle ya da çiftlerle oynanır.",
+                "en": "For you and your partner, or a room of couples."
+            },
+            "icon": "heart",
+            "sample": {
+                "tr": "Kim sevgilisinin gömleğini ya da sweatshirt'ünü alıp bir daha geri vermez?",
+                "en": "Who steals their partner's hoodie or shirt and officially claims it forever?"
+            },
+            "level": "SPICY",
+            "types": [
+                "TRUTH",
+                "DARE",
+                "PENALTY",
+                "MOST_LIKELY",
+                "NEVER_HAVE_I_EVER"
+            ],
+            "cardCount": 133
+        }
+    ],
+    "packs": [
+        {
+            "id": "truth-spicy",
+            "type": "TRUTH",
+            "level": "SPICY",
+            "access": "PLUS",
+            "cards": []
+        },
+        {
+            "id": "dare-spicy",
+            "type": "DARE",
+            "level": "SPICY",
+            "access": "PLUS",
+            "cards": []
+        },
+        {
+            "id": "penalty-spicy",
+            "type": "PENALTY",
+            "level": "SPICY",
+            "access": "PLUS",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-spicy",
+            "type": "MOST_LIKELY",
+            "level": "SPICY",
+            "access": "PLUS",
+            "cards": []
+        },
+        {
+            "id": "never-spicy",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "SPICY",
+            "access": "PLUS",
+            "cards": []
+        },
+        {
+            "id": "truth-night2am",
+            "type": "TRUTH",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "night2am",
+            "cards": []
+        },
+        {
+            "id": "dare-night2am",
+            "type": "DARE",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "night2am",
+            "cards": []
+        },
+        {
+            "id": "penalty-night2am",
+            "type": "PENALTY",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "night2am",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-night2am",
+            "type": "MOST_LIKELY",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "night2am",
+            "cards": []
+        },
+        {
+            "id": "never-night2am",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "night2am",
+            "cards": []
+        },
+        {
+            "id": "truth-office",
+            "type": "TRUTH",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "office",
+            "cards": []
+        },
+        {
+            "id": "dare-office",
+            "type": "DARE",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "office",
+            "cards": []
+        },
+        {
+            "id": "penalty-office",
+            "type": "PENALTY",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "office",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-office",
+            "type": "MOST_LIKELY",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "office",
+            "cards": []
+        },
+        {
+            "id": "never-office",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "office",
+            "cards": []
+        },
+        {
+            "id": "truth-couples",
+            "type": "TRUTH",
+            "level": "SPICY",
+            "access": "THEME",
+            "theme": "couples",
+            "cards": []
+        },
+        {
+            "id": "dare-couples",
+            "type": "DARE",
+            "level": "SPICY",
+            "access": "THEME",
+            "theme": "couples",
+            "cards": []
+        },
+        {
+            "id": "penalty-couples",
+            "type": "PENALTY",
+            "level": "SPICY",
+            "access": "THEME",
+            "theme": "couples",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-couples",
+            "type": "MOST_LIKELY",
+            "level": "SPICY",
+            "access": "THEME",
+            "theme": "couples",
+            "cards": []
+        },
+        {
+            "id": "never-couples",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "SPICY",
+            "access": "THEME",
+            "theme": "couples",
+            "cards": []
+        }
+    ]
+}

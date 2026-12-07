@@ -12,12 +12,37 @@ class ContentRepository(
     private val cache: ContentCache,
     private val remote: ContentRemote,
     private val bundled: suspend () -> List<Pack>,
+    private val catalog: suspend () -> ParsedContent = { ParsedContent(emptyList(), emptyList()) },
 ) {
     suspend fun load(): ContentLibrary = current().let { ContentLibrary(it.packs, it.themes) }
 
     /** All packs (paid ones possibly without cards) and themes this start uses, before any entitlement check. */
-    suspend fun current(): ParsedContent =
-        validCache()?.let { ParsedContent(it.packs, it.themes) } ?: ParsedContent(bundled(), emptyList())
+    suspend fun current(): ParsedContent {
+        val cached = validCache()
+        val known = try {
+            catalog()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            ParsedContent(emptyList(), emptyList())
+        }
+        if (cached != null && cached.themes.isNotEmpty()) {
+            // Server themes win; a field the server copy doesn't have yet comes from the bundled catalog.
+            val bundledThemes = known.themes.associateBy { it.id }
+            val themes = cached.themes.map { theme ->
+                val local = bundledThemes[theme.id] ?: return@map theme
+                theme.copy(
+                    sample = theme.sample.ifEmpty { local.sample },
+                    cardCount = theme.cardCount.takeIf { it > 0 } ?: local.cardCount,
+                )
+            }
+            return ParsedContent(cached.packs, themes)
+        }
+        // No themes yet (first start, or a cache from before themes): the bundled catalog fills them in.
+        val packs = cached?.packs ?: bundled()
+        val ids = packs.map { it.id }.toSet()
+        return ParsedContent(packs + known.packs.filter { it.id !in ids }, known.themes)
+    }
 
     /**
      * Never throws: no connection, no permission or broken remote content all leave the cache as it was. A paid pack

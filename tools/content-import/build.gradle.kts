@@ -20,3 +20,11 @@ tasks.named<JavaExec>("run") {
     dependsOn(":shared:testAndroidHostTest", "test")
     workingDir = rootDir
 }
+
+// Writes the theme catalog bundled in the app; no admin key, nothing pushed (spec 2026-12-07-store).
+tasks.register<JavaExec>("catalog") {
+    group = "application"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("CatalogKt")
+    workingDir = rootDir
+}

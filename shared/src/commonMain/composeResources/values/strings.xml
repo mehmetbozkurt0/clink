@@ -257,4 +257,32 @@
     <string name="settings_plus_manage">Manage subscription</string>
     <string name="settings_restore">Restore purchases</string>
     <string name="settings_restore_done">Purchases restored</string>
-    <string name="settings_restore_failed">Couldn’t reach the store</string></resources>
+    <string name="settings_restore_failed">Couldn’t reach the store</string>
+    <string name="store_title">The store</string>
+    <string name="cd_store">Store</string>
+    <string name="store_theme_packs">Theme packs</string>
+    <string name="store_plus_active">CLINK+ ✓</string>
+    <string name="store_plus_monthly">You have Clink+ (monthly)</string>
+    <string name="store_plus_lifetime">Lifetime — everything Spicy is yours</string>
+    <plurals name="store_picks_left">
+        <item quantity="one">%1$d pick left — choose any pack below</item>
+        <item quantity="other">%1$d picks left — choose any pack below</item>
+    </plurals>
+    <string name="store_picks_used">Picks used: %1$s</string>
+    <string name="store_upgrade_lifetime">Upgrade to lifetime · %1$s</string>
+    <string name="store_get_it">Get it · %1$s</string>
+    <string name="store_pick_free">Pick this pack (free)</string>
+    <string name="store_owned">OWNED</string>
+    <string name="store_play_it">Play it</string>
+    <string name="store_cards">%1$s · %2$d cards</string>
+    <string name="pick_packs_title">Pick your %1$d packs</string>
+    <string name="pick_packs_body">Clink+ is yours. Choose %1$d theme packs to unlock — they stay with your Clink+.</string>
+    <string name="pick_packs_button">Pick this pack (%1$d/%2$d)</string>
+    <string name="pick_packs_later">Later</string>
+    <string name="home_plus_banner">All Spicy + 2 packs</string>
+    <string name="home_plus_badge">★ CLINK+</string>
+    <plurals name="home_plus_badge_picks">
+        <item quantity="one">★ CLINK+ · %1$d pick left</item>
+        <item quantity="other">★ CLINK+ · %1$d picks left</item>
+    </plurals>
+</resources>

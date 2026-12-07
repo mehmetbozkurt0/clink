@@ -37,6 +37,8 @@ class FirestoreContentRemote(private val db: FirebaseFirestore = Firebase.firest
                 icon = fields.icon,
                 level = enumOrNull<Level>(fields.level) ?: return@mapNotNull null,
                 types = fields.types.map { enumOrNull<CardType>(it) ?: return@mapNotNull null },
+                sample = fields.sample,
+                cardCount = fields.cardCount.toInt(),
             )
         }
 
@@ -50,6 +52,8 @@ class FirestoreContentRemote(private val db: FirebaseFirestore = Firebase.firest
         val icon: String,
         val level: String,
         val types: List<String>,
+        val sample: Map<String, String> = emptyMap(),
+        val cardCount: Long = 0,
     )
 
     /** A pack document: the pack's fields without its id, which is the document id. Enums stay text until checked. */

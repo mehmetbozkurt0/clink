@@ -33,4 +33,7 @@ object ClinkColors {
 
     /** Masking-tape labels. */
     val Tape = Color(0xFFE8DCB5)
+
+    /** Clink+ owners: badge and profile border. */
+    val Gold = Color(0xFFE0B84A)
 }

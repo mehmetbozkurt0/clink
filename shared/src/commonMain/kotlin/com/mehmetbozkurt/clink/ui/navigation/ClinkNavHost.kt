@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink.ui.navigation
 
+import com.mehmetbozkurt.clink.purchase.homePlus
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -54,7 +55,8 @@ import com.mehmetbozkurt.clink.ui.online.guestDefaults
 import com.mehmetbozkurt.clink.ui.screens.GameListScreen
 import com.mehmetbozkurt.clink.ui.screens.GameOverScreen
 import com.mehmetbozkurt.clink.ui.screens.LevelSelectScreen
-import com.mehmetbozkurt.clink.ui.purchase.PaywallScreen
+import com.mehmetbozkurt.clink.ui.purchase.PickPacksScreen
+import com.mehmetbozkurt.clink.ui.purchase.StoreScreen
 import com.mehmetbozkurt.clink.ui.screens.ModeSelectScreen
 import com.mehmetbozkurt.clink.ui.screens.PlayerSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.ProfileSetupScreen
@@ -173,6 +175,8 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 },
                 onJoin = { entry.ifResumed { navController.navigate(JoinRoute()) } },
                 onSettings = { entry.ifResumed { navController.navigate(SettingsRoute) } },
+                plus = homePlus(container.entitlements.collectAsState().value),
+                onStore = { entry.ifResumed { navController.navigate(StoreRoute()) } },
             )
         }
         composable<PlayTourRoute> { entry ->
@@ -243,7 +247,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onSignedOut = { navController.popBackStack(WelcomeRoute, inclusive = false) },
                 onDeleted = { navController.popBackStack(WelcomeRoute, inclusive = false) },
                 onBack = { entry.back() },
-                onClinkPlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
+                onClinkPlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
             )
         }
         composable<GuestProfileRoute> { entry ->
@@ -310,7 +314,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             LevelSelectScreen(
                 game = route.game,
                 onChoice = { level, theme -> entry.ifResumed { create(level, theme) } },
-                onPaywall = { theme -> entry.ifResumed { navController.navigate(PaywallRoute(theme)) } },
+                onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
                 onBack = { entry.back() },
             )
             failedChoice?.let { (level, theme) ->
@@ -349,7 +353,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             LevelSelectScreen(
                 game = route.game,
                 onChoice = { level, theme -> entry.ifResumed { startGame(route.game, route.players, level, theme = theme) } },
-                onPaywall = { theme -> entry.ifResumed { navController.navigate(PaywallRoute(theme)) } },
+                onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
                 onBack = { entry.back() },
             )
         }
@@ -359,7 +363,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = route.players,
                 level = route.level,
                 theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.MOST_LIKELY_TO, route.players, route.level, theme = route.theme)) {
@@ -375,7 +379,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = route.players,
                 level = route.level,
                 theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.TRUTH_OR_DARE, route.players, route.level, theme = route.theme)) {
@@ -391,7 +395,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 players = route.players,
                 level = route.level,
                 theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.SPIN_THE_BOTTLE, route.players, route.level, theme = route.theme)) {
@@ -446,7 +450,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             NeverHaveIEverScreen(
                 level = route.level,
                 theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(PaywallRoute()) } },
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                 onEnd = {
                     entry.ifResumed {
                         navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.level, theme = route.theme)) {
@@ -456,15 +460,24 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 },
             )
         }
-        composable<PaywallRoute> { entry ->
-            val route = entry.toRoute<PaywallRoute>()
-            PaywallScreen(
+        composable<StoreRoute> { entry ->
+            val route = entry.toRoute<StoreRoute>()
+            StoreScreen(
                 themeId = route.themeId,
                 onSignIn = { entry.ifResumed { navController.navigate(SignInRoute) } },
-                // Not entry.back(): the store's purchase sheet may still be closing, so the screen isn't resumed yet.
-                onDone = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                // Not ifResumed: the store's purchase sheet may still be closing, so the screen isn't resumed yet. The
+                // store is replaced, so leaving the pick screen goes back to where the store was opened from.
+                onPickPacks = {
+                    if (navController.currentBackStackEntry == entry) {
+                        navController.navigate(PickPacksRoute) { popUpTo<StoreRoute> { inclusive = true } }
+                    }
+                },
+                onPlay = { entry.ifResumed { navController.navigate(GameListRoute) } },
                 onBack = { entry.back() },
             )
+        }
+        composable<PickPacksRoute> { entry ->
+            PickPacksScreen(onDone = { if (navController.currentBackStackEntry == entry) navController.popBackStack() })
         }
         composable<GameOverRoute> { entry ->
             val route = entry.toRoute<GameOverRoute>()

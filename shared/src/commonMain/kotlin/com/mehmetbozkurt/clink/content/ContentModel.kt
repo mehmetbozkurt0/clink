@@ -32,7 +32,8 @@ data class Pack(
 
 /**
  * A theme pack as shown on the level screen: [name] and [description] by language, an [icon] id, the [level] that
- * sets its tone (SPICY asks 18+), and the card [types] its packs cover.
+ * sets its tone (SPICY asks 18+), and the card [types] its packs cover. [sample] is one of its cards, safe to show
+ * anyone, for the store's deck; [cardCount] is how many cards its packs hold (written by content-import).
  */
 @Serializable
 data class Theme(
@@ -42,4 +43,6 @@ data class Theme(
     val icon: String,
     val level: Level,
     val types: List<CardType>,
+    val sample: Map<String, String> = emptyMap(),
+    val cardCount: Int = 0,
 )
