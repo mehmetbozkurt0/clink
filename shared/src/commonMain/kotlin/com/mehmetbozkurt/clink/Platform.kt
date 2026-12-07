@@ -27,6 +27,8 @@ class Platform(
      * build. When present, everything is open and the cards come from the app itself.
      */
     val unlockedContent: String? = null,
+    /** RevenueCat's public SDK key; null when the build has none, and then nothing can really be bought. */
+    val revenueCatApiKey: String? = null,
 )
 
 /** The latest invite link the app was opened with, until the app has acted on it. */

@@ -14,9 +14,16 @@ android {
         applicationId = "com.mehmetbozkurt.clink"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
+        versionCode = 2
         versionName = "0.1.0"
+        // RevenueCat's public Android SDK key ("goog_…"), from local.properties (git-ignored) as revenuecat.apiKey.
+        // Empty when missing: the app then uses the in-memory store and nothing can really be bought.
+        val localProps = Properties().apply {
+            rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+        }
+        buildConfigField("String", "REVENUECAT_API_KEY", "\"${localProps.getProperty("revenuecat.apiKey", "")}\"")
     }
+    buildFeatures { buildConfig = true }
 
     // Debug builds are signed with Clink's own debug key (secrets/, git-ignored), so its SHA-1 registered in Firebase
     // is the same on every machine that has the file. Without the file, the machine's default debug key is used.

@@ -32,6 +32,7 @@ kotlin {
             implementation(libs.gitlive.firebase.auth)
             implementation(libs.gitlive.firebase.firestore)
             implementation(libs.gitlive.firebase.database)
+            implementation(libs.revenuecat.purchases.core)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

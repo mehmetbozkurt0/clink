@@ -38,6 +38,7 @@ import com.mehmetbozkurt.clink.purchase.EntitlementIds
 import com.mehmetbozkurt.clink.purchase.EntitlementsSource
 import com.mehmetbozkurt.clink.purchase.FakeBilling
 import com.mehmetbozkurt.clink.purchase.FirestorePicksRepository
+import com.mehmetbozkurt.clink.purchase.RevenueCatBilling
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -55,8 +56,14 @@ fun App(platform: Platform) {
                 val auth = FirebaseAuthService(scope = this)
                 // The unlocked build: the app's own free cards plus every paid card, with everything bought.
                 val unlocked = platform.unlockedContent?.let(ContentParser::parseContent)
-                // The in-memory store until the app is on Google Play (plan 2026-12-01-clink-plus, Task 11).
-                val billing: Billing = if (unlocked == null) FakeBilling() else FakeBilling(everythingBought(unlocked))
+                // Google Play through RevenueCat; the in-memory store only in the unlocked build, or when the build has
+                // no RevenueCat key.
+                val revenueCatKey = platform.revenueCatApiKey
+                val billing: Billing = when {
+                    unlocked != null -> FakeBilling(everythingBought(unlocked))
+                    revenueCatKey != null -> RevenueCatBilling(revenueCatKey)
+                    else -> FakeBilling()
+                }
                 val picks = FirestorePicksRepository(auth.user, this)
                 val rights = EntitlementsSource(billing, picks, this)
                 val store = ContentStore.create(

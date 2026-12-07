@@ -14,6 +14,7 @@ kotlinxCoroutines = "1.11.0"
 firebaseAdmin = "9.12.0"
 androidxCredentials = "1.6.0"
 googleId = "1.2.1"
+revenueCat = "4.3.0"
 
 [libraries]
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
@@ -35,6 +36,7 @@ firebase-admin = { module = "com.google.firebase:firebase-admin", version.ref = 
 androidx-credentials = { module = "androidx.credentials:credentials", version.ref = "androidxCredentials" }
 androidx-credentials-play-services-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "androidxCredentials" }
 googleid = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleId" }
+revenuecat-purchases-core = { module = "com.revenuecat.purchases:purchases-kmp-core", version.ref = "revenueCat" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

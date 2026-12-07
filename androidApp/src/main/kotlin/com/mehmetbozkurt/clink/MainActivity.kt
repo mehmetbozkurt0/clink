@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
             reduceMotion = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f,
             // Only the "unlocked" build type ships this file (androidApp/build.gradle.kts).
             unlockedContent = runCatching { assets.open("paid.json").bufferedReader().use { it.readText() } }.getOrNull(),
+            revenueCatApiKey = BuildConfig.REVENUECAT_API_KEY.ifEmpty { null },
         )
         setContent { App(platform) }
     }
