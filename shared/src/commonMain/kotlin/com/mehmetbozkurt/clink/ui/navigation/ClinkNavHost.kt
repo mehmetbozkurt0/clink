@@ -66,6 +66,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 
 private const val TransitionMillis = 250
+private const val PredictiveFadeMillis = TransitionMillis * 3 / 10
 
 @Composable
 fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
@@ -144,6 +145,16 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         exitTransition = { slideOutHorizontally(tween(TransitionMillis)) { -it / 8 } + fadeOut(tween(TransitionMillis)) },
         popEnterTransition = { slideInHorizontally(tween(TransitionMillis)) { -it / 8 } + fadeIn(tween(TransitionMillis)) },
         popExitTransition = { slideOutHorizontally(tween(TransitionMillis)) { it / 8 } + fadeOut(tween(TransitionMillis)) },
+        // The back swipe scrubs these with the finger. Screens have no background of their own, so the old one fades
+        // out first and only then the new one fades in: the two never show through each other, and a long swipe
+        // already shows the screen it goes back to. (The library default shrinks the old screen over the new one.)
+        predictivePopEnterTransition = {
+            slideInHorizontally(tween(TransitionMillis)) { -it / 8 } +
+                fadeIn(tween(PredictiveFadeMillis, delayMillis = PredictiveFadeMillis))
+        },
+        predictivePopExitTransition = {
+            slideOutHorizontally(tween(TransitionMillis)) { it / 8 } + fadeOut(tween(PredictiveFadeMillis))
+        },
     ) {
         composable<WelcomeRoute> { entry ->
             WelcomeScreen(
