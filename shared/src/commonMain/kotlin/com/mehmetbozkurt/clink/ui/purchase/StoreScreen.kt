@@ -29,6 +29,7 @@ import com.mehmetbozkurt.clink.purchase.DeckButton
 import com.mehmetbozkurt.clink.purchase.Products
 import com.mehmetbozkurt.clink.purchase.PurchaseGate
 import com.mehmetbozkurt.clink.purchase.PurchaseResult
+import com.mehmetbozkurt.clink.purchase.StoreProduct
 import com.mehmetbozkurt.clink.purchase.UnlockResult
 import com.mehmetbozkurt.clink.purchase.canPick
 import com.mehmetbozkurt.clink.purchase.deckButton
@@ -51,6 +52,7 @@ import com.mehmetbozkurt.clink.resources.plus_failed
 import com.mehmetbozkurt.clink.resources.plus_lifetime
 import com.mehmetbozkurt.clink.resources.plus_loading
 import com.mehmetbozkurt.clink.resources.plus_monthly
+import com.mehmetbozkurt.clink.resources.plus_monthly_winback
 import com.mehmetbozkurt.clink.resources.plus_pending
 import com.mehmetbozkurt.clink.resources.plus_title
 import com.mehmetbozkurt.clink.resources.plus_unavailable
@@ -109,13 +111,14 @@ fun StoreScreen(
     val plusOffers = paywallOffers(entitlements, null, customer.lifetime).filter { it.startsWith("clink_plus") }
     val buttons = library.themes.associate { it.id to deckButton(entitlements, it.id, customer.lifetime) }
     val productIds = plusOffers + buttons.values.filterIsInstance<DeckButton.Buy>().map { it.productId }
-    var prices by remember { mutableStateOf<Map<String, String>?>(null) }
+    var products by remember { mutableStateOf<Map<String, StoreProduct>?>(null) }
+    val prices = products?.mapValues { it.value.price }
     var busy by remember { mutableStateOf(false) }
     var notice by remember { mutableStateOf<Notice?>(null) }
 
     LaunchedEffect(productIds) {
-        prices = try {
-            container.billing.products(productIds).associate { it.id to it.price }
+        products = try {
+            container.billing.products(productIds).associateBy { it.id }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -172,7 +175,7 @@ fun StoreScreen(
                 picksLeft = if (library.themes.any { entitlements.canPick(it.id) }) entitlements.picksLeft else 0,
                 pickedNames = entitlements.picks.mapNotNull { id -> library.themes.firstOrNull { it.id == id }?.name?.localized() },
                 offers = plusOffers,
-                prices = prices,
+                products = products,
                 enabled = !busy,
                 onBuy = ::buy,
             )
@@ -244,7 +247,7 @@ private fun PlusBox(
     picksLeft: Int,
     pickedNames: List<String>,
     offers: List<String>,
-    prices: Map<String, String>?,
+    products: Map<String, StoreProduct>?,
     enabled: Boolean,
     onBuy: (String) -> Unit,
 ) {
@@ -277,12 +280,37 @@ private fun PlusBox(
         }
         when {
             offers.isEmpty() -> Unit
-            prices == null -> Muted(stringResource(Res.string.plus_loading))
-            offers.none { it in prices } -> Muted(stringResource(Res.string.plus_unavailable))
+            products == null -> Muted(stringResource(Res.string.plus_loading))
+            offers.none { it in products } -> Muted(stringResource(Res.string.plus_unavailable))
+            offers.first() == Products.PLUS_MONTHLY_WINBACK -> {
+                // Win-back: the discounted monthly first and loudest, lifetime at its normal price second.
+                products[Products.PLUS_MONTHLY_WINBACK]?.let { monthly ->
+                    val intro = monthly.introPrice
+                    val cycles = monthly.introCycles
+                    PrimaryButton(
+                        text = if (intro != null && cycles != null) {
+                            pluralStringResource(Res.plurals.plus_monthly_winback, cycles, intro, cycles, monthly.price)
+                        } else {
+                            stringResource(Res.string.plus_monthly, monthly.price)
+                        },
+                        enabled = enabled,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { onBuy(monthly.id) },
+                    )
+                }
+                products[Products.PLUS_LIFETIME]?.let { lifetime ->
+                    SecondaryButton(
+                        text = stringResource(Res.string.plus_lifetime, lifetime.price),
+                        enabled = enabled,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = { onBuy(lifetime.id) },
+                    )
+                }
+            }
             else -> {
                 // Lifetime first and loudest, monthly second (spec: primary lifetime, secondary monthly).
                 offers.sortedBy { if (it.startsWith(Products.PLUS_LIFETIME)) 0 else 1 }.forEach { id ->
-                    val price = prices[id] ?: return@forEach
+                    val price = products[id]?.price ?: return@forEach
                     if (id.startsWith(Products.PLUS_LIFETIME)) {
                         val text = if (plus) {
                             stringResource(Res.string.store_upgrade_lifetime, price)

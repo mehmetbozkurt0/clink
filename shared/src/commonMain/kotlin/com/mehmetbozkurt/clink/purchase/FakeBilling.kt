@@ -20,7 +20,9 @@ class FakeBilling(private val initial: CustomerInfo = CustomerInfo.EMPTY) : Bill
         _customer.value = initial
     }
 
-    override suspend fun products(ids: List<String>): List<StoreProduct> = ids.map { StoreProduct(it, samplePrice(it)) }
+    override suspend fun products(ids: List<String>): List<StoreProduct> = ids.map {
+        if (it == Products.PLUS_MONTHLY_WINBACK) StoreProduct(it, samplePrice(Products.PLUS_MONTHLY), "₺19,99", 2) else StoreProduct(it, samplePrice(it))
+    }
 
     override suspend fun purchase(productId: String): PurchaseResult {
         val entitlement = entitlementOf(productId)
@@ -39,7 +41,6 @@ class FakeBilling(private val initial: CustomerInfo = CustomerInfo.EMPTY) : Bill
     private fun samplePrice(id: String): String = when {
         id == Products.PLUS_MONTHLY -> "₺79,99"
         id == Products.PLUS_LIFETIME -> "₺229,99"
-        id == Products.PLUS_LIFETIME_WINBACK -> "₺149,99"
         id.endsWith("_winback") -> "₺29,99"
         else -> "₺49,99"
     }

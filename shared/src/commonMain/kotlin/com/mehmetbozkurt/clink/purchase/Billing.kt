@@ -6,7 +6,13 @@ import kotlinx.coroutines.flow.StateFlow
 object Products {
     const val PLUS_MONTHLY = "clink_plus_monthly"
     const val PLUS_LIFETIME = "clink_plus_lifetime"
-    const val PLUS_LIFETIME_WINBACK = "clink_plus_lifetime_winback"
+
+    /**
+     * App-only id: monthly Clink+ through the Play offer tagged [WINBACK_OFFER_TAG] (spec 2026-12-07-winback-
+     * subscription), for players whose Clink+ ran out.
+     */
+    const val PLUS_MONTHLY_WINBACK = "clink_plus_monthly_winback"
+    const val WINBACK_OFFER_TAG = "winback"
 
     fun pack(themeId: String) = "pack_$themeId"
     fun packWinBack(themeId: String) = "pack_${themeId}_winback"
@@ -20,8 +26,11 @@ object EntitlementIds {
     fun pack(themeId: String) = "$PACK_PREFIX$themeId"
 }
 
-/** A product as the store sells it; [price] is already formatted in the user's currency. */
-data class StoreProduct(val id: String, val price: String)
+/**
+ * A product as the store sells it; [price] is already formatted in the user's currency. A subscription offer adds its
+ * discounted [introPrice] for the first [introCycles] periods.
+ */
+data class StoreProduct(val id: String, val price: String, val introPrice: String? = null, val introCycles: Int? = null)
 
 /** The user's entitlement ids that are [active] now, and those they had that [expired]. [lifetime] is Clink+ for good. */
 data class CustomerInfo(val active: Set<String>, val expired: Set<String>, val lifetime: Boolean = false) {

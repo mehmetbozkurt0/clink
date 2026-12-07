@@ -208,11 +208,11 @@ Cases:
 1. `paywallOffers(NONE, null)` → `[clink_plus_monthly, clink_plus_lifetime]`.
 2. `paywallOffers(NONE, "office")` → `[clink_plus_monthly, clink_plus_lifetime, pack_office]`.
 3. NONE with `ownedThemes={office}`, themeId "office" → `[clink_plus_monthly, clink_plus_lifetime]`.
-4. Win-back (plus=false, plusExpired=true), picks `[office, couples]`, owned `{couples}`, themeId null → `[clink_plus_lifetime_winback, pack_office_winback]`.
-5. Win-back, picks `[office]`, themeId "night2am" → `[clink_plus_lifetime_winback, pack_night2am]`; themeId "office" → `[clink_plus_lifetime_winback, pack_office_winback]`.
+4. Win-back (plus=false, plusExpired=true), picks `[office, couples]`, owned `{couples}`, themeId null → `[clink_plus_monthly_winback, clink_plus_lifetime, pack_office_winback]`.
+5. Win-back, picks `[office]`, themeId "night2am" → `[clink_plus_monthly_winback, clink_plus_lifetime, pack_night2am]`; themeId "office" → `[clink_plus_monthly_winback, clink_plus_lifetime, pack_office_winback]`.
 6. plus=true, lifetime=false, themeId null → `[clink_plus_lifetime]`; themeId "office" → `[clink_plus_lifetime, pack_office]`.
 7. plus=true, lifetime=true, themeId null → `[]`; themeId "office" → `[pack_office]`.
-8. `entitlementOf("clink_plus_monthly")`, `("clink_plus_lifetime_winback")` → `plus`; `("pack_office_winback")` → `pack_office`; `themeOf("pack_office")` → `office`; `themeOf("clink_plus_lifetime")` → null.
+8. `entitlementOf("clink_plus_monthly")`, `("clink_plus_monthly_winback")` → `plus`; `("pack_office_winback")` → `pack_office`; `themeOf("pack_office")` → `office`; `themeOf("clink_plus_lifetime")` → null.
 9. `plusPackIds()` with cache packs PLUS `truth-spicy`, FREE `truth-casual`, THEME `truth-office` → `["truth-spicy"]`.
 
 ## Group 11 — Real card content
@@ -262,7 +262,7 @@ Mocks: none (pure). New file `shared/src/commonTest/kotlin/com/mehmetbozkurt/cli
 12. `opensPickScreen("clink_plus_lifetime", true, Unlocked, E(true,false,{},[]))` → false (upgrade).
 13. `opensPickScreen("clink_plus_lifetime", false, Pending, E(true,false,{},[]))` → false.
 14. `opensPickScreen("pack_office", false, Unlocked, E(false,false,{"office"},[]))` → false.
-15. `opensPickScreen("clink_plus_lifetime_winback", false, Unlocked, E(true,true,{},["a","b"]))` → false (no picks left).
+15. `opensPickScreen("clink_plus_monthly_winback", false, Unlocked, E(true,true,{},["a","b"]))` → false (no picks left).
 16. Every theme already bought: `opensPickScreen("clink_plus_monthly", false, Unlocked, E(false,false,{"office","couples","night2am"},[]))` → false.
 17. Every theme already bought: `homePlus(E(true,false,{"office","couples","night2am"},[]))` → `Badge(0)`.
 
@@ -294,3 +294,13 @@ Mocks: none. New file `tools/content-import/src/test/kotlin/CatalogTest.kt`; sma
 4. Theme without `sample` → `contentDocs` throws `IllegalArgumentException` naming the theme.
 5. Theme with `sample.en` blank → throws.
 6. `catalogJson` of the real `content/paid.json` + `baseline.json` → 3 themes, 20 packs, 0 cards in total.
+
+## Group S4 — Win-back monthly (plan: docs/superpowers/plans/2026-12-07-winback-subscription.md)
+
+Target: `purchase/PaywallModel.kt` `paywallOffers(e, themeId, lifetime)`; `purchase/FakeBilling.kt` `products(ids)`.
+Mocks: none. Add to the existing paywallOffers test class.
+
+1. Win-back, no picks, themeId null → `[clink_plus_monthly_winback, clink_plus_lifetime]`.
+2. Active lifetime (`plus=true`, lifetime=true), themeId null → `clink_plus_monthly_winback` not in the list.
+3. New player (`plus=false, plusExpired=false`) → list contains `clink_plus_monthly`, not `clink_plus_monthly_winback`.
+4. `FakeBilling().products(listOf("clink_plus_monthly_winback"))` → one product with `introPrice != null` and `introCycles == 2`.

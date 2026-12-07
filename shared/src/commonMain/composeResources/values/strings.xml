@@ -290,4 +290,8 @@
         <item quantity="one">★ CLINK+ · %1$d pick left</item>
         <item quantity="other">★ CLINK+ · %1$d picks left</item>
     </plurals>
+    <plurals name="plus_monthly_winback">
+        <item quantity="one">Monthly · %1$s for %2$d month, then %3$s</item>
+        <item quantity="other">Monthly · %1$s for %2$d months, then %3$s</item>
+    </plurals>
 </resources>

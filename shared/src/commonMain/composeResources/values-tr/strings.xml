@@ -290,4 +290,8 @@
         <item quantity="one">★ CLINK+ · %1$d seçim hakkı</item>
         <item quantity="other">★ CLINK+ · %1$d seçim hakkı</item>
     </plurals>
+    <plurals name="plus_monthly_winback">
+        <item quantity="one">Aylık · %2$d ay %1$s, sonra %3$s</item>
+        <item quantity="other">Aylık · %2$d ay %1$s, sonra %3$s</item>
+    </plurals>
 </resources>

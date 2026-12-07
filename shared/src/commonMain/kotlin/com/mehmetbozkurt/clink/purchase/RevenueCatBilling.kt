@@ -12,6 +12,7 @@ import com.revenuecat.purchases.kmp.ktx.awaitRestore
 import com.revenuecat.purchases.kmp.models.PurchasesError
 import com.revenuecat.purchases.kmp.models.PurchasesTransactionException
 import com.revenuecat.purchases.kmp.models.StoreTransaction
+import com.revenuecat.purchases.kmp.models.SubscriptionOption
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,6 +31,9 @@ class RevenueCatBilling(apiKey: String) : Billing {
 
     /** Products already fetched, by our product id, so a purchase doesn't ask the store again. */
     private val known = mutableMapOf<String, RcStoreProduct>()
+
+    /** The subscription option each subscription id buys: the base plan, or the tagged win-back offer. */
+    private val options = mutableMapOf<String, SubscriptionOption>()
 
     init {
         if (!Purchases.isConfigured) Purchases.configure(PurchasesConfiguration(apiKey))
@@ -61,18 +65,27 @@ class RevenueCatBilling(apiKey: String) : Billing {
     }
 
     override suspend fun products(ids: List<String>): List<StoreProduct> {
+        val storeIds = ids.map { if (it == Products.PLUS_MONTHLY_WINBACK) Products.PLUS_MONTHLY else it }.distinct()
         val found = try {
-            purchases.awaitGetProducts(ids)
+            purchases.awaitGetProducts(storeIds)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             return emptyList()
         }
         return ids.mapNotNull { id ->
+            val storeId = if (id == Products.PLUS_MONTHLY_WINBACK) Products.PLUS_MONTHLY else id
             // Google subscriptions come back as "<productId>:<basePlanId>".
-            val product = found.firstOrNull { it.id == id || it.id.startsWith("$id:") } ?: return@mapNotNull null
+            val product = found.firstOrNull { it.id == storeId || it.id.startsWith("$storeId:") } ?: return@mapNotNull null
             known[id] = product
-            StoreProduct(id, product.price.formatted)
+            val subscription = product.subscriptionOptions ?: return@mapNotNull StoreProduct(id, product.price.formatted)
+            // Plain monthly always buys the base plan, so no offer reaches players it isn't meant for. Without the
+            // win-back offer in Play, the win-back id falls back to the base plan too (spec 2026-12-07-winback).
+            val winBack = subscription.withTag(Products.WINBACK_OFFER_TAG).firstOrNull().takeIf { id == Products.PLUS_MONTHLY_WINBACK }
+            val option = winBack ?: subscription.basePlan
+            if (option != null) options[id] = option
+            val intro = winBack?.pricingPhases?.firstOrNull { it.offerPaymentMode != null }
+            StoreProduct(id, product.price.formatted, intro?.price?.formatted, intro?.billingCycleCount)
         }
     }
 
@@ -82,7 +95,9 @@ class RevenueCatBilling(apiKey: String) : Billing {
             known[productId]
         } ?: return PurchaseResult.FAILED
         return try {
-            _customer.value = purchases.awaitPurchase(product).customerInfo.toCustomerInfo()
+            val option = options[productId]
+            val bought = if (option != null) purchases.awaitPurchase(option) else purchases.awaitPurchase(product)
+            _customer.value = bought.customerInfo.toCustomerInfo()
             PurchaseResult.DONE
         } catch (e: CancellationException) {
             throw e

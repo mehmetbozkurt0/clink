@@ -3,7 +3,8 @@ package com.mehmetbozkurt.clink.purchase
 /**
  * The products the Clink+ screen offers, in display order (spec 2026-12-01-clink-plus). [themeId] is the locked
  * theme the screen was opened from, if any; [lifetime] is whether the user's Clink+ is the lifetime one.
- * - Win-back (Clink+ ran out): discounted lifetime, then the discounted price of a previously picked theme — the one
+ * - Win-back (Clink+ ran out): discounted monthly, normal lifetime, then the discounted price of a previously picked
+ *   theme — the one
  *   given, or every earlier pick not bought since. A theme that wasn't a pick keeps its normal price.
  * - Active monthly Clink+: lifetime as an upgrade, plus the given theme.
  * - Active lifetime Clink+: only the given theme.
@@ -19,7 +20,7 @@ fun paywallOffers(e: Entitlements, themeId: String?, lifetime: Boolean = false):
             } else {
                 e.picks.filter { it !in e.ownedThemes }.map(Products::packWinBack)
             }
-            listOf(Products.PLUS_LIFETIME_WINBACK) + packs
+            listOf(Products.PLUS_MONTHLY_WINBACK, Products.PLUS_LIFETIME) + packs
         }
         e.plus -> listOfNotNull(Products.PLUS_LIFETIME.takeUnless { lifetime }, theme?.let(Products::pack))
         else -> listOfNotNull(Products.PLUS_MONTHLY, Products.PLUS_LIFETIME, theme?.let(Products::pack))

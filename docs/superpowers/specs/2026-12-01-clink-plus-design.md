@@ -68,6 +68,9 @@ Play Console products (ids are final, prices are not):
 | `clink_plus_monthly` | auto-renewing subscription, 1 month | `plus` |
 | `clink_plus_lifetime` | one-time (non-consumable) | `plus` |
 | `clink_plus_lifetime_winback` | one-time, discounted | `plus` |
+
+> Replaced 2026-12-07: win-back now offers monthly at a discount for 2 months instead of this product (spec 2026-12-07-winback-subscription).
+
 | `pack_<themeId>` | one-time, per theme | `pack_<themeId>` |
 | `pack_<themeId>_winback` | one-time, discounted, per theme | `pack_<themeId>` |
 
