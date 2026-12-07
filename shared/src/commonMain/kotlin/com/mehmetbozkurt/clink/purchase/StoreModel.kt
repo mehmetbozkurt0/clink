@@ -28,13 +28,21 @@ sealed interface HomePlus {
     data class Badge(val picksLeft: Int) : HomePlus
 }
 
-fun homePlus(e: Entitlements): HomePlus = if (e.plus) HomePlus.Badge(e.picksLeft) else HomePlus.Banner
+/** [themeIds] are the store's themes; picks left with nothing left to pick on don't count. */
+fun homePlus(e: Entitlements, themeIds: List<String>): HomePlus =
+    if (e.plus) HomePlus.Badge(if (themeIds.any(e::canPick)) e.picksLeft else 0) else HomePlus.Banner
 
 /**
  * After buying [productId]: open the pick screen only when this purchase switched Clink+ on (not a monthly → lifetime
  * upgrade), its rights arrived ([UnlockResult.Unlocked]) and picks remain. [after] may not show `plus` yet right
- * after the purchase, so picks are counted as if it did.
+ * after the purchase, so picks are counted as if it did. Also needs one of [themeIds] still pickable (not all bought).
  */
-fun opensPickScreen(productId: String, hadPlusBefore: Boolean, result: UnlockResult, after: Entitlements): Boolean =
+fun opensPickScreen(
+    productId: String,
+    hadPlusBefore: Boolean,
+    result: UnlockResult,
+    after: Entitlements,
+    themeIds: List<String>,
+): Boolean =
     productId.startsWith("clink_plus") && !hadPlusBefore && result == UnlockResult.Unlocked &&
-        after.copy(plus = true).picksLeft > 0
+        themeIds.any(after.copy(plus = true)::canPick)

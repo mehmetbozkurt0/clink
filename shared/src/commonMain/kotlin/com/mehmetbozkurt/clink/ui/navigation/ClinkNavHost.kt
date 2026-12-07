@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink.ui.navigation
 
+import androidx.navigation.NavDestination.Companion.hasRoute
 import com.mehmetbozkurt.clink.purchase.homePlus
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -175,7 +176,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 },
                 onJoin = { entry.ifResumed { navController.navigate(JoinRoute()) } },
                 onSettings = { entry.ifResumed { navController.navigate(SettingsRoute) } },
-                plus = homePlus(container.entitlements.collectAsState().value),
+                plus = homePlus(container.entitlements.collectAsState().value, container.content.library.collectAsState().value.themes.map { it.id }),
                 onStore = { entry.ifResumed { navController.navigate(StoreRoute()) } },
             )
         }
@@ -200,7 +201,14 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         }
         composable<SignInRoute> { entry ->
             SignInScreen(
-                onSignedIn = { goByGate { popUpTo<SignInRoute> { inclusive = true } } },
+                onSignedIn = {
+                    // Opened by the store's sign-in gate: go back to the store to finish buying.
+                    if (navController.previousBackStackEntry?.destination?.hasRoute<StoreRoute>() == true) {
+                        entry.back()
+                    } else {
+                        goByGate { popUpTo<SignInRoute> { inclusive = true } }
+                    }
+                },
                 onBack = { entry.back() },
             )
         }

@@ -241,7 +241,6 @@
     <string name="plus_monthly">Aylık · %1$s</string>
     <string name="plus_lifetime">Ömür boyu · %1$s</string>
     <string name="plus_best_value">En avantajlı</string>
-    <string name="plus_pack_only">Sadece %1$s · %2$s</string>
     <string name="plus_winback">Tekrar hoş geldin: sana özel fiyatlar</string>
     <string name="plus_loading">Fiyatlar yükleniyor…</string>
     <string name="plus_unavailable">Mağazaya şu an ulaşılamıyor.</string>
@@ -275,8 +274,14 @@
     <string name="store_owned">SENİN</string>
     <string name="store_play_it">Oyna</string>
     <string name="store_cards">%1$s · %2$d kart</string>
-    <string name="pick_packs_title">%1$d paketini seç</string>
-    <string name="pick_packs_body">Clink+ artık sende. Açmak için %1$d tema paketi seç — Clink+ ile birlikte senin.</string>
+    <plurals name="pick_packs_title">
+        <item quantity="one">%1$d paketini seç</item>
+        <item quantity="other">%1$d paketini seç</item>
+    </plurals>
+    <plurals name="pick_packs_body">
+        <item quantity="one">Clink+ artık sende. Açmak için %1$d tema paketi seç — Clink+ ile birlikte senin.</item>
+        <item quantity="other">Clink+ artık sende. Açmak için %1$d tema paketi seç — Clink+ ile birlikte senin.</item>
+    </plurals>
     <string name="pick_packs_button">Bu paketi seç (%1$d/%2$d)</string>
     <string name="pick_packs_later">Sonra</string>
     <string name="home_plus_banner">Tüm Spicy + 2 paket</string>

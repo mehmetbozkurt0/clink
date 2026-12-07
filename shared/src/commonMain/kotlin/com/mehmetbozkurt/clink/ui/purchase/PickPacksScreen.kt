@@ -13,7 +13,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.purchase.DeckButton
-import com.mehmetbozkurt.clink.purchase.PLUS_PICKS
 import com.mehmetbozkurt.clink.purchase.deckButton
 import com.mehmetbozkurt.clink.purchase.picksLeft
 import com.mehmetbozkurt.clink.resources.Res
@@ -25,6 +24,7 @@ import com.mehmetbozkurt.clink.ui.components.SecondaryButton
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.screens.ScreenTitle
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -40,6 +40,8 @@ fun PickPacksScreen(onDone: () -> Unit) {
     val library by container.content.library.collectAsState()
     var busy by remember { mutableStateOf(false) }
     var picked by remember { mutableStateOf(0) }
+    // A returning subscriber may have used a pick before; count only what's left when the screen opens.
+    val total = remember { entitlements.copy(plus = true).picksLeft.coerceAtLeast(1) }
     val pick = rememberPackPicker(busy = { busy = it }, onPicked = { picked++ })
 
     // Done once every pick is used; picksLeft follows the picks the server echoes back.
@@ -48,9 +50,9 @@ fun PickPacksScreen(onDone: () -> Unit) {
     }
 
     ScreenColumn {
-        ScreenTitle(stringResource(Res.string.pick_packs_title, PLUS_PICKS))
+        ScreenTitle(pluralStringResource(Res.plurals.pick_packs_title, total, total))
         Text(
-            text = stringResource(Res.string.pick_packs_body, PLUS_PICKS),
+            text = pluralStringResource(Res.plurals.pick_packs_body, total, total),
             color = ClinkColors.Muted,
             style = MaterialTheme.typography.bodyLarge,
         )
@@ -58,11 +60,12 @@ fun PickPacksScreen(onDone: () -> Unit) {
             themes = library.themes,
             startThemeId = null,
             prices = emptyMap(),
+            pricesLoaded = true,
             button = { theme -> deckButton(entitlements, theme.id, customer.lifetime).takeIf { it !is DeckButton.Buy } },
             onBuy = {},
             onPick = pick,
             onPlay = null,
-            pickLabel = stringResource(Res.string.pick_packs_button, PLUS_PICKS - entitlements.picksLeft + 1, PLUS_PICKS),
+            pickLabel = stringResource(Res.string.pick_packs_button, (total - entitlements.picksLeft + 1).coerceIn(1, total), total),
             enabled = !busy,
             modifier = Modifier.weight(1f, fill = false),
         )

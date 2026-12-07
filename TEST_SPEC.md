@@ -240,8 +240,10 @@ Run: `.\gradlew.bat :shared:testAndroidHostTest --tests "<class>" --quiet`; cont
 
 Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/purchase/StoreModel.kt`
 - `deckButton(e: Entitlements, themeId: String, lifetime: Boolean): DeckButton?`
-- `homePlus(e: Entitlements): HomePlus`
-- `opensPickScreen(productId: String, hadPlusBefore: Boolean, result: UnlockResult, after: Entitlements): Boolean`
+- `homePlus(e: Entitlements, themeIds: List<String>): HomePlus`
+- `opensPickScreen(productId: String, hadPlusBefore: Boolean, result: UnlockResult, after: Entitlements, themeIds: List<String>): Boolean`
+
+Unless a case says otherwise, `themeIds = ["office", "couples", "night2am"]`.
 
 Mocks: none (pure). New file `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/purchase/StoreModelTest.kt`.
 `E(plus, expired, owned, picks)` = `Entitlements(plus, plusExpired = expired, ownedThemes = owned, picks = picks)`.
@@ -261,6 +263,8 @@ Mocks: none (pure). New file `shared/src/commonTest/kotlin/com/mehmetbozkurt/cli
 13. `opensPickScreen("clink_plus_lifetime", false, Pending, E(true,false,{},[]))` → false.
 14. `opensPickScreen("pack_office", false, Unlocked, E(false,false,{"office"},[]))` → false.
 15. `opensPickScreen("clink_plus_lifetime_winback", false, Unlocked, E(true,true,{},["a","b"]))` → false (no picks left).
+16. Every theme already bought: `opensPickScreen("clink_plus_monthly", false, Unlocked, E(false,false,{"office","couples","night2am"},[]))` → false.
+17. Every theme already bought: `homePlus(E(true,false,{"office","couples","night2am"},[]))` → `Badge(0)`.
 
 ## Group S2 — Bundled catalog in ContentRepository
 

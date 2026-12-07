@@ -241,7 +241,6 @@
     <string name="plus_monthly">Monthly · %1$s</string>
     <string name="plus_lifetime">Lifetime · %1$s</string>
     <string name="plus_best_value">Best value</string>
-    <string name="plus_pack_only">Only %1$s · %2$s</string>
     <string name="plus_winback">Welcome back: special prices</string>
     <string name="plus_loading">Loading prices…</string>
     <string name="plus_unavailable">The store can’t be reached right now.</string>
@@ -275,8 +274,14 @@
     <string name="store_owned">OWNED</string>
     <string name="store_play_it">Play it</string>
     <string name="store_cards">%1$s · %2$d cards</string>
-    <string name="pick_packs_title">Pick your %1$d packs</string>
-    <string name="pick_packs_body">Clink+ is yours. Choose %1$d theme packs to unlock — they stay with your Clink+.</string>
+    <plurals name="pick_packs_title">
+        <item quantity="one">Pick your pack</item>
+        <item quantity="other">Pick your %1$d packs</item>
+    </plurals>
+    <plurals name="pick_packs_body">
+        <item quantity="one">Clink+ is yours. Choose %1$d theme pack to unlock — it stays with your Clink+.</item>
+        <item quantity="other">Clink+ is yours. Choose %1$d theme packs to unlock — they stay with your Clink+.</item>
+    </plurals>
     <string name="pick_packs_button">Pick this pack (%1$d/%2$d)</string>
     <string name="pick_packs_later">Later</string>
     <string name="home_plus_banner">All Spicy + 2 packs</string>

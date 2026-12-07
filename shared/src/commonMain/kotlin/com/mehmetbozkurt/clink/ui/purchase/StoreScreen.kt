@@ -30,6 +30,7 @@ import com.mehmetbozkurt.clink.purchase.Products
 import com.mehmetbozkurt.clink.purchase.PurchaseGate
 import com.mehmetbozkurt.clink.purchase.PurchaseResult
 import com.mehmetbozkurt.clink.purchase.UnlockResult
+import com.mehmetbozkurt.clink.purchase.canPick
 import com.mehmetbozkurt.clink.purchase.deckButton
 import com.mehmetbozkurt.clink.purchase.entitlementOf
 import com.mehmetbozkurt.clink.purchase.isWinBack
@@ -140,7 +141,7 @@ fun StoreScreen(
                             wasMonthly && productId.startsWith(Products.PLUS_LIFETIME) -> Notice.CANCEL_MONTHLY
                             else -> null
                         }
-                        if (opensPickScreen(productId, hadPlusBefore, result, container.entitlements.value)) onPickPacks()
+                        if (opensPickScreen(productId, hadPlusBefore, result, container.entitlements.value, library.themes.map { it.id })) onPickPacks()
                     }
                     PurchaseResult.CANCELLED -> Unit
                     PurchaseResult.FAILED -> notice = Notice.FAILED
@@ -168,7 +169,7 @@ fun StoreScreen(
                 plus = entitlements.plus,
                 lifetime = customer.lifetime,
                 winBack = entitlements.isWinBack,
-                picksLeft = entitlements.picksLeft,
+                picksLeft = if (library.themes.any { entitlements.canPick(it.id) }) entitlements.picksLeft else 0,
                 pickedNames = entitlements.picks.mapNotNull { id -> library.themes.firstOrNull { it.id == id }?.name?.localized() },
                 offers = plusOffers,
                 prices = prices,
@@ -181,6 +182,7 @@ fun StoreScreen(
                     themes = library.themes,
                     startThemeId = themeId,
                     prices = prices.orEmpty(),
+                    pricesLoaded = prices != null,
                     button = { buttons[it.id] },
                     onBuy = ::buy,
                     onPick = pick,
@@ -198,9 +200,15 @@ fun StoreScreen(
                     .clickable(enabled = !busy, role = Role.Button) {
                         busy = true
                         scope.launch {
-                            val ok = runCatching { container.billing.restore() }.getOrDefault(false)
-                            notice = if (ok) Notice.RESTORED else Notice.RESTORE_FAILED
-                            busy = false
+                            try {
+                                notice = if (container.billing.restore()) Notice.RESTORED else Notice.RESTORE_FAILED
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (_: Exception) {
+                                notice = Notice.RESTORE_FAILED
+                            } finally {
+                                busy = false
+                            }
                         }
                     }
                     .padding(vertical = 12.dp),

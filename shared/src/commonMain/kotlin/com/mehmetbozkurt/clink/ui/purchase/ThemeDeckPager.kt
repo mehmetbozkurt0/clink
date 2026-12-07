@@ -43,6 +43,7 @@ import com.mehmetbozkurt.clink.resources.pick_body
 import com.mehmetbozkurt.clink.resources.pick_confirm
 import com.mehmetbozkurt.clink.resources.pick_failed
 import com.mehmetbozkurt.clink.resources.pick_title
+import com.mehmetbozkurt.clink.resources.plus_unavailable
 import com.mehmetbozkurt.clink.resources.store_cards
 import com.mehmetbozkurt.clink.resources.store_get_it
 import com.mehmetbozkurt.clink.resources.store_owned
@@ -68,13 +69,15 @@ internal fun Map<String, String>.localized(): String = this[Locale.current.langu
 /**
  * The theme packs as swipeable card decks (spec 2026-12-07-store), shared by the store and the pick screen. Each page
  * is a stack of tilted cards whose top card shows the theme's name and sample line, then "Name · N cards" and the
- * button [button] decides (an owned deck has "Play it" only with [onPlay]). [prices] maps a product id to its store price; a missing price leaves "Get it" disabled.
+ * button [button] decides (an owned deck has "Play it" only with [onPlay]). [prices] maps a product id to its store price; a price still loading leaves "Get it" disabled;
+ * one the store didn't return once [pricesLoaded] says the store can't be reached.
  */
 @Composable
 fun ThemeDeckPager(
     themes: List<Theme>,
     startThemeId: String?,
     prices: Map<String, String>,
+    pricesLoaded: Boolean,
     button: (Theme) -> DeckButton?,
     onBuy: (String) -> Unit,
     onPick: (Theme) -> Unit,
@@ -105,12 +108,16 @@ fun ThemeDeckPager(
                 when (action) {
                     is DeckButton.Buy -> {
                         val price = prices[action.productId]
-                        PrimaryButton(
-                            text = stringResource(Res.string.store_get_it, price ?: "…"),
-                            enabled = enabled && price != null,
-                            modifier = Modifier.fillMaxWidth(),
-                            onClick = { onBuy(action.productId) },
-                        )
+                        if (price == null && pricesLoaded) {
+                            Text(stringResource(Res.string.plus_unavailable), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium)
+                        } else {
+                            PrimaryButton(
+                                text = stringResource(Res.string.store_get_it, price ?: "…"),
+                                enabled = enabled && price != null,
+                                modifier = Modifier.fillMaxWidth(),
+                                onClick = { onBuy(action.productId) },
+                            )
+                        }
                     }
                     DeckButton.Pick -> PrimaryButton(text = pickLabel, enabled = enabled, modifier = Modifier.fillMaxWidth(), onClick = { onPick(theme) })
                     DeckButton.Owned -> if (onPlay != null) {
