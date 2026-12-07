@@ -228,10 +228,13 @@ fun PlayerSetupScreen(onContinue: (List<String>) -> Unit, onBack: () -> Unit, mi
         error?.let { result ->
             errorText(result)?.let { Text(text = it, color = ClinkColors.Amber, style = MaterialTheme.typography.bodyMedium) }
         }
+        // A row left empty plays under the name its placeholder shows ("Player 2").
+        val defaultNames = rows.indices.map { stringResource(Res.string.player_hint, it + 1) }
         PrimaryButton(
             text = stringResource(Res.string.continue_button),
             onClick = {
-                when (val result = PlayerNames.validate(rows.map { it.name }, minPlayers)) {
+                val names = rows.mapIndexed { index, row -> row.name.ifBlank { defaultNames[index] } }
+                when (val result = PlayerNames.validate(names, minPlayers)) {
                     is PlayerNamesResult.Valid -> onContinue(result.names)
                     else -> error = result
                 }
