@@ -13,6 +13,10 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.PathEffect
@@ -205,7 +209,11 @@ fun StoreScreen(
                 lifetime = customer.lifetime,
                 winBack = entitlements.isWinBack,
                 picksLeft = if (library.themes.any { entitlements.canPick(it.id) }) entitlements.picksLeft else 0,
-                giftNames = entitlements.picks.mapNotNull { id -> library.themes.firstOrNull { it.id == id }?.name?.localized() },
+                // Only live gift packs: one bought later no longer counts (as in picksLeft). A name not loaded yet is
+                // blank, so the slot still shows as used.
+                giftNames = entitlements.picks.filter { it !in entitlements.ownedThemes }.map { id ->
+                    library.themes.firstOrNull { it.id == id }?.name?.localized().orEmpty()
+                },
                 offers = plusOffers,
                 products = products,
                 enabled = !busy,
@@ -299,6 +307,7 @@ private fun PlusBox(
             }
             GiftSlots(giftNames)
         } else {
+            // Before buying (or after Clink+ ran out) the slots are always empty: gifts are chosen after getting Clink+.
             if (winBack) TapeLabel(stringResource(Res.string.plus_winback))
             listOf(Res.string.plus_benefit_spicy, Res.string.plus_benefit_new).forEach {
                 Text(text = "✓  " + stringResource(it), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
@@ -308,7 +317,7 @@ private fun PlusBox(
                 color = ClinkColors.Gold,
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
             )
-            GiftSlots(giftNames)
+            GiftSlots(emptyList())
         }
         when {
             offers.isEmpty() -> Unit
@@ -380,7 +389,7 @@ private fun GiftSlots(names: List<String>) {
             val name = names.getOrNull(index)
             val shape = RoundedCornerShape(8.dp)
             Text(
-                text = name?.let { "✓ $it" } ?: ("🎁 " + stringResource(Res.string.plus_gift_slot, index + 1)),
+                text = name?.let { "✓ $it".trimEnd() } ?: ("🎁 " + stringResource(Res.string.plus_gift_slot, index + 1)),
                 color = if (name != null) ClinkColors.Ink else ClinkColors.Gold,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 textAlign = TextAlign.Center,
@@ -413,7 +422,8 @@ internal fun RestoreRow(enabled: Boolean, onClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(ClinkColors.WallRaised, RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(12.dp))
+            .background(ClinkColors.WallRaised)
             .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -434,6 +444,8 @@ internal fun RestoreRow(enabled: Boolean, onClick: () -> Unit) {
 /** Covers the store while a purchase Play confirmed is being unlocked, so it doesn't look stuck or failed. */
 @Composable
 private fun UnlockingOverlay(plus: Boolean) {
+    // Back would leave the store and cancel the unlock, so the gift-pack screen would never open: it waits instead.
+    NavigationBackHandler(state = rememberNavigationEventState(NavigationEventInfo.None), onBackCompleted = {})
     Column(
         modifier = Modifier
             .fillMaxSize()
