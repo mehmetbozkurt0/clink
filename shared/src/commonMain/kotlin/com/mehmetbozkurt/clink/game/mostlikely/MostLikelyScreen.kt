@@ -51,6 +51,7 @@ import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SlapPoster
+import com.mehmetbozkurt.clink.ui.components.DeckPoster
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
@@ -143,9 +144,9 @@ private fun ColumnScope.Prompt(
         modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
     ) {
-        SlapPoster(key = slapKey, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
+        DeckPoster(item = slapKey to text, modifier = Modifier.fillMaxWidth()) { (_, question) ->
             LevelTag(level)
-            Text(text = text, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
+            Text(text = question, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
         }
         Text(
             text = stringResource(Res.string.ml_instruction),
