@@ -58,7 +58,7 @@
     <string name="asks_answers">%1$s asks → %2$s answers</string>
     <string name="answered">Answered</string>
     <string name="cp_score">%1$s %2$d · %3$s %4$d</string>
-    <string name="cp_hint">Flick the ball at the cups</string>
+    <string name="cp_hint">Move the ring onto a cup and let go</string>
     <string name="cp_hit">In the cup!</string>
     <string name="cp_rim_out">Off the rim!</string>
     <string name="cp_miss">Miss</string>
@@ -69,7 +69,7 @@
     <string name="cp_start_match">Start match</string>
     <string name="game_tod_meta">2–12 players · Draw a card, do it or take a penalty</string>
     <string name="game_spin_meta">2–12 players · Whoever the bottle picks</string>
-    <string name="game_pong_meta">1v1 · Flick the ball into the cups</string>
+    <string name="game_pong_meta">1v1 · Aim and throw</string>
     <string name="game_ml_meta">3–12 players · Count to three and point</string>
     <string name="cd_back">Back</string>
     <string name="cd_close">Close</string>

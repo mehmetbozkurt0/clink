@@ -58,7 +58,7 @@
     <string name="asks_answers">%1$s soruyor → %2$s cevaplıyor</string>
     <string name="answered">Cevapladı</string>
     <string name="cp_score">%1$s %2$d · %3$s %4$d</string>
-    <string name="cp_hint">Topu bardaklara fırlat</string>
+    <string name="cp_hint">Halkayı bardağa getir, bırak</string>
     <string name="cp_hit">Bardağa girdi!</string>
     <string name="cp_rim_out">Kenardan döndü!</string>
     <string name="cp_miss">Iska</string>
@@ -69,7 +69,7 @@
     <string name="cp_start_match">Maçı başlat</string>
     <string name="game_tod_meta">2–12 kişi · Kart çek, yap ya da ceza</string>
     <string name="game_spin_meta">2–12 kişi · Şişe kimi gösterirse</string>
-    <string name="game_pong_meta">1'e 1 · Topu bardağa fırlat</string>
+    <string name="game_pong_meta">1'e 1 · Nişan al, at</string>
     <string name="game_ml_meta">3–12 kişi · Üçe kadar say, göster</string>
     <string name="cd_back">Geri</string>
     <string name="cd_close">Kapat</string>

@@ -68,11 +68,10 @@ object CupPongPhysics {
     /** Where every throw starts: the ball resting on the thrower's end of the table. */
     val REST = Vec3(0f, 100f, BALL_RADIUS)
 
-    /** Cup positions by id: back row 0-1-2, middle row 3-4, front cup 5 (a triangle pointing at the thrower). */
+    /** Cup positions by id: back row 0-1, front cup 2 (a triangle pointing at the thrower; spec 2026-12-10-cup-pong-aim). */
     val cups: List<Vec3> = listOf(
-        Vec3(-10.4f, 228f, 0f), Vec3(0f, 228f, 0f), Vec3(10.4f, 228f, 0f),
-        Vec3(-5.2f, 219f, 0f), Vec3(5.2f, 219f, 0f),
-        Vec3(0f, 210f, 0f),
+        Vec3(-5.2f, 228f, 0f), Vec3(5.2f, 228f, 0f),
+        Vec3(0f, 219f, 0f),
     )
 
     val ALL_CUPS: Set<Int> = cups.indices.toSet()

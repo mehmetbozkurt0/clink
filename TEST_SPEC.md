@@ -327,3 +327,19 @@ Mocks: none. Add to the existing StoreModel test class.
 4. Plus, picks `[]`, themes `[a, b]`, seen `{a, b}` → true (2 gift packs left).
 5. Plus, picks `[a, b]`, themes `[a, b, c]`, seen `{a, b, c}` → false.
 6. Plus, picks `[a]`, ownedThemes `{b, c}`, themes `[a, b, c]`, seen all → false (nothing left to pick).
+
+## Group P1 — Cup Pong aim (plan: docs/superpowers/specs/2026-12-10-cup-pong-aim-design.md)
+
+Target: `game/cuppong/CupPongCamera.kt` `isAim(target: Vec3)`, `throwAt(target: Vec3): ThrowInput`,
+`aimedThrow(target: Vec3, random: Random)`; `CupPongPhysics.cups` (3 cups). Mocks: `Random(seed)`.
+First update the old tests that no longer compile or assume 6 cups / flicks: `CupPongCameraTest.kt` (drop the
+`flickToThrow` cases), `CupPongDifficultyTest.kt`, `CupPongPhysicsTest.kt`, `CupPongReducerTest.kt`,
+`online/HostRefereeTest.kt` (cup ids are now 0, 1, 2).
+
+1. `CupPongPhysics.ALL_CUPS` → `{0, 1, 2}`.
+2. `isAim(Vec3(0f, 220f, 0f))` → true; `isAim(Vec3(0f, 120f, 0f))` → false; `isAim(Vec3(40f, 220f, 0f))` → false.
+3. For each cup c: `simulateThrow(throwAt(c), ALL_CUPS).cupHit == id of c`.
+4. `throwAt(Vec3(10f, 225f, 0f)).yawDegrees > 0`; `throwAt(Vec3(-10f, 225f, 0f)).yawDegrees < 0`.
+5. `throwAt` of any target with y in 140..262, |x| ≤ 30 → speed within `MIN_SPEED..MAX_SPEED`.
+6. 1000 × `aimedThrow(cup 2 centre, Random(1))` simulated against `ALL_CUPS` → hit rate between 0.55 and 0.85.
+7. Same with only cup 2 left (`setOf(2)`) → hit rate between 0.45 and 0.8.

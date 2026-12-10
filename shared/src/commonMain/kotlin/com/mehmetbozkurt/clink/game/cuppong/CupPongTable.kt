@@ -4,7 +4,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -14,14 +13,13 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import kotlin.math.PI
@@ -32,8 +30,8 @@ import kotlin.math.sin
 
 /**
  * The table seen from behind the thrower, drawn from 3D (spec §5.4): [cups] are the defender's cups. [flight] (with
- * [progress] 0→1) is replayed along its path; [splash] 0→1 rings the cup it hit. A flick that starts on the lower part
- * of the table becomes a throw through [flickToThrow]; the ball itself never follows the finger.
+ * [progress] 0→1) is replayed along its path; [splash] 0→1 rings the cup it hit. Dragging shows an aim ring on the
+ * table; letting go past the middle throws there through [aimedThrow]. The ball itself never follows the finger.
  */
 @Composable
 fun CupPongTable(
@@ -47,41 +45,32 @@ fun CupPongTable(
 ) {
     var canvasSize by remember { mutableStateOf(Size.Zero) }
     val points = remember(flight) { flight?.points() }
-    // The faint streak the finger leaves while it drags (spec 2026-11-26 §7.4): it shows the gesture, never the throw.
-    // Keyed on flickEnabled: when the turn changes Compose cancels the gesture without onDragCancel, so a
-    // trail remembered across that would keep drawing through the flight and the other player's turn.
-    val trail = remember(flickEnabled) { mutableStateListOf<Offset>() }
+    // Where the finger aims on the table while it is down (spec 2026-12-10-cup-pong-aim). Keyed on flickEnabled: when
+    // the turn changes Compose cancels the gesture without onDragCancel, so an aim remembered across that would stay.
+    var aim by remember(flickEnabled) { mutableStateOf<Vec3?>(null) }
     Canvas(
         modifier = modifier.pointerInput(flickEnabled) {
             if (!flickEnabled) return@pointerInput
-            val tracker = VelocityTracker()
-            var fromBallArea = false
             var finger = Offset.Zero
+            // The ring sits above the fingertip so the finger doesn't hide it; you aim with the ring, not the finger.
+            // Cast at cup-top height, not the table: the ring then sits over the cup mouths it is lined up with, and a
+            // throw comes down through that height right there (throwAt).
+            fun aimAt(point: Offset) = CupPongCamera(canvasSize.width, canvasSize.height)
+                .onTable(point.x, point.y - AIM_LIFT.toPx(), CupPongPhysics.CUP_HEIGHT)
             detectDragGestures(
                 onDragStart = { start ->
-                    tracker.resetTracking()
                     finger = start
-                    fromBallArea = start.y > size.height * 0.55f
-                    trail.clear()
-                    if (fromBallArea) trail.add(start)
+                    aim = aimAt(start)
                 },
-                onDrag = { change, amount ->
-                    tracker.addPointerInputChange(change)
+                onDrag = { _, amount ->
                     finger += amount
-                    if (fromBallArea) {
-                        trail.add(finger)
-                        if (trail.size > TRAIL_POINTS) trail.removeAt(0)
-                    }
+                    aim = aimAt(finger)
                 },
                 onDragEnd = {
-                    if (fromBallArea) {
-                        val v = tracker.calculateVelocity()
-                        val camera = CupPongCamera(canvasSize.width, canvasSize.height)
-                        flickToThrow(camera, finger.x, finger.y, v.x, v.y, hypot(v.x, v.y) / density)?.let(onFlick)
-                    }
-                    trail.clear()
+                    aim?.takeIf(::isAim)?.let { onFlick(aimedThrow(it)) }
+                    aim = null
                 },
-                onDragCancel = { trail.clear() },
+                onDragCancel = { aim = null },
             )
         },
     ) {
@@ -102,8 +91,8 @@ fun CupPongTable(
             center.y to { drawCup(camera, center, if (id == flight?.cupHit) splash else 0f) }
         } + listOfNotNull(ball?.takeIf { !underTable }?.let { b -> b.y - 0.01f to { drawBall(camera, b) } })
         items.sortedByDescending { it.first }.forEach { it.second() }
-        // Last, so it is visible over the table, but faint enough not to hide a cup.
-        drawFingerTrail(trail)
+        // Last, so it shows over the cups it is aimed at.
+        aim?.let { drawAim(camera, it) }
     }
 }
 
@@ -231,20 +220,26 @@ private fun convexHull(points: List<Offset>): List<Offset> {
     return half(sorted).dropLast(1) + half(sorted.asReversed()).dropLast(1)
 }
 
-/** How many of the finger's latest positions the streak keeps. */
-private const val TRAIL_POINTS = 24
+/** How far above the fingertip the aim ring sits. */
+private val AIM_LIFT = 80.dp
 
-/** A short streak along the finger's path, oldest end faded out, drawn over the table but barely there. */
-private fun DrawScope.drawFingerTrail(trail: List<Offset>) {
-    if (trail.size < 2) return
-    for (i in 1 until trail.size) {
-        val age = i.toFloat() / (trail.size - 1)
-        drawLine(
-            color = ClinkColors.Paper.copy(alpha = 0.26f * age),
-            start = trail[i - 1],
-            end = trail[i],
-            strokeWidth = 2.dp.toPx() + 2.dp.toPx() * age,
-            cap = StrokeCap.Round,
-        )
+/** The aim ring's radius in table units: half again a cup's, so it never looks like a sure hit (Mehmet, 2026-12-10). */
+private const val AIM_RING_RADIUS = 7.5f
+
+/** The aim: a dashed line from the ball and a ring wider than a cup, bright only where letting go throws. */
+private fun DrawScope.drawAim(camera: CupPongCamera, target: Vec3) {
+    val color = if (isAim(target)) ClinkColors.Acid else ClinkColors.Paper.copy(alpha = 0.35f)
+    drawLine(
+        color = color.copy(alpha = color.alpha * 0.8f),
+        start = camera.project(CupPongPhysics.REST).offset(),
+        end = camera.project(target).offset(),
+        strokeWidth = 2.5.dp.toPx(),
+        cap = StrokeCap.Round,
+        pathEffect = PathEffect.dashPathEffect(floatArrayOf(12.dp.toPx(), 8.dp.toPx())),
+    )
+    val ring = (0 until CUP_SEGMENTS).map { i ->
+        val a = i * 2f * PI.toFloat() / CUP_SEGMENTS
+        camera.project(Vec3(target.x + cos(a) * AIM_RING_RADIUS, target.y + sin(a) * AIM_RING_RADIUS, target.z)).offset()
     }
+    drawPath(polygon(ring), color, style = Stroke(width = 3.dp.toPx()))
 }

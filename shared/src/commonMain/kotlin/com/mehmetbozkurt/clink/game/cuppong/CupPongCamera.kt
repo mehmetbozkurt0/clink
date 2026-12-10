@@ -3,6 +3,12 @@ package com.mehmetbozkurt.clink.game.cuppong
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.sin
+import kotlin.math.sqrt
+import kotlin.math.tan
+import kotlin.random.Random
 
 /** A camera behind the thrower looking down the table (spec §5.4): projects world points onto a canvas of this size. */
 class CupPongCamera(width: Float, height: Float) {
@@ -22,38 +28,39 @@ class CupPongCamera(width: Float, height: Float) {
         return Triple(centerX + focal * (d dot right) / depth, centerY - focal * (d dot up) / depth, depth)
     }
 
-    /** Where the ray through a screen point meets the table plane (z = 0); null at or above the horizon. */
-    fun onTable(screenX: Float, screenY: Float): Vec3? {
+    /** Where the ray through a screen point meets the level plane at [height] (the table is 0); null at or above the horizon. */
+    fun onTable(screenX: Float, screenY: Float, height: Float = 0f): Vec3? {
         val dir = forward + right * ((screenX - centerX) / focal) + up * ((centerY - screenY) / focal)
         if (dir.z >= -0.0001f) return null
-        return eye + dir * (-eye.z / dir.z)
+        return eye + dir * ((height - eye.z) / dir.z)
     }
 }
 
 /**
- * A flick → a throw (spec §5.3). The direction is the finger's movement across the table: the release point and where
- * the finger would be 0.06 s later are both cast onto the table. The flick speed (300…3000 dp/s) sets the launch speed.
- * Not a throw: too slow, moving down, or more than [CupPongPhysics.MAX_YAW] off straight.
+ * How far an aimed throw may land from the ring's centre, in table units (spec 2026-12-10-cup-pong-aim). A ball whose
+ * centre comes down within ~4.9 of a cup's centre drops in, so aiming at a cup's middle goes in about 65% of the time.
  */
-fun flickToThrow(
-    camera: CupPongCamera,
-    releaseX: Float,
-    releaseY: Float,
-    velocityX: Float,
-    velocityY: Float,
-    speedDpPerSecond: Float,
-): ThrowInput? {
-    if (velocityY >= 0f || speedDpPerSecond < MIN_FLICK) return null
-    val from = camera.onTable(releaseX, releaseY) ?: return null
-    // A very hard flick's look-ahead point can pass the horizon: look less far ahead until it lands on the table.
-    val to = generateSequence(LOOK_AHEAD_SECONDS) { it / 2f }.take(5)
-        .firstNotNullOfOrNull { camera.onTable(releaseX + velocityX * it, releaseY + velocityY * it) } ?: return null
-    val yaw = atan2(to.x - from.x, to.y - from.y) * 180f / PI.toFloat()
-    if (abs(yaw) > CupPongPhysics.MAX_YAW) return null
-    val t = ((speedDpPerSecond - MIN_FLICK) / (MAX_FLICK - MIN_FLICK)).coerceIn(0f, 1f)
-    return ThrowInput(yaw, CupPongPhysics.MIN_SPEED + t * (CupPongPhysics.MAX_SPEED - CupPongPhysics.MIN_SPEED))
+const val AIM_SPREAD = 6f
+
+/** A table point is an aim only on the table and past its middle; anything nearer cancels the throw. */
+fun isAim(target: Vec3): Boolean =
+    abs(target.x) <= CupPongPhysics.TABLE_HALF_WIDTH && target.y in CupPongPhysics.TABLE_LENGTH / 2f..CupPongPhysics.TABLE_LENGTH
+
+/** The throw whose ball comes down through cup-top height right over [target] (free flight, no rims). */
+fun throwAt(target: Vec3): ThrowInput = with(CupPongPhysics) {
+    val dx = target.x - REST.x
+    val dy = target.y - REST.y
+    val distance = hypot(dx, dy)
+    val pitch = PITCH_DEGREES * PI.toFloat() / 180f
+    // z(d) = rest + d·tan(pitch) − g·d² / (2·s²·cos²(pitch)), solved for s at z = cup height.
+    val lift = distance * tan(pitch) - (CUP_HEIGHT - REST.z)
+    val speed = if (lift > 0f) sqrt(GRAVITY * distance * distance / (2f * cos(pitch) * cos(pitch) * lift)) else MAX_SPEED
+    ThrowInput(atan2(dx, dy) * 180f / PI.toFloat(), speed).sanitized() ?: ThrowInput(0f, MIN_SPEED)
 }
 
-private const val MIN_FLICK = 300f
-private const val MAX_FLICK = 3000f
-private const val LOOK_AHEAD_SECONDS = 0.06f
+/** An aimed throw: [target] moved by a random point within [AIM_SPREAD], so a good aim usually, not always, goes in. */
+fun aimedThrow(target: Vec3, random: Random = Random.Default): ThrowInput {
+    val r = AIM_SPREAD * sqrt(random.nextFloat())
+    val angle = random.nextFloat() * 2f * PI.toFloat()
+    return throwAt(Vec3(target.x + r * cos(angle), target.y + r * sin(angle), 0f))
+}
