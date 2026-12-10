@@ -50,7 +50,6 @@ import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
-import com.mehmetbozkurt.clink.ui.components.SlapPoster
 import com.mehmetbozkurt.clink.ui.components.DeckPoster
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
@@ -94,25 +93,29 @@ fun MostLikelyScreen(players: List<String>, level: Level, onEnd: () -> Unit, the
         )
         when (val phase = state.phase) {
             MlPhase.NoPrompts -> Notice(stringResource(Res.string.ml_no_prompts), onDone = onEnd)
-            is MlPhase.ShowingPrompt -> Prompt(
+            // One branch for both, so the deck stays on screen and the penalty is dealt from it like a question
+            // (spec 2026-12-10-ml-deck).
+            is MlPhase.ShowingPrompt, is MlPhase.ShowingPenalty -> Round(
                 level = state.level,
-                text = container.library.text(phase.cardId, Locale.current.language),
+                card = when (phase) {
+                    is MlPhase.ShowingPrompt -> DeckCard.Question(phase, container.library.text(phase.cardId, Locale.current.language))
+                    else -> (phase as MlPhase.ShowingPenalty).let { penalty ->
+                        DeckCard.Penalty(
+                            key = penalty,
+                            names = penalty.picked.map { state.players[it] },
+                            text = penalty.cardId?.let { container.library.text(it, Locale.current.language) },
+                        )
+                    }
+                },
                 players = state.players,
                 picks = state.picks,
-                slapKey = phase,
                 onPick = { act(MlAction.Pick(it)) },
                 onPass = { act(MlAction.Pass) },
-            )
-            // Only an online session votes, and this screen is the one-phone one (spec 2026-11-26 §7).
-            is MlPhase.Voting -> error("the one-phone game does not vote")
-            is MlPhase.ShowingPenalty -> Penalty(
-                level = state.level,
-                names = phase.picked.map { state.players[it] },
-                text = phase.cardId?.let { container.library.text(it, Locale.current.language) },
-                slapKey = phase,
                 onDone = { act(MlAction.PenaltyDone) },
                 onWrongPerson = { act(MlAction.WrongPerson) },
             )
+            // Only an online session votes, and this screen is the one-phone one (spec 2026-11-26 §7).
+            is MlPhase.Voting -> error("the one-phone game does not vote")
             MlPhase.Summary -> Summary(state.players, state.picks, onDone = onEnd)
         }
     }
@@ -129,84 +132,82 @@ fun MostLikelyScreen(players: List<String>, level: Level, onEnd: () -> Unit, the
     }
 }
 
-@Composable
-private fun ColumnScope.Prompt(
-    level: Level,
-    text: String,
-    players: List<String>,
-    picks: List<Int>,
-    slapKey: Any,
-    onPick: (Int) -> Unit,
-    onPass: () -> Unit,
-) {
-    // The card sits in the middle of the free space at its own height, as the other games' cards do.
-    Column(
-        modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
-    ) {
-        DeckPoster(item = slapKey to text, modifier = Modifier.fillMaxWidth()) { (_, question) ->
-            LevelTag(level)
-            Text(text = question, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
-        }
-        Text(
-            text = stringResource(Res.string.ml_instruction),
-            color = ClinkColors.Muted,
-            style = MaterialTheme.typography.bodyMedium,
-        )
-    }
-    // The names live outside the scrolling area: with twelve players the prompt gives way, never the chips.
-    Text(
-        text = stringResource(Res.string.ml_who),
-        modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
-        color = ClinkColors.Acid,
-        style = MaterialTheme.typography.titleMedium,
-    )
-    VoteGrid(players = players, counts = picks, onPick = onPick)
-    TextAction(stringResource(Res.string.ml_pass), onPass)
+/** The card on top of the deck: a question, or the penalty for who was picked. [key] tells one deal from the next. */
+private sealed interface DeckCard {
+    val key: Any
+
+    data class Question(override val key: Any, val text: String) : DeckCard
+
+    /** [text] is null when there are no penalty cards. */
+    data class Penalty(override val key: Any, val names: List<String>, val text: String?) : DeckCard
 }
 
 @Composable
-private fun ColumnScope.Penalty(
+private fun ColumnScope.Round(
     level: Level,
-    names: List<String>,
-    text: String?,
-    slapKey: Any,
+    card: DeckCard,
+    players: List<String>,
+    picks: List<Int>,
+    onPick: (Int) -> Unit,
+    onPass: () -> Unit,
     onDone: () -> Unit,
     onWrongPerson: () -> Unit,
 ) {
     Column(
-        modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
+        modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 16.dp),
+        // Pinned to the top, not centred: the controls below change between question and penalty, and a centred deck
+        // would jump while it deals.
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Top),
     ) {
-        // One name on a phone; an online tie puts several here (spec 2026-11-26 §6).
-        Text(
-            text = names.joinToString(" · ") { it.toUpperCase(Locale.current) },
-            modifier = Modifier.fillMaxWidth(),
-            color = ClinkColors.Pink,
-            style = MaterialTheme.typography.displaySmall,
-        )
-        if (text == null) {
-            // No card to show, so no card: a penalty poster saying there are no penalties reads as a contradiction.
-            Text(
-                text = stringResource(Res.string.ml_no_penalty),
-                color = ClinkColors.Muted,
-                style = MaterialTheme.typography.bodyLarge,
-            )
-        } else {
-            SlapPoster(key = slapKey, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
-                LevelTag(level)
-                Text(
-                    text = stringResource(Res.string.penalty_title).toUpperCase(Locale.current),
-                    modifier = Modifier.padding(top = 14.dp),
-                    color = ClinkColors.Ink,
-                    style = MaterialTheme.typography.headlineMedium,
-                )
-                Text(text = text, modifier = Modifier.padding(top = 8.dp), color = ClinkColors.Ink, style = cardTextStyle())
+        DeckPoster(item = card, modifier = Modifier.fillMaxWidth()) { shown ->
+            LevelTag(level)
+            when (shown) {
+                is DeckCard.Question -> Text(text = shown.text, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
+                is DeckCard.Penalty -> {
+                    // One name on a phone; an online tie puts several here (spec 2026-11-26 §6).
+                    Text(
+                        text = shown.names.joinToString(" · ") { it.toUpperCase(Locale.current) },
+                        modifier = Modifier.padding(top = 14.dp),
+                        color = ClinkColors.Pink,
+                        style = MaterialTheme.typography.headlineMedium,
+                    )
+                    Text(
+                        text = stringResource(Res.string.penalty_title).toUpperCase(Locale.current),
+                        modifier = Modifier.padding(top = 6.dp),
+                        color = ClinkColors.Ink,
+                        style = MaterialTheme.typography.headlineSmall,
+                    )
+                    Text(
+                        text = shown.text ?: stringResource(Res.string.ml_no_penalty),
+                        modifier = Modifier.padding(top = 8.dp),
+                        color = if (shown.text != null) ClinkColors.Ink else ClinkColors.InkMuted,
+                        style = if (shown.text != null) cardTextStyle() else MaterialTheme.typography.bodyLarge,
+                    )
+                }
             }
         }
+        if (card is DeckCard.Question) {
+            Text(
+                text = stringResource(Res.string.ml_instruction),
+                color = ClinkColors.Muted,
+                style = MaterialTheme.typography.bodyMedium,
+            )
+        }
     }
-    PrimaryButton(text = stringResource(Res.string.penalty_done), onClick = onDone, modifier = Modifier.fillMaxWidth())
-    TextAction(stringResource(Res.string.ml_wrong_person), onWrongPerson)
+    if (card is DeckCard.Question) {
+        // The names live outside the scrolling area: with twelve players the prompt gives way, never the chips.
+        Text(
+            text = stringResource(Res.string.ml_who),
+            modifier = Modifier.padding(top = 14.dp, bottom = 8.dp),
+            color = ClinkColors.Acid,
+            style = MaterialTheme.typography.titleMedium,
+        )
+        VoteGrid(players = players, counts = picks, onPick = onPick)
+        TextAction(stringResource(Res.string.ml_pass), onPass)
+    } else {
+        PrimaryButton(text = stringResource(Res.string.penalty_done), onClick = onDone, modifier = Modifier.fillMaxWidth())
+        TextAction(stringResource(Res.string.ml_wrong_person), onWrongPerson)
+    }
 }
 
 @Composable

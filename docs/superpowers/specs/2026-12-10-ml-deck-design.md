@@ -24,3 +24,8 @@ comes forward, instead of the current small "slap".
   text while it lifts; first half lifted on top, second half face-down (back colour) sliding under the deck.
 - Used by the local Most Likely To prompt and the online voting card.
 - Phone "remove animations" on → the card changes without animation (my call).
+
+## Revision (after first test)
+
+- The back cards were coloured strips above the card and looked wrong. They are now the same paper, a shade darker, peeking out 7 dp and 14 dp below the top card with a slight tilt, like a real deck.
+- The penalty is a card of the deck: picking sends the question to the back and deals the penalty; "Done" sends the penalty to the back and deals the next question. Prompt and penalty share one screen branch (`Round` / `OnlineRound`) so the deck is never recomposed between them. The picked name (and online, the vote counts) sit on the penalty card.

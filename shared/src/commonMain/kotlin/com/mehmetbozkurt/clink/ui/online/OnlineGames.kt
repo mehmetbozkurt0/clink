@@ -558,27 +558,29 @@ internal fun OnlineMostLikely(
             MlPhase.NoPrompts -> WaitingLabel(stringResource(Res.string.ml_no_prompts))
             // One-phone phases: an online session never publishes them.
             is MlPhase.ShowingPrompt -> WaitingLabel(stringResource(Res.string.ml_pick))
-            is MlPhase.Voting -> OnlineVoting(
+            // One branch for both, so the deck stays on screen and the penalty is dealt from it (spec 2026-12-10-ml-deck).
+            is MlPhase.Voting, is MlPhase.ShowingPenalty -> OnlineRound(
                 level = state.level,
-                text = cardText(phase.cardId, session),
+                card = when (phase) {
+                    is MlPhase.Voting -> OnlineDeckCard.Question(phase.cardId, cardText(phase.cardId, session))
+                    else -> (phase as MlPhase.ShowingPenalty).let { penalty ->
+                        OnlineDeckCard.Penalty(
+                            key = penalty,
+                            counts = penalty.counts,
+                            takers = penalty.picked,
+                            text = penalty.cardId?.let { cardText(it, session) },
+                        )
+                    }
+                },
                 players = state.players,
-                myVote = me.seat?.let { phase.votes.getOrNull(it) },
-                voted = phase.votes.count { it != null },
-                slapKey = phase.cardId,
+                myVote = (phase as? MlPhase.Voting)?.let { voting -> me.seat?.let { voting.votes.getOrNull(it) } },
+                voted = (phase as? MlPhase.Voting)?.votes?.count { it != null } ?: 0,
                 mySeat = me.seat,
                 isHost = me.isHost,
-                onVote = { seat, target -> act(MlAction.Vote(seat, target, phase.cardId)) },
+                mine = (phase as? MlPhase.ShowingPenalty)?.let { me.seat in it.picked || me.isHost } ?: false,
+                onVote = { seat, target -> (phase as? MlPhase.Voting)?.let { act(MlAction.Vote(seat, target, it.cardId)) } },
                 onReveal = { act(MlAction.Reveal) },
                 onPass = { act(MlAction.Pass) },
-            )
-            is MlPhase.ShowingPenalty -> OnlineResult(
-                level = state.level,
-                players = state.players,
-                counts = phase.counts,
-                takers = phase.picked,
-                text = phase.cardId?.let { cardText(it, session) },
-                slapKey = phase,
-                mine = me.seat in phase.picked || me.isHost,
                 onDone = { act(MlAction.PenaltyDone) },
             )
             MlPhase.Summary -> OnlineSummary(state.players, state.picks, me.isHost, onDone = onBackToLobby)
@@ -586,92 +588,101 @@ internal fun OnlineMostLikely(
     }
 }
 
-@Composable
-private fun ColumnScope.OnlineVoting(
-    level: Level,
-    text: String,
-    players: List<String>,
-    myVote: Int?,
-    voted: Int,
-    slapKey: Any,
-    mySeat: Int?,
-    isHost: Boolean,
-    onVote: (Int, Int) -> Unit,
-    onReveal: () -> Unit,
-    onPass: () -> Unit,
-) {
-    Column(
-        modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
-    ) {
-        DeckPoster(item = slapKey to text, modifier = Modifier.fillMaxWidth()) { (_, question) ->
-            LevelTag(level)
-            Text(text = question, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
-        }
-        Text(text = stringResource(Res.string.ml_pick), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium)
-    }
-    VoteGrid(
-        players = players,
-        vote = true,
-        selected = myVote,
-        onPick = if (mySeat != null) ({ onVote(mySeat, it) }) else null,
-    )
-    Text(
-        text = stringResource(Res.string.ml_voted, voted, players.size),
-        modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
-        color = ClinkColors.Muted,
-        style = MaterialTheme.typography.bodyMedium,
-        textAlign = TextAlign.Center,
-    )
-    if (isHost) {
-        if (voted > 0) OnlineTextAction(stringResource(Res.string.ml_reveal), onReveal)
-        OnlineTextAction(stringResource(Res.string.ml_pass), onPass)
-    }
+/** The card on top of the online deck: the question being voted on, or the penalty. [key] tells one deal from the next. */
+private sealed interface OnlineDeckCard {
+    val key: Any
+
+    data class Question(override val key: Any, val text: String) : OnlineDeckCard
+
+    /** [text] is null when there are no penalty cards. */
+    data class Penalty(override val key: Any, val counts: List<Int>, val takers: List<Int>, val text: String?) : OnlineDeckCard
 }
 
 @Composable
-private fun ColumnScope.OnlineResult(
+private fun ColumnScope.OnlineRound(
     level: Level,
+    card: OnlineDeckCard,
     players: List<String>,
-    counts: List<Int>,
-    takers: List<Int>,
-    text: String?,
-    slapKey: Any,
+    myVote: Int?,
+    voted: Int,
+    mySeat: Int?,
+    isHost: Boolean,
     mine: Boolean,
+    onVote: (Int, Int) -> Unit,
+    onReveal: () -> Unit,
+    onPass: () -> Unit,
     onDone: () -> Unit,
 ) {
-    val names = takers.mapNotNull { players.getOrNull(it) }
     Column(
-        modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+        modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 16.dp),
+        // Pinned to the top, not centred: the controls below change between question and penalty, and a centred deck
+        // would jump while it deals.
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Top),
     ) {
-        // Counts only: who voted for whom is never shown, to anybody (spec 2026-11-26 §4).
-        players.indices.filter { counts.getOrElse(it) { 0 } > 0 }.sortedByDescending { counts[it] }.forEach { seat ->
-            Text(
-                text = stringResource(Res.string.ml_chip, players[seat], counts[seat]),
-                color = ClinkColors.Paper,
-                style = MaterialTheme.typography.headlineSmall,
-            )
-        }
-        Text(
-            text = stringResource(Res.string.ml_takes_penalty, names.joinToString(" · ")).toUpperCase(Locale.current),
-            modifier = Modifier.padding(top = 6.dp),
-            color = ClinkColors.Pink,
-            style = MaterialTheme.typography.titleLarge,
-        )
-        if (text == null) {
-            Text(stringResource(Res.string.ml_no_penalty), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyLarge)
-        } else {
-            SlapPoster(key = slapKey, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
-                LevelTag(level)
-                Text(text = text, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
+        DeckPoster(item = card, modifier = Modifier.fillMaxWidth()) { shown ->
+            LevelTag(level)
+            when (shown) {
+                is OnlineDeckCard.Question ->
+                    Text(text = shown.text, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
+                is OnlineDeckCard.Penalty -> {
+                    // Counts only: who voted for whom is never shown, to anybody (spec 2026-11-26 §4).
+                    val tally = players.indices.filter { shown.counts.getOrElse(it) { 0 } > 0 }.sortedByDescending { shown.counts[it] }
+                    if (tally.isNotEmpty()) {
+                        Text(
+                            text = tally.joinToString("  ·  ") { players[it] + " " + shown.counts[it] },
+                            modifier = Modifier.padding(top = 12.dp),
+                            color = ClinkColors.InkMuted,
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                    }
+                    Text(
+                        text = stringResource(
+                            Res.string.ml_takes_penalty,
+                            shown.takers.mapNotNull { players.getOrNull(it) }.joinToString(" · "),
+                        ).toUpperCase(Locale.current),
+                        modifier = Modifier.padding(top = 8.dp),
+                        color = ClinkColors.Pink,
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    Text(
+                        text = shown.text ?: stringResource(Res.string.ml_no_penalty),
+                        modifier = Modifier.padding(top = 8.dp),
+                        color = if (shown.text != null) ClinkColors.Ink else ClinkColors.InkMuted,
+                        style = if (shown.text != null) cardTextStyle() else MaterialTheme.typography.bodyLarge,
+                    )
+                }
             }
         }
+        if (card is OnlineDeckCard.Question) {
+            Text(text = stringResource(Res.string.ml_pick), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium)
+        }
     }
-    if (mine) {
-        PrimaryButton(text = stringResource(Res.string.penalty_done), onClick = onDone, modifier = Modifier.fillMaxWidth())
-    } else {
-        WaitingLabel(stringResource(Res.string.online_waiting_for, names.joinToString(" · ")))
+    when (card) {
+        is OnlineDeckCard.Question -> {
+            VoteGrid(
+                players = players,
+                vote = true,
+                selected = myVote,
+                onPick = if (mySeat != null) ({ onVote(mySeat, it) }) else null,
+            )
+            Text(
+                text = stringResource(Res.string.ml_voted, voted, players.size),
+                modifier = Modifier.fillMaxWidth().padding(top = 10.dp),
+                color = ClinkColors.Muted,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Center,
+            )
+            if (isHost) {
+                if (voted > 0) OnlineTextAction(stringResource(Res.string.ml_reveal), onReveal)
+                OnlineTextAction(stringResource(Res.string.ml_pass), onPass)
+            }
+        }
+        is OnlineDeckCard.Penalty -> if (mine) {
+            PrimaryButton(text = stringResource(Res.string.penalty_done), onClick = onDone, modifier = Modifier.fillMaxWidth())
+        } else {
+            val names = card.takers.mapNotNull { players.getOrNull(it) }
+            WaitingLabel(stringResource(Res.string.online_waiting_for, names.joinToString(" · ")))
+        }
     }
 }
 

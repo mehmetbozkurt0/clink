@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink.ui.components
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -18,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.LocalAppContainer
@@ -26,8 +28,11 @@ import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 /** Where a card of the deck sits: lifted by [y], turned by [rotation] degrees, shrunk to [scale]. */
 private data class Slot(val y: Dp, val rotation: Float, val scale: Float)
 
-private val Back1 = Slot((-10).dp, 3f, 0.95f)
-private val Back2 = Slot((-18).dp, -4f, 0.9f)
+// The stack under the top card: the same paper, a shade darker, peeking out a little below it like a real deck.
+private val Back1 = Slot(7.dp, 1.5f, 0.98f)
+private val Back2 = Slot(14.dp, -1.5f, 0.96f)
+private val Back1Color = lerp(ClinkColors.Paper, ClinkColors.Ink, 0.16f)
+private val Back2Color = lerp(ClinkColors.Paper, ClinkColors.Ink, 0.28f)
 private val Lifted = Slot((-120).dp, -8f, 0.97f)
 
 /**
@@ -61,16 +66,18 @@ fun <T> DeckPoster(item: T, modifier: Modifier = Modifier, rotation: Float = -1f
     val p = progress.value
     val front = Slot(0.dp, rotation, 1f)
     val gone = leaving
-    // Room above for the back cards peeking out.
-    Box(modifier = modifier.padding(top = 18.dp)) {
+    // Room below for the cards peeking out under the top one. A question and a penalty differ in height, so the deck
+    // eases to the new height instead of snapping.
+    Box(modifier = modifier.animateContentSize(tween(durationMillis = 300, easing = FastOutSlowInEasing)).padding(bottom = 16.dp)) {
         // Back to front: the leaving card once it is under the deck, the two back cards, the new card, and the
         // leaving card while it is still lifted on top.
-        if (gone != null && p >= 0.5f) BackCard(lerp(Lifted, Back2, (p - 0.5f) / 0.5f), ClinkColors.Pink, Modifier.matchParentSize())
-        BackCard(Back2, ClinkColors.Pink, Modifier.matchParentSize())
-        BackCard(Back1, ClinkColors.Acid, Modifier.matchParentSize())
+        if (gone != null && p >= 0.5f) BackCard(lerp(Lifted, Back2, (p - 0.5f) / 0.5f), Back2Color, Modifier.matchParentSize())
+        BackCard(Back2, Back2Color, Modifier.matchParentSize())
+        BackCard(Back1, Back1Color, Modifier.matchParentSize())
         Poster(modifier = Modifier.fillMaxWidth().slot(lerp(Back1, front, p))) { content(shown) }
         if (gone != null && p < 0.5f) {
-            Poster(modifier = Modifier.matchParentSize().slot(lerp(front, Lifted, p / 0.5f))) { content(gone) }
+            // Its own height, so the old card is not squeezed to the new card's size while it lifts.
+            Poster(modifier = Modifier.fillMaxWidth().slot(lerp(front, Lifted, p / 0.5f))) { content(gone) }
         }
     }
 }
