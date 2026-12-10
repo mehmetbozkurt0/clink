@@ -224,19 +224,18 @@
     <string name="level_free_preview">Free preview</string>
     <string name="theme_packs">Theme packs</string>
     <string name="theme_locked">Locked</string>
-    <string name="theme_pickable">Clink+ pick</string>
+    <string name="theme_pickable">Clink+ gift pack</string>
     <string name="theme_unlocked">Unlocked</string>
-    <string name="pick_title">Use a pick on %1$s?</string>
-    <string name="pick_body">You have %1$d of 2 Clink+ picks left. Picks are permanent.</string>
-    <string name="pick_confirm">Use pick</string>
-    <string name="pick_failed">Couldn’t save your pick. Check your connection and try again.</string>
+    <string name="pick_title">Unlock %1$s as a gift pack?</string>
+    <string name="pick_body">You can’t change it later. Gift packs left: %1$d of 2.</string>
+    <string name="pick_confirm">Unlock it</string>
+    <string name="pick_failed">Couldn’t unlock your gift pack. Check your connection and try again.</string>
     <string name="teaser_end_title">That’s the free Spicy preview</string>
     <string name="teaser_end_body">Get every Spicy card with Clink+.</string>
     <string name="teaser_end_see">See Clink+</string>
     <string name="teaser_end_keep">Keep playing</string>
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Every Spicy card</string>
-    <string name="plus_benefit_picks">2 theme packs of your choice</string>
     <string name="plus_benefit_new">New features first</string>
     <string name="plus_monthly">Monthly · %1$s</string>
     <string name="plus_lifetime">Lifetime · %1$s</string>
@@ -244,7 +243,6 @@
     <string name="plus_winback">Welcome back: special prices</string>
     <string name="plus_loading">Loading prices…</string>
     <string name="plus_unavailable">The store can’t be reached right now.</string>
-    <string name="plus_unlocking">Unlocking…</string>
     <string name="plus_pending">Purchase received. Open Clink again in a moment.</string>
     <string name="plus_failed">The purchase didn’t go through. Try again.</string>
     <string name="plus_cancel_monthly">Cancel your monthly plan in Google Play so it doesn’t renew.</string>
@@ -252,7 +250,7 @@
     <string name="settings_plus_get">Get Clink+</string>
     <string name="settings_plus_monthly">Clink+ · Monthly</string>
     <string name="settings_plus_lifetime">Clink+ · Lifetime</string>
-    <string name="settings_plus_picks">Picks used: %1$d/2</string>
+    <string name="settings_plus_picks">Gift packs used: %1$d/2</string>
     <string name="settings_plus_manage">Manage subscription</string>
     <string name="settings_restore">Restore purchases</string>
     <string name="settings_restore_done">Purchases restored</string>
@@ -264,31 +262,30 @@
     <string name="store_plus_monthly">You have Clink+ (monthly)</string>
     <string name="store_plus_lifetime">Lifetime — everything Spicy is yours</string>
     <plurals name="store_picks_left">
-        <item quantity="one">%1$d pick left — choose any pack below</item>
-        <item quantity="other">%1$d picks left — choose any pack below</item>
+        <item quantity="one">%1$d gift pack left — choose any pack below</item>
+        <item quantity="other">%1$d gift packs left — choose any packs below</item>
     </plurals>
-    <string name="store_picks_used">Picks used: %1$s</string>
     <string name="store_upgrade_lifetime">Upgrade to lifetime · %1$s</string>
     <string name="store_get_it">Get it · %1$s</string>
-    <string name="store_pick_free">Pick this pack (free)</string>
+    <string name="store_pick_free">Unlock as a gift (%1$d left)</string>
     <string name="store_owned">OWNED</string>
     <string name="store_play_it">Play it</string>
     <string name="store_cards">%1$s · %2$d cards</string>
     <plurals name="pick_packs_title">
-        <item quantity="one">Pick your pack</item>
-        <item quantity="other">Pick your %1$d packs</item>
+        <item quantity="one">Choose your gift pack</item>
+        <item quantity="other">Choose your %1$d gift packs</item>
     </plurals>
     <plurals name="pick_packs_body">
-        <item quantity="one">Clink+ is yours. Choose %1$d theme pack to unlock — it stays with your Clink+.</item>
-        <item quantity="other">Clink+ is yours. Choose %1$d theme packs to unlock — they stay with your Clink+.</item>
+        <item quantity="one">Clink+ is yours, and %1$d theme pack comes with it as a gift. Choose it now.</item>
+        <item quantity="other">Clink+ is yours, and %1$d theme packs come with it as gifts. Choose them now.</item>
     </plurals>
-    <string name="pick_packs_button">Pick this pack (%1$d/%2$d)</string>
+    <string name="pick_packs_button">Unlock as a gift (%1$d/%2$d)</string>
     <string name="pick_packs_later">Later</string>
-    <string name="home_plus_banner">All Spicy + 2 packs</string>
+    <string name="home_plus_banner">All Spicy + 2 gift packs</string>
     <string name="home_plus_badge">★ CLINK+</string>
     <plurals name="home_plus_badge_picks">
-        <item quantity="one">★ CLINK+ · %1$d pick left</item>
-        <item quantity="other">★ CLINK+ · %1$d picks left</item>
+        <item quantity="one">★ CLINK+ · %1$d gift pack left</item>
+        <item quantity="other">★ CLINK+ · %1$d gift packs left</item>
     </plurals>
     <plurals name="plus_monthly_winback">
         <item quantity="one">Monthly · %1$s for %2$d month, then %3$s</item>
@@ -297,4 +294,11 @@
     <string name="update_required_title">Time to update</string>
     <string name="update_required_body">This version of Clink is too old to play. Update it from Google Play to keep going.</string>
     <string name="update_required_button">Update</string>
+    <string name="plus_gift_row">2 theme packs as a gift — you choose them after getting Clink+</string>
+    <string name="plus_gift_slot">Gift %1$d</string>
+    <string name="plus_gift_monthly_note">On the monthly plan, gift packs stay open while Clink+ is active.</string>
+    <string name="restore_hint">Switched phones, or a pack you bought isn’t showing?</string>
+    <string name="unlock_title">Unlocking Clink+…</string>
+    <string name="unlock_title_pack">Unlocking your pack…</string>
+    <string name="unlock_body">Your purchase went through. This can take a few seconds.</string>
 </resources>

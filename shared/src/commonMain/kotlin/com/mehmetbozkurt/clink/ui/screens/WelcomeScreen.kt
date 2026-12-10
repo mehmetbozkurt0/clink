@@ -3,6 +3,7 @@ package com.mehmetbozkurt.clink.ui.screens
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -76,6 +77,7 @@ fun WelcomeScreen(
     onSettings: () -> Unit,
     plus: HomePlus = HomePlus.Banner,
     onStore: () -> Unit = {},
+    storeDot: Boolean = false,
 ) {
     val wallMotion = LocalWallMotion.current
     DisposableEffect(animated) {
@@ -85,8 +87,8 @@ fun WelcomeScreen(
     Box(modifier = Modifier.fillMaxSize()) {
         HomeWallArt(animated = animated)
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp)) {
-            Row(modifier = Modifier.fillMaxWidth().height(48.dp), horizontalArrangement = Arrangement.End) {
-                TopIcon(painterResource(Res.drawable.ic_store), stringResource(Res.string.cd_store), onStore)
+            Row(modifier = Modifier.fillMaxWidth().height(48.dp), horizontalArrangement = Arrangement.End, verticalAlignment = Alignment.CenterVertically) {
+                StoreButton(dot = storeDot, onClick = onStore)
                 TopIcon(painterResource(Res.drawable.ic_settings), stringResource(Res.string.cd_settings), onSettings)
             }
             Text(
@@ -207,6 +209,42 @@ private fun PlusLine(plus: HomePlus, onStore: () -> Unit, modifier: Modifier = M
                     .background(ClinkColors.Gold, shape)
                     .then(if (tappable) Modifier.clickable(role = Role.Button, onClick = onStore) else Modifier)
                     .padding(horizontal = 10.dp, vertical = 4.dp),
+            )
+        }
+    }
+}
+
+/** The store, labelled so it isn't missed; [dot] is the pink "something for you" dot (spec 2026-12-10-store-clarity). */
+@Composable
+private fun StoreButton(dot: Boolean, onClick: () -> Unit) {
+    val label = stringResource(Res.string.cd_store)
+    Box {
+        Row(
+            modifier = Modifier
+                .height(40.dp)
+                .clip(RoundedCornerShape(20.dp))
+                .border(1.5.dp, ClinkColors.Paper.copy(alpha = 0.85f), RoundedCornerShape(20.dp))
+                .clickable(role = Role.Button, onClick = onClick)
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Image(
+                painter = painterResource(Res.drawable.ic_store),
+                contentDescription = null,
+                modifier = Modifier.size(20.dp),
+                colorFilter = ColorFilter.tint(ClinkColors.Paper),
+            )
+            Text(text = label, color = ClinkColors.Paper, style = MaterialTheme.typography.labelLarge)
+        }
+        if (dot) {
+            Box(
+                Modifier
+                    .align(Alignment.TopEnd)
+                    .offset(x = 2.dp, y = (-2).dp)
+                    .size(11.dp)
+                    .background(ClinkColors.Pink, CircleShape)
+                    .border(2.dp, ClinkColors.Wall, CircleShape),
             )
         }
     }

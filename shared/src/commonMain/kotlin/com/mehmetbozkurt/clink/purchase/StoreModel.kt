@@ -46,3 +46,7 @@ fun opensPickScreen(
 ): Boolean =
     productId.startsWith("clink_plus") && !hadPlusBefore && result == UnlockResult.Unlocked &&
         themeIds.any(after.copy(plus = true)::canPick)
+
+/** The pink dot on home's store button: gift packs to choose, or a theme the store hasn't shown yet ([seen]). */
+fun storeDot(e: Entitlements, themeIds: List<String>, seen: Set<String>): Boolean =
+    themeIds.any(e::canPick) || themeIds.any { it !in seen }

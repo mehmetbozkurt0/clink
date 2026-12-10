@@ -224,19 +224,18 @@
     <string name="level_free_preview">Ücretsiz önizleme</string>
     <string name="theme_packs">Tema paketleri</string>
     <string name="theme_locked">Kilitli</string>
-    <string name="theme_pickable">Clink+ seçimi</string>
+    <string name="theme_pickable">Clink+ hediye paketi</string>
     <string name="theme_unlocked">Açık</string>
-    <string name="pick_title">%1$s için bir seçim hakkı kullanılsın mı?</string>
-    <string name="pick_body">2 Clink+ seçim hakkından %1$d tane kaldı. Seçimler kalıcıdır.</string>
-    <string name="pick_confirm">Seçimi kullan</string>
-    <string name="pick_failed">Seçimin kaydedilemedi. Bağlantını kontrol edip tekrar dene.</string>
+    <string name="pick_title">%1$s hediye paketin olarak açılsın mı?</string>
+    <string name="pick_body">Sonra değiştirilemez. Kalan hediye paket: %1$d/2.</string>
+    <string name="pick_confirm">Aç</string>
+    <string name="pick_failed">Hediye paketin açılamadı. Bağlantını kontrol edip tekrar dene.</string>
     <string name="teaser_end_title">Ücretsiz Spicy önizlemesi bu kadar</string>
     <string name="teaser_end_body">Tüm Spicy kartları Clink+ ile açılır.</string>
     <string name="teaser_end_see">Clink+’a bak</string>
     <string name="teaser_end_keep">Devam et</string>
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Tüm Spicy kartları</string>
-    <string name="plus_benefit_picks">Seçtiğin 2 tema paketi</string>
     <string name="plus_benefit_new">Yeni özellikler önce sende</string>
     <string name="plus_monthly">Aylık · %1$s</string>
     <string name="plus_lifetime">Ömür boyu · %1$s</string>
@@ -244,7 +243,6 @@
     <string name="plus_winback">Tekrar hoş geldin: sana özel fiyatlar</string>
     <string name="plus_loading">Fiyatlar yükleniyor…</string>
     <string name="plus_unavailable">Mağazaya şu an ulaşılamıyor.</string>
-    <string name="plus_unlocking">Açılıyor…</string>
     <string name="plus_pending">Satın alma alındı. Birazdan Clink’i tekrar aç.</string>
     <string name="plus_failed">Satın alma tamamlanamadı. Tekrar dene.</string>
     <string name="plus_cancel_monthly">Aylık planın yenilenmesin diye Google Play’den iptal et.</string>
@@ -252,7 +250,7 @@
     <string name="settings_plus_get">Clink+ al</string>
     <string name="settings_plus_monthly">Clink+ · Aylık</string>
     <string name="settings_plus_lifetime">Clink+ · Ömür boyu</string>
-    <string name="settings_plus_picks">Kullanılan seçim: %1$d/2</string>
+    <string name="settings_plus_picks">Kullanılan hediye paket: %1$d/2</string>
     <string name="settings_plus_manage">Aboneliği yönet</string>
     <string name="settings_restore">Satın alımları geri yükle</string>
     <string name="settings_restore_done">Satın alımlar geri yüklendi</string>
@@ -264,31 +262,30 @@
     <string name="store_plus_monthly">Clink+ sende (aylık)</string>
     <string name="store_plus_lifetime">Ömür boyu — tüm Spicy kartlar senin</string>
     <plurals name="store_picks_left">
-        <item quantity="one">%1$d seçim hakkın var — aşağıdan istediğin paketi seç</item>
-        <item quantity="other">%1$d seçim hakkın var — aşağıdan istediğin paketi seç</item>
+        <item quantity="one">%1$d hediye paketin var — aşağıdan istediğin paketi seç</item>
+        <item quantity="other">%1$d hediye paketin var — aşağıdan istediğin paketleri seç</item>
     </plurals>
-    <string name="store_picks_used">Seçilenler: %1$s</string>
     <string name="store_upgrade_lifetime">Ömür boyuna geç · %1$s</string>
     <string name="store_get_it">Al · %1$s</string>
-    <string name="store_pick_free">Bu paketi seç (ücretsiz)</string>
+    <string name="store_pick_free">Hediye olarak aç (%1$d kaldı)</string>
     <string name="store_owned">SENİN</string>
     <string name="store_play_it">Oyna</string>
     <string name="store_cards">%1$s · %2$d kart</string>
     <plurals name="pick_packs_title">
-        <item quantity="one">%1$d paketini seç</item>
-        <item quantity="other">%1$d paketini seç</item>
+        <item quantity="one">Hediye paketini seç</item>
+        <item quantity="other">%1$d hediye paketini seç</item>
     </plurals>
     <plurals name="pick_packs_body">
-        <item quantity="one">Clink+ artık sende. Açmak için %1$d tema paketi seç — Clink+ ile birlikte senin.</item>
-        <item quantity="other">Clink+ artık sende. Açmak için %1$d tema paketi seç — Clink+ ile birlikte senin.</item>
+        <item quantity="one">Clink+ artık sende ve yanında %1$d tema paketi hediye. Şimdi seç.</item>
+        <item quantity="other">Clink+ artık sende ve yanında %1$d tema paketi hediye. Şimdi seç.</item>
     </plurals>
-    <string name="pick_packs_button">Bu paketi seç (%1$d/%2$d)</string>
+    <string name="pick_packs_button">Hediye olarak aç (%1$d/%2$d)</string>
     <string name="pick_packs_later">Sonra</string>
-    <string name="home_plus_banner">Tüm Spicy + 2 paket</string>
+    <string name="home_plus_banner">Tüm Spicy + 2 hediye paket</string>
     <string name="home_plus_badge">★ CLINK+</string>
     <plurals name="home_plus_badge_picks">
-        <item quantity="one">★ CLINK+ · %1$d seçim hakkı</item>
-        <item quantity="other">★ CLINK+ · %1$d seçim hakkı</item>
+        <item quantity="one">★ CLINK+ · %1$d hediye paket</item>
+        <item quantity="other">★ CLINK+ · %1$d hediye paket</item>
     </plurals>
     <plurals name="plus_monthly_winback">
         <item quantity="one">Aylık · %2$d ay %1$s, sonra %3$s</item>
@@ -297,4 +294,11 @@
     <string name="update_required_title">Güncelleme zamanı</string>
     <string name="update_required_body">Clink'in bu sürümü artık çok eski. Oynamaya devam etmek için Google Play'den güncelle.</string>
     <string name="update_required_button">Güncelle</string>
+    <string name="plus_gift_row">2 tema paketi hediye — Clink+ aldıktan sonra sen seçersin</string>
+    <string name="plus_gift_slot">Hediye %1$d</string>
+    <string name="plus_gift_monthly_note">Aylık planda hediye paketler Clink+ sürdükçe açık kalır.</string>
+    <string name="restore_hint">Telefon mu değiştirdin, ya da aldığın paket görünmüyor mu?</string>
+    <string name="unlock_title">Clink+ açılıyor…</string>
+    <string name="unlock_title_pack">Paketin açılıyor…</string>
+    <string name="unlock_body">Satın alımın alındı. Birkaç saniye sürebilir.</string>
 </resources>

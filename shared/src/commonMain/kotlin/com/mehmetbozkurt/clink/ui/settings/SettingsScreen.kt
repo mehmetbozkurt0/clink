@@ -1,5 +1,8 @@
 package com.mehmetbozkurt.clink.ui.settings
 
+import com.mehmetbozkurt.clink.resources.cd_store
+import com.mehmetbozkurt.clink.ui.purchase.RestoreRow
+import com.mehmetbozkurt.clink.ui.components.TapeLabel
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -75,7 +78,6 @@ import com.mehmetbozkurt.clink.resources.settings_plus_lifetime
 import com.mehmetbozkurt.clink.resources.settings_plus_manage
 import com.mehmetbozkurt.clink.resources.settings_plus_monthly
 import com.mehmetbozkurt.clink.resources.settings_plus_picks
-import com.mehmetbozkurt.clink.resources.settings_restore
 import com.mehmetbozkurt.clink.resources.settings_restore_done
 import com.mehmetbozkurt.clink.resources.settings_restore_failed
 import com.mehmetbozkurt.clink.resources.settings_section_account
@@ -142,6 +144,7 @@ fun SettingsScreen(
             ProfileCardView(profileCard(user, session.profile, prefs), plus = entitlements.plus, onEdit = onEditProfile, enabled = !busy)
 
             SectionLabel(Res.string.settings_section_game)
+            Column(modifier = Modifier.fillMaxWidth().raisedRow(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Nothing chosen yet reads as SYSTEM, and the app is in the default until something is: mark that one.
@@ -159,16 +162,19 @@ fun SettingsScreen(
                     )
                 }
             }
+            }
             // The whole row is one labelled switch, so screen readers hear "Haptics, on" and the text is tappable too.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp)
+                    .clip(RowShape)
                     .toggleable(
                         value = prefs.hapticsOn,
                         role = Role.Switch,
                         onValueChange = { on -> scope.launch { container.prefs.update { it.copy(hapticsOn = on) } } },
-                    ),
+                    )
+                    .raisedRow(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -211,14 +217,14 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (!customer.lifetime) LinkRow(Res.string.settings_plus_manage) { uriHandler.openUri(SUBSCRIPTIONS_URL) }
+                // Non-Plus players reach the store through "Get Clink+" above.
+                LinkRow(Res.string.cd_store, onClinkPlus)
             }
-            LinkRow(Res.string.settings_restore) {
-                if (!busy) {
-                    busy = true
-                    scope.launch {
-                        restoreResult = runCatching { container.billing.restore() }.getOrDefault(false)
-                        busy = false
-                    }
+            RestoreRow(enabled = !busy) {
+                busy = true
+                scope.launch {
+                    restoreResult = runCatching { container.billing.restore() }.getOrDefault(false)
+                    busy = false
                 }
             }
             restoreResult?.let { ok ->
@@ -380,26 +386,28 @@ private fun ProfileCardView(card: ProfileCard, plus: Boolean, onEdit: () -> Unit
     }
 }
 
+private val RowShape = RoundedCornerShape(12.dp)
+
+/** A settings row's raised box (spec 2026-12-10-store-clarity: rows that look tappable). */
+private fun Modifier.raisedRow(): Modifier = background(ClinkColors.WallRaised, RowShape).padding(horizontal = 16.dp, vertical = 10.dp)
+
 @Composable
 private fun SectionLabel(text: StringResource) {
-    Text(
-        text = stringResource(text),
-        modifier = Modifier.padding(top = 14.dp),
-        color = ClinkColors.Muted,
-        style = MaterialTheme.typography.labelLarge,
-    )
+    TapeLabel(text = stringResource(text), modifier = Modifier.padding(top = 14.dp, bottom = 2.dp))
 }
 
 @Composable
 private fun LinkRow(text: StringResource, onClick: () -> Unit) {
-    Text(
-        text = stringResource(text),
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 48.dp)
+            .heightIn(min = 52.dp)
+            .clip(RowShape)
             .clickable(role = Role.Button, onClick = onClick)
-            .wrapContentHeight(Alignment.CenterVertically),
-        color = ClinkColors.Paper,
-        style = MaterialTheme.typography.bodyLarge,
-    )
+            .raisedRow(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(text = stringResource(text), modifier = Modifier.weight(1f), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
+        Text(text = "›", color = ClinkColors.Acid, style = MaterialTheme.typography.titleLarge)
+    }
 }

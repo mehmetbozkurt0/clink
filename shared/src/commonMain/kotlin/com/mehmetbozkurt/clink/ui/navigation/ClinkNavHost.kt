@@ -2,6 +2,7 @@ package com.mehmetbozkurt.clink.ui.navigation
 
 import androidx.navigation.NavDestination.Companion.hasRoute
 import com.mehmetbozkurt.clink.purchase.homePlus
+import com.mehmetbozkurt.clink.purchase.storeDot
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -177,6 +178,11 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onJoin = { entry.ifResumed { navController.navigate(JoinRoute()) } },
                 onSettings = { entry.ifResumed { navController.navigate(SettingsRoute) } },
                 plus = homePlus(container.entitlements.collectAsState().value, container.content.library.collectAsState().value.themes.map { it.id }),
+                storeDot = storeDot(
+                    container.entitlements.collectAsState().value,
+                    container.content.library.collectAsState().value.themes.map { it.id },
+                    container.prefs.prefs.collectAsState().value.storeSeenThemes,
+                ),
                 onStore = { entry.ifResumed { navController.navigate(StoreRoute()) } },
             )
         }

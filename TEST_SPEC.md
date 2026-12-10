@@ -315,3 +315,15 @@ Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/update/ForcedUpdat
 3. `mustUpdate(6, 7)` → true.
 4. `mustUpdate(7, 6)` → false.
 5. `mustUpdate(6, 0)` → false.
+
+## Group S5 — Home store dot (plan: docs/superpowers/plans/2026-12-10-store-clarity.md)
+
+Target: `purchase/StoreModel.kt` `fun storeDot(e: Entitlements, themeIds: List<String>, seen: Set<String>): Boolean`.
+Mocks: none. Add to the existing StoreModel test class.
+
+1. No Plus, themes `[a, b]`, seen `{}` → true.
+2. No Plus, themes `[a, b]`, seen `{a, b}` → false.
+3. No Plus, themes `[a, b, c]`, seen `{a, b}` → true.
+4. Plus, picks `[]`, themes `[a, b]`, seen `{a, b}` → true (2 gift packs left).
+5. Plus, picks `[a, b]`, themes `[a, b, c]`, seen `{a, b, c}` → false.
+6. Plus, picks `[a]`, ownedThemes `{b, c}`, themes `[a, b, c]`, seen all → false (nothing left to pick).

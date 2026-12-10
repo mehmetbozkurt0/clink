@@ -4,7 +4,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -26,6 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.purchase.DeckButton
+import com.mehmetbozkurt.clink.purchase.PLUS_PICKS
 import com.mehmetbozkurt.clink.purchase.Products
 import com.mehmetbozkurt.clink.purchase.PurchaseGate
 import com.mehmetbozkurt.clink.purchase.PurchaseResult
@@ -44,9 +59,15 @@ import com.mehmetbozkurt.clink.purchase.unlockAfterPurchase
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.ok
 import com.mehmetbozkurt.clink.resources.plus_benefit_new
-import com.mehmetbozkurt.clink.resources.plus_benefit_picks
 import com.mehmetbozkurt.clink.resources.plus_benefit_spicy
 import com.mehmetbozkurt.clink.resources.plus_best_value
+import com.mehmetbozkurt.clink.resources.plus_gift_monthly_note
+import com.mehmetbozkurt.clink.resources.plus_gift_row
+import com.mehmetbozkurt.clink.resources.plus_gift_slot
+import com.mehmetbozkurt.clink.resources.restore_hint
+import com.mehmetbozkurt.clink.resources.unlock_body
+import com.mehmetbozkurt.clink.resources.unlock_title
+import com.mehmetbozkurt.clink.resources.unlock_title_pack
 import com.mehmetbozkurt.clink.resources.plus_cancel_monthly
 import com.mehmetbozkurt.clink.resources.plus_failed
 import com.mehmetbozkurt.clink.resources.plus_lifetime
@@ -56,13 +77,11 @@ import com.mehmetbozkurt.clink.resources.plus_monthly_winback
 import com.mehmetbozkurt.clink.resources.plus_pending
 import com.mehmetbozkurt.clink.resources.plus_title
 import com.mehmetbozkurt.clink.resources.plus_unavailable
-import com.mehmetbozkurt.clink.resources.plus_unlocking
 import com.mehmetbozkurt.clink.resources.plus_winback
 import com.mehmetbozkurt.clink.resources.settings_restore
 import com.mehmetbozkurt.clink.resources.settings_restore_done
 import com.mehmetbozkurt.clink.resources.settings_restore_failed
 import com.mehmetbozkurt.clink.resources.store_picks_left
-import com.mehmetbozkurt.clink.resources.store_picks_used
 import com.mehmetbozkurt.clink.resources.store_pick_free
 import com.mehmetbozkurt.clink.resources.store_plus_active
 import com.mehmetbozkurt.clink.resources.store_plus_lifetime
@@ -114,7 +133,17 @@ fun StoreScreen(
     var products by remember { mutableStateOf<Map<String, StoreProduct>?>(null) }
     val prices = products?.mapValues { it.value.price }
     var busy by remember { mutableStateOf(false) }
+    // The product being unlocked right after Play said it was bought: a full-screen wait (spec 2026-12-10-store-clarity).
+    var unlocking by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<Notice?>(null) }
+
+    // Opening the store marks its themes as seen, which clears home's store dot for them.
+    LaunchedEffect(library.themes) {
+        val ids = library.themes.map { it.id }.toSet()
+        if (!container.prefs.prefs.value.storeSeenThemes.containsAll(ids)) {
+            container.prefs.update { it.copy(storeSeenThemes = it.storeSeenThemes + ids) }
+        }
+    }
 
     LaunchedEffect(productIds) {
         products = try {
@@ -136,6 +165,7 @@ fun StoreScreen(
             try {
                 when (container.billing.purchase(productId)) {
                     PurchaseResult.DONE -> {
+                        unlocking = productId
                         val theme = themeOf(productId)
                         val packIds = theme?.let(container.content::themePackIds) ?: container.content.plusPackIds()
                         val result = unlockAfterPurchase(container.auth, entitlementOf(productId), container.content, packIds)
@@ -154,6 +184,7 @@ fun StoreScreen(
             } catch (_: Exception) {
                 notice = Notice.FAILED
             } finally {
+                unlocking = null
                 busy = false
             }
         }
@@ -161,6 +192,7 @@ fun StoreScreen(
 
     val pick = rememberPackPicker(busy = { busy = it })
 
+    Box(Modifier.fillMaxSize()) {
     ScreenColumn {
         TopBar(navigation = TopBarNav.Back, onNavigate = onBack)
         ScreenTitle(stringResource(Res.string.store_title))
@@ -173,7 +205,7 @@ fun StoreScreen(
                 lifetime = customer.lifetime,
                 winBack = entitlements.isWinBack,
                 picksLeft = if (library.themes.any { entitlements.canPick(it.id) }) entitlements.picksLeft else 0,
-                pickedNames = entitlements.picks.mapNotNull { id -> library.themes.firstOrNull { it.id == id }?.name?.localized() },
+                giftNames = entitlements.picks.mapNotNull { id -> library.themes.firstOrNull { it.id == id }?.name?.localized() },
                 offers = plusOffers,
                 products = products,
                 enabled = !busy,
@@ -190,33 +222,27 @@ fun StoreScreen(
                     onBuy = ::buy,
                     onPick = pick,
                     onPlay = onPlay,
-                    pickLabel = stringResource(Res.string.store_pick_free),
+                    pickLabel = stringResource(Res.string.store_pick_free, entitlements.picksLeft),
                     enabled = !busy,
                 )
             }
-            if (busy) Muted(stringResource(Res.string.plus_unlocking))
-            Text(
-                text = stringResource(Res.string.settings_restore),
-                color = ClinkColors.Muted,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier
-                    .clickable(enabled = !busy, role = Role.Button) {
-                        busy = true
-                        scope.launch {
-                            try {
-                                notice = if (container.billing.restore()) Notice.RESTORED else Notice.RESTORE_FAILED
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (_: Exception) {
-                                notice = Notice.RESTORE_FAILED
-                            } finally {
-                                busy = false
-                            }
-                        }
+            RestoreRow(enabled = !busy) {
+                busy = true
+                scope.launch {
+                    try {
+                        notice = if (container.billing.restore()) Notice.RESTORED else Notice.RESTORE_FAILED
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        notice = Notice.RESTORE_FAILED
+                    } finally {
+                        busy = false
                     }
-                    .padding(vertical = 12.dp),
-            )
+                }
+            }
         }
+    }
+    unlocking?.let { UnlockingOverlay(plus = it.startsWith("clink_plus")) }
     }
 
     notice?.let { shown ->
@@ -245,7 +271,7 @@ private fun PlusBox(
     lifetime: Boolean,
     winBack: Boolean,
     picksLeft: Int,
-    pickedNames: List<String>,
+    giftNames: List<String>,
     offers: List<String>,
     products: Map<String, StoreProduct>?,
     enabled: Boolean,
@@ -270,13 +296,19 @@ private fun PlusBox(
                     color = ClinkColors.Acid,
                     style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                 )
-                pickedNames.isNotEmpty() -> Muted(stringResource(Res.string.store_picks_used, pickedNames.joinToString(", ")))
             }
+            GiftSlots(giftNames)
         } else {
             if (winBack) TapeLabel(stringResource(Res.string.plus_winback))
-            listOf(Res.string.plus_benefit_spicy, Res.string.plus_benefit_picks, Res.string.plus_benefit_new).forEach {
+            listOf(Res.string.plus_benefit_spicy, Res.string.plus_benefit_new).forEach {
                 Text(text = "✓  " + stringResource(it), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
             }
+            Text(
+                text = "🎁  " + stringResource(Res.string.plus_gift_row),
+                color = ClinkColors.Gold,
+                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
+            )
+            GiftSlots(giftNames)
         }
         when {
             offers.isEmpty() -> Unit
@@ -334,6 +366,98 @@ private fun PlusBox(
                 }
             }
         }
+        if (!plus && products != null && offers.any { it.startsWith(Products.PLUS_MONTHLY) && it in products }) {
+            Muted(stringResource(Res.string.plus_gift_monthly_note))
+        }
+    }
+}
+
+/** Clink+'s gift packs (code: picks) as [PLUS_PICKS] slots: the chosen pack's name, or "Gift N" while still open. */
+@Composable
+private fun GiftSlots(names: List<String>) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+        repeat(PLUS_PICKS) { index ->
+            val name = names.getOrNull(index)
+            val shape = RoundedCornerShape(8.dp)
+            Text(
+                text = name?.let { "✓ $it" } ?: ("🎁 " + stringResource(Res.string.plus_gift_slot, index + 1)),
+                color = if (name != null) ClinkColors.Ink else ClinkColors.Gold,
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier
+                    .weight(1f)
+                    .then(
+                        if (name != null) {
+                            Modifier.background(ClinkColors.Gold, shape)
+                        } else {
+                            Modifier.drawBehind {
+                                drawRoundRect(
+                                    color = ClinkColors.Gold,
+                                    cornerRadius = CornerRadius(8.dp.toPx()),
+                                    style = Stroke(width = 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 8f))),
+                                )
+                            }
+                        },
+                    )
+                    .padding(vertical = 10.dp, horizontal = 6.dp),
+            )
+        }
+    }
+}
+
+/** "Restore purchases" as a raised row that says what it's for; the store and Settings both show it. */
+@Composable
+internal fun RestoreRow(enabled: Boolean, onClick: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(ClinkColors.WallRaised, RoundedCornerShape(12.dp))
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = stringResource(Res.string.settings_restore),
+                color = ClinkColors.Paper,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f),
+            )
+            Text(text = "↻", color = ClinkColors.Acid, style = MaterialTheme.typography.titleMedium)
+        }
+        Text(text = stringResource(Res.string.restore_hint), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+/** Covers the store while a purchase Play confirmed is being unlocked, so it doesn't look stuck or failed. */
+@Composable
+private fun UnlockingOverlay(plus: Boolean) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(ClinkColors.Wall.copy(alpha = 0.96f))
+            // Swallows taps so nothing behind it can be pressed.
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = {})
+            .padding(32.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+    ) {
+        CircularProgressIndicator(color = ClinkColors.Acid, trackColor = ClinkColors.WallRaised, modifier = Modifier.size(52.dp))
+        Text(
+            text = stringResource(if (plus) Res.string.unlock_title else Res.string.unlock_title_pack),
+            color = ClinkColors.Acid,
+            style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Black),
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            text = stringResource(Res.string.unlock_body),
+            color = ClinkColors.Paper,
+            style = MaterialTheme.typography.bodyLarge,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.widthIn(max = 320.dp),
+        )
     }
 }
 

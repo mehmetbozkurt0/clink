@@ -27,6 +27,8 @@ data class LocalPrefs(
     @Transient val guestName: String? = null,
     @Transient val guestAvatar: String? = null,
     val hapticsOn: Boolean = true,
+    /** Theme ids the store has shown; a theme not in here lights the home store dot (spec 2026-12-10-store-clarity). */
+    val storeSeenThemes: Set<String> = emptySet(),
 )
 
 /** Holds [LocalPrefs] in memory for the UI and saves every change; a missing or broken file simply means defaults. */
