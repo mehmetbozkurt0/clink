@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink
 
+import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -20,6 +21,8 @@ class PlayUpdater(private val activity: ComponentActivity) {
     private val manager = AppUpdateManagerFactory.create(activity)
 
     // The result doesn't matter: an applied update restarts the app, anything else leaves the lock screen up.
+    // Lint reads Play Core's old declared Fragment (1.1.0); the build resolves 1.5.7 and this is a ComponentActivity.
+    @SuppressLint("InvalidFragmentVersionForActivityResult")
     private val launcher = activity.registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) {}
 
     /** Wanted by the lock screen; true from the first [start] on, so [resume] continues a half-done update. */
