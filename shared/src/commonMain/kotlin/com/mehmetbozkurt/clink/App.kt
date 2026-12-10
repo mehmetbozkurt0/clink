@@ -26,6 +26,9 @@ import com.mehmetbozkurt.clink.online.RtdbLobbyRepository
 import com.mehmetbozkurt.clink.prefs.PrefsRepository
 import com.mehmetbozkurt.clink.ui.components.WallBackground
 import com.mehmetbozkurt.clink.ui.navigation.ClinkNavHost
+import com.mehmetbozkurt.clink.ui.screens.ForceUpdateScreen
+import com.mehmetbozkurt.clink.update.fetchMinVersionCode
+import com.mehmetbozkurt.clink.update.mustUpdate
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.theme.ClinkFonts
 import com.mehmetbozkurt.clink.ui.theme.ClinkTheme
@@ -115,7 +118,13 @@ fun App(platform: Platform) {
                 // The settings switch sits in front of the phone's haptics for every screen.
                 val platformHaptics = LocalHapticFeedback.current
                 val haptics = remember(platformHaptics, loaded) { SwitchableHaptics(platformHaptics) { loaded.prefs.prefs.value.hapticsOn } }
-                CompositionLocalProvider(LocalAppContainer provides loaded, LocalHapticFeedback provides haptics) { ClinkNavHost() }
+                // Checked once per start; an old build stays locked until it is updated (spec 2026-12-10-forced-update).
+                val minVersionCode by produceState<Int?>(initialValue = null) { value = fetchMinVersionCode() }
+                if (mustUpdate(platform.versionCode, minVersionCode)) {
+                    ForceUpdateScreen(onUpdate = platform.update)
+                } else {
+                    CompositionLocalProvider(LocalAppContainer provides loaded, LocalHapticFeedback provides haptics) { ClinkNavHost() }
+                }
             }
         }
     }

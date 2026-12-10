@@ -14,7 +14,7 @@ android {
         applicationId = "com.mehmetbozkurt.clink"
         minSdk = 26
         targetSdk = 37
-        versionCode = 4
+        versionCode = 5
         versionName = "0.1.0"
         // RevenueCat's public Android SDK key ("goog_…"), from local.properties (git-ignored) as revenuecat.apiKey.
         // Empty when missing: the app then uses the in-memory store and nothing can really be bought.
@@ -82,4 +82,5 @@ dependencies {
     implementation(libs.androidx.credentials)
     implementation(libs.androidx.credentials.play.services.auth)
     implementation(libs.googleid)
+    implementation(libs.play.app.update.ktx)
 }

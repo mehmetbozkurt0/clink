@@ -12,6 +12,7 @@ import androidx.activity.enableEdgeToEdge
 
 class MainActivity : ComponentActivity() {
     private val incomingLinks = IncomingLinks()
+    private lateinit var updater: PlayUpdater
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // The app is dark only, so system bar icons are always light.
@@ -22,6 +23,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // An invite link that started the app; a recreated activity has already handled it.
         if (savedInstanceState == null) incomingLinks.receive(intent?.dataString)
+        updater = PlayUpdater(this)
         val language = AndroidLanguageSetting(this)
         // While the app offers one language only, hold it there whatever the phone is set to.
         language.applyDefaultLanguage()
@@ -33,6 +35,8 @@ class MainActivity : ComponentActivity() {
             incomingLinks = incomingLinks,
             language = language,
             versionName = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),
+            versionCode = BuildConfig.VERSION_CODE,
+            update = updater::start,
             // "Remove animations" in the phone's accessibility settings sets this scale to 0.
             reduceMotion = Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f,
             // Only the "unlocked" build type ships this file (androidApp/build.gradle.kts).
@@ -40,6 +44,11 @@ class MainActivity : ComponentActivity() {
             revenueCatApiKey = BuildConfig.REVENUECAT_API_KEY.ifEmpty { null },
         )
         setContent { App(platform) }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updater.resume()
     }
 
     // Below Android 13 the app's own language is applied here (Android 13+ does it itself).

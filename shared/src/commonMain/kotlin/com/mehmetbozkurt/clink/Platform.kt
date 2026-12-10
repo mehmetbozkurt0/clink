@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * What only the platform can provide, passed in by MainActivity: file storage, the Google account picker, the share
- * sheet, invite links that opened the app, the app language, the version name, and whether the phone's animations
+ * sheet, invite links that opened the app, the app language, the version name and code, Play's update page, and whether the phone's animations
  * are turned off ([reduceMotion]).
  */
 class Platform(
@@ -21,6 +21,10 @@ class Platform(
     val incomingLinks: IncomingLinks,
     val language: LanguageSetting,
     val versionName: String,
+    /** The installed build's versionCode, checked against Firestore's minimum (spec 2026-12-10-forced-update). */
+    val versionCode: Int,
+    /** Opens Play's update page for this app, or its Play Store page where Play can't show one. */
+    val update: () -> Unit,
     val reduceMotion: Boolean,
     /**
      * The paid content file (content/paid.json) in the "unlocked" build for Mehmet's own phone, null in every other

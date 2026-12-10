@@ -304,3 +304,14 @@ Mocks: none. Add to the existing paywallOffers test class.
 2. Active lifetime (`plus=true`, lifetime=true), themeId null → `clink_plus_monthly_winback` not in the list.
 3. New player (`plus=false, plusExpired=false`) → list contains `clink_plus_monthly`, not `clink_plus_monthly_winback`.
 4. `FakeBilling().products(listOf("clink_plus_monthly_winback"))` → one product with `introPrice != null` and `introCycles == 2`.
+
+## Group U1 — Forced update (plan: docs/superpowers/plans/2026-12-10-forced-update.md)
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/update/ForcedUpdate.kt`
+`fun mustUpdate(versionCode: Int, minVersionCode: Int?): Boolean`. Mocks: none. New file `commonTest/.../update/ForcedUpdateTest.kt`.
+
+1. `mustUpdate(6, null)` → false.
+2. `mustUpdate(6, 6)` → false.
+3. `mustUpdate(6, 7)` → true.
+4. `mustUpdate(7, 6)` → false.
+5. `mustUpdate(6, 0)` → false.

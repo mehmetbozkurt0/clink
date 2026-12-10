@@ -294,4 +294,7 @@
         <item quantity="one">Monthly · %1$s for %2$d month, then %3$s</item>
         <item quantity="other">Monthly · %1$s for %2$d months, then %3$s</item>
     </plurals>
+    <string name="update_required_title">Time to update</string>
+    <string name="update_required_body">This version of Clink is too old to play. Update it from Google Play to keep going.</string>
+    <string name="update_required_button">Update</string>
 </resources>

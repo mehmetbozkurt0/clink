@@ -294,4 +294,7 @@
         <item quantity="one">Aylık · %2$d ay %1$s, sonra %3$s</item>
         <item quantity="other">Aylık · %2$d ay %1$s, sonra %3$s</item>
     </plurals>
+    <string name="update_required_title">Güncelleme zamanı</string>
+    <string name="update_required_body">Clink'in bu sürümü artık çok eski. Oynamaya devam etmek için Google Play'den güncelle.</string>
+    <string name="update_required_button">Güncelle</string>
 </resources>
