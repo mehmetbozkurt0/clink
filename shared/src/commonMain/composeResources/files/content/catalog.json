@@ -75,6 +75,56 @@
                 "NEVER_HAVE_I_EVER"
             ],
             "cardCount": 133
+        },
+        {
+            "id": "classmates",
+            "name": {
+                "tr": "Sınıf",
+                "en": "Classmates"
+            },
+            "description": {
+                "tr": "Okul yıllarının sırları, kopyaları ve gizli aşkları.",
+                "en": "School-days secrets, cheat sheets and hidden crushes."
+            },
+            "icon": "school",
+            "sample": {
+                "tr": "Kim her sınavdan önce \"hiç çalışmadım, kesin kaldım\" diye ağlayıp en yüksek notu alır?",
+                "en": "Who panics \"I didn't study at all, I'm failing\" before every test and still gets the top score?"
+            },
+            "level": "HARD",
+            "types": [
+                "TRUTH",
+                "DARE",
+                "PENALTY",
+                "MOST_LIKELY",
+                "NEVER_HAVE_I_EVER"
+            ],
+            "cardCount": 140
+        },
+        {
+            "id": "newfaces",
+            "name": {
+                "tr": "Yeni Tanışanlar",
+                "en": "New Faces"
+            },
+            "description": {
+                "tr": "Birbirini yeni tanıyanlar için buz kırıcı.",
+                "en": "An icebreaker for people who just met."
+            },
+            "icon": "handshake",
+            "sample": {
+                "tr": "Kim \"sadece bir bölüm\" deyip bütün sezonu tek gecede bitirir gibi görünüyor?",
+                "en": "Who looks like they say \"just one episode\" and finish an entire season in one night?"
+            },
+            "level": "CASUAL",
+            "types": [
+                "TRUTH",
+                "DARE",
+                "PENALTY",
+                "MOST_LIKELY",
+                "NEVER_HAVE_I_EVER"
+            ],
+            "cardCount": 140
         }
     ],
     "packs": [
@@ -231,6 +281,86 @@
             "level": "SPICY",
             "access": "THEME",
             "theme": "couples",
+            "cards": []
+        },
+        {
+            "id": "truth-classmates",
+            "type": "TRUTH",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "classmates",
+            "cards": []
+        },
+        {
+            "id": "dare-classmates",
+            "type": "DARE",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "classmates",
+            "cards": []
+        },
+        {
+            "id": "penalty-classmates",
+            "type": "PENALTY",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "classmates",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-classmates",
+            "type": "MOST_LIKELY",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "classmates",
+            "cards": []
+        },
+        {
+            "id": "never-classmates",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "classmates",
+            "cards": []
+        },
+        {
+            "id": "truth-newfaces",
+            "type": "TRUTH",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "newfaces",
+            "cards": []
+        },
+        {
+            "id": "dare-newfaces",
+            "type": "DARE",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "newfaces",
+            "cards": []
+        },
+        {
+            "id": "penalty-newfaces",
+            "type": "PENALTY",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "newfaces",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-newfaces",
+            "type": "MOST_LIKELY",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "newfaces",
+            "cards": []
+        },
+        {
+            "id": "never-newfaces",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "CASUAL",
+            "access": "THEME",
+            "theme": "newfaces",
             "cards": []
         }
     ]

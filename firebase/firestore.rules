@@ -5,13 +5,14 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Card packs and their version: any signed-in user (anonymous guests too) may read; nobody writes from the app.
+    // Card packs, themes and the content version: anyone may read, signed in or not, so signed-out phones get new
+    // themes too (paid packs here hold no cards; those stay in packCards). Nobody writes from the app.
     match /packs/{packId} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow write: if false;
     }
     match /meta/{docId} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow write: if false;
     }
     // The forced-update check runs before anyone signs in.
@@ -19,7 +20,7 @@ service cloud.firestore {
       allow read: if true;
     }
     match /themes/{themeId} {
-      allow read: if request.auth != null;
+      allow read: if true;
       allow write: if false;
     }
 
