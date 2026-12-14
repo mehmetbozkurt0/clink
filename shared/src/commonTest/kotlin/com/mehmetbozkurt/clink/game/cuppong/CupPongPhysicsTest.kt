@@ -12,18 +12,21 @@ class CupPongPhysicsTest {
     private val cups = CupPongPhysics.cups
 
     @Test
+    fun thereAreThreeCups() = assertEquals(setOf(0, 1, 2), all)
+
+    @Test
     fun straightThrowAtTheFrontCupGoesIn() {
-        assertEquals(5, simulateThrow(aimAt(cups[5]), all).cupHit)
+        assertEquals(2, simulateThrow(aimAt(cups[2]), all).cupHit)
     }
 
     @Test
     fun everyCupIsReachable() {
-        for (id in 0..5) assertEquals(id, simulateThrow(aimAt(cups[id]), setOf(id)).cupHit, "cup $id")
+        for (id in all) assertEquals(id, simulateThrow(aimAt(cups[id]), setOf(id)).cupHit, "cup $id")
     }
 
     @Test
     fun tooShortMisses() {
-        assertNull(simulateThrow(aimAt(cups[5], speedFactor = 0.85f), all).cupHit)
+        assertNull(simulateThrow(aimAt(cups[2], speedFactor = 0.85f), all).cupHit)
     }
 
     @Test
@@ -35,20 +38,20 @@ class CupPongPhysicsTest {
     fun ballOverTheOpeningDropsIn() {
         // 3 cm off-centre clips the rim; it drops in only because a ball already over the opening isn't bounced
         // (without that rule the limit is about 2.7 cm).
-        assertEquals(5, simulateThrow(aimAt(cups[5], sideOffset = 3.0f), setOf(5)).cupHit)
+        assertEquals(2, simulateThrow(aimAt(cups[2], sideOffset = 3.0f), setOf(2)).cupHit)
     }
 
     @Test
     fun nearRimHitIsRecorded() {
-        val result = simulateThrow(aimAt(cups[5], sideOffset = 5.3f), setOf(5))
+        val result = simulateThrow(aimAt(cups[2], sideOffset = 5.3f), setOf(2))
         assertTrue(result.touchedRim)
-        assertEquals(5, result.rimContacts.first().cup)
+        assertEquals(2, result.rimContacts.first().cup)
     }
 
     @Test
     fun rimBounceCanEndInAnotherCup() {
         var found = false
-        for (id in 0..5) {
+        for (id in all) {
             for (yawStep in -12..12) for (speedStep in -4..4) {
                 val aimed = aimAt(cups[id], speedFactor = 1f + speedStep * 0.01f)
                 val result = simulateThrow(ThrowInput(aimed.yawDegrees + yawStep * 0.25f, aimed.speed), all)
@@ -61,7 +64,7 @@ class CupPongPhysicsTest {
 
     @Test
     fun removedCupsAreIgnored() {
-        assertNotEquals(5, simulateThrow(aimAt(cups[5]), all - 5).cupHit)
+        assertNotEquals(2, simulateThrow(aimAt(cups[2]), all - 2).cupHit)
     }
 
     @Test
@@ -80,15 +83,15 @@ class CupPongPhysicsTest {
 
     @Test
     fun sameThrowSameResult() {
-        assertEquals(simulateThrow(aimAt(cups[3]), all), simulateThrow(aimAt(cups[3]), all))
+        assertEquals(simulateThrow(aimAt(cups[0]), all), simulateThrow(aimAt(cups[0]), all))
     }
 
     @Test
     fun pathIsInTenthsOfACentimetre() {
-        val result = simulateThrow(aimAt(cups[5]), all)
+        val result = simulateThrow(aimAt(cups[2]), all)
         assertEquals(0, result.path.size % 3)
         val end = result.points().last()
-        assertTrue(hypot(end.x - cups[5].x, end.y - cups[5].y) < 5f)
+        assertTrue(hypot(end.x - cups[2].x, end.y - cups[2].y) < 5f)
     }
     /**
      * A ball that clips a rim must leave it. The softened rim (spec 2026-11-26 §7.2) made it possible for a ball to

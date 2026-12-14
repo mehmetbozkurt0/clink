@@ -37,8 +37,8 @@ class CupPongCamera(width: Float, height: Float) {
 }
 
 /**
- * How far an aimed throw may land from the ring's centre, in table units (spec 2026-12-10-cup-pong-aim). A ball whose
- * centre comes down within ~4.9 of a cup's centre drops in, so aiming at a cup's middle goes in about 65% of the time.
+ * How far an aimed throw may land from the ring's centre, in table units (spec 2026-12-10-cup-pong-aim). Aiming at
+ * a cup's middle goes in about 55-60% of the time with all cups standing, and about 50% when it is the last one.
  */
 const val AIM_SPREAD = 6f
 

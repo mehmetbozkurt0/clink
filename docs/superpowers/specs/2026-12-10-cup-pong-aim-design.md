@@ -28,7 +28,7 @@ drawing a line (like Score Hero), 3 cups instead of the current 6.
   from the ball. Hint: "Move the ring onto a cup and let go" / "Halkayı bardağa getir, bırak". Releasing with the ring past the middle of the table throws;
   releasing nearer than that, off the table or above the horizon cancels (my call: an accidental tap does nothing).
 - **Spread:** the landing target is the ring's centre moved by a uniform random point in a disk of radius
-  `AIM_SPREAD = 6` table units (my call: a ball coming down within ~4.9 of a cup centre drops in, so ~65% of throws aimed at a cup centre go in). One constant to tune.
+  `AIM_SPREAD = 6` table units (measured: 55-60% of throws aimed at a cup centre go in with all cups standing, 47-53% at the last cup; kept on purpose). One constant to tune.
 - **Throw:** the target becomes the existing `ThrowInput(yaw, speed)`: yaw from the direction, speed the one whose free
   flight lands at that distance (searched within the existing speed band). Physics, rims and the deterministic
   simulation stay; online play keeps sending `ThrowInput`, so the random spread happens on the thrower's phone only.

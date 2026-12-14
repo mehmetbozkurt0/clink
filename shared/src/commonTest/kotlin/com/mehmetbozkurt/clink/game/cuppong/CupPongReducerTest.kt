@@ -26,12 +26,12 @@ class CupPongReducerTest {
 
     @Test
     fun hitRemovesDefendersCupAndPassesTurn() {
-        val state = start.after(CpAction.Throw(aimAt(CupPongPhysics.cups[5])))
-        assertEquals(all - 5, state.cups[1])
+        val state = start.after(CpAction.Throw(aimAt(CupPongPhysics.cups[2])))
+        assertEquals(all - 2, state.cups[1])
         assertEquals(all, state.cups[0])
         assertEquals(1, state.thrower)
         assertEquals(1, state.throwCount)
-        assertEquals(5, state.lastThrow!!.cupHit)
+        assertEquals(2, state.lastThrow!!.cupHit)
     }
 
     @Test
@@ -44,7 +44,7 @@ class CupPongReducerTest {
 
     @Test
     fun clearingTheLastCupEndsTheMatch() {
-        val state = start.copy(cups = listOf(all, setOf(5))).after(CpAction.Throw(aimAt(CupPongPhysics.cups[5])))
+        val state = start.copy(cups = listOf(all, setOf(2))).after(CpAction.Throw(aimAt(CupPongPhysics.cups[2])))
         assertEquals(CpPhase.MatchOver(winner = 0, loser = 1, penaltyCardId = "p1"), state.phase)
         assertEquals(emptySet(), state.cups[1])
     }
@@ -52,15 +52,15 @@ class CupPongReducerTest {
     @Test
     fun emptyPenaltyPoolStillEndsTheMatch() {
         val state = initialCupPongState(players, Level.CASUAL, noPenalty)
-            .copy(cups = listOf(all, setOf(5)))
-            .after(CpAction.Throw(aimAt(CupPongPhysics.cups[5])))
+            .copy(cups = listOf(all, setOf(2)))
+            .after(CpAction.Throw(aimAt(CupPongPhysics.cups[2])))
         assertEquals(CpPhase.MatchOver(winner = 0, loser = 1, penaltyCardId = null), state.phase)
         assertEquals(CpNotice.NO_PENALTY_CARDS, state.notice)
     }
 
     @Test
     fun throwsAfterTheMatchAreIgnored() {
-        val over = start.copy(cups = listOf(all, setOf(5))).after(CpAction.Throw(aimAt(CupPongPhysics.cups[5])))
+        val over = start.copy(cups = listOf(all, setOf(2))).after(CpAction.Throw(aimAt(CupPongPhysics.cups[2])))
         assertEquals(over, over.after(CpAction.Throw(aimAt(CupPongPhysics.cups[1]))))
     }
 

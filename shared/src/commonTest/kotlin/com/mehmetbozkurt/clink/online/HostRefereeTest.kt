@@ -264,7 +264,7 @@ class HostRefereeTest {
     // Online every phone replays the host's flight, so the path must survive publishing intact.
     @Test
     fun publishedThrowRoundTrips() {
-        val s = assertNotNull(start(GameId.CUP_PONG, a, b).act("a", OnlineAction.Throw(aimAt(CupPongPhysics.cups[5]))))
+        val s = assertNotNull(start(GameId.CUP_PONG, a, b).act("a", OnlineAction.Throw(aimAt(CupPongPhysics.cups[2]))))
         assertEquals(s, decodeSession(encodeSession(s)))
         assertTrue(s.cupPong!!.lastThrow!!.path.isNotEmpty())
     }
