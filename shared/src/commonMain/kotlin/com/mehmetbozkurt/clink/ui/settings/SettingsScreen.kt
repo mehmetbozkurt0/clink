@@ -220,11 +220,14 @@ fun SettingsScreen(
                 // Non-Plus players reach the store through "Get Clink+" above.
                 LinkRow(Res.string.cd_store, onClinkPlus)
             }
-            RestoreRow(enabled = !busy) {
-                busy = true
-                scope.launch {
-                    restoreResult = runCatching { container.billing.restore() }.getOrDefault(false)
-                    busy = false
+            // Purchases belong to a Google account; a guest restores from the store, which signs them in first.
+            if (showsAccountSection(user)) {
+                RestoreRow(enabled = !busy) {
+                    busy = true
+                    scope.launch {
+                        restoreResult = runCatching { container.billing.restore() }.getOrDefault(false)
+                        busy = false
+                    }
                 }
             }
             restoreResult?.let { ok ->

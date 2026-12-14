@@ -235,6 +235,8 @@ fun StoreScreen(
                 )
             }
             RestoreRow(enabled = !busy) {
+                // A guest's restore would move the purchases to a user the server unlocks nothing for.
+                if (purchaseGate(user) == PurchaseGate.SignIn) return@RestoreRow onSignIn()
                 busy = true
                 scope.launch {
                     try {

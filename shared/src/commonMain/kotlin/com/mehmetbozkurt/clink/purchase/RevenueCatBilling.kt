@@ -40,7 +40,9 @@ class RevenueCatBilling(apiKey: String) : Billing {
         purchases = Purchases.sharedInstance
         purchases.delegate = object : PurchasesDelegate {
             override fun onCustomerInfoUpdated(customerInfo: RcCustomerInfo) {
-                _customer.value = customerInfo.toCustomerInfo()
+                // Without a signed-in user RevenueCat makes one up and gives it what this phone's Play account bought.
+                // The server unlocks nothing for that user, so the app must not show it as bought either.
+                if (!purchases.isAnonymous) _customer.value = customerInfo.toCustomerInfo()
             }
 
             override fun onPurchasePromoProduct(
