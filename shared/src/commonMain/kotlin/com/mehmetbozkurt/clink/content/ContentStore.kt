@@ -21,7 +21,7 @@ import kotlinx.coroutines.launch
 class ContentStore private constructor(
     private val repo: ContentRepository,
     initial: ParsedContent,
-    entitlements: StateFlow<Entitlements>,
+    private val entitlements: StateFlow<Entitlements>,
     scope: CoroutineScope,
 ) {
     private val content = MutableStateFlow(initial)
@@ -31,10 +31,7 @@ class ContentStore private constructor(
 
     init {
         scope.launch {
-            entitlements.collect { e ->
-                val missing = content.value.packs.filter { it.access != Access.FREE && it.cards.isEmpty() && e.unlocks(it) }
-                if (missing.isNotEmpty()) unlock(missing.map { it.id })
-            }
+            entitlements.collect { unlockMissing(it) }
         }
     }
 
@@ -43,6 +40,12 @@ class ContentStore private constructor(
 
     /** The ids of every pack of [themeId], downloaded or not. */
     fun themePackIds(themeId: String): List<String> = content.value.packs.filter { it.theme == themeId }.map { it.id }
+
+    /** Downloads the paid packs [e] unlocks whose cards aren't on the phone yet. */
+    suspend fun unlockMissing(e: Entitlements = entitlements.value) {
+        val missing = content.value.packs.filter { it.access != Access.FREE && it.cards.isEmpty() && e.unlocks(it) }
+        if (missing.isNotEmpty()) unlock(missing.map { it.id })
+    }
 
     /** Downloads the cards of [packIds] (paid packs the user may now read) and adds them to [library]. */
     suspend fun unlock(packIds: Collection<String>) {

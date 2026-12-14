@@ -255,6 +255,7 @@
     <string name="settings_plus_manage">Manage subscription</string>
     <string name="settings_restore">Restore purchases</string>
     <string name="settings_restore_done">Purchases restored</string>
+    <string name="settings_restore_pending">Purchases found, but the cards aren’t ready yet. Open Clink again in a moment.</string>
     <string name="settings_restore_failed">Couldn’t reach the store</string>
     <string name="store_title">The store</string>
     <string name="cd_store">Store</string>

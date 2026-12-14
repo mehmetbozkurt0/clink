@@ -255,6 +255,7 @@
     <string name="settings_plus_manage">Aboneliği yönet</string>
     <string name="settings_restore">Satın alımları geri yükle</string>
     <string name="settings_restore_done">Satın alımlar geri yüklendi</string>
+    <string name="settings_restore_pending">Satın alımların bulundu ama kartlar henüz hazır değil. Birazdan Clink’i tekrar aç.</string>
     <string name="settings_restore_failed">Mağazaya ulaşılamadı</string>
     <string name="store_title">Mağaza</string>
     <string name="cd_store">Mağaza</string>

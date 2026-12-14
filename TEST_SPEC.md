@@ -327,3 +327,21 @@ Mocks: none. Add to the existing StoreModel test class.
 4. Plus, picks `[]`, themes `[a, b]`, seen `{a, b}` → true (2 gift packs left).
 5. Plus, picks `[a, b]`, themes `[a, b, c]`, seen `{a, b, c}` → false.
 6. Plus, picks `[a]`, ownedThemes `{b, c}`, themes `[a, b, c]`, seen all → false (nothing left to pick).
+
+## Group R1 — Restore waits for the server's rights
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/purchase/Unlock.kt`
+`suspend fun restorePurchases(billing: Billing, auth: AuthService, content: ContentStore, tries: Int = 6, waitMillis: Long = 1_500): RestoreResult`
+(`Restored`, `Pending`, `Failed`), and `content/ContentStore.kt` `suspend fun unlockMissing(e: Entitlements = entitlements.value)`.
+Mocks: a fake `Billing` (settable `restore()` result and `customer`), a fake `AuthService` whose `refreshClaims()` returns a
+queued list of claim sets and counts its calls, a `ContentStore` over a fake `ContentRemote` that counts `packCards(id)`
+calls and refuses (throws) until told otherwise. Use `runTest` (virtual time). New file `commonTest/.../purchase/RestoreTest.kt`.
+
+1. `restore()` = false → `Failed`; `refreshClaims()` never called.
+2. `restore()` = true, no active entitlements → `Restored`; `refreshClaims()` never called.
+3. Active `{plus}`, claims `{plus}` on the first refresh → `Restored`, 1 refresh, the PLUS pack's cards are in `library`.
+4. Active `{plus, pack_x}`, claims `{plus}` then `{plus, pack_x}` → `Restored` after 2 refreshes (all rights are awaited, not just one).
+5. Active `{plus}`, claims always empty → `Pending` after exactly `tries` refreshes.
+6. First refresh throws, second returns `{plus}` → `Restored`.
+7. The remote refuses the cards when the entitlements change, and allows them once the claims arrive → after `Restored` the cards are in `library`.
+8. Every unlocked pack already has its cards → `unlockMissing()` makes no `packCards` call.

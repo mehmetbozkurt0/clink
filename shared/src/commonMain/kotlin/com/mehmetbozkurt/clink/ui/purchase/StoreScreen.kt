@@ -59,6 +59,8 @@ import com.mehmetbozkurt.clink.purchase.paywallOffers
 import com.mehmetbozkurt.clink.purchase.picksLeft
 import com.mehmetbozkurt.clink.purchase.purchaseGate
 import com.mehmetbozkurt.clink.purchase.themeOf
+import com.mehmetbozkurt.clink.purchase.RestoreResult
+import com.mehmetbozkurt.clink.purchase.restorePurchases
 import com.mehmetbozkurt.clink.purchase.unlockAfterPurchase
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.ok
@@ -85,6 +87,7 @@ import com.mehmetbozkurt.clink.resources.plus_winback
 import com.mehmetbozkurt.clink.resources.settings_restore
 import com.mehmetbozkurt.clink.resources.settings_restore_done
 import com.mehmetbozkurt.clink.resources.settings_restore_failed
+import com.mehmetbozkurt.clink.resources.settings_restore_pending
 import com.mehmetbozkurt.clink.resources.store_picks_left
 import com.mehmetbozkurt.clink.resources.store_pick_free
 import com.mehmetbozkurt.clink.resources.store_plus_active
@@ -108,7 +111,7 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** What the screen tells the user after a purchase or restore. */
-private enum class Notice { PENDING, FAILED, CANCEL_MONTHLY, RESTORED, RESTORE_FAILED }
+private enum class Notice { PENDING, FAILED, CANCEL_MONTHLY, RESTORED, RESTORE_PENDING, RESTORE_FAILED }
 
 /**
  * The store (spec 2026-12-07-store): the Clink+ box on top and every theme pack as a swipeable deck below. Which
@@ -240,7 +243,11 @@ fun StoreScreen(
                 busy = true
                 scope.launch {
                     try {
-                        notice = if (container.billing.restore()) Notice.RESTORED else Notice.RESTORE_FAILED
+                        notice = when (restorePurchases(container.billing, container.auth, container.content)) {
+                            RestoreResult.Restored -> Notice.RESTORED
+                            RestoreResult.Pending -> Notice.RESTORE_PENDING
+                            RestoreResult.Failed -> Notice.RESTORE_FAILED
+                        }
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: Exception) {
@@ -263,6 +270,7 @@ fun StoreScreen(
                     Notice.FAILED -> Res.string.plus_failed
                     Notice.CANCEL_MONTHLY -> Res.string.plus_cancel_monthly
                     Notice.RESTORED -> Res.string.settings_restore_done
+                    Notice.RESTORE_PENDING -> Res.string.settings_restore_pending
                     Notice.RESTORE_FAILED -> Res.string.settings_restore_failed
                 },
             ),

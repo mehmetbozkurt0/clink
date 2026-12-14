@@ -1,6 +1,8 @@
 package com.mehmetbozkurt.clink.ui.settings
 
 import com.mehmetbozkurt.clink.resources.cd_store
+import com.mehmetbozkurt.clink.purchase.RestoreResult
+import com.mehmetbozkurt.clink.purchase.restorePurchases
 import com.mehmetbozkurt.clink.ui.purchase.RestoreRow
 import com.mehmetbozkurt.clink.ui.components.TapeLabel
 import androidx.compose.foundation.Image
@@ -80,6 +82,7 @@ import com.mehmetbozkurt.clink.resources.settings_plus_monthly
 import com.mehmetbozkurt.clink.resources.settings_plus_picks
 import com.mehmetbozkurt.clink.resources.settings_restore_done
 import com.mehmetbozkurt.clink.resources.settings_restore_failed
+import com.mehmetbozkurt.clink.resources.settings_restore_pending
 import com.mehmetbozkurt.clink.resources.settings_section_account
 import com.mehmetbozkurt.clink.resources.settings_section_game
 import com.mehmetbozkurt.clink.resources.settings_section_help
@@ -132,7 +135,7 @@ fun SettingsScreen(
     val prefs by container.prefs.prefs.collectAsState()
     val entitlements by container.entitlements.collectAsState()
     val customer by container.billing.customer.collectAsState()
-    var restoreResult by remember { mutableStateOf<Boolean?>(null) }
+    var restoreResult by remember { mutableStateOf<RestoreResult?>(null) }
     val language = remember { container.language.current() }
     var busy by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }
@@ -232,15 +235,23 @@ fun SettingsScreen(
                 RestoreRow(enabled = !busy) {
                     busy = true
                     scope.launch {
-                        restoreResult = runCatching { container.billing.restore() }.getOrDefault(false)
+                        restoreResult = runCatching {
+                            restorePurchases(container.billing, container.auth, container.content)
+                        }.getOrDefault(RestoreResult.Failed)
                         busy = false
                     }
                 }
             }
-            restoreResult?.let { ok ->
+            restoreResult?.let { result ->
                 Text(
-                    stringResource(if (ok) Res.string.settings_restore_done else Res.string.settings_restore_failed),
-                    color = if (ok) ClinkColors.Muted else ClinkColors.Amber,
+                    stringResource(
+                        when (result) {
+                            RestoreResult.Restored -> Res.string.settings_restore_done
+                            RestoreResult.Pending -> Res.string.settings_restore_pending
+                            RestoreResult.Failed -> Res.string.settings_restore_failed
+                        },
+                    ),
+                    color = if (result == RestoreResult.Restored) ClinkColors.Muted else ClinkColors.Amber,
                     style = MaterialTheme.typography.bodyMedium,
                 )
             }
