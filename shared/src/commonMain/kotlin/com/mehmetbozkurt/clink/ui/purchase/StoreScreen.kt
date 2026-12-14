@@ -198,12 +198,12 @@ fun StoreScreen(
 
     Box(Modifier.fillMaxSize()) {
     ScreenColumn {
-        TopBar(navigation = TopBarNav.Back, onNavigate = onBack)
-        ScreenTitle(stringResource(Res.string.store_title))
         Column(
             modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
+            TopBar(navigation = TopBarNav.Back, onNavigate = onBack)
+            ScreenTitle(stringResource(Res.string.store_title))
             PlusBox(
                 plus = entitlements.plus,
                 lifetime = customer.lifetime,

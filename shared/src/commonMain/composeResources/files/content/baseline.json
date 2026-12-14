@@ -17,28 +17,28 @@
         {
           "id": "truth-casual-002",
           "text": {
-            "tr": "Kendi kendine konuşurken en çok ne hakkında dertleşiyorsun?",
+            "tr": "Kendi kendine en çok neyi konuşuyorsun?",
             "en": "What do you talk about most when you're talking to yourself?"
           }
         },
         {
           "id": "truth-casual-003",
           "text": {
-            "tr": "Telefonda en çok vakit öldürdüğün ama söylemeye utandığın uygulama hangisi?",
+            "tr": "En çok vakit öldürdüğün ama söylemeye utandığın uygulama hangisi?",
             "en": "Which app do you waste the most time on but feel embarrassed to admit?"
           }
         },
         {
           "id": "truth-casual-004",
           "text": {
-            "tr": "Yemek yerken asla vazgeçemediğin, başkalarına tuhaf gelen bir karışımın var mı?",
+            "tr": "Herkese tuhaf gelen ama senin bayıldığın bir yemek karışımın var mı?",
             "en": "What's a weird food combo you love that others find strange?"
           }
         },
         {
           "id": "truth-casual-005",
           "text": {
-            "tr": "Bu gruptan biriyle bir iş kursan, en güvenilir ortağın kim olurdu?",
+            "tr": "Buradan biriyle iş kursan ortak olarak en çok kime güvenirdin?",
             "en": "If you started a business with someone here, who'd be your best partner?"
           }
         },
@@ -52,14 +52,14 @@
         {
           "id": "truth-casual-007",
           "text": {
-            "tr": "Bir süper gücün olsa ama sadece günlük küçük işlere yarasa, ne isterdin?",
+            "tr": "Sadece ufak tefek günlük işlere yarayan bir süper gücün olsa ne olsun isterdin?",
             "en": "If you had a superpower only for tiny daily tasks, what would it be?"
           }
         },
         {
           "id": "truth-casual-008",
           "text": {
-            "tr": "Birine mesaj yazıp tam göndermeden sildiğin en komik bahane neydi?",
+            "tr": "Yazıp göndermeden sildiğin en komik bahane neydi?",
             "en": "What's the funniest excuse you typed out to someone and then deleted?"
           }
         },
@@ -73,7 +73,7 @@
         {
           "id": "truth-casual-010",
           "text": {
-            "tr": "Hiç kimse görmeden yaptığın en büyük sakarlık neydi?",
+            "tr": "Kimsenin görmediği en büyük sakarlığın neydi?",
             "en": "What's the clumsiest thing you've ever done when nobody was watching?"
           }
         },
@@ -94,7 +94,7 @@
         {
           "id": "truth-casual-013",
           "text": {
-            "tr": "Buradaki biriyle dünya turuna çıksan, planı kime emanet ederdin?",
+            "tr": "Buradakilerle dünya turuna çıksan planı kime emanet ederdin?",
             "en": "If you went on a world tour with someone here, who'd you trust to plan it?"
           }
         },
@@ -115,7 +115,7 @@
         {
           "id": "truth-casual-016",
           "text": {
-            "tr": "Bir çizgi film evreninde yaşayacak olsan hangisini seçerdin?",
+            "tr": "Bir çizgi filmin içinde yaşayacak olsan hangisini seçerdin?",
             "en": "If you could live in any cartoon universe, which one would you pick?"
           }
         },
@@ -178,7 +178,7 @@
         {
           "id": "truth-casual-025",
           "text": {
-            "tr": "Buradaki biri gizli ajan olsa, kimden hiç şüphelenmezdin?",
+            "tr": "Aramızda gizli bir ajan olsa en son kimden şüphelenirdin?",
             "en": "If someone here were a secret agent, who would you suspect the least?"
           }
         },
@@ -206,7 +206,7 @@
         {
           "id": "truth-casual-029",
           "text": {
-            "tr": "Gruptan biri hakkında ilk izlenimin sonradan tamamen değişti mi, kimdi?",
+            "tr": "Buradan kim hakkındaki ilk izlenimin sonradan tamamen değişti?",
             "en": "Whose first impression in this group turned out to be totally wrong?"
           }
         },
@@ -234,7 +234,7 @@
         {
           "id": "truth-casual-033",
           "text": {
-            "tr": "Buradaki biriyle bir yarışta takım olsan, stratejiyi kime bırakırdın?",
+            "tr": "Buradakilerle takım olup yarışmaya girsek taktiği kime bırakırdın?",
             "en": "If you teamed up with someone here for a competition, who's the strategist?"
           }
         },
@@ -255,7 +255,7 @@
         {
           "id": "truth-casual-036",
           "text": {
-            "tr": "Birinin adını unutup ona hiç saçma bir şekilde hitap ettiğin oldu mu?",
+            "tr": "Adını unuttuğun birine durumu idare etmek için saçma sapan hitap ettiğin oldu mu?",
             "en": "Ever forgotten someone's name and called them something totally awkward?"
           }
         },
@@ -269,7 +269,7 @@
         {
           "id": "truth-casual-038",
           "text": {
-            "tr": "Ömür boyu sadece tek bir kahvaltılık yiyebilsen hangisini seçerdin?",
+            "tr": "Ömür boyu kahvaltıda tek bir şey yiyebilsen ne seçerdin?",
             "en": "If you could only eat one breakfast food for life, what would it be?"
           }
         },
@@ -339,7 +339,7 @@
         {
           "id": "truth-casual-048",
           "text": {
-            "tr": "Sokakta yürürken aklına gelip seni tek başına güldüren bir anın var mı?",
+            "tr": "Yolda yürürken aklına gelince kendi kendine güldüğün bir anın var mı?",
             "en": "What's a memory that randomly makes you laugh out loud in public?"
           }
         },
@@ -493,7 +493,7 @@
         {
           "id": "truth-casual-070",
           "text": {
-            "tr": "Yeni biriyle tanıştığında dikkatini ilk çeken detay ne olur?",
+            "tr": "Yeni biriyle tanışınca ilk neyine dikkat edersin?",
             "en": "What's the first detail you notice when meeting someone new?"
           }
         },
@@ -563,7 +563,7 @@
         {
           "id": "truth-casual-080",
           "text": {
-            "tr": "Buradaki biri bir gün belediye başkanı olsa, oyunu kime verirdin?",
+            "tr": "Buradakiler belediye başkanlığına aday olsa oyunu kime verirdin?",
             "en": "If someone here ran for mayor, who would get your vote?"
           }
         }
@@ -599,14 +599,14 @@
         {
           "id": "truth-hard-004",
           "text": {
-            "tr": "Kendine bile itiraf etmekte zorlandığın en büyük güvensizliğin ne?",
+            "tr": "Kendine bile itiraf etmekte zorlandığın en büyük özgüven sorunun ne?",
             "en": "What's an insecurity you barely even admit to yourself?"
           }
         },
         {
           "id": "truth-hard-005",
           "text": {
-            "tr": "Bu grupta dışarıya karşı en çok maske taktığını düşündüğün kişi kim?",
+            "tr": "Bu grupta sence en çok rol yapan kişi kim?",
             "en": "Who in this group do you think puts on the biggest front?"
           }
         },
@@ -620,7 +620,7 @@
         {
           "id": "truth-hard-007",
           "text": {
-            "tr": "Birinin seni sevmediğini bildiğin halde kendini zorla sevdirmeye çalıştın mı?",
+            "tr": "Seni sevmediğini bildiğin birine kendini sevdirmeye çalıştın mı hiç?",
             "en": "Have you ever tried way too hard to win over someone who clearly didn't like you?"
           }
         },
@@ -648,7 +648,7 @@
         {
           "id": "truth-hard-011",
           "text": {
-            "tr": "Sırf kazanmak için haksız bir avantaj kullandığın en ciddi durum neydi?",
+            "tr": "Sırf kazanmak için yaptığın en büyük haksızlık neydi?",
             "en": "When did you use an unfair advantage just to come out on top?"
           }
         },
@@ -669,7 +669,7 @@
         {
           "id": "truth-hard-014",
           "text": {
-            "tr": "Telefonunu kilitsiz 10 dakika birine verebilir misin, yoksa sileceğin şeyler var mı?",
+            "tr": "Telefonunu kilidi açık halde 10 dakika birine verebilir misin, yoksa önce sileceğin şeyler var mı?",
             "en": "Could you hand over your unlocked phone for 10 minutes, or would you panic?"
           }
         },
@@ -697,7 +697,7 @@
         {
           "id": "truth-hard-018",
           "text": {
-            "tr": "Sırf bir ortama uyum sağlamak için kendin olmaktan vazgeçtiğin en bariz an neydi?",
+            "tr": "Sırf bir ortama ayak uydurmak için olmadığın biri gibi davrandığın en bariz an neydi?",
             "en": "When did you fake your personality the hardest just to fit in?"
           }
         },
@@ -767,7 +767,7 @@
         {
           "id": "truth-hard-028",
           "text": {
-            "tr": "Başkalarının onayını almak için yaptığın en gereksiz fedakârlık neydi?",
+            "tr": "Sırf kendini birilerine beğendirmek için yaptığın en gereksiz fedakârlık neydi?",
             "en": "What's the dumbest sacrifice you made just to get someone's approval?"
           }
         },
@@ -781,7 +781,7 @@
         {
           "id": "truth-hard-030",
           "text": {
-            "tr": "Hayatta en çok korktuğun ama kimseye itiraf edemediğin başarısızlık ne?",
+            "tr": "En çok hangi konuda başarısız olmaktan korkuyorsun da kimseye söyleyemiyorsun?",
             "en": "What failure are you most terrified of that you never say out loud?"
           }
         },
@@ -823,7 +823,7 @@
         {
           "id": "truth-hard-036",
           "text": {
-            "tr": "Yeni bir ortama girdiğinde insanların sende ilk neyi yargıladığını düşünüyorsun?",
+            "tr": "Yeni bir ortama girdiğinde insanlar sence ilk neyine takılıyor?",
             "en": "When you walk into a new room, what do you assume people judge you for first?"
           }
         },
@@ -886,7 +886,7 @@
         {
           "id": "truth-hard-045",
           "text": {
-            "tr": "Bu grupta zor bir anında yanında olacağından en az emin olduğun kişi kim?",
+            "tr": "Başın sıkışınca yanında olacağından en az emin olduğun kişi bu grupta kim?",
             "en": "Who here are you least sure would show up for you in a real crisis?"
           }
         },
@@ -942,21 +942,21 @@
         {
           "id": "truth-hard-053",
           "text": {
-            "tr": "Bu grupta en çok ilgi ve onay bekleyen kişi sence kim?",
+            "tr": "Bu grupta ilgiye en çok ihtiyaç duyan kişi sence kim?",
             "en": "Who in this group craves attention and validation the most?"
           }
         },
         {
           "id": "truth-hard-054",
           "text": {
-            "tr": "Eski bir arkadaşınla neden koptuğunu gerçekten tüm dürüstlüğünle anlatabilir misin?",
+            "tr": "Eski bir arkadaşınla neden koptuğunuzu dürüstçe anlatır mısın?",
             "en": "What's the real, unfiltered reason you fell out with a former close friend?"
           }
         },
         {
           "id": "truth-hard-055",
           "text": {
-            "tr": "Sana zarar verdiğini bildiğin halde hayatından çıkaramadığın alışkanlık ya da şey ne?",
+            "tr": "Sana zararı dokunduğunu bile bile bırakamadığın şey ne?",
             "en": "What's something you know is bad for you, yet you still can't let go of it?"
           }
         },
@@ -977,7 +977,7 @@
         {
           "id": "truth-hard-058",
           "text": {
-            "tr": "Birinin kalbini bilerek ve isteyerek kırdığın en acımasız an neydi?",
+            "tr": "Birinin kalbini bile bile kırdığın en acımasız an neydi?",
             "en": "What's the coldest thing you've ever done to intentionally hurt someone?"
           }
         },
@@ -1005,7 +1005,7 @@
         {
           "id": "truth-hard-062",
           "text": {
-            "tr": "Kendini en çok \"aslında hiçbir şey bilmiyorum\" diye sahtekâr hissettiğin alan ne?",
+            "tr": "Aslında hiçbir şey bilmediğin halde biliyormuş gibi yaptığın konu ne?",
             "en": "Where in life do you feel the biggest case of imposter syndrome?"
           }
         },
@@ -1026,7 +1026,7 @@
         {
           "id": "truth-hard-065",
           "text": {
-            "tr": "Buradaki birine söylemek isteyip de kırılmasın diye yuttuğun en net gerçek ne?",
+            "tr": "Buradaki birine söylemek isteyip kırılmasın diye içine attığın şey ne?",
             "en": "What blunt truth did you hold back from someone here to spare their feelings?"
           }
         },
@@ -1047,7 +1047,7 @@
         {
           "id": "truth-hard-068",
           "text": {
-            "tr": "İnsanları hayatından çıkarırken açıkça konuşur musun, yoksa sessizce kaybolur musun?",
+            "tr": "İnsanları hayatından çıkarırken açık açık konuşur musun, yoksa sessizce uzaklaşır mısın?",
             "en": "When cutting someone off, do you face them honestly or just ghost them?"
           }
         },
@@ -1068,14 +1068,14 @@
         {
           "id": "truth-hard-071",
           "text": {
-            "tr": "Şu ana kadar aldığın en sert ama sonradan haklı çıkan eleştiri neydi?",
+            "tr": "Duyunca kızdığın ama sonradan hak verdiğin en sert eleştiri neydi?",
             "en": "What's the harshest piece of criticism you got that turned out to be true?"
           }
         },
         {
           "id": "truth-hard-072",
           "text": {
-            "tr": "Arkasından dedikodusunu yaptığın birinin yüzüne karşı hiçbir şey olmamış gibi güldün mü?",
+            "tr": "Arkasından konuştuğun birinin yüzüne hiçbir şey olmamış gibi güldün mü hiç?",
             "en": "Have you ever gossiped about someone and then acted super sweet to their face?"
           }
         },
@@ -1131,7 +1131,7 @@
         {
           "id": "truth-hard-080",
           "text": {
-            "tr": "Bu masadan kalkmadan önce içinden atmak istediğin küçük ama gerçek bir itirafın var mı?",
+            "tr": "Bu masadan kalkmadan önce yapmak istediğin küçük bir itiraf var mı?",
             "en": "Before this game ends, what's one small but real confession you want off your chest?"
           }
         }
@@ -1146,7 +1146,7 @@
         {
           "id": "truth-spicy-001",
           "text": {
-            "tr": "Bu grupta bakışıyla insanın aklını en çabuk karıştıracak kişi sence kim?",
+            "tr": "Bu grupta tek bakışıyla insanın aklını alacak kişi sence kim?",
             "en": "Who in this group could mess with someone's head with just one look?"
           }
         },
@@ -1167,14 +1167,14 @@
         {
           "id": "truth-spicy-004",
           "text": {
-            "tr": "Hiç \"asla olmamalıydı\" dediğin yasak ya da imkânsız birine tutuldun mu?",
+            "tr": "Hiç \"bu iş olmaz\" dediğin birine tutuldun mu?",
             "en": "Have you ever fallen hard for someone who was totally off-limits?"
           }
         },
         {
           "id": "truth-spicy-005",
           "text": {
-            "tr": "Bu grupta en iyi öpüşen kişinin kim olduğunu tahmin ediyorsun?",
+            "tr": "Sence bu grupta en iyi öpüşen kim?",
             "en": "Who in this group do you bet is the best kisser?"
           }
         },
@@ -1188,14 +1188,14 @@
         {
           "id": "truth-spicy-007",
           "text": {
-            "tr": "Buradaki biriyle sevgili olsan nasıl olurdu diye hiç kafanda kurdun mu?",
+            "tr": "Buradan biriyle sevgili olsak nasıl olurdu diye hiç düşündün mü?",
             "en": "Have you ever secretly pictured what dating someone in this group would be like?"
           }
         },
         {
           "id": "truth-spicy-008",
           "text": {
-            "tr": "Hiç tanımadığın birine anında yoğun çekim hissedip konuşmadığına pişman oldun mu?",
+            "tr": "Hiç tanımadığın birine o an vurulup konuşmadığına pişman oldun mu?",
             "en": "Have you ever felt instant chemistry with a stranger and regretted not speaking up?"
           }
         }
@@ -1210,7 +1210,7 @@
         {
           "id": "dare-casual-001",
           "text": {
-            "tr": "Grubun seçtiği bir kişiye 15 saniye boyunca aşırı abartılı bir övgü yağdır.",
+            "tr": "Grubun seçtiği kişiyi 15 saniye boyunca abartarak öv.",
             "en": "Hype up someone the group picks with over-the-top compliments for 15 seconds."
           }
         },
@@ -1252,7 +1252,7 @@
         {
           "id": "dare-casual-007",
           "text": {
-            "tr": "Alfabeyi tersten saymaya çalış; ilk takıldığın yerde dur.",
+            "tr": "Alfabeyi sondan başa say; ilk takıldığın yerde dur.",
             "en": "Try reciting the alphabet backward and stop the second you mess up."
           }
         },
@@ -1308,7 +1308,7 @@
         {
           "id": "dare-casual-015",
           "text": {
-            "tr": "Grubun seçtiği bir kişiye şu anki haline göre bir film afişi sloganı bul.",
+            "tr": "Grubun seçtiği kişinin şu anki haline bir film afişi sloganı bul.",
             "en": "Come up with a movie poster tagline for someone the group chooses."
           }
         },
@@ -1462,7 +1462,7 @@
         {
           "id": "dare-casual-037",
           "text": {
-            "tr": "Bir aksiyon filmi fragmanı sesiyle kendi adını ve bugünün tarihini duyur.",
+            "tr": "Aksiyon filmi fragmanı seslendirir gibi adını ve bugünün tarihini söyle.",
             "en": "Announce your own name and today's date in an epic movie trailer voice."
           }
         },
@@ -1483,7 +1483,7 @@
         {
           "id": "dare-casual-040",
           "text": {
-            "tr": "Gruptan birini seç ve onun biyografisi yazılsa kitabın adını ne koyardın söyle.",
+            "tr": "Gruptan birini seç; hayatı kitap olsa adını ne koyardın, söyle.",
             "en": "Pick someone here and come up with the title of their future biography."
           }
         },
@@ -1504,14 +1504,14 @@
         {
           "id": "dare-casual-043",
           "text": {
-            "tr": "10 saniye boyunca bir heykel gibi don; grubun seni güldürmesine izin ver.",
+            "tr": "10 saniye boyunca heykel gibi don; grup seni güldürmeye çalışsın.",
             "en": "Freeze like a statue for 10 seconds while the group tries to make you laugh."
           }
         },
         {
           "id": "dare-casual-044",
           "text": {
-            "tr": "Bir aile grubuna ya da yakın bir arkadaşına günün rastgele bir bilgisini yaz.",
+            "tr": "Aile grubuna ya da yakın bir arkadaşına durduk yere ilginç bir bilgi yaz.",
             "en": "Drop a completely random fun fact into a family chat or to a close friend."
           }
         },
@@ -1560,7 +1560,7 @@
         {
           "id": "dare-casual-051",
           "text": {
-            "tr": "Gruptan biriyle bir restoran açsanız menünün imza yemeği ne olurdu, uydur.",
+            "tr": "Gruptan biriyle restoran açsanız en meşhur yemeğiniz ne olurdu, uydur.",
             "en": "Pick someone here to open a restaurant with and invent your signature dish."
           }
         },
@@ -1609,7 +1609,7 @@
         {
           "id": "dare-casual-058",
           "text": {
-            "tr": "\"Mutlu yıllar\" şarkısını aşırı üzgün ve yavaş bir tempoyla söyle.",
+            "tr": "\"İyi ki doğdun\" şarkısını aşırı üzgün ve yavaş bir tempoyla söyle.",
             "en": "Sing \"Happy Birthday\" as slowly and dramatically sad as you can."
           }
         },
@@ -1630,14 +1630,14 @@
         {
           "id": "dare-casual-061",
           "text": {
-            "tr": "20 saniye boyunca bir müzayede sunucusu gibi eski bir çorabı satmaya çalış.",
+            "tr": "20 saniye boyunca açık artırmadaymış gibi eski bir çorabı satmaya çalış.",
             "en": "Auction off an imaginary old sock like a fast-talking auctioneer for 20 seconds."
           }
         },
         {
           "id": "dare-casual-062",
           "text": {
-            "tr": "Gruptaki herkese bu geceki oyundan sonra verilecek komik birer ödül uydur.",
+            "tr": "Gruptaki herkese bu gecenin sonunda verilecek komik birer ödül uydur.",
             "en": "Invent a funny award title for everyone here to win after tonight's game."
           }
         },
@@ -1707,7 +1707,7 @@
         {
           "id": "dare-casual-072",
           "text": {
-            "tr": "Gruptan birini seç ve onunla ıssız bir adada kuracağınız ilk 2 kuralı söyle.",
+            "tr": "Gruptan birini seç; ıssız bir adaya düşseniz koyacağınız ilk 2 kuralı söyle.",
             "en": "Pick someone here and declare the first 2 rules of your deserted island together."
           }
         },
@@ -1756,14 +1756,14 @@
         {
           "id": "dare-casual-079",
           "text": {
-            "tr": "Adını tersten telaffuz etmeye çalış ve bu yeni adınla 10 saniye kendini tanıt.",
+            "tr": "Adını tersten söylemeye çalış ve bu yeni adınla 10 saniye kendini tanıt.",
             "en": "Try pronouncing your name backwards and introduce yourself with it for 10 seconds."
           }
         },
         {
           "id": "dare-casual-080",
           "text": {
-            "tr": "Masaya ya da kameraya doğru 10 saniye boyunca aşırı resmi bir kraliyet selamı ver.",
+            "tr": "Masaya ya da kameraya doğru 10 saniye boyunca padişah gibi selam ver.",
             "en": "Give everyone (or the camera) an overly formal royal bow for 10 seconds."
           }
         }
@@ -1778,7 +1778,7 @@
         {
           "id": "dare-hard-001",
           "text": {
-            "tr": "Gruptaki herkesi kriz anında güvenilirliğine göre ilk 3 olarak sırala.",
+            "tr": "Grupta başın sıkışsa en çok güveneceğin 3 kişiyi sırala.",
             "en": "Rank your top 3 people in this group to rely on during a real crisis."
           }
         },
@@ -1792,7 +1792,7 @@
         {
           "id": "dare-hard-003",
           "text": {
-            "tr": "20 saniye boyunca kendi en sinir bozucu huyunu acımasızca eleştir.",
+            "tr": "20 saniye boyunca en sinir bozucu huyunu acımasızca eleştir.",
             "en": "Brutally roast your own most annoying habit for 20 seconds straight."
           }
         },
@@ -1897,7 +1897,7 @@
         {
           "id": "dare-hard-018",
           "text": {
-            "tr": "Kendini 15 saniye boyunca dünyanın en kibirli insanı gibi överek anlat.",
+            "tr": "15 saniye boyunca dünyanın en kibirli insanıymış gibi kendini öv.",
             "en": "Hype yourself up for 15 seconds like the most arrogant person on earth."
           }
         },
@@ -2009,7 +2009,7 @@
         {
           "id": "dare-hard-034",
           "text": {
-            "tr": "Birine hiç gönderemediğin bir özrü şimdi 15 saniyede hayali olarak ona söyle.",
+            "tr": "Birine bir türlü dileyemediğin özrü, karşındaymış gibi 15 saniyede dile.",
             "en": "Deliver an apology you never actually sent to an imaginary person for 15 seconds."
           }
         },
@@ -2023,7 +2023,7 @@
         {
           "id": "dare-hard-036",
           "text": {
-            "tr": "15 saniye boyunca büyük bir sır verecekmiş gibi gerilim yaratıp tamamen boş bir şey söyle.",
+            "tr": "15 saniye boyunca büyük bir sır verecekmiş gibi merak uyandır, sonra bomboş bir şey söyle.",
             "en": "Build huge suspense for 15 seconds like you're spilling a secret, then say something boring."
           }
         },
@@ -2058,7 +2058,7 @@
         {
           "id": "dare-hard-041",
           "text": {
-            "tr": "Gruptaki herkesin zararsız bir \"kırmızı bayrağını\" tahmin edip tek kelimeyle söyle.",
+            "tr": "Gruptaki herkesin zararsız ama insanı kaçıracak bir huyunu tek kelimeyle söyle.",
             "en": "Guess a harmless \"red flag\" for everyone in the group in one word each."
           }
         },
@@ -2107,7 +2107,7 @@
         {
           "id": "dare-hard-048",
           "text": {
-            "tr": "Bir sosyal medya profilinin biyografisini 10 dakikalığına grubun seçtiği cümle yap.",
+            "tr": "Bir sosyal medya hesabının biyografisini 10 dakikalığına grubun seçtiği cümle yap.",
             "en": "Change one of your social media bios to a line the group picks for 10 minutes."
           }
         },
@@ -2184,7 +2184,7 @@
         {
           "id": "dare-hard-059",
           "text": {
-            "tr": "Birine karşı hiç kullanamadığın en net \"hayır\" cevabını 10 saniyede prova et.",
+            "tr": "Birine bir türlü söyleyemediğin o net \"hayır\" cevabını 10 saniyede prova et.",
             "en": "Practice the firmest \"no\" you've never had the guts to say for 10 seconds."
           }
         },
@@ -2205,14 +2205,14 @@
         {
           "id": "dare-hard-062",
           "text": {
-            "tr": "Gruptaki birinin en çok övündüğü bir özelliğine tatlı sert bir espri patlat.",
+            "tr": "Gruptaki birinin en çok övündüğü özelliği hakkında tatlı sert bir laf sok.",
             "en": "Deliver a lighthearted but sharp roast about something someone here brags about."
           }
         },
         {
           "id": "dare-hard-063",
           "text": {
-            "tr": "Bir drama dizisindeymiş gibi 15 saniye boyunca gruba bakıp sahte ağlama performansı yap.",
+            "tr": "Dizideymiş gibi 15 saniye boyunca gruba bakıp yalandan ağla.",
             "en": "Fake-cry like a soap opera star for 15 seconds straight while looking at the group."
           }
         },
@@ -2282,7 +2282,7 @@
         {
           "id": "dare-hard-073",
           "text": {
-            "tr": "Son aramalarında konuştuğun son 3 kişiden birinin senin neyin olduğunu itiraf et.",
+            "tr": "Telefonda en son konuştuğun 3 kişiden birini seç ve neyin olduğunu söyle.",
             "en": "Check your recent calls and reveal who one of the last 3 people you spoke to is."
           }
         },
@@ -2324,7 +2324,7 @@
         {
           "id": "dare-hard-079",
           "text": {
-            "tr": "20 saniye boyunca kendini hiç tanımayan birine sadece kusurlarınla satmaya çalış.",
+            "tr": "20 saniye boyunca, seni hiç tanımayan birine sadece kusurlarını anlatarak kendini pazarla.",
             "en": "Pitch yourself to a total stranger for 20 seconds using only your flaws."
           }
         },
@@ -2381,7 +2381,7 @@
         {
           "id": "dare-spicy-006",
           "text": {
-            "tr": "Grubun seçtiği birine 15 saniye hiç gülmeden bak (ya da kameraya) ve \"Sen başa belasın\" de.",
+            "tr": "Grubun seçtiği birine 15 saniye hiç gülmeden bak (ya da kameraya) ve \"Sen tam bir baş belasısın\" de.",
             "en": "Stare at someone the group picks (or the camera) for 15 seconds without smiling and say \"You're trouble.\""
           }
         },
@@ -2564,14 +2564,14 @@
         {
           "id": "penalty-casual-024",
           "text": {
-            "tr": "2 tur boyunca \"ben\" demek yerine \"bu efsane\" ifadesini kullan.",
+            "tr": "2 tur boyunca \"ben\" demek yerine \"bu efsane\" de.",
             "en": "Replace every \"I\" or \"me\" with \"this legend\" for the next 2 turns."
           }
         },
         {
           "id": "penalty-casual-025",
           "text": {
-            "tr": "Sağındaki (ya da altındaki) kişiye tek cümlelik bir kraliyet övgüsü yap.",
+            "tr": "Sağındaki (ya da altındaki) kişiyi padişahı över gibi tek cümleyle öv.",
             "en": "Pay a dramatic 1-sentence royal tribute to the person on your right (or below you)."
           }
         },
@@ -2585,7 +2585,7 @@
         {
           "id": "penalty-casual-027",
           "text": {
-            "tr": "Şu an oynadığımız oyun hakkında tek satırlık bir reklam jingle'ı uydur.",
+            "tr": "Şu an oynadığımız oyun için tek satırlık bir reklam şarkısı uydur.",
             "en": "Make up a 1-line commercial jingle about the game we're playing."
           }
         },
@@ -2599,14 +2599,14 @@
         {
           "id": "penalty-casual-029",
           "text": {
-            "tr": "Bir koç gibi kendine 10 saniyelik yüksek enerjili bir motivasyon konuşması yap.",
+            "tr": "Maç öncesi soyunma odasındaymış gibi kendine 10 saniyelik bir gaz konuşması yap.",
             "en": "Give yourself a 10-second high-energy coach pep talk."
           }
         },
         {
           "id": "penalty-casual-030",
           "text": {
-            "tr": "Bir sonraki turuna kadar grubun amigoluk görevini üstlen; her hamleyi alkışla.",
+            "tr": "Bir sonraki turuna kadar grubun amigosu ol; her hamleyi alkışla.",
             "en": "You're the hype person until your next turn; cheer for every single move."
           }
         },
@@ -2641,14 +2641,14 @@
         {
           "id": "penalty-casual-035",
           "text": {
-            "tr": "Gruptaki herkese tek tek çak yap; online'daysan herkese çak emojisi yolla.",
+            "tr": "Gruptaki herkesle tek tek beşlik çak; online'daysan herkese çak emojisi yolla.",
             "en": "High-five everyone at the table, or send everyone a high-five emoji in chat."
           }
         },
         {
           "id": "penalty-casual-036",
           "text": {
-            "tr": "Bir sonraki cümleni kelimelerini tamamen tersten sıralayarak söyle ya da yaz.",
+            "tr": "Bir sonraki cümlenin kelimelerini sondan başa sıralayarak söyle ya da yaz.",
             "en": "Say or type your next sentence with all the words in reverse order."
           }
         },
@@ -2676,21 +2676,21 @@
         {
           "id": "penalty-casual-040",
           "text": {
-            "tr": "Bir sonraki turuna kadar her cümlenin son kelimesini harf harf kodla.",
+            "tr": "Bir sonraki turuna kadar her cümlenin son kelimesini harf harf söyle.",
             "en": "Spell out the last word of every sentence letter by letter until your next turn."
           }
         },
         {
           "id": "penalty-casual-041",
           "text": {
-            "tr": "Grup sana yeni bir imza söz seçsin; sonraki 2 turda bunu mutlaka kullan.",
+            "tr": "Grup sana bir laf seçsin; sonraki 2 tur boyunca onu ağzından düşürme.",
             "en": "Let the group pick your new catchphrase; drop it in the next 2 turns."
           }
         },
         {
           "id": "penalty-casual-042",
           "text": {
-            "tr": "Bildiğin en tuhaf ve gereksiz genel kültür bilgisini hemen masaya at.",
+            "tr": "Bildiğin en tuhaf ve en gereksiz bilgiyi hemen söyle.",
             "en": "Drop the weirdest, most useless fun fact you know right now."
           }
         },
@@ -2718,7 +2718,7 @@
         {
           "id": "penalty-casual-046",
           "text": {
-            "tr": "Son 24 saatte yaptığın en verimsiz şeyi tek cümlede gururla ilan et.",
+            "tr": "Son 24 saatte yaptığın en boş işi tek cümlede gururla ilan et.",
             "en": "Proudly announce the most unproductive thing you did in the last 24 hours."
           }
         },
@@ -2775,7 +2775,7 @@
         {
           "id": "penalty-hard-003",
           "text": {
-            "tr": "Bir sonraki turuna kadar her cümlene \"Dürüst olmak gerekirse yanıldım,\" diye başla.",
+            "tr": "Bir sonraki turuna kadar her cümlene \"İtiraf edeyim, yanıldım,\" diye başla.",
             "en": "Start every sentence with \"Honestly, I was wrong,\" until your next turn."
           }
         },
@@ -2915,21 +2915,21 @@
         {
           "id": "penalty-hard-023",
           "text": {
-            "tr": "Sosyal medyada takip ettiğin ama aslında seni gizlice sinir eden bir hesap türünü söyle.",
+            "tr": "Sosyal medyada takip ettiğin ama gizlice sinir olduğun hesap türünü söyle.",
             "en": "Confess a type of account you still follow even though it secretly annoys you."
           }
         },
         {
           "id": "penalty-hard-024",
           "text": {
-            "tr": "15 saniye boyunca hiç duraksamadan kendi en kötü huyunu övmeye çalış.",
+            "tr": "15 saniye boyunca hiç duraksamadan en kötü huyunu öv.",
             "en": "Try to sell your worst personality flaw as a positive trait for 15 seconds."
           }
         },
         {
           "id": "penalty-hard-025",
           "text": {
-            "tr": "Bir sonraki turuna kadar her şeye aşırı savunmacı ve alıngan bir tonda cevap ver.",
+            "tr": "Bir sonraki turuna kadar her şeye alın ve hemen kendini savun.",
             "en": "Reply to everything in an overly defensive, offended tone until your next turn."
           }
         },
@@ -2964,7 +2964,7 @@
         {
           "id": "penalty-hard-030",
           "text": {
-            "tr": "10 saniye içinde yalan söylerken seni en çok ele veren huyunu itiraf et.",
+            "tr": "Yalan söylerken seni en çok ele veren huyunu 10 saniye içinde itiraf et.",
             "en": "Confess the biggest giveaway that exposes you whenever you're lying."
           }
         },
@@ -2978,14 +2978,14 @@
         {
           "id": "penalty-hard-032",
           "text": {
-            "tr": "Gruptan birini seç ve ona son zamanlarda söyleyemediğin ufak bir sitemini ilet.",
+            "tr": "Gruptan birini seç ve ona bir süredir içinde tuttuğun ufak bir sitemi söyle.",
             "en": "Pick someone here and share one mild complaint you've been holding back."
           }
         },
         {
           "id": "penalty-hard-033",
           "text": {
-            "tr": "2 tur boyunca her cümlenin sonuna \"tabii bana güvenebilirseniz\" ekle.",
+            "tr": "2 tur boyunca her cümlenin sonuna \"tabii bana güveniyorsanız\" ekle.",
             "en": "End every sentence with \"if you can even trust me\" for the next 2 turns."
           }
         },
@@ -3034,7 +3034,7 @@
         {
           "id": "penalty-hard-040",
           "text": {
-            "tr": "Kendine dair abartmayı sevdiğin küçük bir yalanı şimdi masaya bırak.",
+            "tr": "Kendin hakkında hep söylediğin küçük bir yalanı şimdi itiraf et.",
             "en": "Admit one small exaggeration about yourself that you usually try to pass off as true."
           }
         },
@@ -3055,7 +3055,7 @@
         {
           "id": "penalty-hard-043",
           "text": {
-            "tr": "En son kime bilerek görüldü atıp dönmediğini isim vermeden, yakınlık derecesiyle söyle.",
+            "tr": "En son kime bilerek görüldü attığını isim vermeden, sadece neyin olduğunu söyleyerek itiraf et.",
             "en": "Confess who you last intentionally left on read (just their relation to you, no names)."
           }
         },
@@ -3154,14 +3154,14 @@
         {
           "id": "penalty-spicy-006",
           "text": {
-            "tr": "Gruptan birini seç ve onda tehlikeli derecede çekici bulduğun bir detayı söyle.",
+            "tr": "Gruptan birini seç ve onda çok çekici bulduğun bir detayı söyle.",
             "en": "Pick someone here and name one detail about them that's dangerously attractive."
           }
         },
         {
           "id": "penalty-spicy-007",
           "text": {
-            "tr": "Bir sonraki turuna kadar her konuşmanda sesini fısıltı tonuna indir.",
+            "tr": "Bir sonraki turuna kadar sadece fısıldayarak konuş.",
             "en": "Drop your voice to a smooth, flirty whisper until your next turn."
           }
         },
@@ -3372,7 +3372,7 @@
         {
           "id": "mostlikely-casual-026",
           "text": {
-            "tr": "Kim kutu oyunlarında kuralları kendi lehine bükmeye çalışır?",
+            "tr": "Kim kutu oyunlarında kuralları işine geldiği gibi esnetir?",
             "en": "Who's most likely to bend the rules in board games to win?"
           }
         },
@@ -3589,7 +3589,7 @@
         {
           "id": "mostlikely-casual-057",
           "text": {
-            "tr": "Kim kendi kendine küçük bir servet biriktirip kimseye çaktırmaz?",
+            "tr": "Kim kenara para ata ata küçük bir servet yapıp kimseye söylemez?",
             "en": "Who's most likely to secretly build a small fortune?"
           }
         },
@@ -3610,21 +3610,21 @@
         {
           "id": "mostlikely-casual-060",
           "text": {
-            "tr": "Kim arkadaşlarının gizli çöpçatanlığını yapar?",
+            "tr": "Kim çaktırmadan arkadaşlarının arasını yapar?",
             "en": "Who's most likely to secretly play matchmaker for their friends?"
           }
         },
         {
           "id": "mostlikely-casual-061",
           "text": {
-            "tr": "Kim evde kaybolan anahtarı ya da gözlüğü hep ilk bulan kişi olur?",
+            "tr": "Kim evde kaybolan anahtarı ya da gözlüğü hep ilk bulur?",
             "en": "Who's always the first one to find lost keys or glasses?"
           }
         },
         {
           "id": "mostlikely-casual-062",
           "text": {
-            "tr": "Kim bir gün tamamen doğal yaşam için ormana taşınır?",
+            "tr": "Kim bir gün her şeyi bırakıp ormanda yaşamaya gider?",
             "en": "Who's most likely to move off the grid into a cabin in the woods?"
           }
         },
@@ -3638,7 +3638,7 @@
         {
           "id": "mostlikely-casual-064",
           "text": {
-            "tr": "Kim bir dizinin kurgusal karakterine gereğinden fazla bağlanır?",
+            "tr": "Kim bir dizi karakterine gereğinden fazla bağlanır?",
             "en": "Who gets way too emotionally attached to fictional characters?"
           }
         },
@@ -3722,7 +3722,7 @@
         {
           "id": "mostlikely-casual-076",
           "text": {
-            "tr": "Kim bir konserde grubu kaybedip en önde sahne dibinde bulunur?",
+            "tr": "Kim konserde gruptan kopup sahnenin dibinden çıkar?",
             "en": "Who gets lost from the group at a concert and ends up front row?"
           }
         },
@@ -3786,7 +3786,7 @@
         {
           "id": "mostlikely-hard-004",
           "text": {
-            "tr": "Kim özgeçmişini abartıp yalanlarla dolu CV ile işe kabul edilir?",
+            "tr": "Kim yalanlarla dolu bir CV'yle işe girer?",
             "en": "Who's most likely to lie on their resume and actually land the job?"
           }
         },
@@ -3961,7 +3961,7 @@
         {
           "id": "mostlikely-hard-029",
           "text": {
-            "tr": "Kim hiçbir fikri olmadığı halde özgüvenle herkesi kandırır?",
+            "tr": "Kim hiç bilmediği bir konuda herkesi bildiğine inandırır?",
             "en": "Who fakes total confidence while having zero clue what they're doing?"
           }
         },
@@ -4080,7 +4080,7 @@
         {
           "id": "mostlikely-hard-046",
           "text": {
-            "tr": "Kim kırıldığında konuşmak yerine herkesin zihnini okumasını bekler?",
+            "tr": "Kim kırılınca söylemeyip herkesin bunu kendiliğinden anlamasını bekler?",
             "en": "Who expects everyone to read their mind instead of saying they're upset?"
           }
         },
@@ -4108,14 +4108,14 @@
         {
           "id": "mostlikely-hard-050",
           "text": {
-            "tr": "Kim doğrudan istemek yerine bir ay boyunca üstü kapalı ima yapar?",
+            "tr": "Kim açık açık istemek yerine bir ay boyunca ima edip durur?",
             "en": "Who drops vague hints for a month instead of just asking directly?"
           }
         },
         {
           "id": "mostlikely-hard-051",
           "text": {
-            "tr": "Kim internette gördüğü bir videoya güvenip saçma bir yatırıma para basar?",
+            "tr": "Kim internette gördüğü bir videoya güvenip saçma bir şeye yatırım yapar?",
             "en": "Who's most likely to make a terrible investment based on a viral video?"
           }
         },
@@ -4192,7 +4192,7 @@
         {
           "id": "mostlikely-hard-062",
           "text": {
-            "tr": "Kim bu gruptaki en kaotik eski sevgili geçmişine sahiptir?",
+            "tr": "Kimin eski sevgilileri en olaylı?",
             "en": "Who has the most chaotic, dramatic ex-partner history in this group?"
           }
         },
@@ -4304,7 +4304,7 @@
         {
           "id": "mostlikely-hard-078",
           "text": {
-            "tr": "Kim sırf ortalığı görmek için eski sevgilisinin düğününe gider?",
+            "tr": "Kim sırf meraktan eski sevgilisinin düğününe gider?",
             "en": "Who's bold enough to show up to an ex's wedding just for the drama?"
           }
         },
@@ -4318,7 +4318,7 @@
         {
           "id": "mostlikely-hard-080",
           "text": {
-            "tr": "Kim bu geceki oyundan masadaki birine yeni bir kırgınlıkla ayrılır?",
+            "tr": "Kim bu gece masadan birine küsüp kalkar?",
             "en": "Who's most likely to leave tonight's game with a brand-new grudge?"
           }
         }
@@ -4375,7 +4375,7 @@
         {
           "id": "mostlikely-spicy-007",
           "text": {
-            "tr": "Kim bir yabancıyla tek kelime etmeden beş dakika bakışıp kıvılcım çıkarır?",
+            "tr": "Kim hiç tanımadığı biriyle tek kelime etmeden beş dakika bakışır?",
             "en": "Who can lock eyes with a stranger for five minutes and build insane tension?"
           }
         },
@@ -4424,14 +4424,14 @@
         {
           "id": "mostlikely-spicy-014",
           "text": {
-            "tr": "Kim karanlık bir asansörde mahsur kalsa gerilimi anında flörte çevirir?",
+            "tr": "Kim asansörde mahsur kalsa bunu bile flörte çevirir?",
             "en": "Who would turn getting stuck in an elevator into a full-on flirty moment?"
           }
         },
         {
           "id": "mostlikely-spicy-015",
           "text": {
-            "tr": "Kim bu grupta en tehlikeli ve karşı konulmaz göz kırpmaya sahiptir?",
+            "tr": "Kim bu grupta tek bir göz kırpışıyla herkesi tavlar?",
             "en": "Who in this group has the most dangerously smooth wink?"
           }
         }
@@ -4467,7 +4467,7 @@
         {
           "id": "never-casual-004",
           "text": {
-            "tr": "Ben hiç basit bir telefon araması öncesi ne diyeceğimi prova etmedim.",
+            "tr": "Ben hiç basit bir telefon görüşmesinden önce ne diyeceğimi prova etmedim.",
             "en": "Never have I ever rehearsed what to say before making a simple phone call."
           }
         },
@@ -4495,7 +4495,7 @@
         {
           "id": "never-casual-008",
           "text": {
-            "tr": "Ben hiç gece yarısı paketinden ya da kabından doğrudan tatlı kaşıklamadım.",
+            "tr": "Ben hiç gece yarısı kalkıp tatlıyı kabından kaşıklamadım.",
             "en": "Never have I ever eaten ice cream straight from the tub at midnight."
           }
         },
@@ -4544,21 +4544,21 @@
         {
           "id": "never-casual-015",
           "text": {
-            "tr": "Ben hiç birine fiyat etiketini sökmeyi unuttuğum bir hediye vermedim.",
+            "tr": "Ben hiç üstünde fiyat etiketi kalmış bir hediye vermedim.",
             "en": "Never have I ever given someone a gift with the price tag still attached."
           }
         },
         {
           "id": "never-casual-016",
           "text": {
-            "tr": "Ben hiç kendimi dışarıda kilitleyip anahtarsız kapıda kalmadım.",
+            "tr": "Ben hiç anahtarı içeride unutup kapıda kalmadım.",
             "en": "Never have I ever locked myself out of my own house or room."
           }
         },
         {
           "id": "never-casual-017",
           "text": {
-            "tr": "Ben hiç buradaki birinin haberini almadan komik bir fotoğrafını çekmedim.",
+            "tr": "Ben hiç buradaki birinin haberi olmadan komik bir fotoğrafını çekmedim.",
             "en": "Never have I ever taken a sneaky, funny photo of someone here."
           }
         },
@@ -4600,7 +4600,7 @@
         {
           "id": "never-casual-023",
           "text": {
-            "tr": "Ben hiç üstümde düzgün kıyafet, altımda pijamayla görüntülü toplantıya girmedim.",
+            "tr": "Ben hiç üstümde gömlek, altımda pijamayla görüntülü toplantıya girmedim.",
             "en": "Never have I ever worn pajama pants with a nice shirt on a video call."
           }
         },
@@ -4621,7 +4621,7 @@
         {
           "id": "never-casual-026",
           "text": {
-            "tr": "Ben hiç on dakika içinde üç kez buzdolabını açıp yeni bir şey ummadım.",
+            "tr": "Ben hiç on dakikada üç kez buzdolabını açıp yeni bir şey var mı diye bakmadım.",
             "en": "Never have I ever checked the fridge three times in ten minutes hoping new food appeared."
           }
         },
@@ -4719,7 +4719,7 @@
         {
           "id": "never-casual-040",
           "text": {
-            "tr": "Ben hiç internetteki fotoğrafına hiç benzemeyen bir kıyafeti iade etmeye üşenmedim.",
+            "tr": "Ben hiç fotoğrafına benzemeyen bir kıyafeti iade etmeye üşenip dolaba atmadım.",
             "en": "Never have I ever kept an ugly online order just because returning it felt like too much work."
           }
         },
@@ -4782,7 +4782,7 @@
         {
           "id": "never-casual-049",
           "text": {
-            "tr": "Ben hiç buradaki birinin söylediği bir kelimeyi ya da tepkiyi kapıp kullanmaya başlamadım.",
+            "tr": "Ben hiç buradaki birinden kaptığım bir lafı kendim de kullanmaya başlamadım.",
             "en": "Never have I ever accidentally adopted a catchphrase or habit from someone here."
           }
         },
@@ -4810,7 +4810,7 @@
         {
           "id": "never-casual-053",
           "text": {
-            "tr": "Ben hiç buradaki biriyle tartışmayı uzatmamak için haklıymış gibi yapıp geçiştirmedim.",
+            "tr": "Ben hiç buradaki biriyle tartışırken uzamasın diye \"haklısın\" deyip geçmedim.",
             "en": "Never have I ever pretended to agree with someone here just to end a debate."
           }
         },
@@ -4894,7 +4894,7 @@
         {
           "id": "never-casual-065",
           "text": {
-            "tr": "Ben hiç buradaki birinin yorgun suratını görünce bana küstü sanmadım.",
+            "tr": "Ben hiç buradaki birinin yorgun halini görüp bana küsmüş sanmadım.",
             "en": "Never have I ever thought someone here was mad at me when they were just tired."
           }
         },
@@ -4943,7 +4943,7 @@
         {
           "id": "never-casual-072",
           "text": {
-            "tr": "Ben hiç derste not alıyormuş gibi yapıp aslında sayfanın kenarına karalama yapmadım.",
+            "tr": "Ben hiç derste not alıyormuş gibi yapıp sayfanın kenarını karalamadım.",
             "en": "Never have I ever pretended to take notes while just doodling the whole time."
           }
         },
@@ -4957,7 +4957,7 @@
         {
           "id": "never-casual-074",
           "text": {
-            "tr": "Ben hiç menüde ne olduğunu hiç bilmediğim havalı bir yemeği şansıma güvenip sipariş etmedim.",
+            "tr": "Ben hiç menüde ne olduğunu bilmediğim havalı bir yemeği şansıma güvenip sipariş etmedim.",
             "en": "Never have I ever ordered a fancy dish with zero clue what it was and hoped for the best."
           }
         },
@@ -4978,7 +4978,7 @@
         {
           "id": "never-casual-077",
           "text": {
-            "tr": "Ben hiç buradaki birinin telefon galerimde sakladığım tuhaf bir ekran görüntüsünü tutmadım.",
+            "tr": "Ben hiç buradaki birinin tuhaf bir ekran görüntüsünü telefonumda saklamadım.",
             "en": "Never have I ever kept a funny screenshot of someone here saved in my gallery."
           }
         },
@@ -4999,7 +4999,7 @@
         {
           "id": "never-casual-080",
           "text": {
-            "tr": "Ben hiç bir fotoğraf çekilirken gülümsemekten yanaklarım ağrıyana kadar beklemedim.",
+            "tr": "Ben hiç fotoğraf çekilirken yanaklarım ağrıyana kadar gülümsemedim.",
             "en": "Never have I ever held a smile for a photo so long that my cheeks started hurting."
           }
         }
@@ -5028,7 +5028,7 @@
         {
           "id": "never-hard-003",
           "text": {
-            "tr": "Ben hiç aylarca konuştuğum birine tek kelime etmeden aniden kaybolmadım.",
+            "tr": "Ben hiç aylarca konuştuğum birine tek kelime etmeden ortadan kaybolmadım.",
             "en": "Never have I ever completely ghosted someone after months of talking."
           }
         },
@@ -5042,14 +5042,14 @@
         {
           "id": "never-hard-005",
           "text": {
-            "tr": "Ben hiç buradaki birinin yaptığı bir şeye içten içe sinirlenip belli etmedim.",
+            "tr": "Ben hiç buradaki birine içten içe sinirlenip bunu ondan saklamadım.",
             "en": "Never have I ever been secretly mad at someone here and never said a word."
           }
         },
         {
           "id": "never-hard-006",
           "text": {
-            "tr": "Ben hiç kendi hatamın faturasını masum bir başkasının üstüne yıkmadım.",
+            "tr": "Ben hiç kendi hatamı suçsuz birinin üstüne yıkmadım.",
             "en": "Never have I ever let an innocent person take the blame for my mistake."
           }
         },
@@ -5063,14 +5063,14 @@
         {
           "id": "never-hard-008",
           "text": {
-            "tr": "Ben hiç sırf ilgi görmek ya da acındırmak için bir olayı abartıp yalan söylemedim.",
+            "tr": "Ben hiç ilgi çekmek ya da kendimi acındırmak için bir olayı abartmadım.",
             "en": "Never have I ever exaggerated a story or lied just to get sympathy."
           }
         },
         {
           "id": "never-hard-009",
           "text": {
-            "tr": "Ben hiç buradaki birinin sırrını bildiğim halde bunu ona hiç çaktırmadım.",
+            "tr": "Ben hiç buradaki birinin sırrını öğrenip bunu ondan saklamadım.",
             "en": "Never have I ever known a big secret about someone here and acted clueless."
           }
         },
@@ -5098,7 +5098,7 @@
         {
           "id": "never-hard-013",
           "text": {
-            "tr": "Ben hiç buradaki birine yalan söyleyip bunu hâlâ itiraf etmemiş olmadım.",
+            "tr": "Ben hiç buradaki birine hâlâ itiraf etmediğim bir yalan söylemedim.",
             "en": "Never have I ever told someone here a lie that I still haven't confessed."
           }
         },
@@ -5154,7 +5154,7 @@
         {
           "id": "never-hard-021",
           "text": {
-            "tr": "Ben hiç buradaki birini dışarıda birine anlatırken biraz abartıp çekiştirmedim.",
+            "tr": "Ben hiç buradaki birini başkasına anlatırken abartıp çekiştirmedim.",
             "en": "Never have I ever vented a little too harshly about someone here to an outsider."
           }
         },
@@ -5196,7 +5196,7 @@
         {
           "id": "never-hard-027",
           "text": {
-            "tr": "Ben hiç eski bir mesajlaşmanın ekran görüntüsünü kanıt olarak arşivlemedim.",
+            "tr": "Ben hiç lazım olur diye eski bir mesajlaşmanın ekran görüntüsünü saklamadım.",
             "en": "Never have I ever archived old chat screenshots just to use as receipts later."
           }
         },
@@ -5252,7 +5252,7 @@
         {
           "id": "never-hard-035",
           "text": {
-            "tr": "Ben hiç birine büyük bir söz verip tutmaya hiç niyetim olmadığı halde umut vermedim.",
+            "tr": "Ben hiç tutmaya niyetim olmadığı halde birine büyük bir söz vermedim.",
             "en": "Never have I ever made a huge promise with zero real intention of keeping it."
           }
         },
@@ -5294,7 +5294,7 @@
         {
           "id": "never-hard-041",
           "text": {
-            "tr": "Ben hiç buradaki birinin yaptığı bir şeye gülüp aslında aşırı yapmacık bulmadım.",
+            "tr": "Ben hiç buradaki birinin yaptığı bir şeye gülüp içimden \"ne yapmacık\" demedim.",
             "en": "Never have I ever smiled along while secretly thinking someone here was being fake."
           }
         },
@@ -5308,14 +5308,14 @@
         {
           "id": "never-hard-043",
           "text": {
-            "tr": "Ben hiç internetten hiç tanımadığım biriyle gerçek bir öfkeyle saatlerce tartışmadım.",
+            "tr": "Ben hiç internette tanımadığım biriyle saatlerce kavga etmedim.",
             "en": "Never have I ever wasted hours genuinely furious arguing with a stranger online."
           }
         },
         {
           "id": "never-hard-044",
           "text": {
-            "tr": "Ben hiç ailemin ya da bir büyüğümün güvenini kırıp bunu hâlâ saklamış olmadım.",
+            "tr": "Ben hiç ailemden birinin güvenini kırıp bunu ondan saklamadım.",
             "en": "Never have I ever broken my family's trust and kept it hidden to this day."
           }
         },
@@ -5329,7 +5329,7 @@
         {
           "id": "never-hard-046",
           "text": {
-            "tr": "Ben hiç birinin mesajını ekran görüntüsü alıp başka bir sohbet grubunda dalga geçmedim.",
+            "tr": "Ben hiç birinin mesajının ekran görüntüsünü alıp başka bir grupta dalga geçmedim.",
             "en": "Never have I ever screenshotted someone's text to roast it in another group chat."
           }
         },
@@ -5371,14 +5371,14 @@
         {
           "id": "never-hard-052",
           "text": {
-            "tr": "Ben hiç sınavda ya da kritik bir testte ciddi şekilde kopya çekip paçayı kurtarmadım.",
+            "tr": "Ben hiç önemli bir sınavda kopya çekip paçayı kurtarmadım.",
             "en": "Never have I ever pulled off serious cheating on an important exam and got away with it."
           }
         },
         {
           "id": "never-hard-053",
           "text": {
-            "tr": "Ben hiç buradaki birinin gruptaki bir başka kişi hakkında ne düşündüğünü gizlice sormadım.",
+            "tr": "Ben hiç buradaki birinin gruptan başka biri hakkında ne düşündüğünü gizlice öğrenmeye çalışmadım.",
             "en": "Never have I ever privately asked someone here what they really think of another player."
           }
         },
@@ -5399,7 +5399,7 @@
         {
           "id": "never-hard-056",
           "text": {
-            "tr": "Ben hiç birini kendime yakın tutarken bir yandan da onun yerine başkasını aramadım.",
+            "tr": "Ben hiç biriyle birlikteyken bir yandan da yerine başkasını aramadım.",
             "en": "Never have I ever kept someone around as a backup while looking for someone better."
           }
         },
@@ -5420,14 +5420,14 @@
         {
           "id": "never-hard-059",
           "text": {
-            "tr": "Ben hiç bir ortamda sevilmek için kendi gerçek fikirlerimin tam tersini savunmadım.",
+            "tr": "Ben hiç bir ortamda sevilmek için düşündüğümün tam tersini savunmadım.",
             "en": "Never have I ever argued the exact opposite of my beliefs just to be liked by a crowd."
           }
         },
         {
           "id": "never-hard-060",
           "text": {
-            "tr": "Ben hiç bir arkadaşımın sırrını kendi çıkarım ya da sohbet açılsın diye harcamadım.",
+            "tr": "Ben hiç sırf laf olsun diye bir arkadaşımın sırrını ortaya dökmedim.",
             "en": "Never have I ever traded someone else's secret just to keep a conversation juicy."
           }
         },
@@ -5441,7 +5441,7 @@
         {
           "id": "never-hard-062",
           "text": {
-            "tr": "Ben hiç bir ilişkiyi bitirmek isteyip karşı taraf ayrılık konuşmasını açsın diye soğuk yapmadım.",
+            "tr": "Ben hiç ayrılık lafını karşı taraf açsın diye bilerek soğuk davranmadım.",
             "en": "Never have I ever acted cold on purpose so the other person would break up with me first."
           }
         },
@@ -5497,7 +5497,7 @@
         {
           "id": "never-hard-070",
           "text": {
-            "tr": "Ben hiç birine \"seni anlıyorum\" deyip aslında içimden tek kelime bile hak vermemiş olmadım.",
+            "tr": "Ben hiç zerre hak vermediğim birine \"seni anlıyorum\" demedim.",
             "en": "Never have I ever told someone \"I totally get it\" while thinking they were 100% wrong."
           }
         },
@@ -5518,7 +5518,7 @@
         {
           "id": "never-hard-073",
           "text": {
-            "tr": "Ben hiç buradaki birinin beni bir grupta ya da ortamda dışladığını hissedip susmadım.",
+            "tr": "Ben hiç buradaki birinin beni dışladığını fark edip susmadım.",
             "en": "Never have I ever felt left out by someone here and stayed quiet instead of speaking up."
           }
         },
@@ -5532,7 +5532,7 @@
         {
           "id": "never-hard-075",
           "text": {
-            "tr": "Ben hiç kendimi haklı göstermek için bir olayı anlatırken kendi hatamı tamamen kesip atmadım.",
+            "tr": "Ben hiç kendimi haklı çıkarmak için bir olayı kendi hatamı atlayarak anlatmadım.",
             "en": "Never have I ever edited out my own mistakes when retelling a story to look innocent."
           }
         },
@@ -5546,7 +5546,7 @@
         {
           "id": "never-hard-077",
           "text": {
-            "tr": "Ben hiç buradaki birinin benden daha başarılı ya da popüler olmasını içten içe hazmedememiş olmadım.",
+            "tr": "Ben hiç buradaki birinin benden daha başarılı ya da popüler olmasına içten içe bozulmadım.",
             "en": "Never have I ever had a hard time swallowing someone here being more popular or successful."
           }
         },
@@ -5567,7 +5567,7 @@
         {
           "id": "never-hard-080",
           "text": {
-            "tr": "Ben hiç bu oyunda daha önce bir soruya ya da itirafa yarım yamalak yalan cevap vermedim.",
+            "tr": "Ben hiç bu oyunda bir soruya yalan cevap vermedim.",
             "en": "Never have I ever bent the truth on a card earlier in this very game."
           }
         }
@@ -5596,14 +5596,14 @@
         {
           "id": "never-spicy-003",
           "text": {
-            "tr": "Ben hiç ilk buluşmada öpüşüp her şeyi bir anda hızlandırmadım.",
+            "tr": "Ben hiç ilk buluşmada öpüşmedim.",
             "en": "Never have I ever kissed someone on the very first date."
           }
         },
         {
           "id": "never-spicy-004",
           "text": {
-            "tr": "Ben hiç buradaki biriyle aramda inkâr edilemez bir gerilim hissetmedim.",
+            "tr": "Ben hiç buradaki biriyle aramda bir elektrik hissetmedim.",
             "en": "Never have I ever felt undeniable tension with someone in this group."
           }
         },
@@ -5617,7 +5617,7 @@
         {
           "id": "never-spicy-006",
           "text": {
-            "tr": "Ben hiç tamamen yasak ya da imkânsız birine fena halde tutulmadım.",
+            "tr": "Ben hiç olmayacak birine fena halde tutulmadım.",
             "en": "Never have I ever fallen hard for someone who was completely off-limits."
           }
         },
@@ -5673,7 +5673,7 @@
         {
           "id": "never-spicy-014",
           "text": {
-            "tr": "Ben hiç birinin tek bir bakışıyla kalbimin hızla attığını hissetmedim.",
+            "tr": "Ben hiç tek bir bakışla kalbimin hızlandığını hissetmedim.",
             "en": "Never have I ever felt instant butterflies from one intense look across a room."
           }
         },
