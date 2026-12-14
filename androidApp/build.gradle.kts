@@ -55,7 +55,12 @@ android {
     // a fake store), and content/paid.json ships inside it, so it needs nothing from Firestore. Never uploaded to Play.
     // Build with `.\gradlew.bat :androidApp:installUnlocked`.
     buildTypes {
-        getByName("release") { signingConfig = signingConfigs.findByName("release") }
+        getByName("release") {
+            signingConfig = signingConfigs.findByName("release")
+            // R8 drops the library code the app never uses.
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
         create("unlocked") {
             initWith(getByName("debug"))
             matchingFallbacks += listOf("debug")
