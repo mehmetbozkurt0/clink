@@ -208,8 +208,9 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<SignInRoute> { entry ->
             SignInScreen(
                 onSignedIn = {
-                    // Opened by the store's sign-in gate: go back to the store to finish buying.
-                    if (navController.previousBackStackEntry?.destination?.hasRoute<StoreRoute>() == true) {
+                    // Opened by the store's sign-in gate or from settings: go back there instead of on to a game.
+                    val from = navController.previousBackStackEntry?.destination
+                    if (from?.hasRoute<StoreRoute>() == true || from?.hasRoute<SettingsRoute>() == true) {
                         entry.back()
                     } else {
                         goByGate { popUpTo<SignInRoute> { inclusive = true } }
@@ -261,6 +262,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onSignedOut = { navController.popBackStack(WelcomeRoute, inclusive = false) },
                 onDeleted = { navController.popBackStack(WelcomeRoute, inclusive = false) },
                 onBack = { entry.back() },
+                onSignIn = { entry.ifResumed { navController.navigate(SignInRoute) } },
                 onClinkPlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
             )
         }

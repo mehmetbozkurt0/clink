@@ -84,12 +84,14 @@ import com.mehmetbozkurt.clink.resources.settings_section_account
 import com.mehmetbozkurt.clink.resources.settings_section_game
 import com.mehmetbozkurt.clink.resources.settings_section_help
 import com.mehmetbozkurt.clink.resources.settings_section_plus
+import com.mehmetbozkurt.clink.resources.settings_sign_in
 import com.mehmetbozkurt.clink.resources.settings_signed_in_google
 import com.mehmetbozkurt.clink.resources.settings_title
 import com.mehmetbozkurt.clink.resources.settings_version
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
 import com.mehmetbozkurt.clink.ui.components.Poster
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
+import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SecondaryButton
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
@@ -106,7 +108,8 @@ import org.jetbrains.compose.resources.stringResource
 private const val SUBSCRIPTIONS_URL = "https://play.google.com/store/account/subscriptions?package=com.mehmetbozkurt.clink"
 
 /**
- * Settings (spec 2026-11-24-home-and-settings §5): the profile card, language and haptics, the two tours, and — for a
+ * Settings (spec 2026-11-24-home-and-settings §5): the profile card, with a sign-in button under it for a guest,
+ * language and haptics, the two tours, and — for a
  * Google account only — sign out and delete (moved unchanged from the old account screen: deleting asks first, then
  * the user confirms by picking their Google account again; cancelling deletes nothing). The version sits at the end.
  */
@@ -119,6 +122,7 @@ fun SettingsScreen(
     onSignedOut: () -> Unit,
     onDeleted: () -> Unit,
     onBack: () -> Unit,
+    onSignIn: () -> Unit,
     onClinkPlus: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
@@ -142,6 +146,9 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             ProfileCardView(profileCard(user, session.profile, prefs), plus = entitlements.plus, onEdit = onEditProfile, enabled = !busy)
+            if (!showsAccountSection(user)) {
+                PrimaryButton(text = stringResource(Res.string.settings_sign_in), modifier = Modifier.fillMaxWidth(), onClick = onSignIn)
+            }
 
             SectionLabel(Res.string.settings_section_game)
             Column(modifier = Modifier.fillMaxWidth().raisedRow(), verticalArrangement = Arrangement.spacedBy(8.dp)) {

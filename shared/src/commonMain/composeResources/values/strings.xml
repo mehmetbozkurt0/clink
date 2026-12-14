@@ -196,6 +196,7 @@
     <string name="settings_signed_in_google">Signed in with Google</string>
     <string name="settings_guest">Guest · on this phone</string>
     <string name="settings_guest_name">Guest</string>
+    <string name="settings_sign_in">Sign in</string>
     <string name="settings_section_game">GAME</string>
     <string name="settings_language">Language</string>
     <string name="language_system">System</string>

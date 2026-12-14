@@ -196,6 +196,7 @@
     <string name="settings_signed_in_google">Google hesabıyla giriş</string>
     <string name="settings_guest">Misafir · bu telefonda</string>
     <string name="settings_guest_name">Misafir</string>
+    <string name="settings_sign_in">Giriş yap</string>
     <string name="settings_section_game">OYUN</string>
     <string name="settings_language">Dil</string>
     <string name="language_system">Sistem</string>
