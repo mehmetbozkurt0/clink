@@ -46,7 +46,7 @@ class ContentRepository(
 
     /**
      * Never throws: no connection, no permission or broken remote content all leave the cache as it was. A paid pack
-     * whose cards were downloaded before keeps them when it is still on the server.
+     * whose cards were downloaded before gets them again, as they may have changed; if that fails it keeps the old ones.
      */
     suspend fun refresh() {
         try {
@@ -55,11 +55,15 @@ class ContentRepository(
             // Any other version means new content: it can also go down, e.g. after the Firebase project is recreated.
             if (remoteVersion == old?.version) return
             val downloaded = old?.packs.orEmpty().filter { it.access != Access.FREE && it.cards.isNotEmpty() }.associateBy { it.id }
-            val packs = remote.packs().map { pack ->
-                if (pack.access != Access.FREE && pack.cards.isEmpty()) downloaded[pack.id]?.let { pack.copy(cards = it.cards) } ?: pack else pack
-            }
-            if (!isUsable(packs)) return
+            val remotePacks = remote.packs()
+            if (!isUsable(remotePacks)) return
             val themes = remote.themes()
+            // A pack that has become free brings its own cards.
+            val owned = remotePacks.filter { it.access != Access.FREE && it.cards.isEmpty() && it.id in downloaded }.map { it.id }
+            val updated = downloadCards(owned)
+            val packs = remotePacks.map { pack ->
+                if (pack.id in owned) pack.copy(cards = updated[pack.id] ?: downloaded.getValue(pack.id).cards) else pack
+            }
             cache.write(encode(CachedContent(remoteVersion, packs, themes)))
         } catch (e: CancellationException) {
             throw e
@@ -73,15 +77,7 @@ class ContentRepository(
      * not read yet, or a failed download, is left out. Returns the cards that arrived, by pack id.
      */
     suspend fun fetchPaid(packIds: Collection<String>): Map<String, List<Card>> {
-        val fetched = packIds.mapNotNull { id ->
-            try {
-                remote.packCards(id).takeIf { it.isNotEmpty() && cardsUsable(it) }?.let { id to it }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                null
-            }
-        }.toMap()
+        val fetched = downloadCards(packIds)
         if (fetched.isEmpty()) return fetched
         val old = validCache() ?: return fetched
         val packs = old.packs.map { pack -> fetched[pack.id]?.let { pack.copy(cards = it) } ?: pack }
@@ -94,6 +90,17 @@ class ContentRepository(
         }
         return fetched
     }
+
+    /** The cards of the paid packs [packIds] from the server, by pack id; a pack that can't be read is left out. */
+    private suspend fun downloadCards(packIds: Collection<String>): Map<String, List<Card>> = packIds.mapNotNull { id ->
+        try {
+            remote.packCards(id).takeIf { it.isNotEmpty() && cardsUsable(it) }?.let { id to it }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    }.toMap()
 
     private suspend fun validCache(): CachedContent? = try {
         cache.read()?.let(::decode)?.takeIf { isUsable(it.packs) }

@@ -64,7 +64,7 @@ Cases:
 2. `fetchPaid(["a", "b"])` where only `a` is in `paid` → returns only `a`; no exception.
 3. `fetchPaid(["a"])` where `paid[a]` has a card without `en` → returns empty map; cache unchanged.
 4. `fetchPaid` with no valid cache → returns the fetched cards, writes nothing.
-5. Cache v1 with PLUS `truth-spicy` holding `[c1]`; remote v2 lists `truth-spicy` without cards → after `refresh()`, cache v2 `truth-spicy` still has `[c1]`.
+5. Cache v1 with PLUS `truth-spicy` holding `[c1]`; remote v2 lists `truth-spicy` without cards and `packCards` throws → after `refresh()`, cache v2 `truth-spicy` still has `[c1]`.
 6. Same as 5 but remote v2 no longer lists `truth-spicy` → it is gone from the cache.
 7. `refresh()` stores `remote.themes()` in the cache; `current().themes` returns them.
 8. `current()` with no cache → bundled packs, empty themes.
@@ -343,3 +343,15 @@ First update the old tests that no longer compile or assume 6 cups / flicks: `Cu
 5. `throwAt` of any target with y in 140..262, |x| ≤ 30 → speed within `MIN_SPEED..MAX_SPEED`.
 6. 1000 × `aimedThrow(cup 2 centre, Random(1))` simulated against `ALL_CUPS` → hit rate between 0.55 and 0.85.
 7. Same with only cup 2 left (`setOf(2)`) → hit rate between 0.45 and 0.8.
+
+## Group R1 — Refresh updates downloaded paid cards
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/content/ContentRepository.kt` `suspend fun refresh()`.
+Mocks: the `FakeCache` / `FakeRemote` in `ContentRepositoryTest` (Group 3: `paid: Map<String, List<Card>>`, plus a list
+recording the ids passed to `packCards`). Add cases there. Cards have `tr` and `en` unless stated.
+
+1. Cache v1 PLUS `truth-spicy` `[c1 "old"]`; remote v2, `paid[truth-spicy] = [c1 "new"]` → cache is v2 with `c1` text "new".
+2. Same, but `paid[truth-spicy]` has a card without `en` → cache is v2 with `c1` text "old".
+3. Cache v1 PLUS `truth-spicy` with no cards; remote v2 → `packCards` is never called, the pack stays without cards.
+4. Cache v1 PLUS `truth-x` `[c1 "old"]`; remote v2 lists `truth-x` as FREE with `[c1 "free"]` → `packCards` is never called, cache has "free".
+5. Cache v2 PLUS `truth-spicy` `[c1 "old"]`; remote v2 → `packCards` is never called, cache unchanged.
