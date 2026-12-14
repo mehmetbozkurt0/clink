@@ -125,6 +125,31 @@
                 "NEVER_HAVE_I_EVER"
             ],
             "cardCount": 140
+        },
+        {
+            "id": "phones",
+            "name": {
+                "tr": "Telefonlar Masaya",
+                "en": "Phones Out"
+            },
+            "description": {
+                "tr": "Arama geçmişin, galerin ve sessize aldığın o grup.",
+                "en": "Your search history, your camera roll and that one muted group chat."
+            },
+            "icon": "phone",
+            "sample": {
+                "tr": "Kim \"yoldayım\" yazarken hâlâ duştadır?",
+                "en": "Who texts \"on my way\" while still in the shower?"
+            },
+            "level": "HARD",
+            "types": [
+                "TRUTH",
+                "DARE",
+                "PENALTY",
+                "MOST_LIKELY",
+                "NEVER_HAVE_I_EVER"
+            ],
+            "cardCount": 140
         }
     ],
     "packs": [
@@ -361,6 +386,46 @@
             "level": "CASUAL",
             "access": "THEME",
             "theme": "newfaces",
+            "cards": []
+        },
+        {
+            "id": "truth-phones",
+            "type": "TRUTH",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "phones",
+            "cards": []
+        },
+        {
+            "id": "dare-phones",
+            "type": "DARE",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "phones",
+            "cards": []
+        },
+        {
+            "id": "penalty-phones",
+            "type": "PENALTY",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "phones",
+            "cards": []
+        },
+        {
+            "id": "mostlikely-phones",
+            "type": "MOST_LIKELY",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "phones",
+            "cards": []
+        },
+        {
+            "id": "never-phones",
+            "type": "NEVER_HAVE_I_EVER",
+            "level": "HARD",
+            "access": "THEME",
+            "theme": "phones",
             "cards": []
         }
     ]

@@ -21,6 +21,8 @@ bulamaz ya da satın alınan şey açılmaz.
 | `pack_classmates_winback` | Tek seferlik ürün | `pack_classmates` |
 | `pack_newfaces` | Tek seferlik ürün | `pack_newfaces` |
 | `pack_newfaces_winback` | Tek seferlik ürün | `pack_newfaces` |
+| `pack_phones` | Tek seferlik ürün | `pack_phones` |
+| `pack_phones_winback` | Tek seferlik ürün | `pack_phones` |
 
 ## 0. Satın alma kodunu içeren sürümü Play'e yükle
 
@@ -76,7 +78,7 @@ Google bu izni bazen 24-36 saatte etkinleştiriyor; RevenueCat'te "credentials v
 1. https://app.revenuecat.com adresinde hesap aç, **Clink** adında bir proje oluştur.
 2. **Apps > + New > Google Play Store**: paket adı `com.mehmetbozkurt.clink`, 2. adımdaki JSON dosyasını yükle.
 3. **Product catalog > Products**: tablodaki 13 ürünü Play'den içe aktar (**Import**).
-4. **Product catalog > Entitlements**: altı hak oluştur: `plus`, `pack_night2am`, `pack_office`, `pack_couples`, `pack_classmates`, `pack_newfaces`.
+4. **Product catalog > Entitlements**: yedi hak oluştur: `plus`, `pack_night2am`, `pack_office`, `pack_couples`, `pack_classmates`, `pack_newfaces`, `pack_phones`.
    Her hakka tablodaki ürünlerini bağla (**Attach**).
 5. **Product catalog > Offerings**: `default` adında bir offering oluştur (uygulama bunu okumuyor ama RevenueCat
    istiyor).
