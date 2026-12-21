@@ -1146,29 +1146,29 @@
         {
           "id": "truth-spicy-001",
           "text": {
-            "tr": "Bu grupta tek bakışıyla insanın aklını alacak kişi sence kim?",
-            "en": "Who in this group could mess with someone's head with just one look?"
+            "tr": "Buradan biriyle bir gün sevgili rolü yapman gerekse kimi seçerdin, ve o gün ilk ne yapardınız?",
+            "en": "If you had to play someone's partner here for a day, who would you pick, and what would you do first?"
           }
         },
         {
           "id": "truth-spicy-002",
           "text": {
-            "tr": "Hoşlandığın birini etkilemek için şimdiye kadar yaptığın en cesur hamle neydi?",
-            "en": "What's the boldest move you've ever pulled to win over someone you liked?"
+            "tr": "İlk öpücüğün kimleydi, nerede oldu ve beklediğin gibi miydi?",
+            "en": "Who was your first kiss, where did it happen, and was it what you expected?"
           }
         },
         {
           "id": "truth-spicy-003",
           "text": {
-            "tr": "Buradaki biriyle üç saat asansörde mahsur kalsan, kiminle kalmak isterdin?",
-            "en": "If you were stuck in an elevator for three hours with someone here, who would you pick?"
+            "tr": "Buradan birinin seni gizlice etkileyen bir hali var mı? Kimin, ve ne?",
+            "en": "Is there something about someone here that secretly gets to you? Who, and what is it?"
           }
         },
         {
           "id": "truth-spicy-004",
           "text": {
-            "tr": "Hiç \"bu iş olmaz\" dediğin birine tutuldun mu?",
-            "en": "Have you ever fallen hard for someone who was totally off-limits?"
+            "tr": "En son kimi düşünerek uyudun? Buradan biri mi, yoksa hiç beklenmedik biri mi?",
+            "en": "Who's the last person you fell asleep thinking about? Someone here, or someone nobody would guess?"
           }
         },
         {
@@ -1181,8 +1181,8 @@
         {
           "id": "truth-spicy-006",
           "text": {
-            "tr": "Gece yarısı cesaretlenip attığın ama sabah görünce utandığın en cesur mesaj neydi?",
-            "en": "What's the boldest late-night text you sent that made you cringe by morning?"
+            "tr": "Telefonundaki en ateşli mesaj kime gitti? O mesajı şu an buradakilere okuyabilir misin?",
+            "en": "Who got the hottest message on your phone? Could you read it out to everyone here right now?"
           }
         },
         {
@@ -1195,8 +1195,8 @@
         {
           "id": "truth-spicy-008",
           "text": {
-            "tr": "Hiç tanımadığın birine o an vurulup konuşmadığına pişman oldun mu?",
-            "en": "Have you ever felt instant chemistry with a stranger and regretted not speaking up?"
+            "tr": "Eski sevgililerinden hangisi hâlâ arasa bir saniye bile düşünmeden açarsın?",
+            "en": "Which of your exes would you still pick up for without a second's thought?"
           }
         }
       ]
