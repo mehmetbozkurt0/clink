@@ -599,29 +599,29 @@
         {
           "id": "truth-hard-004",
           "text": {
-            "tr": "Kendine bile itiraf etmekte zorlandığın en büyük özgüven sorunun ne?",
-            "en": "What's an insecurity you barely even admit to yourself?"
+            "tr": "Hiç birini aldattın mı?",
+            "en": "Have you ever cheated on someone?"
           }
         },
         {
           "id": "truth-hard-005",
           "text": {
-            "tr": "Bu grupta sence en çok rol yapan kişi kim?",
-            "en": "Who in this group do you think puts on the biggest front?"
+            "tr": "En son biten ilişkin neden bitti?",
+            "en": "Why did your last relationship end?"
           }
         },
         {
           "id": "truth-hard-006",
           "text": {
-            "tr": "Yaptığına en çok pişman olduğun ama hiç özür dilemediğin şey ne?",
-            "en": "What's something you deeply regret doing but never apologized for?"
+            "tr": "Hayatında en çok korktuğun an neydi?",
+            "en": "What's the most scared you've ever been?"
           }
         },
         {
           "id": "truth-hard-007",
           "text": {
-            "tr": "Seni sevmediğini bildiğin birine kendini sevdirmeye çalıştın mı hiç?",
-            "en": "Have you ever tried way too hard to win over someone who clearly didn't like you?"
+            "tr": "Polisle hiç başın derde girdi mi?",
+            "en": "Have you ever gotten in trouble with the police?"
           }
         },
         {
@@ -683,8 +683,8 @@
         {
           "id": "truth-hard-016",
           "text": {
-            "tr": "Gece yalnız kaldığında aklına en sık gelen ve seni huzursuz eden düşünce ne?",
-            "en": "What thought keeps creeping back and bothering you when you're alone at night?"
+            "tr": "Başka bir plan çıktı diye bir arkadaşını son dakika ektin mi?",
+            "en": "Have you ever bailed on a friend at the last minute because something better came up?"
           }
         },
         {
@@ -711,8 +711,8 @@
         {
           "id": "truth-hard-020",
           "text": {
-            "tr": "Gururundan dolayı özür dileyemediğin ama hâlâ aklında kalan kişi kim?",
-            "en": "Who do you owe an apology to, but your pride won't let you say it?"
+            "tr": "Bugüne kadar yaptığın en yasa dışı şey ne?",
+            "en": "What's the most illegal thing you've ever done?"
           }
         },
         {
@@ -725,50 +725,50 @@
         {
           "id": "truth-hard-022",
           "text": {
-            "tr": "Birinin güvenini kırıp bunu telafi etmek için hiçbir şey yapmadığın oldu mu?",
-            "en": "Whose trust did you break without ever trying to earn it back?"
+            "tr": "Ailenden küs olduğun biri var mı?",
+            "en": "Is there someone in your family you're not speaking to?"
           }
         },
         {
           "id": "truth-hard-023",
           "text": {
-            "tr": "İnternette anonim ya da sahte hesapla yaptığın en utandırıcı şey neydi?",
-            "en": "What's the most embarrassing thing you've done online under a fake account?"
+            "tr": "Bir işi ya da ilişkiyi kendi elinle mahvettiğin oldu mu?",
+            "en": "Have you ever ruined a job or a relationship all by yourself?"
           }
         },
         {
           "id": "truth-hard-024",
           "text": {
-            "tr": "Saklayacağına yemin edip sonra başkasına anlattığın en ağır sır neydi?",
-            "en": "What's the biggest secret you swore to keep and ended up spilling anyway?"
+            "tr": "En büyük korkun ne?",
+            "en": "What's your biggest fear?"
           }
         },
         {
           "id": "truth-hard-025",
           "text": {
-            "tr": "Buradaki birinin arkasından söylediğine pişman olduğun bir şey oldu mu?",
-            "en": "Have you ever said something behind someone here's back that you regret?"
+            "tr": "Buradan birinin sana yalan söylediğini düşünüyor musun?",
+            "en": "Do you think someone here has lied to you?"
           }
         },
         {
           "id": "truth-hard-026",
           "text": {
-            "tr": "Sosyal medyada olduğundan çok daha mutlu görünmeye çalıştığın bir dönem oldu mu?",
-            "en": "Have you ever faked being way happier online than you actually were?"
+            "tr": "Hiç bir şey çaldın mı?",
+            "en": "Have you ever stolen anything?"
           }
         },
         {
           "id": "truth-hard-027",
           "text": {
-            "tr": "Hayatında \"keşke o mesajı hiç atmasaydım\" dediğin en kritik an hangisi?",
-            "en": "What's the one text you sent that you'd erase from history if you could?"
+            "tr": "Eski sevgilinin geri dönmesini istediğin oldu mu?",
+            "en": "Have you ever wanted an ex to come back?"
           }
         },
         {
           "id": "truth-hard-028",
           "text": {
-            "tr": "Sırf kendini birilerine beğendirmek için yaptığın en gereksiz fedakârlık neydi?",
-            "en": "What's the dumbest sacrifice you made just to get someone's approval?"
+            "tr": "En büyük sırrını buradan kime söylerdin?",
+            "en": "Who here would you tell your biggest secret to?"
           }
         },
         {
@@ -788,8 +788,8 @@
         {
           "id": "truth-hard-031",
           "text": {
-            "tr": "Birinin başarısız olmasına ya da zor durumda kalmasına içten içe sevindiğin oldu mu?",
-            "en": "Have you ever secretly felt glad when someone else failed?"
+            "tr": "Hayatında geri almak istediğin tek bir gün hangisi?",
+            "en": "If you could undo one day of your life, which would it be?"
           }
         },
         {
@@ -816,15 +816,15 @@
         {
           "id": "truth-hard-035",
           "text": {
-            "tr": "Kendini hâlâ gerçekten affedemediğin bir hatan var mı?",
-            "en": "What's one mistake you still haven't truly forgiven yourself for?"
+            "tr": "Bir ilişkide karşı taraftan en çok neyi saklarsın?",
+            "en": "In a relationship, what do you hide from your partner the most?"
           }
         },
         {
           "id": "truth-hard-036",
           "text": {
-            "tr": "Yeni bir ortama girdiğinde insanlar sence ilk neyine takılıyor?",
-            "en": "When you walk into a new room, what do you assume people judge you for first?"
+            "tr": "Eski sevgililerinden hangisiyle hâlâ konuşuyorsun?",
+            "en": "Which of your exes do you still talk to?"
           }
         },
         {
@@ -837,29 +837,29 @@
         {
           "id": "truth-hard-038",
           "text": {
-            "tr": "Şu an hayatında olmasaydı daha huzurlu olacağını düşündüğün biri var mı?",
-            "en": "Is there someone in your life right now who drains your peace?"
+            "tr": "Tartışma çıkmasın diye sakladığın bir görüşün var mı?",
+            "en": "Is there an opinion you keep to yourself to avoid a fight?"
           }
         },
         {
           "id": "truth-hard-039",
           "text": {
-            "tr": "Yakın bir arkadaşının partneri hakkında ona hiç söylemediğin sert bir düşüncen oldu mu?",
-            "en": "Have you ever hated a close friend's partner and kept it completely to yourself?"
+            "tr": "En uzun süre kimden, ne sakladın?",
+            "en": "What have you kept from someone the longest, and from whom?"
           }
         },
         {
           "id": "truth-hard-040",
           "text": {
-            "tr": "Hak etmediğin halde övgü ya da ödül alıp hiç sesini çıkarmadığın oldu mu?",
-            "en": "Have you ever accepted credit or praise you knew you didn't earn?"
+            "tr": "Terapiye hiç gittin mi, ya da gitmen gerektiğini düşündün mü?",
+            "en": "Have you ever been to therapy, or thought you should go?"
           }
         },
         {
           "id": "truth-hard-041",
           "text": {
-            "tr": "Buradaki birinin verdiği büyük bir kararı içten içe hiç onaylamadığın oldu mu?",
-            "en": "Have you ever quietly disagreed with a major life choice someone here made?"
+            "tr": "Buradan kime \"hayır\" demek en zor?",
+            "en": "Who here is the hardest for you to say no to?"
           }
         },
         {
@@ -879,15 +879,15 @@
         {
           "id": "truth-hard-044",
           "text": {
-            "tr": "Birine \"önemli değil, affettim\" deyip içinden hâlâ kin tuttuğun oldu mu?",
-            "en": "Have you ever told someone \"it's fine\" while still holding a real grudge?"
+            "tr": "Kendi hayat hikâyeni anlatırken neyi süslüyorsun?",
+            "en": "What do you exaggerate when you tell your life story?"
           }
         },
         {
           "id": "truth-hard-045",
           "text": {
-            "tr": "Başın sıkışınca yanında olacağından en az emin olduğun kişi bu grupta kim?",
-            "en": "Who here are you least sure would show up for you in a real crisis?"
+            "tr": "Para için yapabileceğin en uç şey ne?",
+            "en": "What's the most extreme thing you'd do for money?"
           }
         },
         {
@@ -900,8 +900,8 @@
         {
           "id": "truth-hard-047",
           "text": {
-            "tr": "Hayatında en çok kimi hayal kırıklığına uğrattığını düşünüyorsun?",
-            "en": "Who do you feel like you've let down the most in your life?"
+            "tr": "Biri sana \"seni seviyorum\" dedi de karşılık vermediğin oldu mu?",
+            "en": "Has someone ever said \"I love you\" and you didn't say it back?"
           }
         },
         {
@@ -921,22 +921,22 @@
         {
           "id": "truth-hard-050",
           "text": {
-            "tr": "Kendinde en çok rahatsız olduğun ama değiştirmeye üşendiğin huyun ne?",
-            "en": "What flaw in yourself bothers you most, yet you're too lazy to fix it?"
+            "tr": "Bir arkadaşını kurtarmak için yalan söylediğin oldu mu?",
+            "en": "Have you ever lied to cover for a friend?"
           }
         },
         {
           "id": "truth-hard-051",
           "text": {
-            "tr": "Ailenin senin hakkında asla öğrenmesini istemediğin en büyük olay ne?",
-            "en": "What's one thing you've done that you hope your family never finds out?"
+            "tr": "Hiç kovuldun mu, ya da okuldan uzaklaştırma aldın mı?",
+            "en": "Have you ever been fired or suspended from school?"
           }
         },
         {
           "id": "truth-hard-052",
           "text": {
-            "tr": "Sana büyük bir iyilik yapan birine nankörlük ettiğini düşündüğün oldu mu?",
-            "en": "Have you ever been ungrateful to someone who genuinely went out of their way for you?"
+            "tr": "Hayatında en çok neyden kaçıyorsun?",
+            "en": "What are you running away from most in your life?"
           }
         },
         {
@@ -991,8 +991,8 @@
         {
           "id": "truth-hard-060",
           "text": {
-            "tr": "Geçmişinden tek bir konuşmayı tamamen silme hakkın olsa hangisini seçerdin?",
-            "en": "If you could wipe one conversation from your past completely, which one?"
+            "tr": "Senin hakkında çıkan en kötü dedikodu neydi? Doğru muydu?",
+            "en": "What's the worst rumor that's gone around about you? Was it true?"
           }
         },
         {
@@ -1005,15 +1005,15 @@
         {
           "id": "truth-hard-062",
           "text": {
-            "tr": "Aslında hiçbir şey bilmediğin halde biliyormuş gibi yaptığın konu ne?",
-            "en": "Where in life do you feel the biggest case of imposter syndrome?"
+            "tr": "En son ne zaman kendini gerçekten yalnız hissettin?",
+            "en": "When did you last feel truly lonely?"
           }
         },
         {
           "id": "truth-hard-063",
           "text": {
-            "tr": "Kendi paranı en sorumsuzca ve aptalca harcadığın olay neydi?",
-            "en": "What's the most reckless, foolish way you've ever blown your own money?"
+            "tr": "Bugüne kadar yaptığın en riskli şey ne?",
+            "en": "What's the riskiest thing you've ever done?"
           }
         },
         {
@@ -1033,22 +1033,22 @@
         {
           "id": "truth-hard-066",
           "text": {
-            "tr": "İnsanların senin hakkında doğru sandığı ama aslında tamamen yanlış olan şey ne?",
-            "en": "What's the biggest misconception people have about who you really are?"
+            "tr": "Eski sevgilinin profiline en son ne zaman baktın?",
+            "en": "When did you last check an ex's profile?"
           }
         },
         {
           "id": "truth-hard-067",
           "text": {
-            "tr": "Zor bir dönemden geçerken yardım istemek yerine her şeyi daha da batırdığın oldu mu?",
-            "en": "When did your refusal to ask for help make a bad situation way worse?"
+            "tr": "Buradan biri bir gün senden uzaklaşsa sebebi ne olurdu?",
+            "en": "If someone here drifted away from you one day, what would the reason be?"
           }
         },
         {
           "id": "truth-hard-068",
           "text": {
-            "tr": "İnsanları hayatından çıkarırken açık açık konuşur musun, yoksa sessizce uzaklaşır mısın?",
-            "en": "When cutting someone off, do you face them honestly or just ghost them?"
+            "tr": "Buradan biri hakkında kimsenin bilmediği iyi bir şey söyle.",
+            "en": "Say something good about someone here that nobody knows."
           }
         },
         {
@@ -1068,22 +1068,22 @@
         {
           "id": "truth-hard-071",
           "text": {
-            "tr": "Duyunca kızdığın ama sonradan hak verdiğin en sert eleştiri neydi?",
-            "en": "What's the harshest piece of criticism you got that turned out to be true?"
+            "tr": "Kimseye anlatmadığın bir başarısızlığın var mı?",
+            "en": "Is there a failure you've never told anyone about?"
           }
         },
         {
           "id": "truth-hard-072",
           "text": {
-            "tr": "Arkasından konuştuğun birinin yüzüne hiçbir şey olmamış gibi güldün mü hiç?",
-            "en": "Have you ever gossiped about someone and then acted super sweet to their face?"
+            "tr": "Hâlâ sakladığın bir eski sevgili hediyesi var mı?",
+            "en": "Do you still keep a gift from an ex?"
           }
         },
         {
           "id": "truth-hard-073",
           "text": {
-            "tr": "Buradaki birinin başarısını görüp içten içe \"keşke ben olsaydım\" dedin mi?",
-            "en": "Have you ever felt a sting of jealousy over someone here's success?"
+            "tr": "Kendine verdiğin ama tutamadığın en büyük söz ne?",
+            "en": "What's the biggest promise you made to yourself and didn't keep?"
           }
         },
         {
@@ -1096,29 +1096,29 @@
         {
           "id": "truth-hard-075",
           "text": {
-            "tr": "Kendi hayatında en çok hangi konuda kendine yalan söylüyorsun?",
-            "en": "What's the biggest lie you keep telling yourself right now?"
+            "tr": "Herkes bir gün boyunca düşüncelerini duysa, en çok neyin ortaya çıkmasından korkardın?",
+            "en": "If everyone could hear your thoughts for a day, what would you be most afraid of coming out?"
           }
         },
         {
           "id": "truth-hard-076",
           "text": {
-            "tr": "En son ne zaman biriyle kendini kıyaslayıp yetersiz hissettin?",
-            "en": "When was the last time you compared yourself to someone and felt not enough?"
+            "tr": "Ailen senin hangi arkadaşını hiç sevmedi?",
+            "en": "Which of your friends did your family never like?"
           }
         },
         {
           "id": "truth-hard-077",
           "text": {
-            "tr": "Bu grupta hakkında en çok merak ettiğin ama sormaya çekindiğin kişi kim?",
-            "en": "Who in this group are you most curious about, yet hesitate to ask?"
+            "tr": "Hayatında fikrini en çok önemsediğin kişi kim?",
+            "en": "Whose opinion matters to you the most?"
           }
         },
         {
           "id": "truth-hard-078",
           "text": {
-            "tr": "Şu anki hayatından gerçekten memnun musun, yoksa sadece öyleymiş gibi mi yapıyorsun?",
-            "en": "Are you genuinely happy with your life right now, or just pretending?"
+            "tr": "Seni en çok ne utandırır?",
+            "en": "What embarrasses you the most?"
           }
         },
         {
