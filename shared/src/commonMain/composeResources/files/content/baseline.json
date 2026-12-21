@@ -17,15 +17,15 @@
         {
           "id": "truth-casual-002",
           "text": {
-            "tr": "Kendi kendine en çok neyi konuşuyorsun?",
-            "en": "What do you talk about most when you're talking to yourself?"
+            "tr": "Kendi kendine konuşur musun? En son ne dedin?",
+            "en": "Do you talk to yourself? What did you say last?"
           }
         },
         {
           "id": "truth-casual-003",
           "text": {
-            "tr": "En çok vakit öldürdüğün ama söylemeye utandığın uygulama hangisi?",
-            "en": "Which app do you waste the most time on but feel embarrassed to admit?"
+            "tr": "Telefonunda en son neyi arattın?",
+            "en": "What's the last thing you searched for on your phone?"
           }
         },
         {
@@ -52,15 +52,15 @@
         {
           "id": "truth-casual-007",
           "text": {
-            "tr": "Sadece ufak tefek günlük işlere yarayan bir süper gücün olsa ne olsun isterdin?",
-            "en": "If you had a superpower only for tiny daily tasks, what would it be?"
+            "tr": "Bir süper gücün olsa ne olurdu? Yan etkisini sağındaki kişi seçsin.",
+            "en": "If you had a superpower, what would it be? The person on your right picks its side effect."
           }
         },
         {
           "id": "truth-casual-008",
           "text": {
-            "tr": "Yazıp göndermeden sildiğin en komik bahane neydi?",
-            "en": "What's the funniest excuse you typed out to someone and then deleted?"
+            "tr": "En son ne zaman ağladın?",
+            "en": "When did you last cry?"
           }
         },
         {
@@ -73,8 +73,8 @@
         {
           "id": "truth-casual-010",
           "text": {
-            "tr": "Kimsenin görmediği en büyük sakarlığın neydi?",
-            "en": "What's the clumsiest thing you've ever done when nobody was watching?"
+            "tr": "En büyük sakarlığın neydi?",
+            "en": "What's the clumsiest thing you've ever done?"
           }
         },
         {
@@ -87,29 +87,29 @@
         {
           "id": "truth-casual-012",
           "text": {
-            "tr": "Sırf ayıp olmasın diye yediğin en kötü yemek neydi?",
-            "en": "What's the worst meal you've ever eaten just to be polite?"
+            "tr": "Kimsenin bilmediği bir yeteneğin var mı?",
+            "en": "Do you have a talent nobody knows about?"
           }
         },
         {
           "id": "truth-casual-013",
           "text": {
-            "tr": "Buradakilerle dünya turuna çıksan planı kime emanet ederdin?",
-            "en": "If you went on a world tour with someone here, who'd you trust to plan it?"
+            "tr": "Buradakilerle tatile çıksak kimle aynı odada kalmak istemezsin?",
+            "en": "If we all went on vacation, who here would you not want to share a room with?"
           }
         },
         {
           "id": "truth-casual-014",
           "text": {
-            "tr": "Sabah alarmı çaldığında erteleme rekorun kaç?",
-            "en": "What's your personal record for hitting snooze on your alarm?"
+            "tr": "En son kimi stalkladın?",
+            "en": "Who's the last person you stalked online?"
           }
         },
         {
           "id": "truth-casual-015",
           "text": {
-            "tr": "Herkesin kolayca yaptığı ama senin hâlâ çözemediğin bir şey var mı?",
-            "en": "What's a basic skill everyone has that you still haven't figured out?"
+            "tr": "Hangi alışkanlığını kimse bilmesin istersin?",
+            "en": "Which of your habits would you rather nobody knew about?"
           }
         },
         {
@@ -122,8 +122,8 @@
         {
           "id": "truth-casual-017",
           "text": {
-            "tr": "Buradaki birinin dolabından bir kıyafet alacak olsan kiminkini seçerdin?",
-            "en": "If you could raid one person's closet here, whose would it be?"
+            "tr": "Buradan birinin dolabını alabilsen kiminkini alırdın?",
+            "en": "If you could take someone's whole wardrobe here, whose would you take?"
           }
         },
         {
@@ -136,15 +136,15 @@
         {
           "id": "truth-casual-019",
           "text": {
-            "tr": "Bir hayvana dönüşebilsen hangisi olup bütün gün yatardın?",
-            "en": "If you could turn into any animal just to nap all day, which one?"
+            "tr": "Bir hayvan olsan ne olurdun? Sonra grup senin için bir hayvan seçsin.",
+            "en": "If you were an animal, what would you be? Then the group picks one for you."
           }
         },
         {
           "id": "truth-casual-020",
           "text": {
-            "tr": "Okul yıllarında dersten kaytarmak için uydurduğun en yaratıcı bahane neydi?",
-            "en": "What's the most creative excuse you used to skip class in school?"
+            "tr": "Okulu asmak için söylediğin en iyi yalan neydi?",
+            "en": "What's the best lie you told to skip school?"
           }
         },
         {
@@ -171,36 +171,36 @@
         {
           "id": "truth-casual-024",
           "text": {
-            "tr": "Aldığına en çok pişman olduğun ama hâlâ evde duran eşya ne?",
-            "en": "What's the dumbest thing you bought that's still sitting at home?"
+            "tr": "Solundaki kişi hakkındaki ilk izlenimin neydi?",
+            "en": "What was your first impression of the person on your left?"
           }
         },
         {
           "id": "truth-casual-025",
           "text": {
-            "tr": "Aramızda gizli bir ajan olsa en son kimden şüphelenirdin?",
-            "en": "If someone here were a secret agent, who would you suspect the least?"
+            "tr": "Bir sırrını buradan biri yayacak olsa, sence kim yayar?",
+            "en": "If someone here were going to spill one of your secrets, who would it be?"
           }
         },
         {
           "id": "truth-casual-026",
           "text": {
-            "tr": "Küçükken en çok korktuğun ama şimdi gülüp geçtiğin şey ne?",
-            "en": "What terrified you as a kid that makes you laugh now?"
+            "tr": "Küçükken neden korkardın?",
+            "en": "What were you scared of as a kid?"
           }
         },
         {
           "id": "truth-casual-027",
           "text": {
-            "tr": "Restoranda yanlış sipariş gelse itiraz eder misin, yoksa sessizce yer misin?",
-            "en": "If a restaurant gets your order wrong, do you speak up or just eat it?"
+            "tr": "10 yıl sonra ne yapıyor olacaksın? Önce grup tahmin etsin, sonra sen söyle.",
+            "en": "What will you be doing in 10 years? The group guesses first, then you answer."
           }
         },
         {
           "id": "truth-casual-028",
           "text": {
-            "tr": "Telefonunun galerisinde asla silemediğin en alakasız fotoğraf ne?",
-            "en": "What's the most random photo in your camera roll that you refuse to delete?"
+            "tr": "En uzun kime küs kaldın?",
+            "en": "Who have you stayed mad at the longest?"
           }
         },
         {
@@ -220,29 +220,29 @@
         {
           "id": "truth-casual-031",
           "text": {
-            "tr": "Sırf üşendiğin için bulduğun en tembelce çözüm neydi?",
-            "en": "What's the laziest hack you've ever come up with to avoid effort?"
+            "tr": "En son aldığın gereksiz şey ne?",
+            "en": "What's the last useless thing you bought?"
           }
         },
         {
           "id": "truth-casual-032",
           "text": {
-            "tr": "Gece yarısı mutfağa gizlice girip yediğin en tuhaf şey ne?",
-            "en": "What's the weirdest midnight snack you've ever made for yourself?"
+            "tr": "Buradan kimin evinde kalmak istemezsin?",
+            "en": "Whose place here would you not want to stay at?"
           }
         },
         {
           "id": "truth-casual-033",
           "text": {
-            "tr": "Buradakilerle takım olup yarışmaya girsek taktiği kime bırakırdın?",
-            "en": "If you teamed up with someone here for a competition, who's the strategist?"
+            "tr": "Issız adaya düşsek buradan kimi yanına alırdın, kimi asla almazdın?",
+            "en": "If we got stranded on a desert island, who here would you take with you, and who never?"
           }
         },
         {
           "id": "truth-casual-034",
           "text": {
-            "tr": "Hayalindeki tatil: lüks otelde yatmak mı, sırt çantasıyla kaybolmak mı?",
-            "en": "Dream vacation: lounging at a resort or getting lost backpacking?"
+            "tr": "Bedava tatil: 1 hafta Maldivler mi, 1 ay Avrupa turu mu?",
+            "en": "Free vacation: one week in the Maldives or a one-month tour of Europe?"
           }
         },
         {
@@ -255,8 +255,8 @@
         {
           "id": "truth-casual-036",
           "text": {
-            "tr": "Adını unuttuğun birine durumu idare etmek için saçma sapan hitap ettiğin oldu mu?",
-            "en": "Ever forgotten someone's name and called them something totally awkward?"
+            "tr": "Adını hâlâ bilmediğin ama selamlaştığın biri var mı?",
+            "en": "Is there someone you always say hi to but whose name you still don't know?"
           }
         },
         {
@@ -269,29 +269,29 @@
         {
           "id": "truth-casual-038",
           "text": {
-            "tr": "Ömür boyu kahvaltıda tek bir şey yiyebilsen ne seçerdin?",
-            "en": "If you could only eat one breakfast food for life, what would it be?"
+            "tr": "Ömür boyu tek bir yemek yiyebilsen ne olurdu?",
+            "en": "If you could eat only one dish for the rest of your life, what would it be?"
           }
         },
         {
           "id": "truth-casual-039",
           "text": {
-            "tr": "Bir ortamdan kaçmak için uydurduğun en komik acil durum neydi?",
-            "en": "What's the funniest fake emergency you've used to leave a hangout?"
+            "tr": "Bir yerden kaçmak için uydurduğun en iyi bahane neydi?",
+            "en": "What's the best excuse you've made up to get out of somewhere?"
           }
         },
         {
           "id": "truth-casual-040",
           "text": {
-            "tr": "Sosyal medyada sırf merak ettiğin için takip ettiğin en alakasız hesap ne?",
-            "en": "What's the most random account you follow just out of pure curiosity?"
+            "tr": "Gördüğün en saçma rüya neydi?",
+            "en": "What's the weirdest dream you've ever had?"
           }
         },
         {
           "id": "truth-casual-041",
           "text": {
-            "tr": "Buradaki biri bir kitap yazsa, sence kimin kitabı çok satardı?",
-            "en": "If everyone here wrote a book, whose would become a bestseller?"
+            "tr": "İlk aşkının adı neydi?",
+            "en": "What was your first crush's name?"
           }
         },
         {
@@ -304,43 +304,43 @@
         {
           "id": "truth-casual-043",
           "text": {
-            "tr": "Evden çıkarken en sık unuttuğun ve geri dönmek zorunda kaldığın şey ne?",
-            "en": "What's the one thing you always forget and have to run back home for?"
+            "tr": "Geç kalınca en çok hangi bahaneyi kullanırsın?",
+            "en": "What excuse do you use most when you're late?"
           }
         },
         {
           "id": "truth-casual-044",
           "text": {
-            "tr": "Duşta kendi kendine hangi sanatçının konserini veriyorsun?",
-            "en": "Which artist's concert are you secretly performing in the shower?"
+            "tr": "Bir günlüğüne 10 yaşına dönsen ne yapardın?",
+            "en": "If you were 10 years old again for a day, what would you do?"
           }
         },
         {
           "id": "truth-casual-045",
           "text": {
-            "tr": "Gruptan birinin son 5 mesajını görme şansın olsa, kiminkine bakardın?",
-            "en": "If you could read the last 5 texts on someone's phone here, whose?"
+            "tr": "Buradan birinin telefonunu 5 dakika karıştırabilsen kiminkini seçerdin?",
+            "en": "If you could go through someone's phone here for 5 minutes, whose would you pick?"
           }
         },
         {
           "id": "truth-casual-046",
           "text": {
-            "tr": "Ailenden gizlice yapıp yıllar sonra itiraf ettiğin bir yaramazlık var mı?",
-            "en": "What childhood mischief did you only confess to your family years later?"
+            "tr": "Buradan birine bir şey öğretebilsen kime ne öğretirdin?",
+            "en": "If you could teach someone here one thing, who would it be and what would you teach?"
           }
         },
         {
           "id": "truth-casual-047",
           "text": {
-            "tr": "Markette 60 saniye bedava alışveriş hakkın olsa ilk hangi reyona koşarsın?",
-            "en": "You get a 60-second free supermarket spree. Which aisle are you hitting first?"
+            "tr": "Bir günlüğüne limitsiz kredi kartın var ama tek bir şey alabilirsin. Ne alırdın?",
+            "en": "You get an unlimited credit card for a day, but you can buy only one thing. What do you buy?"
           }
         },
         {
           "id": "truth-casual-048",
           "text": {
-            "tr": "Yolda yürürken aklına gelince kendi kendine güldüğün bir anın var mı?",
-            "en": "What's a memory that randomly makes you laugh out loud in public?"
+            "tr": "Aklına geldikçe güldüğün bir anın var mı? Anlat.",
+            "en": "Is there a moment that still makes you laugh whenever you think of it? Tell us."
           }
         },
         {
@@ -360,43 +360,43 @@
         {
           "id": "truth-casual-051",
           "text": {
-            "tr": "Hayatta en çok ertelediğin ama yapsan 5 dakika sürecek iş ne?",
-            "en": "What's a 5-minute task you've been putting off for way too long?"
+            "tr": "Okuldaki lakabın neydi?",
+            "en": "What was your nickname at school?"
           }
         },
         {
           "id": "truth-casual-052",
           "text": {
-            "tr": "Birine hediye alıp sonra kendine saklamak istediğin oldu mu?",
-            "en": "Have you ever bought a gift for someone and wanted to keep it yourself?"
+            "tr": "1 milyon için kaç ay telefonsuz kalırdın?",
+            "en": "For a million, how many months would you go without your phone?"
           }
         },
         {
           "id": "truth-casual-053",
           "text": {
-            "tr": "Bu gruptan biri bir gecede viral olsa, sence kimin videosu patlardı?",
-            "en": "If someone here went viral overnight, whose video would blow up?"
+            "tr": "Hayatında aldığın en kötü karar ne?",
+            "en": "What's the worst decision you've ever made?"
           }
         },
         {
           "id": "truth-casual-054",
           "text": {
-            "tr": "Çocukken en çok oynadığın ve bugün olsa yine oynarım dediğin oyun hangisi?",
-            "en": "What childhood game would you still totally play today?"
+            "tr": "Buradan birinin yerine bir gün işe gitsen kiminkine giderdin?",
+            "en": "If you had to do someone's job here for a day, whose would you take?"
           }
         },
         {
           "id": "truth-casual-055",
           "text": {
-            "tr": "Bir garsona ya da öğretmene yanlışlıkla \"anne\" veya \"baba\" dedin mi?",
-            "en": "Have you ever accidentally called a waiter or teacher \"mom\" or \"dad\"?"
+            "tr": "En son kimi kıskandın?",
+            "en": "Who's the last person you were jealous of?"
           }
         },
         {
           "id": "truth-casual-056",
           "text": {
-            "tr": "Telefonunun şarjı %1 ve tek mesaj hakkın var, kime ne yazarsın?",
-            "en": "Your phone's at 1% with one text left. Who do you text and what do you say?"
+            "tr": "Şarjın %1, tek mesaj atabilirsin. Kime ne yazarsın?",
+            "en": "Your battery is at 1% and you can send one message. Who do you text, and what do you say?"
           }
         },
         {
@@ -409,15 +409,15 @@
         {
           "id": "truth-casual-058",
           "text": {
-            "tr": "Bir filmin kötü karakterini gizlice haklı bulduğun oldu mu, hangisiydi?",
-            "en": "Which movie villain did you secretly think had a pretty good point?"
+            "tr": "Hayatında en çok utandığın an neydi?",
+            "en": "What's the most embarrassing moment of your life?"
           }
         },
         {
           "id": "truth-casual-059",
           "text": {
-            "tr": "Sabahları gözünü açtığında yaptığın gerçekten ilk şey ne?",
-            "en": "What is the absolute first thing you do when you wake up?"
+            "tr": "Sınavda hiç kopya çektin mi?",
+            "en": "Have you ever cheated on a test?"
           }
         },
         {
@@ -430,29 +430,29 @@
         {
           "id": "truth-casual-061",
           "text": {
-            "tr": "Bu grupta en iyi hediye seçen kişi sence kim?",
-            "en": "Who in this group gives the best gifts?"
+            "tr": "En son kime borç verip geri alamadın?",
+            "en": "Who's the last person you lent money to and never got it back from?"
           }
         },
         {
           "id": "truth-casual-062",
           "text": {
-            "tr": "Tanımadığın birine el sallayıp sonra saçını düzeltiyormuş gibi yaptın mı?",
-            "en": "Ever waved at a stranger and pretended you were fixing your hair?"
+            "tr": "Bir sevgiliden aldığın en saçma hediye neydi?",
+            "en": "What's the silliest gift you've ever gotten from a partner?"
           }
         },
         {
           "id": "truth-casual-063",
           "text": {
-            "tr": "Bir evcil hayvanın konuşabilse ilk hangi huyunla dalga geçerdi?",
-            "en": "If a pet could talk, what's the first habit it would roast you for?"
+            "tr": "Seviyorum demeye utandığın dizi hangisi?",
+            "en": "Which show are you embarrassed to admit you love?"
           }
         },
         {
           "id": "truth-casual-064",
           "text": {
-            "tr": "İnternet bir hafta boyunca tüm dünyada kesilse ilk gün ne yaparsın?",
-            "en": "If the internet died worldwide for a week, how'd you spend day one?"
+            "tr": "Grup seni üç kelimeyle anlatsın. Katılıyor musun?",
+            "en": "The group describes you in three words. Do you agree?"
           }
         },
         {
@@ -465,29 +465,29 @@
         {
           "id": "truth-casual-066",
           "text": {
-            "tr": "En son ne zaman bir şeye kahkahalarla gülüp kendini durduramadın?",
-            "en": "When was the last time you laughed so hard you couldn't stop?"
+            "tr": "Buradan kimden tavsiye alırdın, kimden asla almazdın?",
+            "en": "Who here would you take advice from, and who never?"
           }
         },
         {
           "id": "truth-casual-067",
           "text": {
-            "tr": "Bir oyunda yenilince en çok neye bahane bulursun?",
-            "en": "What's your favorite excuse when you lose a game?"
+            "tr": "En son nerede kayboldun?",
+            "en": "Where did you last get lost?"
           }
         },
         {
           "id": "truth-casual-068",
           "text": {
-            "tr": "Küçükken koleksiyonunu yaptığın en garip şey neydi?",
-            "en": "What's the weirdest thing you collected as a kid?"
+            "tr": "Para verip izlediğin en kötü film hangisi?",
+            "en": "What's the worst movie you've ever paid to see?"
           }
         },
         {
           "id": "truth-casual-069",
           "text": {
-            "tr": "Bu gruptan biriyle zararsız bir şaka tezgâhlasan suç ortağın kim olurdu?",
-            "en": "If you planned a harmless prank, who here is your partner in crime?"
+            "tr": "Hangi ünlü seni takip etse sevinirdin?",
+            "en": "Which celebrity would you love to get a follow from?"
           }
         },
         {
@@ -500,8 +500,8 @@
         {
           "id": "truth-casual-071",
           "text": {
-            "tr": "Bir günlüğüne başka bir mesleği deneme şansın olsa hangisini seçerdin?",
-            "en": "If you could try out any other career for just one day, which one?"
+            "tr": "Birinin telefonunu açıp onun gibi konuştuğun oldu mu?",
+            "en": "Have you ever answered someone's phone and pretended to be them?"
           }
         },
         {
@@ -514,43 +514,43 @@
         {
           "id": "truth-casual-073",
           "text": {
-            "tr": "Bir korku filminin içinde kalsan, buradan kiminle aynı odada saklanırdın?",
-            "en": "If you were trapped in a horror movie, who here would you hide with?"
+            "tr": "Korku filmindeyiz. Buradan kimi kalkan yaparsın?",
+            "en": "We're in a horror movie. Who here do you use as a human shield?"
           }
         },
         {
           "id": "truth-casual-074",
           "text": {
-            "tr": "En son ne zaman yeni bir şey deneyip \"bunu daha önce niye yapmamışım\" dedin?",
-            "en": "When did you last try something new and wonder why you waited so long?"
+            "tr": "En son \"keşke daha önce yapsaydım\" dediğin şey ne?",
+            "en": "What's the last thing that made you say \"I wish I'd done this sooner\"?"
           }
         },
         {
           "id": "truth-casual-075",
           "text": {
-            "tr": "Telefonda biriyle konuşurken evde tur atar mısın, yoksa sabit mi durursun?",
-            "en": "Do you pace around the room while on the phone or sit still?"
+            "tr": "Seni en kolay ne güldürür?",
+            "en": "What makes you laugh the easiest?"
           }
         },
         {
           "id": "truth-casual-076",
           "text": {
-            "tr": "Sonunu beğenmeyip kafanda yeniden yazdığın bir dizi ya da film var mı?",
-            "en": "Which show or movie ending did you hate so much you rewrote it in your head?"
+            "tr": "Uyku rekorun kaç saat?",
+            "en": "What's your record for the longest sleep?"
           }
         },
         {
           "id": "truth-casual-077",
           "text": {
-            "tr": "Bu grupta sohbeti en çok saran ama bunu pek belli etmeyen kişi sence kim?",
-            "en": "Who in this group is the best conversationalist without even trying?"
+            "tr": "Buradan en az tanıdığın kişi kim? Ona bir soru sor.",
+            "en": "Who here do you know the least? Ask them a question."
           }
         },
         {
           "id": "truth-casual-078",
           "text": {
-            "tr": "Bir yerde hesabı ödeyip siparişini almadan çıktığın oldu mu?",
-            "en": "Have you ever paid for an order and walked out without taking it?"
+            "tr": "Kimseye söylemediğin bir hayalin var mı?",
+            "en": "Do you have a dream you've never told anyone?"
           }
         },
         {
