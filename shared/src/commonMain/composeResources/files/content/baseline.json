@@ -1778,29 +1778,29 @@
         {
           "id": "dare-hard-001",
           "text": {
-            "tr": "Grupta başın sıkışsa en çok güveneceğin 3 kişiyi sırala.",
-            "en": "Rank your top 3 people in this group to rely on during a real crisis."
+            "tr": "Başın sıkışsa buradan ilk kime güvenirsin? Onu göster.",
+            "en": "If you were in trouble, who here would you trust first? Point to them."
           }
         },
         {
           "id": "dare-hard-002",
           "text": {
-            "tr": "Telefonunun galerisindeki tam 7. fotoğrafı gruba göster ve hikayesini anlat.",
-            "en": "Show the exact 7th photo in your camera roll and explain the story behind it."
+            "tr": "Grup 1 ile 20 arasında bir sayı söylesin. Galerinde sondan o sıradaki fotoğrafı göster ve hikayesini anlat.",
+            "en": "The group picks a number from 1 to 20. Counting back from your latest photo, show that one and tell its story."
           }
         },
         {
           "id": "dare-hard-003",
           "text": {
-            "tr": "20 saniye boyunca en sinir bozucu huyunu acımasızca eleştir.",
-            "en": "Brutally roast your own most annoying habit for 20 seconds straight."
+            "tr": "Bir tur boyunca sana sorulan her soruya dürüst cevap vermek zorundasın, \"geç\" demek yok.",
+            "en": "Until your next turn, you must answer every question honestly. No skipping."
           }
         },
         {
           "id": "dare-hard-004",
           "text": {
-            "tr": "30 saniye boyunca plank pozisyonunda dur; bozarsan süreyi baştan başlat.",
-            "en": "Hold a plank for 30 seconds; if you drop, start the timer over."
+            "tr": "Oyunun sonuna kadar gruptan biri senin vicdanın olsun. \"Yalan\" dediğinde son söylediğini geri al ve doğrusunu söyle.",
+            "en": "Until the game ends, someone here is your conscience. When they say \"Lie,\" take back what you just said and tell the truth."
           }
         },
         {
@@ -1820,29 +1820,29 @@
         {
           "id": "dare-hard-007",
           "text": {
-            "tr": "Sosyal medyada en son kaydettiğin gönderiyi aç ve neden kaydettiğini itiraf et.",
-            "en": "Show the very last post you bookmarked on social media and explain why."
+            "tr": "Bir tur boyunca solundaki kişi seni istediği an susturabilir. \"Sus\" derse cümleni yarıda kes.",
+            "en": "Until your next turn, the person on your left can silence you anytime. If they say \"Quiet,\" stop mid-sentence."
           }
         },
         {
           "id": "dare-hard-008",
           "text": {
-            "tr": "Bir iş görüşmesindeymiş gibi en büyük başarısızlığını 20 saniyede övünerek anlat.",
-            "en": "Brag about your biggest failure for 20 seconds like it's a job interview flex."
+            "tr": "Eski bir sevgiline ya da küs olduğun birine sadece \"Hey\" yaz. Cevap gelirse gruba oku.",
+            "en": "Text just \"Hey\" to an ex or someone you're not speaking to. If they reply, read it to the group."
           }
         },
         {
           "id": "dare-hard-009",
           "text": {
-            "tr": "Bu gruptan birini seç ve onunla ilk tanıştığında aklından geçen dürüst fikri söyle.",
-            "en": "Pick someone here and share your raw, unfiltered first impression of them."
+            "tr": "Anneni ya da babanı ara, onlara teşekkür et ve sebebini söyle.",
+            "en": "Call your mom or dad, thank them and tell them why."
           }
         },
         {
           "id": "dare-hard-010",
           "text": {
-            "tr": "Telefonunda engellediğin toplam kişi sayısını isim vermeden gruba açıkla.",
-            "en": "Reveal the total number of people on your block list without naming anyone."
+            "tr": "Rehberinden grubun seçtiği birine \"Sana bir itirafım var\" yaz ve 10 dakika açıklama yapma.",
+            "en": "Text \"I have a confession to make\" to a contact the group picks, and don't explain for 10 minutes."
           }
         },
         {
@@ -1855,22 +1855,22 @@
         {
           "id": "dare-hard-012",
           "text": {
-            "tr": "20 saniye boyunca gerçek bir korkunu stand-up şakasına çevirip anlat.",
-            "en": "Turn one of your real fears into a 20-second stand-up comedy bit."
+            "tr": "En son kiminle tartıştıysan ona şimdi \"Haklıydın\" yaz.",
+            "en": "Text \"You were right\" to the last person you argued with."
           }
         },
         {
           "id": "dare-hard-013",
           "text": {
-            "tr": "Grupta en çok rol yaptığını düşündüğün kişiyi göster ve tek cümleyle açıkla.",
-            "en": "Point to the person here you think fakes their vibe the most and explain why."
+            "tr": "İş ya da okul grubuna \"Yarın herkese pasta getiriyorum\" yaz.",
+            "en": "Post \"I'm bringing cake for everyone tomorrow\" in your work or school group chat."
           }
         },
         {
           "id": "dare-hard-014",
           "text": {
-            "tr": "YouTube arama geçmişindeki en son 3 aramayı hiç atlamadan sesli oku.",
-            "en": "Read the last 3 searches in your YouTube history out loud without skipping."
+            "tr": "En son kiminle görüntülü konuştuysan onu ara ve gruba tanıt.",
+            "en": "Video call the last person you video chatted with and introduce them to the group."
           }
         },
         {
@@ -1883,176 +1883,176 @@
         {
           "id": "dare-hard-016",
           "text": {
-            "tr": "Birine gönderdiğin en son mesajın (özel değilse) son iki cümlesini dramatikçe oku.",
-            "en": "Dramatically read the last two sentences of the most recent text you sent."
+            "tr": "Birine gönderdiğin en son mesajı (özel değilse) dramatik bir şekilde sesli oku.",
+            "en": "Read the last message you sent someone out loud, dramatically (if it's not private)."
           }
         },
         {
           "id": "dare-hard-017",
           "text": {
-            "tr": "Grubun seçtiği bir kişi hakkında daha önce hiç söylemediğin dürüst bir tahminde bulun.",
-            "en": "Make one brutally honest prediction about someone the group picks."
+            "tr": "Telefonunun kilidini aç ve sağındaki kişiye ver. 30 saniye boyunca galerinde istediği yere baksın.",
+            "en": "Unlock your phone and hand it to the person on your right. They can browse your gallery for 30 seconds."
           }
         },
         {
           "id": "dare-hard-018",
           "text": {
-            "tr": "15 saniye boyunca dünyanın en kibirli insanıymış gibi kendini öv.",
-            "en": "Hype yourself up for 15 seconds like the most arrogant person on earth."
+            "tr": "Oyunun sonuna kadar telefonuna gelen her bildirimi yüksek sesle oku.",
+            "en": "Until the game ends, read every notification you get out loud."
           }
         },
         {
           "id": "dare-hard-019",
           "text": {
-            "tr": "Telefonundaki sessize alınmış sohbetlerin toplam sayısını göster ya da söyle.",
-            "en": "Reveal how many muted chats you currently have on your phone."
+            "tr": "Sağındaki kişi senin telefonundan istediği birine bir mesaj yazıp göndersin, sen bakmadan.",
+            "en": "The person on your right writes and sends a message from your phone to anyone they choose, without you looking."
           }
         },
         {
           "id": "dare-hard-020",
           "text": {
-            "tr": "30 saniye boyunca sırtını duvara yaslayıp görünmez sandalyede otur.",
-            "en": "Do a wall sit for 30 seconds without using your hands for support."
+            "tr": "Telefonundaki sesli mesajlarından birini (özel değilse) gruba dinlet.",
+            "en": "Play one of your voice messages to the group (if it's not private)."
           }
         },
         {
           "id": "dare-hard-021",
           "text": {
-            "tr": "Gruptan birini seç ve onun gelecekte en çok hangi konuda başının derde gireceğini söyle.",
-            "en": "Pick someone here and predict what will most likely get them in trouble someday."
+            "tr": "Profil fotoğrafını 30 dakikalığına gruptan birinin fotoğrafı yap.",
+            "en": "Make a photo of someone here your profile picture for 30 minutes."
           }
         },
         {
           "id": "dare-hard-022",
           "text": {
-            "tr": "En çok utandığın anını sanki çok havalı bir başarıymış gibi 20 saniyede anlat.",
-            "en": "Tell the story of a deeply embarrassing moment like it was a huge flex."
+            "tr": "Gruptan birini rehberine grubun seçtiği komik bir isimle kaydet. Oyun bitince de öyle kalsın.",
+            "en": "Save someone here in your contacts under a funny name the group picks. It stays that way after the game."
           }
         },
         {
           "id": "dare-hard-023",
           "text": {
-            "tr": "Müzik uygulamandaki \"En Çok Dinlenenler\" listesinin ilk 3 şarkısını itiraf et.",
-            "en": "Reveal the top 3 songs on your music app's current heavy rotation list."
+            "tr": "Gruptan birine, o yokken onun hakkında söylediğin bir şeyi itiraf et.",
+            "en": "Confess to someone here something you said about them behind their back."
           }
         },
         {
           "id": "dare-hard-024",
           "text": {
-            "tr": "20 saniye boyunca hiç gülmeden gruba ya da kameraya bakıp kendi adını fısılda.",
-            "en": "Stare dead-eyed at the group or camera for 20 seconds while whispering your own name."
+            "tr": "Bir sonraki cesaret görevini kart değil, sağındaki kişi uydursun.",
+            "en": "Your next dare comes from the person on your right, not a card."
           }
         },
         {
           "id": "dare-hard-025",
           "text": {
-            "tr": "Bu grupta en zor arkadaş olunacak kişiyi seç ve nedenini tek cümleyle söyle.",
-            "en": "Name who in this group would be the hardest to befriend and give one reason."
+            "tr": "Bir sonraki doğruluk sorunu kart değil, solundaki kişi sorsun.",
+            "en": "Your next truth question comes from the person on your left, not a card."
           }
         },
         {
           "id": "dare-hard-026",
           "text": {
-            "tr": "Yakın bir arkadaşını ara, sadece \"Sence ben haklı mıyım?\" deyip 15 saniye dinle.",
-            "en": "Call a close friend, ask only \"Do you think I'm right?\" and listen for 15 seconds."
+            "tr": "Oyunun sonuna kadar her güldüğünde sağındaki kişiye bir iltifat et.",
+            "en": "Until the game ends, every time you laugh, compliment the person on your right."
           }
         },
         {
           "id": "dare-hard-027",
           "text": {
-            "tr": "Telefonunun galerisindeki \"Favoriler\" klasöründe kaç fotoğraf olduğunu göster.",
-            "en": "Reveal how many photos are currently sitting in your Favorites album."
+            "tr": "Gruptan birinin kulağına bir sırrını fısılda. Oyunun sonunda herkese söyleyip söylememeye o karar versin.",
+            "en": "Whisper a secret to someone here. At the end of the game, they decide whether to tell everyone."
           }
         },
         {
           "id": "dare-hard-028",
           "text": {
-            "tr": "Gruptaki iki kişiyi seç ve bir tartışmaya girseler kimin kazanacağını açıkla.",
-            "en": "Pick two people here and explain who would win if they got into a heated debate."
+            "tr": "Gruptan biri yüzüne kalemle küçük bir şey çizsin. Oyun bitene kadar silemezsin.",
+            "en": "Someone here draws something small on your face with a pen. You can't wipe it off until the game ends."
           }
         },
         {
           "id": "dare-hard-029",
           "text": {
-            "tr": "Grup sana 3 hızlı soru sorarken aynı anda 15 squat yap.",
-            "en": "Do 15 squats while the group fires 3 rapid questions at you."
+            "tr": "Bir tur boyunca herkes sana istediği soruyu sorsun. Sadece \"evet\" ya da \"hayır\" diyebilirsin, ama dürüst.",
+            "en": "Until your next turn, anyone can ask you anything. You can only answer \"yes\" or \"no\", but honestly."
           }
         },
         {
           "id": "dare-hard-030",
           "text": {
-            "tr": "Duygusal bir şarkının nakaratını müziksiz, yüksek sesle ve tam ciddiyetle söyle.",
-            "en": "Sing an emotional song chorus a cappella, loud and dead serious."
+            "tr": "Grup sana bir kelime yasaklasın. Oyunun sonuna kadar o kelimeyi söylersen ceza çekersin.",
+            "en": "The group bans one word for you. Say it before the game ends and you take a penalty."
           }
         },
         {
           "id": "dare-hard-031",
           "text": {
-            "tr": "Galerindeki en eski fotoğrafı bul, hangi yıla ait olduğunu söyle ve kısaca anlat.",
-            "en": "Scroll to the oldest photo in your gallery, share the year, and describe it."
+            "tr": "Gruptaki herkes seni tek bir kelimeyle anlatsın. En çok hangisinin acıttığını söyle.",
+            "en": "Everyone describes you in one word. Say which one stung the most."
           }
         },
         {
           "id": "dare-hard-032",
           "text": {
-            "tr": "Sosyal medyada son paylaştığın gönderinin açıklamasını oku ve utanç puanı ver.",
-            "en": "Read the caption of your latest social media post out loud and rate how cringe it is."
+            "tr": "Gruptan birine, ona en son ne zaman yalan söylediğini yüzüne söyle ve özür dile.",
+            "en": "Tell someone here, to their face, the last time you lied to them, and apologize."
           }
         },
         {
           "id": "dare-hard-033",
           "text": {
-            "tr": "Grubun seçtiği bir kişiye şu an aklından geçen en cesur ama saygılı soruyu sor.",
-            "en": "Ask someone the group picks the boldest yet respectful question on your mind."
+            "tr": "Bir tur boyunca kimseyle göz teması kurmadan konuş.",
+            "en": "Until your next turn, talk without making eye contact with anyone."
           }
         },
         {
           "id": "dare-hard-034",
           "text": {
-            "tr": "Birine bir türlü dileyemediğin özrü, karşındaymış gibi 15 saniyede dile.",
-            "en": "Deliver an apology you never actually sent to an imaginary person for 15 seconds."
+            "tr": "Sağındaki kişi senin bir fotoğrafını çeksin ve sen bakmadan bir arkadaşına göndersin.",
+            "en": "The person on your right takes a photo of you and sends it to one of your friends without you seeing it."
           }
         },
         {
           "id": "dare-hard-035",
           "text": {
-            "tr": "Telefonundaki en eski okunmamış mesajın kaç gün önce geldiğini söyle.",
-            "en": "Check your oldest unread text and reveal how many days ago it arrived."
+            "tr": "Grubun seçtiği birinin kulağına ondan hoşlandığın bir özelliği fısılda. O da bunu herkese söylesin.",
+            "en": "Whisper to someone the group picks one thing you like about them. They then tell everyone."
           }
         },
         {
           "id": "dare-hard-036",
           "text": {
-            "tr": "15 saniye boyunca büyük bir sır verecekmiş gibi merak uyandır, sonra bomboş bir şey söyle.",
-            "en": "Build huge suspense for 15 seconds like you're spilling a secret, then say something boring."
+            "tr": "Gruptan birinin sana attığı en son mesajı (özel değilse) yüksek sesle oku.",
+            "en": "Read out loud the last message someone here sent you (if it's not private)."
           }
         },
         {
           "id": "dare-hard-037",
           "text": {
-            "tr": "Ailenden birine \"Bugün sana çok benzeyen birini gördüm\" yaz, gelen cevabı oku.",
-            "en": "Text a relative \"Saw someone who looks just like you today\" and read their reply."
+            "tr": "Bir tur boyunca biri sana bakınca ona göz kırp.",
+            "en": "Until your next turn, wink at anyone who looks at you."
           }
         },
         {
           "id": "dare-hard-038",
           "text": {
-            "tr": "Bu grupta en çabuk sinirlenecek kişiyi seç ve onu tetikleyecek bir senaryo uydur.",
-            "en": "Pick who here loses their temper fastest and invent a scenario that triggers them."
+            "tr": "Oyunun sonuna kadar telefonunu gruptan biri tutsun. Arayan olursa o açsın.",
+            "en": "Until the game ends, someone here holds your phone. If anyone calls, they answer."
           }
         },
         {
           "id": "dare-hard-039",
           "text": {
-            "tr": "Bir sohbet uygulamasında en son gönderdiğin GIF'i ya da sticker'ı gruba göster.",
-            "en": "Show the very last GIF or sticker you sent in any messaging app."
+            "tr": "Bir tur boyunca birine her seslendiğinde onda en sevdiğin özelliği de söyle.",
+            "en": "Until your next turn, whenever you address someone, also say what you like most about them."
           }
         },
         {
           "id": "dare-hard-040",
           "text": {
-            "tr": "Gözlerini kapatıp 20 saniye boyunca grubun seni övmesini hiç tepki vermeden dinle.",
-            "en": "Close your eyes and sit stone-faced for 20 seconds while the group hypes you up."
+            "tr": "Grup 20 saniye boyunca seninle acımasızca dalga geçsin. Sen hiç tepki vermeden dinle.",
+            "en": "The group roasts you mercilessly for 20 seconds. Listen without reacting at all."
           }
         },
         {
@@ -2065,43 +2065,43 @@
         {
           "id": "dare-hard-042",
           "text": {
-            "tr": "Telefonundaki \"Son Silinenler\" klasöründe kaç dosya olduğunu açmadan söyle.",
-            "en": "Reveal how many items are currently sitting in your \"Recently Deleted\" folder."
+            "tr": "Grup, galerindeki son 10 fotoğraftan birini seçsin. Hikayende 10 dakika kalsın.",
+            "en": "The group picks one of the last 10 photos in your gallery. It stays on your story for 10 minutes."
           }
         },
         {
           "id": "dare-hard-043",
           "text": {
-            "tr": "Grubun seçtiği bir şarkıda 20 saniye boyunca aşırı ciddi bir yüzle dans et.",
-            "en": "Dance for 20 seconds to a song picked by the group with a completely deadpan face."
+            "tr": "Bir tur boyunca herkese adıyla değil, ona taktığın dürüst bir lakapla seslen.",
+            "en": "Until your next turn, call everyone by an honest nickname you give them, not their name."
           }
         },
         {
           "id": "dare-hard-044",
           "text": {
-            "tr": "Birine verdiğin en soğuk cevabı hatırla ve aynı tonda gruba söyle.",
-            "en": "Recall the coldest text reply you've ever sent and deliver it in that exact tone."
+            "tr": "Bir arkadaşına sesli mesajla onu neden sevdiğini anlat.",
+            "en": "Send a friend a voice message telling them why you love them."
           }
         },
         {
           "id": "dare-hard-045",
           "text": {
-            "tr": "Gruptan birini seç ve onunla aynı evde yaşasan ilk hafta neden kavga edeceğinizi söyle.",
-            "en": "Pick someone here and explain what you'd fight over in week one as roommates."
+            "tr": "Kilit ekranını bir günlüğüne grubun seçtiği bir fotoğraf yap.",
+            "en": "Set a photo the group picks as your lock screen for a day."
           }
         },
         {
           "id": "dare-hard-046",
           "text": {
-            "tr": "Telefonunun paylaşım menüsünde en üstte çıkan 3 kişiden kaçı bu grupta, söyle.",
-            "en": "Open your share sheet and reveal how many of your top 3 contacts are in this group."
+            "tr": "Bir arkadaşına \"Kimseye söyleme ama…\" yaz ve devamını getirme.",
+            "en": "Text a friend \"Don't tell anyone, but…\" and never finish the sentence."
           }
         },
         {
           "id": "dare-hard-047",
           "text": {
-            "tr": "Kendini 20 saniyede bir reality şov yarışmacısı gibi tanıt ve ortalığı karıştır.",
-            "en": "Introduce yourself like a dramatic reality TV contestant and throw shade for 20 seconds."
+            "tr": "Buradakilerden birine onu ilk gördüğünde ne düşündüğünü dürüstçe söyle.",
+            "en": "Tell someone here honestly what you thought of them when you first saw them."
           }
         },
         {
@@ -2114,57 +2114,57 @@
         {
           "id": "dare-hard-049",
           "text": {
-            "tr": "Bu grupta bir sırrı en iyi saklayacak ve en hızlı yumurtlayacak iki kişiyi seç.",
-            "en": "Name who here can keep a secret best and who would spill it the fastest."
+            "tr": "Gruptan birine, hâlâ içinde kalan küçük bir kırgınlığını söyle.",
+            "en": "Tell someone here about a small hurt you're still holding on to."
           }
         },
         {
           "id": "dare-hard-050",
           "text": {
-            "tr": "Galerindeki en kötü, filtresiz bir kendi fotoğrafını gruba 5 saniye göster.",
-            "en": "Flash the most unflattering, unfiltered photo of yourself from your gallery for 5 seconds."
+            "tr": "Ayağa kalk ve buradaki herkese birer cümleyle samimi bir şey söyle.",
+            "en": "Stand up and say one sincere sentence to each person here."
           }
         },
         {
           "id": "dare-hard-051",
           "text": {
-            "tr": "15 saniye boyunca bir politikacı gibi grubun sorduğu 2 zor soruyu ustaca geçiştir.",
-            "en": "Dodge 2 tough questions from the group like a slick politician for 15 seconds."
+            "tr": "Gruptan birine, onun sana söylediği ve hâlâ unutmadığın bir sözü hatırlat.",
+            "en": "Remind someone here of something they once said to you that you still haven't forgotten."
           }
         },
         {
           "id": "dare-hard-052",
           "text": {
-            "tr": "15 saniye boyunca sadece aynı harfle başlayan kelimelerle kendini övmeye çalış.",
-            "en": "Hype yourself up for 15 seconds using words that all start with the same letter."
+            "tr": "Buradaki birine, aranızdaki arkadaşlığın senin için neden önemli olduğunu yüzüne söyle.",
+            "en": "Tell someone here, to their face, why your friendship matters to you."
           }
         },
         {
           "id": "dare-hard-053",
           "text": {
-            "tr": "Gruptan birini seç ve onun hakkında uzun süredir merak ettiğin bir konuyu doğrudan sor.",
-            "en": "Pick someone here and ask them something you've secretly wondered for a long time."
+            "tr": "Gruptan birine, onun yanında rol yaptığın bir anı itiraf et.",
+            "en": "Confess to someone here a time you were putting on an act around them."
           }
         },
         {
           "id": "dare-hard-054",
           "text": {
-            "tr": "\"Sonra okurum\" ya da \"sonra izlerim\" diye kaydedip hiç açmadığın en eski şeyi itiraf et.",
-            "en": "Confess the oldest thing you saved to \"watch or read later\" and never touched."
+            "tr": "Masadakilerden birine, ona haksızlık ettiğin bir anı anlat ve özür dile.",
+            "en": "Tell someone at the table about a time you were unfair to them, and apologize."
           }
         },
         {
           "id": "dare-hard-055",
           "text": {
-            "tr": "20 saniyede kendi hakkında 5 abartılı yalan uydur; grup hangisinin en inandırıcı olduğunu seçsin.",
-            "en": "Make up 5 wild lies about yourself in 20 seconds and see which one sounds real."
+            "tr": "Grup, bu hafta sonu ne yapacağına karar versin. Makul olduğu sürece gerçekten yapmak zorundasın.",
+            "en": "The group decides what you do this weekend. As long as it's reasonable, you really have to do it."
           }
         },
         {
           "id": "dare-hard-056",
           "text": {
-            "tr": "Telefonunun depolama ayarlarını aç ve en çok yer kaplayan ilk 2 uygulamayı söyle.",
-            "en": "Open your storage settings and reveal the top 2 apps taking up the most space."
+            "tr": "Bir sonraki buluşmada herkese bir şey ısmarlayacağına söz ver. Grup da şahidin olsun.",
+            "en": "Promise to treat everyone to something next time you meet. The group is your witness."
           }
         },
         {
@@ -2177,29 +2177,29 @@
         {
           "id": "dare-hard-058",
           "text": {
-            "tr": "Bu grupta bir gün en zengin olacak ve parasını en hızlı harcayacak kişileri seç.",
-            "en": "Pick who here will get rich first and who will blow their money the fastest."
+            "tr": "Kendinle ilgili üç dürüst kusur say. Grup en doğrusunu seçsin, sen de nedenini açıkla.",
+            "en": "Name three honest flaws of yours. The group picks the most accurate one, and you explain why."
           }
         },
         {
           "id": "dare-hard-059",
           "text": {
-            "tr": "Birine bir türlü söyleyemediğin o net \"hayır\" cevabını 10 saniyede prova et.",
-            "en": "Practice the firmest \"no\" you've never had the guts to say for 10 seconds."
+            "tr": "Grubun seçtiği kişiye, onunla ilgili en güzel anını anlat.",
+            "en": "Tell the person the group picks your favorite memory with them."
           }
         },
         {
           "id": "dare-hard-060",
           "text": {
-            "tr": "20 saniye boyunca yüzünü duvara dönüp bekle; bu sırada grup senin hakkında konuşsun.",
-            "en": "Face the wall for 20 seconds while the group talks about you behind your back."
+            "tr": "Buradaki birine, ondan öğrendiğin ve hâlâ kullandığın bir şeyi söyle.",
+            "en": "Tell someone here something you learned from them and still use."
           }
         },
         {
           "id": "dare-hard-061",
           "text": {
-            "tr": "Son 7 günde haritada ya da arama motorunda arattığın en garip yeri veya konuyu söyle.",
-            "en": "Reveal the most random place or query in your maps or search history from this week."
+            "tr": "Gruptan biri, herkesin senin hakkında düşündüğü ama söylemediği bir şeyi söylesin. İtiraz etmeden dinle.",
+            "en": "Someone here says one thing everyone thinks about you but never says. Listen without arguing."
           }
         },
         {
@@ -2212,22 +2212,22 @@
         {
           "id": "dare-hard-063",
           "text": {
-            "tr": "Dizideymiş gibi 15 saniye boyunca gruba bakıp yalandan ağla.",
-            "en": "Fake-cry like a soap opera star for 15 seconds straight while looking at the group."
+            "tr": "Oyunun sonuna kadar gruptan birinin asistanı ol. Makul olduğu sürece ne isterse yap.",
+            "en": "Until the game ends, be someone's assistant. Do whatever they ask, as long as it's reasonable."
           }
         },
         {
           "id": "dare-hard-064",
           "text": {
-            "tr": "Telefonundaki toplam okunmamış e-posta sayısını söyle; 100'den fazlaysa kendini savun.",
-            "en": "Reveal your unread email count; if it's over 100, defend yourself in 10 seconds."
+            "tr": "Buradakilerden birine, onu yanlış anladığın bir zamanı anlat ve şimdi ne düşündüğünü söyle.",
+            "en": "Tell someone here about a time you misjudged them, and what you think of them now."
           }
         },
         {
           "id": "dare-hard-065",
           "text": {
-            "tr": "Bu grupta ilk bakışta en masum görünüp aslında en cesur olan kişiyi seç.",
-            "en": "Point to the person here who looks the most innocent but is secretly the boldest."
+            "tr": "Masadaki birinden, istemeye hep çekindiğin bir iyiliği şimdi iste.",
+            "en": "Ask someone at the table for a favor you've always been too shy to ask for."
           }
         },
         {
@@ -2240,99 +2240,99 @@
         {
           "id": "dare-hard-067",
           "text": {
-            "tr": "15 saniye boyunca bir dedektif gibi gruptan birinin bugün yalan söylediğini iddia et.",
-            "en": "Act like a detective for 15 seconds and build a fake case accusing someone here of lying."
+            "tr": "Gruptan birine, kimseye anlatmadığın bir hayalini anlat.",
+            "en": "Tell someone here a dream you've never told anyone."
           }
         },
         {
           "id": "dare-hard-068",
           "text": {
-            "tr": "Tek ayak üstünde dururken grubun sorduğu 3 kişisel soruyu 20 saniyede cevapla.",
-            "en": "Stand on one leg while answering 3 rapid personal questions from the group."
+            "tr": "Uzun zamandır görmediğin bir arkadaşına \"Seni özledim, buluşalım mı?\" yaz ve ciddi ol.",
+            "en": "Text a friend you haven't seen in ages \"I miss you, want to meet up?\" and mean it."
           }
         },
         {
           "id": "dare-hard-069",
           "text": {
-            "tr": "En son gönderdiğin sesli mesajın süresini söyle; 1 dakikadan uzunsa nedenini açıkla.",
-            "en": "Reveal the length of your last sent voice note; if it's over a minute, explain why."
+            "tr": "Bir arkadaşına \"Bana kızgın mısın?\" yaz. Nedenini sorarsa sadece \"Öyle hissettim\" de.",
+            "en": "Text a friend \"Are you mad at me?\" If they ask why, just say \"I had a feeling.\""
           }
         },
         {
           "id": "dare-hard-070",
           "text": {
-            "tr": "Gruptan birini seç ve onun rehberinde senin hangi isimle kayıtlı olduğunu tahmin et.",
-            "en": "Pick someone here and guess what exact name they saved you under in their contacts."
+            "tr": "Rehberinde buradakileri hangi isimlerle kaydettiğini herkese göster.",
+            "en": "Show everyone the names you saved the people here under in your contacts."
           }
         },
         {
           "id": "dare-hard-071",
           "text": {
-            "tr": "Grubun seçtiği bir ünlüyü 20 saniye boyunca bilerek aşırı kötü taklit et.",
-            "en": "Do a purposefully terrible impression of a celebrity the group picks for 20 seconds."
+            "tr": "Aile grubuna \"Size bir haberim var, akşam anlatırım\" yaz.",
+            "en": "Post \"I have some news, I'll tell you tonight\" in your family group chat."
           }
         },
         {
           "id": "dare-hard-072",
           "text": {
-            "tr": "Bugün yaptığın ama kimseye anlatmadığın en tembelce şeyi şimdi itiraf et.",
-            "en": "Confess the laziest thing you did today that nobody knows about."
+            "tr": "Uzun zamandır konuşmadığın birini ara ve sadece nasıl olduğunu sor.",
+            "en": "Call someone you haven't talked to in a long time and just ask how they're doing."
           }
         },
         {
           "id": "dare-hard-073",
           "text": {
-            "tr": "Telefonda en son konuştuğun 3 kişiden birini seç ve neyin olduğunu söyle.",
-            "en": "Check your recent calls and reveal who one of the last 3 people you spoke to is."
+            "tr": "Bulunduğun yerde tanımadığın birine gidip samimi bir iltifat et.",
+            "en": "Go up to a stranger nearby and give them a sincere compliment."
           }
         },
         {
           "id": "dare-hard-074",
           "text": {
-            "tr": "Bu gruptaki birinin senin hakkında hep söylediği ama senin inkâr ettiğin bir huyunu kabul et.",
-            "en": "Admit one thing someone here always says about you that you usually deny."
+            "tr": "Üzerindeki küçük bir eşyayı (toka, kalem, anahtarlık…) grubun seçtiği kişiye hediye et.",
+            "en": "Give a small item you have on you (hair clip, pen, keychain…) to someone the group picks, as a gift."
           }
         },
         {
           "id": "dare-hard-075",
           "text": {
-            "tr": "Hikayende \"Çok zor bir seçim: A mı B mi?\" anketi aç, 10 dakika sonra silebilirsin.",
-            "en": "Post a story poll saying \"Tough choice: A or B?\" with no context (delete in 10 mins)."
+            "tr": "Bir sonraki buluşmaya herkes için el yazınla kısa bir not getir.",
+            "en": "Bring a short handwritten note for everyone to your next meetup."
           }
         },
         {
           "id": "dare-hard-076",
           "text": {
-            "tr": "15 saniye boyunca aslında haksız olduğun eski bir olayda kendini tutkuyla savun.",
-            "en": "Spend 15 seconds passionately defending a past mistake where you were clearly wrong."
+            "tr": "Tanımadığın birinden grubun fotoğrafını çekmesini iste.",
+            "en": "Ask a stranger to take a photo of the group."
           }
         },
         {
           "id": "dare-hard-077",
           "text": {
-            "tr": "10 şınav çek ya da olduğun yerde 20 kez hızlıca zıpla; duraksarsan 5 tane ekle.",
-            "en": "Do 10 push-ups or 20 fast jumping jacks; pause and add 5 more."
+            "tr": "Tanımadığın birinden, bu masadaki birine iltifat etmesini iste.",
+            "en": "Ask a stranger to give a compliment to someone at this table."
           }
         },
         {
           "id": "dare-hard-078",
           "text": {
-            "tr": "Gruptaki herkese şu anki oyundaki cesaretine göre 10 üzerinden acımasız bir puan ver.",
-            "en": "Give everyone here a brutally honest score out of 10 for their bravery tonight."
+            "tr": "Grubun seçtiği kişiye şimdi bir şey ısmarla: çay, tatlı, ne varsa.",
+            "en": "Treat the person the group picks to something right now: tea, dessert, whatever's around."
           }
         },
         {
           "id": "dare-hard-079",
           "text": {
-            "tr": "20 saniye boyunca, seni hiç tanımayan birine sadece kusurlarını anlatarak kendini pazarla.",
-            "en": "Pitch yourself to a total stranger for 20 seconds using only your flaws."
+            "tr": "Gruptan birine bu hafta küçük bir sürpriz yapacağına söz ver. Grup takip etsin.",
+            "en": "Promise someone here a small surprise this week. The group will check."
           }
         },
         {
           "id": "dare-hard-080",
           "text": {
-            "tr": "Grup 1 ile 20 arasında bir sayı söylesin; galerinde sondan o sıradaki fotoğrafı 3 saniye göster.",
-            "en": "The group picks a number from 1 to 20; flash that photo from your recents for 3 seconds."
+            "tr": "Bir fotoğrafını çek ve \"Bu akşam böyle\" diye hikayende paylaş. Oyun bitene kadar kalsın.",
+            "en": "Take a photo of yourself and post it to your story with \"Tonight's vibe.\" It stays up until the game ends."
           }
         }
       ]
