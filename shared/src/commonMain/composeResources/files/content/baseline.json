@@ -1217,15 +1217,15 @@
         {
           "id": "dare-casual-002",
           "text": {
-            "tr": "Sadece 5 emoji kullanarak en sevdiğin filmi anlat, grup tahmin etsin.",
-            "en": "Describe your favorite movie using only 5 emojis and let the group guess."
+            "tr": "Bir tur boyunca sadece fısıldayarak konuş.",
+            "en": "For one round, only speak in a whisper."
           }
         },
         {
           "id": "dare-casual-003",
           "text": {
-            "tr": "Ünlü bir şarkının nakaratını aşırı ciddi bir haber spikeri gibi oku.",
-            "en": "Read the chorus of a famous song like a dead-serious news anchor."
+            "tr": "Gözlerin kapalıyken gruptan birinin yüzüne dokunarak kim olduğunu bil.",
+            "en": "With your eyes closed, figure out who someone is just by touching their face."
           }
         },
         {
@@ -1238,8 +1238,8 @@
         {
           "id": "dare-casual-005",
           "text": {
-            "tr": "Ailenden birine hiçbir açıklama yapmadan \"Sana bir şey diyeceğim, harikasın\" yaz.",
-            "en": "Text a family member \"Just wanted to say you're awesome\" with zero context."
+            "tr": "Bir tur boyunca sağındaki kişinin uşağı ol, makul olan her isteğini yap.",
+            "en": "For one round, be the servant of the person on your right and do anything reasonable they ask."
           }
         },
         {
@@ -1252,8 +1252,8 @@
         {
           "id": "dare-casual-007",
           "text": {
-            "tr": "Alfabeyi sondan başa say; ilk takıldığın yerde dur.",
-            "en": "Try reciting the alphabet backward and stop the second you mess up."
+            "tr": "Bir dilim limonu yüzünü hiç buruşturmadan ye.",
+            "en": "Eat a slice of lemon without making a face."
           }
         },
         {
@@ -1266,8 +1266,8 @@
         {
           "id": "dare-casual-009",
           "text": {
-            "tr": "Sadece burnunu kullanarak gruba \"Ben bir profesyonelim\" yaz.",
-            "en": "Type \"I am a professional\" into the chat using only your nose."
+            "tr": "Gruptan birinin seçtiği bir dans hareketini öğren ve herkese öğret.",
+            "en": "Learn a dance move someone in the group picks, then teach it to everyone."
           }
         },
         {
@@ -1280,8 +1280,8 @@
         {
           "id": "dare-casual-011",
           "text": {
-            "tr": "Bir kedinin sabah rutinini onun ağzından 20 saniyede anlat.",
-            "en": "Narrate a cat's morning routine from its perspective for 20 seconds."
+            "tr": "Gruptan birine 30 saniye omuz masajı yap.",
+            "en": "Give someone in the group a 30-second shoulder massage."
           }
         },
         {
@@ -1294,22 +1294,22 @@
         {
           "id": "dare-casual-013",
           "text": {
-            "tr": "Telefonundaki ekran süreni aç ve bugün en çok hangi uygulamada kaldığını söyle.",
-            "en": "Open your screen time and reveal which app you've used most today."
+            "tr": "10 şınav ya da 20 squat yap, hangisi olacağına grup karar versin.",
+            "en": "Do 10 push-ups or 20 squats; the group decides which."
           }
         },
         {
           "id": "dare-casual-014",
           "text": {
-            "tr": "Bir hava durumu sunucusu gibi bugünkü ruh halini 20 saniyede sun.",
-            "en": "Present your current mood like a TV weather forecast for 20 seconds."
+            "tr": "Bir tur boyunca kimsenin adını söyleme. Söylersen ceza çekersin.",
+            "en": "For one round, don't say anyone's name. If you do, take a penalty."
           }
         },
         {
           "id": "dare-casual-015",
           "text": {
-            "tr": "Grubun seçtiği kişinin şu anki haline bir film afişi sloganı bul.",
-            "en": "Come up with a movie poster tagline for someone the group chooses."
+            "tr": "Bir tur boyunca her şeyi zayıf elinle yap.",
+            "en": "For one round, do everything with your weaker hand."
           }
         },
         {
@@ -1336,8 +1336,8 @@
         {
           "id": "dare-casual-019",
           "text": {
-            "tr": "Bir spor spikeri heyecanıyla şu an tam önünde ne olduğunu anlat.",
-            "en": "Narrate whatever is right in front of you like an excited sports commentator."
+            "tr": "Grup bir kelime seçsin. Oyunun sonuna kadar o kelime her geçtiğinde ayağa kalk.",
+            "en": "The group picks a word. Until the game ends, stand up every time someone says it."
           }
         },
         {
@@ -1350,15 +1350,15 @@
         {
           "id": "dare-casual-021",
           "text": {
-            "tr": "10 saniye boyunca robot gibi konuşarak kendini baştan tanıt.",
-            "en": "Reintroduce yourself to the group in a robot voice for 10 seconds."
+            "tr": "Bir tur boyunca kendinden üçüncü kişi gibi bahset.",
+            "en": "For one round, talk about yourself in the third person."
           }
         },
         {
           "id": "dare-casual-022",
           "text": {
-            "tr": "Başının üstüne hafif bir kitap ya da defter koy ve 10 saniye düşürmeden bekle.",
-            "en": "Balance a lightweight book or notebook on your head for 10 seconds."
+            "tr": "Gruptan biri sana bir tik seçsin. Bir tur boyunca her konuştuğunda onu yap.",
+            "en": "Someone in the group picks a tic for you. For one round, do it every time you speak."
           }
         },
         {
@@ -1385,15 +1385,15 @@
         {
           "id": "dare-casual-026",
           "text": {
-            "tr": "Grubun seçtiği bir hayvanın sesini 5 saniye boyunca çıkar.",
-            "en": "Do your best impression of an animal chosen by the group for 5 seconds."
+            "tr": "Bir tur boyunca bir parmağın burnunda kalsın.",
+            "en": "For one round, keep one finger on your nose."
           }
         },
         {
           "id": "dare-casual-027",
           "text": {
-            "tr": "20 saniye boyunca hiç göz kırpmadan grubun seçtiği birine bak.",
-            "en": "Have a 20-second staring contest with someone the group picks."
+            "tr": "Grup seni heykel gibi istediği şekle soksun, 20 saniye öyle dur.",
+            "en": "The group poses you like a statue however they like. Hold it for 20 seconds."
           }
         },
         {
@@ -1406,8 +1406,8 @@
         {
           "id": "dare-casual-029",
           "text": {
-            "tr": "Çocuk masalı anlatır gibi dün akşam yediğin yemeği 20 saniyede özetle.",
-            "en": "Describe what you had for dinner last night like a dramatic fairy tale."
+            "tr": "Bir tur boyunca herkese \"Majesteleri\" diye hitap et.",
+            "en": "For one round, address everyone as \"Your Majesty.\""
           }
         },
         {
@@ -1434,15 +1434,15 @@
         {
           "id": "dare-casual-033",
           "text": {
-            "tr": "En son dinlediğin şarkının adını söyle ve ilk iki dizesini mırıldan.",
-            "en": "Reveal the last song you played and hum the first two lines."
+            "tr": "Grup bir kelime söylesin. 10 saniyede onunla kafiyeli 3 kelime bul.",
+            "en": "The group says a word. Find 3 words that rhyme with it in 10 seconds."
           }
         },
         {
           "id": "dare-casual-034",
           "text": {
-            "tr": "15 saniye boyunca sahte ama kulağa gerçekçi gelen bir yabancı dilde konuş.",
-            "en": "Speak in fake gibberish that sounds like a real language for 15 seconds."
+            "tr": "Bir tur boyunca sağındaki kişinin her cümlesine \"Kesinlikle katılıyorum\" diye cevap ver.",
+            "en": "For one round, answer everything the person on your right says with \"I totally agree.\""
           }
         },
         {
@@ -1462,15 +1462,15 @@
         {
           "id": "dare-casual-037",
           "text": {
-            "tr": "Aksiyon filmi fragmanı seslendirir gibi adını ve bugünün tarihini söyle.",
-            "en": "Announce your own name and today's date in an epic movie trailer voice."
+            "tr": "Oyunun sonuna kadar gruptan birinin korumasıymış gibi davran. Biri ona yaklaşınca araya gir.",
+            "en": "Until the game ends, act as someone's bodyguard. Step in whenever anyone gets close to them."
           }
         },
         {
           "id": "dare-casual-038",
           "text": {
-            "tr": "Havaya üç hayali top atıp 15 saniye boyunca jonglörlük yapıyormuş gibi yap.",
-            "en": "Pretend to juggle three invisible balls with full focus for 15 seconds."
+            "tr": "Gruptan birinin bugünkü kıyafetini acımasız bir moda eleştirmeni gibi yorumla.",
+            "en": "Review someone's outfit today like a ruthless fashion critic."
           }
         },
         {
@@ -1518,8 +1518,8 @@
         {
           "id": "dare-casual-045",
           "text": {
-            "tr": "Bir belgesel anlatıcısı gibi gruptan birinin şu anki halini 15 saniye anlat.",
-            "en": "Narrate what someone in the group is doing right now like a nature documentary."
+            "tr": "Gruptan birini seç. Bir tur boyunca onun söylediği her şeyi alkışla.",
+            "en": "Pick someone. For one round, applaud everything they say."
           }
         },
         {
@@ -1532,36 +1532,36 @@
         {
           "id": "dare-casual-047",
           "text": {
-            "tr": "Bir Oscar adayı gibi aşırı dramatik şekilde \"Anahtarlarımı bulamıyorum!\" de.",
-            "en": "Deliver the line \"I can't find my keys!\" like you're winning an Oscar."
+            "tr": "Bir sonraki Doğruluk sorunu sağındaki kişi senin yerine cevaplasın. Sen de \"Evet, doğru\" demek zorundasın.",
+            "en": "The person on your right answers your next Truth for you, and you have to say \"Yes, that's true.\""
           }
         },
         {
           "id": "dare-casual-048",
           "text": {
-            "tr": "Zayıf elinle havaya adını yaz, diğerleri ne yazdığını tahmin etmeye çalışsın.",
-            "en": "Write your name in the air with your non-dominant hand so others can guess it."
+            "tr": "Bir tur boyunca her konuşmaya \"Kusura bakmayın ama…\" diye başla.",
+            "en": "For one round, start everything you say with \"No offense, but…\""
           }
         },
         {
           "id": "dare-casual-049",
           "text": {
-            "tr": "En sık kullandığın ilk 5 emojiyi göster ve bunlarla kendine yeni bir motto yaz.",
-            "en": "Show your top 5 most-used emojis and turn them into your life motto."
+            "tr": "Sağındaki kişinin bir sonraki görevini onun yerine sen yap.",
+            "en": "Do the next dare of the person on your right for them."
           }
         },
         {
           "id": "dare-casual-050",
           "text": {
-            "tr": "15 saniye içinde tamamen uydurma ama kulağa gerçek gelen bir \"bilimsel gerçek\" söyle.",
-            "en": "Invent a totally fake \"scientific fact\" that sounds 100% believable in 15 seconds."
+            "tr": "Sağındaki kişi kulağına gizli bir görev fısıldasın. Bir tur içinde kimseye çaktırmadan yap.",
+            "en": "The person on your right whispers a secret task to you. Do it within one round without anyone noticing."
           }
         },
         {
           "id": "dare-casual-051",
           "text": {
-            "tr": "Gruptan biriyle restoran açsanız en meşhur yemeğiniz ne olurdu, uydur.",
-            "en": "Pick someone here to open a restaurant with and invent your signature dish."
+            "tr": "Oyunun sonuna kadar gruptan biriyle küs ol, onunla konuşmak yasak.",
+            "en": "Until the game ends, you're not speaking to one person in the group. Talking to them is off-limits."
           }
         },
         {
@@ -1574,22 +1574,22 @@
         {
           "id": "dare-casual-053",
           "text": {
-            "tr": "15 saniye boyunca sadece sorular sorarak gruptan biriyle sohbet et.",
-            "en": "Have a 15-second conversation with someone here using only questions."
+            "tr": "Gruptan birini seç. Bir tur boyunca onun en büyük hayranıymış gibi davran.",
+            "en": "Pick someone. For one round, act like their biggest fan."
           }
         },
         {
           "id": "dare-casual-054",
           "text": {
-            "tr": "10 saniye boyunca görünmez bir ip atlıyormuş gibi zıpla.",
-            "en": "Pretend to jump an invisible jump rope for 10 seconds."
+            "tr": "Bir tur boyunca söylenen her şeye abartılı şekilde şaşır.",
+            "en": "For one round, react to everything anyone says with over-the-top surprise."
           }
         },
         {
           "id": "dare-casual-055",
           "text": {
-            "tr": "Ünlü bir atasözünü tamamen tersine çevirip çok bilgece bir edayla söyle.",
-            "en": "Flip a famous proverb completely backwards and deliver it like ancient wisdom."
+            "tr": "Bir tur boyunca ayakta dur.",
+            "en": "Stay standing for one round."
           }
         },
         {
@@ -1602,22 +1602,22 @@
         {
           "id": "dare-casual-057",
           "text": {
-            "tr": "Telefonundaki alarm listesini aç ve en erken kurulu alarmın saatini söyle.",
-            "en": "Open your alarms and reveal the earliest time you have set."
+            "tr": "Bir tur boyunca yanındaki iki kişinin elini tut.",
+            "en": "For one round, hold hands with the two people next to you."
           }
         },
         {
           "id": "dare-casual-058",
           "text": {
-            "tr": "\"İyi ki doğdun\" şarkısını aşırı üzgün ve yavaş bir tempoyla söyle.",
-            "en": "Sing \"Happy Birthday\" as slowly and dramatically sad as you can."
+            "tr": "Bir tur boyunca konuşurken gözlerin kapalı olsun.",
+            "en": "For one round, keep your eyes closed whenever you talk."
           }
         },
         {
           "id": "dare-casual-059",
           "text": {
-            "tr": "Sağındaki kişinin el hareketlerini 20 saniye boyunca ayna gibi taklit et.",
-            "en": "Mirror every hand movement of the person on your right for 20 seconds."
+            "tr": "Sağındaki kişi bir tur boyunca senin menajerin olsun. Konuşmadan önce ondan izin almak zorundasın.",
+            "en": "The person on your right is your manager for one round. You need their permission before you speak."
           }
         },
         {
@@ -1630,8 +1630,8 @@
         {
           "id": "dare-casual-061",
           "text": {
-            "tr": "20 saniye boyunca açık artırmadaymış gibi eski bir çorabı satmaya çalış.",
-            "en": "Auction off an imaginary old sock like a fast-talking auctioneer for 20 seconds."
+            "tr": "Bir tur boyunca biri konuştuğunda psikolog gibi \"Hmm, ilginç\" deyip not alıyormuş gibi yap.",
+            "en": "For one round, whenever someone talks, say \"Hmm, interesting\" and pretend to take notes like a therapist."
           }
         },
         {
@@ -1665,43 +1665,43 @@
         {
           "id": "dare-casual-066",
           "text": {
-            "tr": "Kendi hayatının ilk bölümünü bir dizi özeti gibi 2 cümlede anlat.",
-            "en": "Pitch the pilot episode of your own life as a 2-sentence TV show summary."
+            "tr": "Gruptan birinin yanına geç ve bir tur boyunca başını onun omzuna yasla.",
+            "en": "Sit next to someone and rest your head on their shoulder for one round."
           }
         },
         {
           "id": "dare-casual-067",
           "text": {
-            "tr": "Grubun seçtiği bir kişinin ses tonuyla \"Ben asla kaybetmem\" de.",
-            "en": "Say \"I never lose\" in the exact tone of voice of someone the group picks."
+            "tr": "Oyunun sonuna kadar gruptan birinin her şakasına kahkahayla gül.",
+            "en": "Until the game ends, burst out laughing at every joke one person makes."
           }
         },
         {
           "id": "dare-casual-068",
           "text": {
-            "tr": "Profil fotoğrafını 10 dakikalığına galerindeki rastgele bir eşya yap, sonra geri al.",
-            "en": "Change your profile pic to a random funny object for 10 minutes, then switch back."
+            "tr": "Profil fotoğrafını 10 dakikalığına grubun seçtiği bir fotoğrafla değiştir.",
+            "en": "Change your profile picture to a photo the group picks for 10 minutes."
           }
         },
         {
           "id": "dare-casual-069",
           "text": {
-            "tr": "Sözlerini söylemeden sadece \"la la\" diyerek bir şarkı mırıldan, grup bilsin.",
-            "en": "Hum a famous tune using only \"la la\" until someone guesses the song."
+            "tr": "Bir tur boyunca biri sana bir şey söylediğinde önce ona teşekkür et.",
+            "en": "For one round, thank anyone who says something to you before you reply."
           }
         },
         {
           "id": "dare-casual-070",
           "text": {
-            "tr": "10 saniye boyunca görünmez bir duvarı itiyormuş gibi pandomim yap.",
-            "en": "Mime pushing against an invisible wall with all your strength for 10 seconds."
+            "tr": "Bir sonraki turda doğruluk mu cesaret mi seçeceğine gruptan biri karar versin.",
+            "en": "Someone in the group decides whether you pick truth or dare next round."
           }
         },
         {
           "id": "dare-casual-071",
           "text": {
-            "tr": "15 saniye içinde yeni bir tatil günü icat et ve nasıl kutlandığını anlat.",
-            "en": "Invent a brand-new holiday in 15 seconds and explain how people celebrate it."
+            "tr": "Bir tur boyunca herkese \"siz\" diye hitap et ve çok resmi konuş.",
+            "en": "For one round, speak to everyone super formally, like you're at a state dinner."
           }
         },
         {
@@ -1728,15 +1728,15 @@
         {
           "id": "dare-casual-075",
           "text": {
-            "tr": "En son indirdiğin uygulamanın adını söyle ve neden indirdiğini itiraf et.",
-            "en": "Name the last app you downloaded and explain why you got it."
+            "tr": "Oyunun sonuna kadar sağındaki kişi hangi cezayı çekerse sen de onunla birlikte çek.",
+            "en": "Until the game ends, whenever the person on your right takes a penalty, you take it with them."
           }
         },
         {
           "id": "dare-casual-076",
           "text": {
-            "tr": "Bir yemek tarifi anlatır gibi \"iyi bir arkadaş\" nasıl yapılır 20 saniyede tarif et.",
-            "en": "Explain how to make a \"good friend\" like you're reading a cooking recipe."
+            "tr": "Gruptan biri sana bir eşya versin (şapka, ceket, gözlük). Oyunun sonuna kadar onu tak.",
+            "en": "Someone gives you an item (a hat, jacket or glasses). Wear it until the game ends."
           }
         },
         {
@@ -1749,15 +1749,15 @@
         {
           "id": "dare-casual-078",
           "text": {
-            "tr": "Sevdiğin birine \"Sana bir sürprizim var: iyi ki varsın\" diye mesaj at.",
-            "en": "Text someone you care about: \"Surprise! Just glad you exist.\""
+            "tr": "Gruptan birine, onu yıllardır görmemiş gibi sarıl ve \"Seni çok özledim!\" de.",
+            "en": "Hug someone like you haven't seen them in years and say \"I missed you so much!\""
           }
         },
         {
           "id": "dare-casual-079",
           "text": {
-            "tr": "Adını tersten söylemeye çalış ve bu yeni adınla 10 saniye kendini tanıt.",
-            "en": "Try pronouncing your name backwards and introduce yourself with it for 10 seconds."
+            "tr": "Kendine yeni bir isim uydur. Oyunun sonuna kadar herkes sana öyle seslensin, yanlış söyleyen ceza çeksin.",
+            "en": "Make up a new name for yourself. Until the game ends everyone calls you that, and whoever slips up takes a penalty."
           }
         },
         {
