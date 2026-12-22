@@ -202,6 +202,8 @@
     <string name="language_system">Sistem</string>
     <string name="language_tr">Türkçe</string>
     <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_it">Italiano</string>
     <string name="settings_haptics">Titreşim</string>
     <string name="settings_section_help">YARDIM</string>
     <string name="settings_how_to_join">Kodla katılma nasıl?</string>

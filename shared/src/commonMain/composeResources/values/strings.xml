@@ -202,6 +202,8 @@
     <string name="language_system">System</string>
     <string name="language_tr">Türkçe</string>
     <string name="language_en">English</string>
+    <string name="language_de">Deutsch</string>
+    <string name="language_it">Italiano</string>
     <string name="settings_haptics">Haptics</string>
     <string name="settings_section_help">HELP</string>
     <string name="settings_how_to_join">How does joining work?</string>

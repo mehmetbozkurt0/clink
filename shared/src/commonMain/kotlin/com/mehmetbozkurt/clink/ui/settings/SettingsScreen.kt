@@ -12,6 +12,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -67,7 +68,9 @@ import com.mehmetbozkurt.clink.resources.err_delete_failed
 import com.mehmetbozkurt.clink.resources.home_plus_badge
 import com.mehmetbozkurt.clink.resources.how_to_play
 import com.mehmetbozkurt.clink.resources.ic_edit
+import com.mehmetbozkurt.clink.resources.language_de
 import com.mehmetbozkurt.clink.resources.language_en
+import com.mehmetbozkurt.clink.resources.language_it
 import com.mehmetbozkurt.clink.resources.language_system
 import com.mehmetbozkurt.clink.resources.language_tr
 import com.mehmetbozkurt.clink.resources.settings_guest
@@ -156,7 +159,7 @@ fun SettingsScreen(
             SectionLabel(Res.string.settings_section_game)
             Column(modifier = Modifier.fillMaxWidth().raisedRow(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(Res.string.settings_language), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Nothing chosen yet reads as SYSTEM, and the app is in the default until something is: mark that one.
                 val chosen = language.takeIf { it != AppLanguage.SYSTEM } ?: AppLanguage.DEFAULT
                 AppLanguage.offered.forEach { option ->
@@ -164,6 +167,8 @@ fun SettingsScreen(
                         AppLanguage.SYSTEM -> Res.string.language_system
                         AppLanguage.TURKISH -> Res.string.language_tr
                         AppLanguage.ENGLISH -> Res.string.language_en
+                        AppLanguage.GERMAN -> Res.string.language_de
+                        AppLanguage.ITALIAN -> Res.string.language_it
                     }
                     WallChip(
                         text = stringResource(label),

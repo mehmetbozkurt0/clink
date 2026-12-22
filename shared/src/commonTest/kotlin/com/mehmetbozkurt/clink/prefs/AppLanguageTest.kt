@@ -22,7 +22,7 @@ class AppLanguageTest {
     fun englishIsTheDefault() = assertEquals(AppLanguage.ENGLISH, AppLanguage.DEFAULT)
 
     @Test
-    fun bothLanguagesAreOffered() = assertEquals(listOf(AppLanguage.ENGLISH, AppLanguage.TURKISH), AppLanguage.offered)
+    fun allLanguagesAreOffered() = assertEquals(listOf(AppLanguage.ENGLISH, AppLanguage.TURKISH, AppLanguage.GERMAN, AppLanguage.ITALIAN), AppLanguage.offered)
 
     /** The phone's language is a state the app starts from, never something to choose. */
     @Test

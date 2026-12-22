@@ -5,6 +5,8 @@ enum class AppLanguage(val tag: String) {
     SYSTEM(""),
     TURKISH("tr"),
     ENGLISH("en"),
+    GERMAN("de"),
+    ITALIAN("it"),
     ;
 
     companion object {
@@ -15,7 +17,7 @@ enum class AppLanguage(val tag: String) {
          * [SYSTEM] is deliberately not here. Following the phone is the behaviour this replaced — a Turkish phone
          * opening a Turkish app — so it is a state the app may start from, never something anyone can pick.
          */
-        val offered: List<AppLanguage> = listOf(ENGLISH, TURKISH)
+        val offered: List<AppLanguage> = listOf(ENGLISH, TURKISH, GERMAN, ITALIAN)
 
         /**
          * The language the app uses when nothing has been chosen. It has to be written in rather than assumed: on
