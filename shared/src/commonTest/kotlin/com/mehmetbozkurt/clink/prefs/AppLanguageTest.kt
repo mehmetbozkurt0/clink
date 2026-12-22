@@ -14,7 +14,7 @@ class AppLanguageTest {
 
     @Test
     fun unknownIsSystem() {
-        assertEquals(AppLanguage.SYSTEM, AppLanguage.fromTag("de"))
+        assertEquals(AppLanguage.SYSTEM, AppLanguage.fromTag("fr"))
         assertEquals(AppLanguage.SYSTEM, AppLanguage.fromTag(null))
     }
 
