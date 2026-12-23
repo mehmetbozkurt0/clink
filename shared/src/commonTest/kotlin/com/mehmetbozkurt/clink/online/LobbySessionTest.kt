@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.game.GameId
@@ -55,7 +56,7 @@ class LobbySessionTest {
     @Test
     fun createdLobbyHasTheHostAsMember() = runTest {
         val repo = FakeLobbyRepository()
-        val session = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val session = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         assertEquals("ABC234", session.code)
         assertEquals(listOf("a"), session.snapshot.value?.members?.map { it.uid })
@@ -64,8 +65,8 @@ class LobbySessionTest {
     @Test
     fun takenCodeIsReplaced() = runTest {
         val repo = FakeLobbyRepository()
-        launcher(repo, listOf("ABC234")).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL)
-        val second = assertNotNull(launcher(repo, listOf("ABC234", "XYZ789")).create(Member("x", "X", "cat", 1), GameId.TRUTH_OR_DARE, Level.CASUAL))
+        launcher(repo, listOf("ABC234")).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL)))
+        val second = assertNotNull(launcher(repo, listOf("ABC234", "XYZ789")).create(Member("x", "X", "cat", 1), GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         assertEquals("XYZ789", second.code)
     }
 
@@ -77,7 +78,7 @@ class LobbySessionTest {
     @Test
     fun hostAppliesActionsAndPublishes() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
         assertTrue(hostSession.startGame())
@@ -95,7 +96,7 @@ class LobbySessionTest {
     @Test
     fun nonHostNeverPublishes() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
         assertFalse(guestSession.startGame())
@@ -106,7 +107,7 @@ class LobbySessionTest {
 
     @Test
     fun startNeedsTwoPlayers() = runTest {
-        val hostSession = assertNotNull(launcher(FakeLobbyRepository()).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(FakeLobbyRepository()).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         assertFalse(hostSession.startGame())
     }
@@ -114,7 +115,7 @@ class LobbySessionTest {
     @Test
     fun aGameThatNeedsThreePlayersWillNotStartWithTwo() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.MOST_LIKELY_TO, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.MOST_LIKELY_TO, listOf(DeckChoice(Level.CASUAL))))
         assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest))
         advanceUntilIdle()
         assertFalse(hostSession.startGame())
@@ -124,7 +125,7 @@ class LobbySessionTest {
     @Test
     fun aOnePhoneGameWillNotStart() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.NEVER_HAVE_I_EVER, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.NEVER_HAVE_I_EVER, listOf(DeckChoice(Level.CASUAL))))
         assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest))
         advanceUntilIdle()
         assertFalse(hostSession.startGame())
@@ -134,7 +135,7 @@ class LobbySessionTest {
     @Test
     fun theSameLobbyStartsTruthOrDareWithTwo() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest))
         advanceUntilIdle()
         assertTrue(hostSession.startGame())
@@ -143,7 +144,7 @@ class LobbySessionTest {
     @Test
     fun offlinePlayerIsSkippedByTheHost() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         launcher(repo).join("ABC234", guest)
         launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))
         advanceUntilIdle()
@@ -163,7 +164,7 @@ class LobbySessionTest {
     @Test
     fun aQuietPlayerIsSkippedWithoutWaitingForTheDisconnect() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         launcher(repo).join("ABC234", guest)
         launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))
         advanceUntilIdle()
@@ -192,7 +193,7 @@ class LobbySessionTest {
     @Test
     fun endingAGameReturnsToTheLobby() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         launcher(repo).join("ABC234", guest)
         advanceUntilIdle()
         hostSession.startGame()
@@ -207,7 +208,7 @@ class LobbySessionTest {
     @Test
     fun leavingAsHostClosesTheLobby() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         hostSession.leave()
         advanceUntilIdle()
@@ -218,7 +219,7 @@ class LobbySessionTest {
     @Test
     fun removedMemberCannotRejoin() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         launcher(repo).join("ABC234", guest)
         advanceUntilIdle()
         hostSession.removePlayer("b")
@@ -229,7 +230,7 @@ class LobbySessionTest {
     @Test
     fun aThirteenthPlayerIsTurnedAway() = runTest {
         val repo = FakeLobbyRepository()
-        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         (2..12).forEach { launcher(repo).join("ABC234", Member("p$it", "P$it", "cat", it.toLong())) }
         advanceUntilIdle()
         assertEquals(JoinResult.Full, launcher(repo).join("ABC234", Member("late", "Late", "cat", 99)))
@@ -238,7 +239,7 @@ class LobbySessionTest {
     @Test
     fun chatIsSharedAndTrimmed() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
         guestSession.sendChat("  merhaba  ")
@@ -252,7 +253,7 @@ class LobbySessionTest {
     @Test
     fun removedMemberSeesTheyWereRemoved() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
         assertNull(guestSession.exit.value)
@@ -264,7 +265,7 @@ class LobbySessionTest {
     @Test
     fun membersSeeAClosedLobby() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
         hostSession.leave()
@@ -275,7 +276,7 @@ class LobbySessionTest {
     @Test
     fun hostAwayLongerThanAMinuteClosesTheLobby() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         repo.isConnected.value = false
         advanceUntilIdle()
@@ -291,7 +292,7 @@ class LobbySessionTest {
     @Test
     fun aCloseWithNoConnectionLandsOnceItIsBack() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         repo.isConnected.value = false
         repo.hangWrites = true
@@ -311,7 +312,7 @@ class LobbySessionTest {
     @Test
     fun aJoinThatTimesOutLeavesNoPhantomMember() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         repo.joinLandsWithoutAnswering = true
 
@@ -324,7 +325,7 @@ class LobbySessionTest {
     @Test
     fun shortHostOutageKeepsTheLobby() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         repo.isConnected.value = false
         advanceUntilIdle()
@@ -337,7 +338,7 @@ class LobbySessionTest {
     @Test
     fun guestSeesTheHostReconnectingCountdown() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         repo.setHostOnline(hostSession.lobbyId, online = false, seenAt = time - 15_000)
         advanceUntilIdle()
@@ -348,7 +349,7 @@ class LobbySessionTest {
     @Test
     fun peekingASpicyLobbyAsksForAgeWithoutTakingASeat() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.SPICY))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.SPICY))))
         val found = assertIs<Peek.Found>(launcher(repo).peek("ABC234"))
         assertTrue(found.info.level.needsAdultConfirmation())
         assertEquals(setOf(host.uid), repo.memberUids(hostSession.lobbyId))
@@ -357,10 +358,10 @@ class LobbySessionTest {
     @Test
     fun aMemberSeesTheHostSwitchToSpicy() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
-        hostSession.setGame(GameId.TRUTH_OR_DARE, Level.SPICY)
+        hostSession.setGame(GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.SPICY)))
         advanceUntilIdle()
         assertEquals(Level.SPICY, guestSession.snapshot.value?.meta?.level)
         assertFalse(guestSession.adultConfirmed)
@@ -370,7 +371,7 @@ class LobbySessionTest {
     @Test
     fun aLeavingMemberFreesTheSeat() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.SPICY))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.SPICY))))
         val guestSession = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         advanceUntilIdle()
         guestSession.leave()
@@ -382,7 +383,7 @@ class LobbySessionTest {
     @Test
     fun rejoiningASpicyLobbyForgetsTheAgeConfirmation() = runTest {
         val repo = FakeLobbyRepository()
-        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.SPICY))
+        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.SPICY))))
         val guestLauncher = launcher(repo)
         val first = assertIs<JoinResult.Joined>(guestLauncher.join("ABC234", guest)).session
         first.adultConfirmed = true
@@ -396,7 +397,7 @@ class LobbySessionTest {
     @Test
     fun everyPhoneSeesTheSameSpinAndOnlyTheSpinnerCanSpin() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, listOf(DeckChoice(Level.CASUAL))))
         val second = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         val third = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))).session
         advanceUntilIdle()
@@ -418,7 +419,7 @@ class LobbySessionTest {
     @Test
     fun aQuietPlayerLeavesTheBottleCircleAndComesBack() = runTest {
         val repo = FakeLobbyRepository()
-        val hostSession = assertNotNull(launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, Level.CASUAL))
+        val hostSession = assertNotNull(launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, listOf(DeckChoice(Level.CASUAL))))
         val second = assertIs<JoinResult.Joined>(launcher(repo).join("ABC234", guest)).session
         launcher(repo).join("ABC234", Member("c", "Can", "fish", 3))
         advanceUntilIdle()
@@ -462,7 +463,7 @@ class LobbySessionTest {
     @Test
     fun peekingAnOpenLobbyShowsItsHost() = runTest {
         val repo = FakeLobbyRepository()
-        launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, Level.HARD)
+        launcher(repo).create(host, GameId.SPIN_THE_BOTTLE, listOf(DeckChoice(Level.HARD)))
         val found = assertIs<Peek.Found>(launcher(repo).peek("abc-234"))
         assertEquals("Ayşe", found.info.hostName)
         assertEquals(GameId.SPIN_THE_BOTTLE, found.info.game)
@@ -472,7 +473,7 @@ class LobbySessionTest {
     @Test
     fun joiningTheLobbyYouAreInKeepsYourSession() = runTest {
         val repo = FakeLobbyRepository()
-        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         val guestLauncher = launcher(repo)
         val first = assertIs<JoinResult.Joined>(guestLauncher.join("ABC234", guest)).session
         advanceUntilIdle()
@@ -486,7 +487,7 @@ class LobbySessionTest {
     fun hostOpeningItsOwnInviteKeepsTheLobbyOpen() = runTest {
         val repo = FakeLobbyRepository()
         val hostLauncher = launcher(repo)
-        val hostSession = assertNotNull(hostLauncher.create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val hostSession = assertNotNull(hostLauncher.create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         advanceUntilIdle()
         assertIs<JoinResult.Joined>(hostLauncher.join("ABC234", host))
         advanceUntilIdle()
@@ -495,7 +496,7 @@ class LobbySessionTest {
     @Test
     fun offlineBannerWaitsTwoSeconds() = runTest {
         val repo = FakeLobbyRepository()
-        val session = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val session = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         runCurrent()
         repo.isConnected.value = false
         runCurrent()
@@ -508,7 +509,7 @@ class LobbySessionTest {
     @Test
     fun offlineBannerClearsOnReconnect() = runTest {
         val repo = FakeLobbyRepository()
-        val session = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, Level.CASUAL))
+        val session = assertNotNull(launcher(repo).create(host, GameId.TRUTH_OR_DARE, listOf(DeckChoice(Level.CASUAL))))
         runCurrent()
         repo.isConnected.value = false
         runCurrent()

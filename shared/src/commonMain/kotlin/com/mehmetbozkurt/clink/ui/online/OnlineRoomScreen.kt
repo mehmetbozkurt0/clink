@@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,7 +51,11 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.Theme
+import com.mehmetbozkurt.clink.content.displayLevel
+import com.mehmetbozkurt.clink.content.isMix
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.PlayerNames
 import com.mehmetbozkurt.clink.game.availableIn
@@ -68,6 +73,7 @@ import com.mehmetbozkurt.clink.online.inviteLink
 import com.mehmetbozkurt.clink.online.isPaused
 import com.mehmetbozkurt.clink.online.playerOrder
 import com.mehmetbozkurt.clink.purchase.DeckAccess
+import com.mehmetbozkurt.clink.purchase.canMix
 import com.mehmetbozkurt.clink.purchase.deckAccess
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cancel
@@ -94,11 +100,13 @@ import com.mehmetbozkurt.clink.resources.lobby_removed
 import com.mehmetbozkurt.clink.resources.lobby_start
 import com.mehmetbozkurt.clink.resources.lobby_title
 import com.mehmetbozkurt.clink.resources.lobby_waiting_start
+import com.mehmetbozkurt.clink.resources.mix_decks
 import com.mehmetbozkurt.clink.resources.offline_banner
 import com.mehmetbozkurt.clink.resources.ok
 import com.mehmetbozkurt.clink.ui.components.AdultConfirmDialog
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
+import com.mehmetbozkurt.clink.ui.components.LocalMixedDeck
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SecondaryButton
@@ -193,7 +201,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
     Box(modifier = Modifier.fillMaxSize()) {
         when {
             snap == null || meta == null -> Unit
-            playing -> {
+            playing -> CompositionLocalProvider(LocalMixedDeck provides snap.session!!.mixed) {
                 val game = snap.session!!
                 val seat = game.playerUids.indexOf(session.me.uid).takeIf { it >= 0 }
                 val me = OnlineSeat(seat, session.isHost)
@@ -301,11 +309,31 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
     val present by session.present.collectAsState()
     var pair by rememberSaveable { mutableStateOf(listOf<String>()) }
     var removing by remember { mutableStateOf<Member?>(null) }
-    // A Spicy choice waiting for the host's 18+ answer: the level and the theme (null for base Spicy).
-    var askAdult by remember { mutableStateOf<Pair<Level, String?>?>(null) }
+    // Decks waiting for the host's 18+ answer before they're set: a Spicy deck, or a mix that gains one.
+    var askAdult by remember { mutableStateOf<List<DeckChoice>?>(null) }
     val entitlements by container.entitlements.collectAsState()
     val library by container.content.library.collectAsState()
     val theme = meta.theme?.let { id -> library.themes.find { it.id == id } }
+    // Clink+ mix mode (spec 2026-12-23-deck-mix): deck chips toggle instead of replacing the choice.
+    var mixMode by rememberSaveable { mutableStateOf(meta.decks.isMix) }
+    // Off as soon as Clink+ runs out, so the chips never build a mix that won't play.
+    val mixing = mixMode && entitlements.canMix
+
+    fun setDecks(decks: List<DeckChoice>) {
+        if (decks.any { it.level.needsAdultConfirmation() } && !meta.decks.any { it.level.needsAdultConfirmation() }) {
+            askAdult = decks
+        } else {
+            scope.launch { session.setGame(meta.game, decks) }
+        }
+    }
+
+    /** A deck chip: in mix mode it joins or leaves the mix (one always stays), otherwise it is the only deck. */
+    fun tap(choice: DeckChoice) = when {
+        !mixing -> setDecks(listOf(choice))
+        choice !in meta.decks -> setDecks(meta.decks + choice)
+        meta.decks.size > 1 -> setDecks(meta.decks - choice)
+        else -> Unit
+    }
     var starting by remember { mutableStateOf(false) }
     var startFailed by remember { mutableStateOf(false) }
     // Cup Pong: the two picked players, if both are still here and present.
@@ -336,21 +364,30 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
                             icon = game.icon(),
                             selected = game == meta.game,
                             compact = true,
-                            // The theme stays when it fits the next game; otherwise its level plays plain.
-                            onClick = { scope.launch { session.setGame(game, meta.level, theme?.takeIf { it.availableIn(game) }?.id) } },
+                            onClick = { scope.launch { session.setGame(game, decksFor(game, meta.decks, library.themes)) } },
                         )
                     }
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (entitlements.canMix) {
+                        WallChip(
+                            text = "🔀 " + stringResource(Res.string.mix_decks),
+                            selected = mixing,
+                            compact = true,
+                            onClick = {
+                                // Leaving mix mode keeps the first deck chosen.
+                                if (mixing && meta.decks.isMix) scope.launch { session.setGame(meta.game, listOf(meta.decks.first())) }
+                                mixMode = !mixing
+                            },
+                        )
+                    }
                     Level.entries.forEach { level ->
                         WallChip(
                             text = level.name,
-                            selected = meta.theme == null && level == meta.level,
+                            selected = DeckChoice(level) in meta.decks,
                             color = level.color(),
                             compact = true,
-                            onClick = {
-                                if (level.needsAdultConfirmation()) askAdult = level to null else scope.launch { session.setGame(meta.game, level) }
-                            },
+                            onClick = { tap(DeckChoice(level)) },
                         )
                     }
                     // Only themes the host can already play: buying or gift-picking stays out of the room.
@@ -359,21 +396,22 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
                         .forEach { t ->
                             WallChip(
                                 text = t.name.localized(),
-                                selected = t.id == meta.theme,
+                                selected = DeckChoice(t.level, t.id) in meta.decks,
                                 color = t.level.color(),
                                 compact = true,
-                                onClick = {
-                                    if (t.level.needsAdultConfirmation()) {
-                                        askAdult = t.level to t.id
-                                    } else {
-                                        scope.launch { session.setGame(meta.game, t.level, t.id) }
-                                    }
-                                },
+                                onClick = { tap(DeckChoice(t.level, t.id)) },
                             )
                         }
                 }
             } else {
-                WallChip(text = theme?.name?.localized() ?: meta.level.name, selected = true, color = meta.level.color(), compact = true)
+                // A mix names its decks: "MIX · HARD · Office".
+                val label = if (meta.decks.isMix) {
+                    (listOf("MIX") + meta.decks.map { d -> d.theme?.let { id -> library.themes.find { it.id == id }?.name?.localized() } ?: d.level.name })
+                        .joinToString(" · ")
+                } else {
+                    theme?.name?.localized() ?: meta.level.name
+                }
+                WallChip(text = label, selected = true, color = meta.level.color(), compact = true)
             }
             Text(
                 text = stringResource(Res.string.lobby_players, players.size, PlayerNames.MAX).toUpperCase(Locale.current),
@@ -440,13 +478,21 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
             destructive = true,
         )
     }
-    askAdult?.let { (level, themeId) ->
+    askAdult?.let { decks ->
         AdultConfirmDialog(
-            onConfirm = { askAdult = null; scope.launch { session.setGame(meta.game, level, themeId) } },
+            onConfirm = { askAdult = null; scope.launch { session.setGame(meta.game, decks) } },
             onDismiss = { askAdult = null },
         )
     }
 }
+
+/**
+ * The decks [game] plays after a game switch: those that fit it (spec 2026-12-23-deck-mix). A theme that doesn't fit is
+ * dropped; with nothing left, the strongest level's base deck.
+ */
+private fun decksFor(game: GameId, decks: List<DeckChoice>, themes: List<Theme>): List<DeckChoice> =
+    decks.filter { d -> d.theme == null || themes.any { it.id == d.theme && it.availableIn(game) } }
+        .ifEmpty { listOf(DeckChoice(decks.displayLevel())) }
 
 @Composable
 internal fun CodeCard(code: String, onShare: () -> Unit) {

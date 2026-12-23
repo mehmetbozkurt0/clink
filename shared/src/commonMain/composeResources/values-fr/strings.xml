@@ -230,6 +230,9 @@
     <string name="theme_locked">Verrouillé</string>
     <string name="theme_pickable">Pack cadeau Clink+</string>
     <string name="theme_unlocked">Débloqué</string>
+    <string name="mix_decks">Mélanger les paquets</string>
+    <string name="mix_hint">Choisis deux paquets ou plus à jouer ensemble.</string>
+    <string name="mix_start">Lancer (%1$d paquets)</string>
     <string name="pick_title">Débloquer %1$s comme pack cadeau ?</string>
     <string name="pick_body">Tu ne pourras pas changer plus tard. Packs cadeaux restants : %1$d sur 2.</string>
     <string name="pick_confirm">Le débloquer</string>
@@ -241,6 +244,7 @@
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Toutes les cartes Spicy</string>
     <string name="plus_benefit_new">Les nouveautés en avant-première</string>
+    <string name="plus_benefit_mix">Mélange les paquets dans une partie</string>
     <string name="plus_monthly">Mensuel · %1$s</string>
     <string name="plus_lifetime">À vie · %1$s</string>
     <string name="plus_best_value">Meilleure offre</string>

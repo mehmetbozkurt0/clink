@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink.online
 
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.PlayerNames
@@ -30,7 +31,11 @@ enum class LobbyStatus {
     @SerialName("closed") CLOSED,
 }
 
-/** `lobbies/{id}/meta`: written by the host only. [theme] is the theme pack played, null for a base level. */
+/**
+ * `lobbies/{id}/meta`: written by the host only. [decks] are the decks played (spec 2026-12-23-deck-mix). [level] (their
+ * strongest) and [theme] (set only for a single theme deck) are kept for app versions that don't read [decks]; a lobby
+ * written by such a version has no decks, so they default to its level and theme.
+ */
 data class LobbyMeta(
     val hostUid: String,
     val code: String,
@@ -40,7 +45,11 @@ data class LobbyMeta(
     val hostOnline: Boolean,
     val hostSeenAt: Long?,
     val theme: String? = null,
+    val decks: List<DeckChoice> = listOf(DeckChoice(level, theme)),
 )
+
+/** The theme old app versions see: only a single theme deck has one. */
+val List<DeckChoice>.singleTheme: String? get() = singleOrNull()?.theme
 
 /** `codes/{code}`: what a joiner sees before joining (the lobby itself is readable only by members). */
 data class CodeInfo(val lobbyId: String, val game: GameId, val level: Level, val hostName: String, val theme: String? = null)

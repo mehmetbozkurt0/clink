@@ -3,6 +3,7 @@ package com.mehmetbozkurt.clink.online
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.displayLevel
+import com.mehmetbozkurt.clink.content.isMix
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.cuppong.CupPongReducer
 import com.mehmetbozkurt.clink.game.cuppong.CpAction
@@ -44,19 +45,20 @@ object HostReferee {
         hostUid: String = "",
     ): SessionState {
         val level = decks.displayLevel()
+        val mixed = decks.isMix
         val names = players.map { it.name }
         val uids = players.map { it.uid }
         return when (game) {
-            GameId.TRUTH_OR_DARE -> SessionState(seq, game, level, uids, hostUid, tod = initialTruthOrDareState(names, decks, library))
-            GameId.SPIN_THE_BOTTLE -> SessionState(seq, game, level, uids, hostUid, spin = initialSpinState(names, decks, library))
+            GameId.TRUTH_OR_DARE -> SessionState(seq, game, level, uids, hostUid, mixed = mixed, tod = initialTruthOrDareState(names, decks, library))
+            GameId.SPIN_THE_BOTTLE -> SessionState(seq, game, level, uids, hostUid, mixed = mixed, spin = initialSpinState(names, decks, library))
             GameId.CUP_PONG -> {
                 require(players.size == 2) { "Cup Pong is 1v1" }
-                SessionState(seq, game, level, uids, hostUid, cupPong = initialCupPongState(names, decks, library))
+                SessionState(seq, game, level, uids, hostUid, mixed = mixed, cupPong = initialCupPongState(names, decks, library))
             }
             GameId.MOST_LIKELY_TO -> {
                 require(players.size >= GameId.MOST_LIKELY_TO.minPlayers) { "$game needs ${GameId.MOST_LIKELY_TO.minPlayers} players" }
                 SessionState(
-                    seq, game, level, uids, hostUid,
+                    seq, game, level, uids, hostUid, mixed = mixed,
                     mostLikely = initialMostLikelyState(names, decks, library, random, voting = true),
                 )
             }

@@ -230,6 +230,9 @@
     <string name="theme_locked">Kilitli</string>
     <string name="theme_pickable">Clink+ hediye paketi</string>
     <string name="theme_unlocked">Açık</string>
+    <string name="mix_decks">Desteleri karıştır</string>
+    <string name="mix_hint">Birlikte oynamak için iki ya da daha fazla deste seç.</string>
+    <string name="mix_start">Başla (%1$d deste)</string>
     <string name="pick_title">%1$s hediye paketin olarak açılsın mı?</string>
     <string name="pick_body">Sonra değiştirilemez. Kalan hediye paket: %1$d/2.</string>
     <string name="pick_confirm">Aç</string>
@@ -241,6 +244,7 @@
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Tüm Spicy kartları</string>
     <string name="plus_benefit_new">Yeni özellikler önce sende</string>
+    <string name="plus_benefit_mix">Desteleri tek oyunda karıştır</string>
     <string name="plus_monthly">Aylık · %1$s</string>
     <string name="plus_lifetime">Ömür boyu · %1$s</string>
     <string name="plus_best_value">En avantajlı</string>

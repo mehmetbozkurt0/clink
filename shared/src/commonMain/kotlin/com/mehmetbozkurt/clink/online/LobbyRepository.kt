@@ -1,6 +1,6 @@
 package com.mehmetbozkurt.clink.online
 
-import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.game.GameId
 import kotlinx.coroutines.flow.Flow
 
@@ -16,7 +16,7 @@ data class LobbySnapshot(val meta: LobbyMeta?, val members: List<Member>, val re
  */
 interface LobbyRepository {
     /** Claims [code] and opens a lobby with [host] in it. Returns the lobby id, or null when the code is taken. */
-    suspend fun createLobby(host: Member, game: GameId, level: Level, code: String, theme: String? = null): String?
+    suspend fun createLobby(host: Member, game: GameId, decks: List<DeckChoice>, code: String): String?
 
     /** The lobby behind [code]; null when there is none (never existed, or closed). */
     suspend fun resolve(code: String): CodeInfo?
@@ -41,8 +41,8 @@ interface LobbyRepository {
     /** Host: the game everyone sees; null when there is no game running. */
     suspend fun publish(lobbyId: String, session: SessionState?)
 
-    /** Host: the game, level and theme (null for a base level) everyone sees. */
-    suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus, theme: String? = null)
+    /** Host: the game and decks everyone sees. */
+    suspend fun setMeta(lobbyId: String, game: GameId, decks: List<DeckChoice>, status: LobbyStatus)
 
     /** Host: marks the lobby closed and frees its code. */
     suspend fun close(lobbyId: String)

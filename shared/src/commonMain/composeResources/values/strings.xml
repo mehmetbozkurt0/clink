@@ -230,6 +230,9 @@
     <string name="theme_locked">Locked</string>
     <string name="theme_pickable">Clink+ gift pack</string>
     <string name="theme_unlocked">Unlocked</string>
+    <string name="mix_decks">Mix decks</string>
+    <string name="mix_hint">Pick two or more decks to play together.</string>
+    <string name="mix_start">Start (%1$d decks)</string>
     <string name="pick_title">Unlock %1$s as a gift pack?</string>
     <string name="pick_body">You can’t change it later. Gift packs left: %1$d of 2.</string>
     <string name="pick_confirm">Unlock it</string>
@@ -241,6 +244,7 @@
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Every Spicy card</string>
     <string name="plus_benefit_new">New features first</string>
+    <string name="plus_benefit_mix">Mix decks in one game</string>
     <string name="plus_monthly">Monthly · %1$s</string>
     <string name="plus_lifetime">Lifetime · %1$s</string>
     <string name="plus_best_value">Best value</string>

@@ -30,6 +30,8 @@ data class SessionState(
     val cupPong: CupPongState? = null,
     val mostLikely: MostLikelyState? = null,
     val cardTexts: Map<String, Map<String, String>> = emptyMap(),
+    /** The game plays a deck mix: labels read "MIX" (spec 2026-12-23-deck-mix). Older apps ignore the field. */
+    val mixed: Boolean = false,
 )
 
 fun encodeSession(session: SessionState): String = OnlineJson.encodeToString(SessionState.serializer(), session)

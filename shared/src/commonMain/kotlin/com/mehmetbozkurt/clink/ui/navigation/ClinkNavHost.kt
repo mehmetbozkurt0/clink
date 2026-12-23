@@ -317,20 +317,20 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<OnlineLevelRoute> { entry ->
             val route = entry.toRoute<OnlineLevelRoute>()
             var creating by remember { mutableStateOf(false) }
-            // The level and theme (null for a base level) whose lobby couldn't be created.
-            var failedChoice by remember { mutableStateOf<Pair<Level, String?>?>(null) }
+            // The decks whose lobby couldn't be created.
+            var failedChoice by remember { mutableStateOf<List<DeckChoice>?>(null) }
             // The host is signed in with a profile here: the game list is behind the account gate.
-            fun create(level: Level, theme: String?) {
+            fun create(decks: List<DeckChoice>) {
                 val uid = user?.uid
                 val profile = session.profile
                 if (creating || uid == null || profile == null) return
                 creating = true
                 scope.launch {
                     val host = Member(uid, profile.displayName, profile.avatarId, joinedAt = 0)
-                    val lobby = container.lobbies.create(host, route.game, level, theme)
+                    val lobby = container.lobbies.create(host, route.game, decks)
                     creating = false
                     if (lobby == null) {
-                        failedChoice = level to theme
+                        failedChoice = decks
                     } else {
                         entry.ifResumed { navController.navigate(OnlineRoomRoute) { popUpTo<OnlineLevelRoute> { inclusive = true } } }
                     }
@@ -338,17 +338,16 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             }
             LevelSelectScreen(
                 game = route.game,
-                // Online mixing arrives with the lobby's deck list; until then the first choice.
-                onChoice = { decks -> entry.ifResumed { create(decks.first().level, decks.first().theme) } },
+                onChoice = { decks -> entry.ifResumed { create(decks) } },
                 onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
                 onBack = { entry.back() },
             )
-            failedChoice?.let { (level, theme) ->
+            failedChoice?.let { decks ->
                 PosterDialog(
                     title = stringResource(Res.string.err_lobby_create),
                     confirmText = stringResource(Res.string.try_again),
                     cancelText = stringResource(Res.string.cancel),
-                    onConfirm = { failedChoice = null; create(level, theme) },
+                    onConfirm = { failedChoice = null; create(decks) },
                     onDismiss = { failedChoice = null },
                 )
             }

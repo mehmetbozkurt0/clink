@@ -1,6 +1,7 @@
 package com.mehmetbozkurt.clink.online
 
-import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.DeckChoice
+import com.mehmetbozkurt.clink.content.displayLevel
 import com.mehmetbozkurt.clink.game.GameId
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.Flow
@@ -21,11 +22,13 @@ class FakeLobbyRepository : LobbyRepository {
     var publishCount = 0
         private set
 
-    override suspend fun createLobby(host: Member, game: GameId, level: Level, code: String, theme: String?): String? {
+    override suspend fun createLobby(host: Member, game: GameId, decks: List<DeckChoice>, code: String): String? {
+        val level = decks.displayLevel()
+        val theme = decks.singleTheme
         if (code in codes.value) return null
         val id = "lobby${nextId++}"
         codes.value += code to (host.uid to CodeInfo(id, game, level, host.name, theme))
-        metas.value += id to LobbyMeta(host.uid, code, game, level, LobbyStatus.LOBBY, hostOnline = true, hostSeenAt = null, theme = theme)
+        metas.value += id to LobbyMeta(host.uid, code, game, level, LobbyStatus.LOBBY, hostOnline = true, hostSeenAt = null, theme = theme, decks = decks)
         members.value += id to mapOf(host.uid to host)
         return id
     }
@@ -73,9 +76,11 @@ class FakeLobbyRepository : LobbyRepository {
         states.value += lobbyId to session
     }
 
-    override suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus, theme: String?) {
+    override suspend fun setMeta(lobbyId: String, game: GameId, decks: List<DeckChoice>, status: LobbyStatus) {
         val meta = metas.value.getValue(lobbyId)
-        metas.value += lobbyId to meta.copy(game = game, level = level, status = status, theme = theme)
+        val level = decks.displayLevel()
+        val theme = decks.singleTheme
+        metas.value += lobbyId to meta.copy(game = game, level = level, status = status, theme = theme, decks = decks)
         val code = meta.code
         codes.value[code]?.let { (host, info) -> codes.value += code to (host to info.copy(game = game, level = level, theme = theme)) }
     }

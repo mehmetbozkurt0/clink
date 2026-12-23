@@ -2,8 +2,9 @@ package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.DeckChoice
-import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
+import com.mehmetbozkurt.clink.purchase.Entitlements
+import com.mehmetbozkurt.clink.purchase.cleanDecks
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -81,15 +82,17 @@ class LobbyLauncher(
     private val clock: () -> Long = ::systemNow,
     private val newCode: () -> String = { RoomCode.generate(random) },
     private val ticks: Flow<Unit> = heartbeatTicks(),
+    /** The host's rights when a game starts: a deck mix keeps only the decks they may still play. */
+    private val entitlements: () -> Entitlements = { Entitlements.NONE },
 ) {
     private val _active = MutableStateFlow<LobbySession?>(null)
     val active: StateFlow<LobbySession?> = _active.asStateFlow()
 
-    /** A new lobby with [host] in it, or null when it couldn't be created (no connection). [theme] null is a base level. */
-    suspend fun create(host: Member, game: GameId, level: Level, theme: String? = null): LobbySession? = guarded(null) {
+    /** A new lobby with [host] in it playing [decks], or null when it couldn't be created (no connection). */
+    suspend fun create(host: Member, game: GameId, decks: List<DeckChoice>): LobbySession? = guarded(null) {
         repeat(CODE_ATTEMPTS) {
             val code = newCode()
-            val id = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.createLobby(host, game, level, code, theme) } ?: return@repeat
+            val id = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.createLobby(host, game, decks, code) } ?: return@repeat
             return@guarded open(id, code, host, isHost = true)
         }
         null
@@ -142,7 +145,7 @@ class LobbyLauncher(
     private suspend fun open(lobbyId: String, code: String, me: Member, isHost: Boolean): LobbySession {
         val offset = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.serverTimeOffset() } ?: 0L
         _active.value?.leave()
-        return LobbySession(repo, library, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
+        return LobbySession(repo, library, entitlements, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
             _active.compareAndSet(gone, null)
         }.also { _active.value = it }
     }
@@ -165,6 +168,7 @@ class LobbySession internal constructor(
     private val repo: LobbyRepository,
     /** The host's playable cards when a game starts (they grow after a purchase). */
     private val library: () -> ContentLibrary,
+    private val entitlements: () -> Entitlements,
     private val random: Random,
     private val parent: CoroutineScope,
     private val clock: () -> Long,
@@ -262,11 +266,11 @@ class LobbySession internal constructor(
         val chosen = if (players != null) ready.filter { it.uid in players } else ready
         val enough = if (meta.game == GameId.CUP_PONG) chosen.size == 2 else chosen.size >= meta.game.minPlayers
         if (!enough) return false
+        // Rights may have changed since the decks were chosen (spec 2026-12-23-deck-mix); the lobby shows what plays.
+        val decks = entitlements().cleanDecks(meta.decks)
         mutex.withLock {
-            val next = HostReferee.start(
-                meta.game, listOf(DeckChoice(meta.level, meta.theme)), chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid,
-            )
-            if (!write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.PLAYING, meta.theme) }) return false
+            val next = HostReferee.start(meta.game, decks, chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid)
+            if (!write { repo.setMeta(lobbyId, meta.game, decks, LobbyStatus.PLAYING) }) return false
             update(next)
         }
         return true
@@ -279,14 +283,14 @@ class LobbySession internal constructor(
         mutex.withLock {
             current = null
             toPublish.value = Pending(null)
-            write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.LOBBY, meta.theme) }
+            write { repo.setMeta(lobbyId, meta.game, meta.decks, LobbyStatus.LOBBY) }
         }
     }
 
-    /** Host, between games: picks the next game and level ([theme] null for a base level). */
-    suspend fun setGame(game: GameId, level: Level, theme: String? = null) {
-        if (!isHost || current != null) return
-        write { repo.setMeta(lobbyId, game, level, LobbyStatus.LOBBY, theme) }
+    /** Host, between games: picks the next game and the decks it plays. */
+    suspend fun setGame(game: GameId, decks: List<DeckChoice>) {
+        if (!isHost || current != null || decks.isEmpty()) return
+        write { repo.setMeta(lobbyId, game, decks, LobbyStatus.LOBBY) }
     }
 
     suspend fun send(action: OnlineAction) {

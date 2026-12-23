@@ -39,6 +39,7 @@ import com.mehmetbozkurt.clink.content.ParsedContent
 import com.mehmetbozkurt.clink.purchase.Billing
 import com.mehmetbozkurt.clink.purchase.CustomerInfo
 import com.mehmetbozkurt.clink.purchase.EntitlementIds
+import com.mehmetbozkurt.clink.purchase.Entitlements
 import com.mehmetbozkurt.clink.purchase.EntitlementsSource
 import com.mehmetbozkurt.clink.purchase.FakeBilling
 import com.mehmetbozkurt.clink.purchase.FirestorePicksRepository
@@ -87,7 +88,7 @@ fun App(platform: Platform) {
                     auth = auth,
                     profiles = FirestoreProfileRepository(),
                     googleIdTokens = platform.googleIdTokens,
-                    lobbies = OnlineProcess.launcher { store.library.value },
+                    lobbies = OnlineProcess.launcher({ store.library.value }, { rights.entitlements.value }),
                     share = platform.share,
                     incomingLinks = platform.incomingLinks,
                     prefs = prefs,
@@ -147,9 +148,15 @@ private object OnlineProcess {
     /** The newest composition's cards: the launcher outlives the composition that created it. */
     private var library: () -> ContentLibrary = { ContentLibrary(emptyList()) }
 
-    fun launcher(library: () -> ContentLibrary): LobbyLauncher {
+    /** The newest composition's rights, for the same reason. */
+    private var entitlements: () -> Entitlements = { Entitlements.NONE }
+
+    fun launcher(library: () -> ContentLibrary, entitlements: () -> Entitlements): LobbyLauncher {
         this.library = library
-        return launcher ?: LobbyLauncher(RtdbLobbyRepository(), { this.library() }, Random.Default, CoroutineScope(SupervisorJob() + Dispatchers.Main))
-            .also { launcher = it }
+        this.entitlements = entitlements
+        return launcher ?: LobbyLauncher(
+            RtdbLobbyRepository(), { this.library() }, Random.Default, CoroutineScope(SupervisorJob() + Dispatchers.Main),
+            entitlements = { this.entitlements() },
+        ).also { launcher = it }
     }
 }

@@ -357,3 +357,57 @@ Cases:
 1. `baseline.json` parsed → every card text map has a non-blank `"fr"` (795 texts).
 2. `paid.json` parsed → every card and every theme `name`/`description`/`sample` has a non-blank `"fr"` (1226 texts).
 3. `ContentLibrary.text(cardId: String, language = "fr")` for a baseline card id → the French string, not the English fallback.
+
+## Group M1 — Deck mix model (plan: docs/superpowers/plans/2026-12-23-deck-mix.md, Task 1)
+
+Targets:
+- `content/DeckChoice.kt`: `data class DeckChoice(level: Level, theme: String? = null)`, `val key: String`,
+  `DeckChoice.fromKey(key: String): DeckChoice?`, `List<DeckChoice>.displayLevel(): Level`, `List<DeckChoice>.isMix`,
+  `List<DeckChoice>.keys()`, `decksFromKeys(keys: List<String>): List<DeckChoice>`
+- `content/ContentLibrary.kt`: `cardIds(type: CardType, decks: List<DeckChoice>): List<String>`
+- `purchase/Entitlements.kt`: `Entitlements.isOpen(choice: DeckChoice)`, `Entitlements.cleanDecks(decks: List<DeckChoice>)`, `Entitlements.canMix`
+
+Mocks: none (pure). New tests: `commonTest/.../content/DeckChoiceTest.kt`, cases 7–11 in existing `purchase/` tests or a new `purchase/CleanDecksTest.kt`.
+
+Cases:
+1. `DeckChoice(HARD).key` → `"HARD"`; `DeckChoice(SPICY, "office").key` → `"SPICY:office"`.
+2. `fromKey("SPICY:office")` → `DeckChoice(SPICY, "office")`; `fromKey("HARD")` → `DeckChoice(HARD)`; `fromKey("GOLD")` → null.
+3. `decksFromKeys(listOf("HARD", "GOLD", "CASUAL:2am"))` → `[DeckChoice(HARD), DeckChoice(CASUAL, "2am")]`.
+4. `listOf(DeckChoice(CASUAL), DeckChoice(HARD, "office"), DeckChoice(CASUAL)).displayLevel()` → `HARD`.
+5. Library with base HARD TRUTH `[h1, h2]` and theme "office" HARD TRUTH `[o1]`: `cardIds(TRUTH, [HARD, HARD:office])` → `[h1, h2, o1]`.
+6. Same library: `cardIds(TRUTH, [HARD, HARD])` → `[h1, h2]` (no duplicates).
+7. `cleanDecks([SPICY])` with `Entitlements.NONE` → `[SPICY]` (single deck unchanged, preview stays).
+8. With `plus=true, picks=["office"]`: `cleanDecks([HARD, SPICY:office])` → unchanged.
+9. With `plus=false, plusExpired=true, picks=["office"]`: `cleanDecks([SPICY:office, HARD, SPICY])` → `[HARD]`.
+10. With `NONE`: `cleanDecks([CASUAL, HARD])` → `[CASUAL]`; `cleanDecks([SPICY, SPICY:office])` → `[SPICY]` (strongest base).
+11. `NONE.canMix` → false; `plus=true` → true.
+
+## Group M2 — Games with deck lists (Task 2)
+
+Targets: `initialTruthOrDareState(players, decks, library)`, `initialSpinState(players, decks, library)`,
+`initialCupPongState(players, decks, library)`, `initialMostLikelyState(players, decks, library, random, voting)`,
+`initialNeverHaveIEverState(decks, library, random)`.
+
+Mocks: `ContentLibrary` built from in-memory packs, `Random(0)`. Add to the existing `*ReducerTest.kt` files.
+
+Cases:
+1. Truth or Dare with `[CASUAL, HARD]` → `level == HARD`, truth deck holds the ids of both levels' TRUTH packs.
+2. Most Likely with `[HARD, HARD:x]` where theme x has no PENALTY pack → penalty deck holds HARD's penalty ids.
+3. Spin with `[CASUAL]` → same state as before the change for CASUAL (penalty deck = CASUAL penalties, `level == CASUAL`).
+4. Never Have I Ever with `[CASUAL, SPICY]` → `level == SPICY`, deck holds both.
+
+## Group M3 — Online lobby deck list (Task 3)
+
+Targets: `LobbyLauncher.create(host, game, decks)`, `LobbySession.setGame(game, decks)`, `LobbySession.startGame()`,
+`LobbyLauncher(..., entitlements: () -> Entitlements)`, `HostReferee.start(game, decks, ...)`, `SessionState.mixed`.
+
+Mocks: existing `FakeLobbyRepository`, `LobbySessionTest.launcher(...)` (add an `entitlements` argument).
+
+Cases:
+1. `create(host, TOD, [HARD, HARD:office])` → meta `decks` both, `level == HARD`, `theme == null`.
+2. `create(host, TOD, [SPICY:office])` → meta `theme == "office"`, `level == SPICY`.
+3. `LobbyMeta(...)` built without `decks` (old host) → `decks == [DeckChoice(level, theme)]`.
+4. Host with `Entitlements.NONE`, lobby decks `[CASUAL, HARD]`, `startGame()` → meta decks `[CASUAL]`, session `mixed == false`.
+5. Host with `plus=true`, decks `[CASUAL, HARD]`, `startGame()` → session `mixed == true`, `level == HARD`.
+6. `setGame(TOD, emptyList())` → meta unchanged.
+7. `decodeSession` of a JSON with an extra unknown field and no `mixed` → `mixed == false` (old/new compatibility).

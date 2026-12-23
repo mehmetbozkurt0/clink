@@ -1,6 +1,10 @@
 package com.mehmetbozkurt.clink.online
 
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.decksFromKeys
+import com.mehmetbozkurt.clink.content.displayLevel
+import com.mehmetbozkurt.clink.content.keys
 import com.mehmetbozkurt.clink.game.GameId
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.database.DataSnapshot
@@ -28,8 +32,11 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
 
     private fun lobby(id: String) = db.reference("lobbies/$id")
 
-    override suspend fun createLobby(host: Member, game: GameId, level: Level, code: String, theme: String?): String? {
+    override suspend fun createLobby(host: Member, game: GameId, decks: List<DeckChoice>, code: String): String? {
         val id = db.reference("lobbies").push().key ?: return null
+        // Level and theme as older app versions read them (spec 2026-12-23-deck-mix); decks for this one.
+        val level = decks.displayLevel()
+        val theme = decks.singleTheme
         // Meta and code first: the member rule needs the lobby to exist, and the host may write everything after.
         val claimed = permitted {
             db.reference().updateChildren(
@@ -39,7 +46,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
                     ).withTheme(theme),
                     "lobbies/$id/meta" to mapOf(
                         "hostUid" to host.uid, "code" to code, "game" to game.name, "level" to level.name,
-                        "status" to LobbyStatus.LOBBY.wire, "hostOnline" to true,
+                        "status" to LobbyStatus.LOBBY.wire, "hostOnline" to true, "decks" to decks.keys(),
                     ).withTheme(theme),
                 ),
             )
@@ -113,14 +120,17 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
         if (session == null) state.removeValue() else state.updateChildren(mapOf("seq" to session.seq, "json" to encodeSession(session)))
     }
 
-    override suspend fun setMeta(lobbyId: String, game: GameId, level: Level, status: LobbyStatus, theme: String?) {
+    override suspend fun setMeta(lobbyId: String, game: GameId, decks: List<DeckChoice>, status: LobbyStatus) {
         val code = lobby(lobbyId).child("meta/code").get().value as? String
-        // A null theme removes the field: back to a base level.
+        val level = decks.displayLevel()
+        val theme = decks.singleTheme
+        // A null theme removes the field: a base level or a mix.
         val update = mutableMapOf<String, Any?>(
             "lobbies/$lobbyId/meta/game" to game.name,
             "lobbies/$lobbyId/meta/level" to level.name,
             "lobbies/$lobbyId/meta/status" to status.wire,
             "lobbies/$lobbyId/meta/theme" to theme,
+            "lobbies/$lobbyId/meta/decks" to decks.keys(),
         )
         if (code != null) {
             update["codes/$code/game"] = game.name
@@ -218,15 +228,20 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
 
     private fun parseMeta(raw: Any?): LobbyMeta? {
         val map = raw as? Map<*, *> ?: return null
+        val level = enumOrNull<Level>(map["level"]) ?: return null
+        val theme = map["theme"] as? String
+        // A lobby from an older host has no decks: its level and theme are the one deck.
+        val decks = decksFromKeys((map["decks"] as? List<*>).orEmpty().filterIsInstance<String>()).ifEmpty { listOf(DeckChoice(level, theme)) }
         return LobbyMeta(
             hostUid = map["hostUid"] as? String ?: return null,
             code = map["code"] as? String ?: "",
             game = enumOrNull<GameId>(map["game"]) ?: return null,
-            level = enumOrNull<Level>(map["level"]) ?: return null,
+            level = level,
             status = LobbyStatus.entries.firstOrNull { it.wire == map["status"] } ?: LobbyStatus.LOBBY,
             hostOnline = map["hostOnline"] as? Boolean ?: true,
             hostSeenAt = (map["hostSeenAt"] as? Number)?.toLong(),
-            theme = map["theme"] as? String,
+            theme = theme,
+            decks = decks,
         )
     }
 
