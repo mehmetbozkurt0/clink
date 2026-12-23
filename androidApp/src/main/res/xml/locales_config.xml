@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The languages Clink's strings exist in (composeResources values, values-tr, values-de and values-it); Android 13+ offers these per app. -->
+<!-- The languages Clink's strings exist in (composeResources values, values-tr, values-de, values-it and values-fr); Android 13+ offers these per app. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
     <locale android:name="tr" />
     <locale android:name="de" />
     <locale android:name="it" />
+    <locale android:name="fr" />
 </locale-config>

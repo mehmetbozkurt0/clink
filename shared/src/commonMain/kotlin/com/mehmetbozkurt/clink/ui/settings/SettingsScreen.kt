@@ -70,6 +70,7 @@ import com.mehmetbozkurt.clink.resources.how_to_play
 import com.mehmetbozkurt.clink.resources.ic_edit
 import com.mehmetbozkurt.clink.resources.language_de
 import com.mehmetbozkurt.clink.resources.language_en
+import com.mehmetbozkurt.clink.resources.language_fr
 import com.mehmetbozkurt.clink.resources.language_it
 import com.mehmetbozkurt.clink.resources.language_system
 import com.mehmetbozkurt.clink.resources.language_tr
@@ -169,6 +170,7 @@ fun SettingsScreen(
                         AppLanguage.ENGLISH -> Res.string.language_en
                         AppLanguage.GERMAN -> Res.string.language_de
                         AppLanguage.ITALIAN -> Res.string.language_it
+                        AppLanguage.FRENCH -> Res.string.language_fr
                     }
                     WallChip(
                         text = stringResource(label),

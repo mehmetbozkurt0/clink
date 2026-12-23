@@ -14,7 +14,7 @@ class AppLanguageTest {
 
     @Test
     fun unknownIsSystem() {
-        assertEquals(AppLanguage.SYSTEM, AppLanguage.fromTag("fr"))
+        assertEquals(AppLanguage.SYSTEM, AppLanguage.fromTag("es"))
         assertEquals(AppLanguage.SYSTEM, AppLanguage.fromTag(null))
     }
 
@@ -22,7 +22,7 @@ class AppLanguageTest {
     fun englishIsTheDefault() = assertEquals(AppLanguage.ENGLISH, AppLanguage.DEFAULT)
 
     @Test
-    fun allLanguagesAreOffered() = assertEquals(listOf(AppLanguage.ENGLISH, AppLanguage.TURKISH, AppLanguage.GERMAN, AppLanguage.ITALIAN), AppLanguage.offered)
+    fun allLanguagesAreOffered() = assertEquals(listOf(AppLanguage.ENGLISH, AppLanguage.TURKISH, AppLanguage.GERMAN, AppLanguage.ITALIAN, AppLanguage.FRENCH), AppLanguage.offered)
 
     /** The phone's language is a state the app starts from, never something to choose. */
     @Test
