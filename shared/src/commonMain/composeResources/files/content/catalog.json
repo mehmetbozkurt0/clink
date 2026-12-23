@@ -5,16 +5,25 @@
             "id": "night2am",
             "name": {
                 "tr": "Gece 02:00",
-                "en": "2 AM"
+                "en": "2 AM",
+                "de": "2 Uhr nachts",
+                "it": "Le 2 di notte",
+                "fr": "2 h du matin"
             },
             "description": {
                 "tr": "Gece ilerledikçe açılan itiraflar.",
-                "en": "Confessions that come out late at night."
+                "en": "Confessions that come out late at night.",
+                "de": "Geständnisse, die erst spät in der Nacht rauskommen.",
+                "it": "Confessioni che escono solo a notte fonda.",
+                "fr": "Les confessions qui sortent tard dans la nuit."
             },
             "icon": "moon",
             "sample": {
                 "tr": "Kim uykusu kaçtığında bu gruptan birini arayıp sabaha kadar dertleşir?",
-                "en": "Who's most likely to call someone here when they can't sleep and talk until sunrise?"
+                "en": "Who's most likely to call someone here when they can't sleep and talk until sunrise?",
+                "de": "Wer ruft am ehesten jemanden hier an, wenn er nicht schlafen kann, und redet bis zum Sonnenaufgang?",
+                "it": "Chi è più probabile che chiami qualcuno qui quando non riesce a dormire e parli fino all'alba?",
+                "fr": "Qui serait le plus du genre à appeler quelqu'un d'ici quand il n'arrive pas à dormir et à parler jusqu'au lever du soleil ?"
             },
             "level": "HARD",
             "types": [
@@ -30,16 +39,25 @@
             "id": "office",
             "name": {
                 "tr": "Ofis",
-                "en": "Office"
+                "en": "Office",
+                "de": "Büro",
+                "it": "Ufficio",
+                "fr": "Bureau"
             },
             "description": {
                 "tr": "İş arkadaşlarınla güvenle oynanır.",
-                "en": "Safe to play with your coworkers."
+                "en": "Safe to play with your coworkers.",
+                "de": "Bedenkenlos mit Kollegen spielbar.",
+                "it": "Si gioca tranquilli con i colleghi.",
+                "fr": "On peut y jouer sans risque avec ses collègues."
             },
             "icon": "briefcase",
             "sample": {
                 "tr": "Kim \"ekranımı paylaşayım\" deyip yanlışlıkla alışveriş sepetini gösterir?",
-                "en": "Who's most likely to accidentally share their shopping cart during a screen share?"
+                "en": "Who's most likely to accidentally share their shopping cart during a screen share?",
+                "de": "Wer teilt am ehesten beim Screensharing aus Versehen seinen Warenkorb?",
+                "it": "Chi è più probabile che condivida per sbaglio il carrello della spesa online durante una condivisione schermo?",
+                "fr": "Qui serait le plus du genre à partager sans faire exprès son panier d'achats pendant un partage d'écran ?"
             },
             "level": "CASUAL",
             "types": [
@@ -55,16 +73,25 @@
             "id": "couples",
             "name": {
                 "tr": "Çiftler",
-                "en": "Couples"
+                "en": "Couples",
+                "de": "Paare",
+                "it": "Coppie",
+                "fr": "Couples"
             },
             "description": {
                 "tr": "Sevgilinle ya da çiftlerle oynanır.",
-                "en": "For you and your partner, or a room of couples."
+                "en": "For you and your partner, or a room of couples.",
+                "de": "Für dich und deinen Partner oder eine Runde voller Paare.",
+                "it": "Per te e il tuo partner, o per una stanza piena di coppie.",
+                "fr": "Pour toi et ton partenaire, ou une soirée entre couples."
             },
             "icon": "heart",
             "sample": {
                 "tr": "Kim sevgilisinin gömleğini ya da sweatshirt'ünü alıp bir daha geri vermez?",
-                "en": "Who steals their partner's hoodie or shirt and officially claims it forever?"
+                "en": "Who steals their partner's hoodie or shirt and officially claims it forever?",
+                "de": "Wer klaut den Hoodie oder das Shirt seines Partners und erklärt es offiziell für immer zu seinem?",
+                "it": "Chi ruba la felpa o la maglietta del partner e la dichiara ufficialmente sua per sempre?",
+                "fr": "Qui pique le sweat ou la chemise de son partenaire et se l'approprie officiellement pour toujours ?"
             },
             "level": "SPICY",
             "types": [
@@ -80,16 +107,25 @@
             "id": "classmates",
             "name": {
                 "tr": "Sınıf",
-                "en": "Classmates"
+                "en": "Classmates",
+                "de": "Klassenkameraden",
+                "it": "Compagni di classe",
+                "fr": "Camarades de classe"
             },
             "description": {
                 "tr": "Okul yıllarının sırları, kopyaları ve gizli aşkları.",
-                "en": "School-days secrets, cheat sheets and hidden crushes."
+                "en": "School-days secrets, cheat sheets and hidden crushes.",
+                "de": "Geheimnisse, Spickzettel und heimliche Schwärme aus der Schulzeit.",
+                "it": "Segreti, bigliettini e cotte nascoste dei tempi della scuola.",
+                "fr": "Secrets d'école, antisèches et crushs cachés."
             },
             "icon": "school",
             "sample": {
                 "tr": "Kim her sınavdan önce \"hiç çalışmadım, kesin kaldım\" diye ağlayıp en yüksek notu alır?",
-                "en": "Who panics \"I didn't study at all, I'm failing\" before every test and still gets the top score?"
+                "en": "Who panics \"I didn't study at all, I'm failing\" before every test and still gets the top score?",
+                "de": "Wer jammert vor jeder Prüfung „Ich hab gar nicht gelernt, ich fall durch“ und schreibt trotzdem die beste Note?",
+                "it": "Chi prima di ogni compito si dispera con \"non ho studiato niente, mi boccia\" e prende comunque il voto più alto?",
+                "fr": "Qui panique avant chaque contrôle en disant « J'ai rien révisé, je vais me planter » et a quand même la meilleure note ?"
             },
             "level": "HARD",
             "types": [
@@ -105,16 +141,25 @@
             "id": "newfaces",
             "name": {
                 "tr": "Yeni Tanışanlar",
-                "en": "New Faces"
+                "en": "New Faces",
+                "de": "Neue Gesichter",
+                "it": "Facce nuove",
+                "fr": "Nouvelles têtes"
             },
             "description": {
                 "tr": "Birbirini yeni tanıyanlar için buz kırıcı.",
-                "en": "An icebreaker for people who just met."
+                "en": "An icebreaker for people who just met.",
+                "de": "Ein Eisbrecher für Leute, die sich gerade kennengelernt haben.",
+                "it": "Un rompighiaccio per chi si è appena conosciuto.",
+                "fr": "Pour briser la glace entre gens qui viennent de se rencontrer."
             },
             "icon": "handshake",
             "sample": {
                 "tr": "Kim \"sadece bir bölüm\" deyip bütün sezonu tek gecede bitirir gibi görünüyor?",
-                "en": "Who looks like they say \"just one episode\" and finish an entire season in one night?"
+                "en": "Who looks like they say \"just one episode\" and finish an entire season in one night?",
+                "de": "Wer sieht aus, als würde er „nur eine Folge“ sagen und eine ganze Staffel in einer Nacht durchschauen?",
+                "it": "Chi ha l'aria di dire \"solo un episodio\" e finire una stagione intera in una notte?",
+                "fr": "Qui a l'air du genre à dire « juste un épisode » et à finir une saison entière en une nuit ?"
             },
             "level": "CASUAL",
             "types": [
@@ -130,16 +175,25 @@
             "id": "phones",
             "name": {
                 "tr": "Telefonlar Masaya",
-                "en": "Phones Out"
+                "en": "Phones Out",
+                "de": "Handys auf den Tisch",
+                "it": "Telefoni sul tavolo",
+                "fr": "Téléphones sur la table"
             },
             "description": {
                 "tr": "Arama geçmişin, galerin ve sessize aldığın o grup.",
-                "en": "Your search history, your camera roll and that one muted group chat."
+                "en": "Your search history, your camera roll and that one muted group chat.",
+                "de": "Dein Suchverlauf, deine Galerie und dieser eine stummgeschaltete Gruppenchat.",
+                "it": "La tua cronologia, la tua galleria e quella chat di gruppo silenziata.",
+                "fr": "Ton historique de recherche, ta galerie et ce groupe que tu as mis en sourdine."
             },
             "icon": "phone",
             "sample": {
                 "tr": "Kim \"yoldayım\" yazarken hâlâ duştadır?",
-                "en": "Who texts \"on my way\" while still in the shower?"
+                "en": "Who texts \"on my way\" while still in the shower?",
+                "de": "Wer schreibt „Bin unterwegs“, während er noch unter der Dusche steht?",
+                "it": "Chi scrive \"sto arrivando\" mentre è ancora sotto la doccia?",
+                "fr": "Qui écrit « J'arrive » alors qu'il est encore sous la douche ?"
             },
             "level": "HARD",
             "types": [
