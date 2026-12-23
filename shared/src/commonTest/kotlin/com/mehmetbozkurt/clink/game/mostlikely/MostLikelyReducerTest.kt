@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import kotlin.random.Random
@@ -35,7 +36,7 @@ class MostLikelyReducerTest {
         actions.fold(this) { state, action -> MostLikelyReducer.reduce(state, action, random) }
 
     private fun start(library: ContentLibrary = casual) =
-        initialMostLikelyState(players, Level.CASUAL, library, Random(0))
+        initialMostLikelyState(players, listOf(DeckChoice(Level.CASUAL)), library, Random(0))
 
     private val MostLikelyState.prompt: MlPhase.ShowingPrompt get() = phase as MlPhase.ShowingPrompt
 
@@ -122,7 +123,7 @@ class MostLikelyReducerTest {
     // --- Online: the voting phase (spec 2026-11-26-most-likely-to-online §6) ---
 
     private fun online(library: ContentLibrary = casual) =
-        initialMostLikelyState(players, Level.CASUAL, library, Random(0), voting = true)
+        initialMostLikelyState(players, listOf(DeckChoice(Level.CASUAL)), library, Random(0), voting = true)
 
     private val MostLikelyState.votingPhase: MlPhase.Voting get() = phase as MlPhase.Voting
 

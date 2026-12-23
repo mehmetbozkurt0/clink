@@ -1,7 +1,8 @@
 package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.ContentLibrary
-import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.DeckChoice
+import com.mehmetbozkurt.clink.content.displayLevel
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.cuppong.CupPongReducer
 import com.mehmetbozkurt.clink.game.cuppong.CpAction
@@ -34,29 +35,29 @@ object HostReferee {
     /** A new game for [players] in seat order; for Cup Pong exactly the two match players. */
     fun start(
         game: GameId,
-        level: Level,
+        /** The decks the cards come from (spec 2026-12-23-deck-mix); the session's level is their strongest. */
+        decks: List<DeckChoice>,
         players: List<Member>,
         library: ContentLibrary,
         random: Random,
         seq: Int = 1,
         hostUid: String = "",
-        /** Null plays the base [level]; otherwise that theme's cards. */
-        theme: String? = null,
     ): SessionState {
+        val level = decks.displayLevel()
         val names = players.map { it.name }
         val uids = players.map { it.uid }
         return when (game) {
-            GameId.TRUTH_OR_DARE -> SessionState(seq, game, level, uids, hostUid, tod = initialTruthOrDareState(names, level, library, theme))
-            GameId.SPIN_THE_BOTTLE -> SessionState(seq, game, level, uids, hostUid, spin = initialSpinState(names, level, library, theme))
+            GameId.TRUTH_OR_DARE -> SessionState(seq, game, level, uids, hostUid, tod = initialTruthOrDareState(names, decks, library))
+            GameId.SPIN_THE_BOTTLE -> SessionState(seq, game, level, uids, hostUid, spin = initialSpinState(names, decks, library))
             GameId.CUP_PONG -> {
                 require(players.size == 2) { "Cup Pong is 1v1" }
-                SessionState(seq, game, level, uids, hostUid, cupPong = initialCupPongState(names, level, library, theme))
+                SessionState(seq, game, level, uids, hostUid, cupPong = initialCupPongState(names, decks, library))
             }
             GameId.MOST_LIKELY_TO -> {
                 require(players.size >= GameId.MOST_LIKELY_TO.minPlayers) { "$game needs ${GameId.MOST_LIKELY_TO.minPlayers} players" }
                 SessionState(
                     seq, game, level, uids, hostUid,
-                    mostLikely = initialMostLikelyState(names, level, library, random, voting = true, theme = theme),
+                    mostLikely = initialMostLikelyState(names, decks, library, random, voting = true),
                 )
             }
             // Never reached: LobbySession.startGame refuses a game that doesn't play online.

@@ -3,7 +3,9 @@ package com.mehmetbozkurt.clink.game.mostlikely
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.Deck
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.displayLevel
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -113,26 +115,25 @@ internal fun MlPhase.tapGuardKey(): Any = if (this is MlPhase.Voting) cardId els
 
 fun initialMostLikelyState(
     players: List<String>,
-    level: Level,
+    /** Draws from every deck; the state's level is their strongest level. */
+    decks: List<DeckChoice>,
     library: ContentLibrary,
     random: Random,
     voting: Boolean = false,
-    /** Null plays the base [level]; otherwise that theme's cards. */
-    theme: String? = null,
 ): MostLikelyState {
-    val promptDeck = Deck.of(library.cardIds(CardType.MOST_LIKELY, level, theme))
+    val promptDeck = Deck.of(library.cardIds(CardType.MOST_LIKELY, decks))
     val drawn = promptDeck.draw(random)
     val empty = List<Int?>(players.size) { null }
     return MostLikelyState(
         players = players,
-        level = level,
+        level = decks.displayLevel(),
         phase = when {
             drawn == null -> MlPhase.NoPrompts
             voting -> MlPhase.Voting(drawn.first, empty)
             else -> MlPhase.ShowingPrompt(drawn.first)
         },
         promptDeck = drawn?.second ?: promptDeck,
-        penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
+        penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, decks)),
         picks = List(players.size) { 0 },
         voting = voting,
     )

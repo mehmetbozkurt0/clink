@@ -3,7 +3,9 @@ package com.mehmetbozkurt.clink.game.neverhaveiever
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.Deck
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.displayLevel
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -21,9 +23,9 @@ sealed interface NeverAction {
     data object Next : NeverAction
 }
 
-/** [theme] null plays the base [level]; otherwise that theme's cards. */
-fun initialNeverHaveIEverState(level: Level, library: ContentLibrary, random: Random, theme: String? = null): NeverHaveIEverState {
-    val deck = Deck.of(library.cardIds(CardType.NEVER_HAVE_I_EVER, level, theme))
+/** Draws from every deck in [decks]; the state's level is their strongest level. */
+fun initialNeverHaveIEverState(decks: List<DeckChoice>, library: ContentLibrary, random: Random): NeverHaveIEverState {
+    val deck = Deck.of(library.cardIds(CardType.NEVER_HAVE_I_EVER, decks))
     val drawn = deck.draw(random)
-    return NeverHaveIEverState(level = level, deck = drawn?.second ?: deck, cardId = drawn?.first)
+    return NeverHaveIEverState(level = decks.displayLevel(), deck = drawn?.second ?: deck, cardId = drawn?.first)
 }

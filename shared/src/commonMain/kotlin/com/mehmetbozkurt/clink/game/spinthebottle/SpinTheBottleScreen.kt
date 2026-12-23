@@ -42,7 +42,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
-import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.answered
 import com.mehmetbozkurt.clink.resources.asks_answers
@@ -69,11 +69,11 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun SpinTheBottleScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
+fun SpinTheBottleScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { SpinTheBottleViewModel(players, level, container.library, container.random, theme) }
+    val viewModel = viewModel { SpinTheBottleViewModel(players, decks, container.library, container.random) }
     val state by viewModel.state.collectAsState()
-    TeaserEndOffer(level, theme, listOf(state.penaltyDeck), onSeePlus)
+    TeaserEndOffer(decks, listOf(state.penaltyDeck), onSeePlus)
     val haptics = LocalHapticFeedback.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()

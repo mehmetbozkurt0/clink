@@ -1,6 +1,7 @@
 package com.mehmetbozkurt.clink.ui.navigation
 
 import androidx.navigation.NavDestination.Companion.hasRoute
+import com.mehmetbozkurt.clink.purchase.cleanDecks
 import com.mehmetbozkurt.clink.purchase.homePlus
 import com.mehmetbozkurt.clink.purchase.storeDot
 import androidx.compose.animation.core.tween
@@ -9,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -29,7 +31,11 @@ import com.mehmetbozkurt.clink.account.Avatars
 import com.mehmetbozkurt.clink.account.PlayGate
 import com.mehmetbozkurt.clink.account.saveGuestProfile
 import com.mehmetbozkurt.clink.account.suggestedName
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.decksFromKeys
+import com.mehmetbozkurt.clink.content.displayLevel
+import com.mehmetbozkurt.clink.content.keys
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.cuppong.CupPongScreen
 import com.mehmetbozkurt.clink.game.cuppong.CupPongSetupScreen
@@ -46,6 +52,7 @@ import com.mehmetbozkurt.clink.resources.done_button
 import com.mehmetbozkurt.clink.resources.err_lobby_create
 import com.mehmetbozkurt.clink.resources.start_button
 import com.mehmetbozkurt.clink.resources.try_again
+import com.mehmetbozkurt.clink.ui.components.LocalMixedDeck
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
 import com.mehmetbozkurt.clink.ui.online.JoinScreen
 import com.mehmetbozkurt.clink.ui.online.OnlineRoomScreen
@@ -74,26 +81,29 @@ private const val PredictiveFadeMillis = TransitionMillis * 3 / 10
 
 @Composable
 fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
+    val container = LocalAppContainer.current
+
     /** [matchWinner]/[matchLoser]: Cup Pong's previous match, so the winner stays on. */
     fun startGame(
         game: GameId,
         players: List<String>,
-        level: Level,
+        decks: List<DeckChoice>,
         matchWinner: Int? = null,
         matchLoser: Int? = null,
-        theme: String? = null,
         options: NavOptionsBuilder.() -> Unit = {},
     ) {
+        // Rights may have changed since the choice (e.g. Clink+ lapsed before "Play again"): spec 2026-12-23-deck-mix.
+        val keys = container.entitlements.value.cleanDecks(decks).keys()
         val route: Any = when (game) {
-            GameId.TRUTH_OR_DARE -> TruthOrDareRoute(players, level, theme)
-            GameId.SPIN_THE_BOTTLE -> SpinTheBottleRoute(players, level, theme)
-            GameId.MOST_LIKELY_TO -> MostLikelyRoute(players, level, theme)
-            GameId.NEVER_HAVE_I_EVER -> NeverHaveIEverRoute(level, theme)
+            GameId.TRUTH_OR_DARE -> TruthOrDareRoute(players, keys)
+            GameId.SPIN_THE_BOTTLE -> SpinTheBottleRoute(players, keys)
+            GameId.MOST_LIKELY_TO -> MostLikelyRoute(players, keys)
+            GameId.NEVER_HAVE_I_EVER -> NeverHaveIEverRoute(keys)
             GameId.CUP_PONG -> if (players.size == 2) {
                 val matchup = suggestedMatchup(2, matchWinner, matchLoser)
-                CupPongRoute(players, level, matchup.first, matchup.second, theme)
+                CupPongRoute(players, keys, matchup.first, matchup.second)
             } else {
-                CupPongSetupRoute(players, level, matchWinner, matchLoser, theme)
+                CupPongSetupRoute(players, keys, matchWinner, matchLoser)
             }
         }
         navController.navigate(route, options)
@@ -104,7 +114,6 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
 
     // The host and their profile (spec §4: the host needs an account). Loaded when the user changes, so the
     // Welcome badge shows up; Play asks the session where to go.
-    val container = LocalAppContainer.current
     val session = remember(container) { AccountSession(container.auth, container.profiles) }
     val scope = rememberCoroutineScope()
     val user by container.auth.user.collectAsState()
@@ -329,7 +338,8 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             }
             LevelSelectScreen(
                 game = route.game,
-                onChoice = { level, theme -> entry.ifResumed { create(level, theme) } },
+                // Online mixing arrives with the lobby's deck list; until then the first choice.
+                onChoice = { decks -> entry.ifResumed { create(decks.first().level, decks.first().theme) } },
                 onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
                 onBack = { entry.back() },
             )
@@ -368,58 +378,61 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             val route = entry.toRoute<LevelRoute>()
             LevelSelectScreen(
                 game = route.game,
-                onChoice = { level, theme -> entry.ifResumed { startGame(route.game, route.players, level, theme = theme) } },
+                onChoice = { decks -> entry.ifResumed { startGame(route.game, route.players, decks) } },
                 onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
                 onBack = { entry.back() },
             )
         }
         composable<MostLikelyRoute> { entry ->
             val route = entry.toRoute<MostLikelyRoute>()
-            MostLikelyScreen(
-                players = route.players,
-                level = route.level,
-                theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
-                onEnd = {
-                    entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.MOST_LIKELY_TO, route.players, route.level, theme = route.theme)) {
-                            popUpTo<MostLikelyRoute> { inclusive = true }
+            CompositionLocalProvider(LocalMixedDeck provides (route.decks.size > 1)) {
+                MostLikelyScreen(
+                    players = route.players,
+                    decks = decksFromKeys(route.decks),
+                    onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                    onEnd = {
+                        entry.ifResumed {
+                            navController.navigate(GameOverRoute(GameId.MOST_LIKELY_TO, route.players, route.decks)) {
+                                popUpTo<MostLikelyRoute> { inclusive = true }
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
+            }
         }
         composable<TruthOrDareRoute> { entry ->
             val route = entry.toRoute<TruthOrDareRoute>()
-            TruthOrDareScreen(
-                players = route.players,
-                level = route.level,
-                theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
-                onEnd = {
-                    entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.TRUTH_OR_DARE, route.players, route.level, theme = route.theme)) {
-                            popUpTo<TruthOrDareRoute> { inclusive = true }
+            CompositionLocalProvider(LocalMixedDeck provides (route.decks.size > 1)) {
+                TruthOrDareScreen(
+                    players = route.players,
+                    decks = decksFromKeys(route.decks),
+                    onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                    onEnd = {
+                        entry.ifResumed {
+                            navController.navigate(GameOverRoute(GameId.TRUTH_OR_DARE, route.players, route.decks)) {
+                                popUpTo<TruthOrDareRoute> { inclusive = true }
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
+            }
         }
         composable<SpinTheBottleRoute> { entry ->
             val route = entry.toRoute<SpinTheBottleRoute>()
-            SpinTheBottleScreen(
-                players = route.players,
-                level = route.level,
-                theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
-                onEnd = {
-                    entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.SPIN_THE_BOTTLE, route.players, route.level, theme = route.theme)) {
-                            popUpTo<SpinTheBottleRoute> { inclusive = true }
+            CompositionLocalProvider(LocalMixedDeck provides (route.decks.size > 1)) {
+                SpinTheBottleScreen(
+                    players = route.players,
+                    decks = decksFromKeys(route.decks),
+                    onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                    onEnd = {
+                        entry.ifResumed {
+                            navController.navigate(GameOverRoute(GameId.SPIN_THE_BOTTLE, route.players, route.decks)) {
+                                popUpTo<SpinTheBottleRoute> { inclusive = true }
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
+            }
         }
         composable<CupPongSetupRoute> { entry ->
             val route = entry.toRoute<CupPongSetupRoute>()
@@ -429,7 +442,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 previousWinner = route.previousWinner,
                 onStart = { matchup ->
                     entry.ifResumed {
-                        navController.navigate(CupPongRoute(route.players, route.level, matchup.first, matchup.second, route.theme)) {
+                        navController.navigate(CupPongRoute(route.players, route.decks, matchup.first, matchup.second)) {
                             popUpTo<CupPongSetupRoute> { inclusive = true }
                         }
                     }
@@ -440,41 +453,43 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<CupPongRoute> { entry ->
             val route = entry.toRoute<CupPongRoute>()
             val matchIndexes = listOf(route.first, route.second)
-            CupPongScreen(
-                players = matchIndexes.map { route.players[it] },
-                playerIndexes = matchIndexes,
-                level = route.level,
-                theme = route.theme,
-                onMatchOver = { winner, loser ->
-                    entry.ifResumed {
-                        navController.navigate(
-                            GameOverRoute(GameId.CUP_PONG, route.players, route.level, matchIndexes[winner], matchIndexes[loser], route.theme),
-                        ) { popUpTo<CupPongRoute> { inclusive = true } }
-                    }
-                },
-                onEnd = {
-                    entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.CUP_PONG, route.players, route.level, theme = route.theme)) {
-                            popUpTo<CupPongRoute> { inclusive = true }
+            CompositionLocalProvider(LocalMixedDeck provides (route.decks.size > 1)) {
+                CupPongScreen(
+                    players = matchIndexes.map { route.players[it] },
+                    playerIndexes = matchIndexes,
+                    decks = decksFromKeys(route.decks),
+                    onMatchOver = { winner, loser ->
+                        entry.ifResumed {
+                            navController.navigate(
+                                GameOverRoute(GameId.CUP_PONG, route.players, route.decks, matchIndexes[winner], matchIndexes[loser]),
+                            ) { popUpTo<CupPongRoute> { inclusive = true } }
                         }
-                    }
-                },
-            )
+                    },
+                    onEnd = {
+                        entry.ifResumed {
+                            navController.navigate(GameOverRoute(GameId.CUP_PONG, route.players, route.decks)) {
+                                popUpTo<CupPongRoute> { inclusive = true }
+                            }
+                        }
+                    },
+                )
+            }
         }
         composable<NeverHaveIEverRoute> { entry ->
             val route = entry.toRoute<NeverHaveIEverRoute>()
-            NeverHaveIEverScreen(
-                level = route.level,
-                theme = route.theme,
-                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
-                onEnd = {
-                    entry.ifResumed {
-                        navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.level, theme = route.theme)) {
-                            popUpTo<NeverHaveIEverRoute> { inclusive = true }
+            CompositionLocalProvider(LocalMixedDeck provides (route.decks.size > 1)) {
+                NeverHaveIEverScreen(
+                    decks = decksFromKeys(route.decks),
+                    onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                    onEnd = {
+                        entry.ifResumed {
+                            navController.navigate(GameOverRoute(GameId.NEVER_HAVE_I_EVER, emptyList(), route.decks)) {
+                                popUpTo<NeverHaveIEverRoute> { inclusive = true }
+                            }
                         }
-                    }
-                },
-            )
+                    },
+                )
+            }
         }
         composable<StoreRoute> { entry ->
             val route = entry.toRoute<StoreRoute>()
@@ -499,10 +514,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             val route = entry.toRoute<GameOverRoute>()
             GameOverScreen(
                 game = route.game,
-                level = route.level,
+                level = decksFromKeys(route.decks).displayLevel(),
                 onPlayAgain = {
                     entry.ifResumed {
-                        startGame(route.game, route.players, route.level, route.matchWinner, route.matchLoser, route.theme) {
+                        startGame(route.game, route.players, decksFromKeys(route.decks), route.matchWinner, route.matchLoser) {
                             popUpTo<GameOverRoute> { inclusive = true }
                         }
                     }

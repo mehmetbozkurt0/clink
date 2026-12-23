@@ -32,6 +32,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.done_button
@@ -66,11 +67,11 @@ import org.jetbrains.compose.resources.stringResource
  * game ends on a summary of who was picked most.
  */
 @Composable
-fun MostLikelyScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
+fun MostLikelyScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { MostLikelyViewModel(players, level, container.library, container.random, theme) }
+    val viewModel = viewModel { MostLikelyViewModel(players, decks, container.library, container.random) }
     val state by viewModel.state.collectAsState()
-    TeaserEndOffer(level, theme, listOf(state.promptDeck), onSeePlus)
+    TeaserEndOffer(decks, listOf(state.promptDeck), onSeePlus)
     val haptics = LocalHapticFeedback.current
     var confirmEnd by remember { mutableStateOf(false) }
     val tapGuard = rememberPhaseTapGuard(state.phase)

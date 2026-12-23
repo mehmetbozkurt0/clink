@@ -4,7 +4,9 @@ import kotlinx.serialization.Serializable
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.Deck
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.displayLevel
 
 /**
  * The UI animates the bottle toward [lastAngle] (or [lastTarget]'s centre, for states from before stop angles)
@@ -56,13 +58,13 @@ fun SpinState.stopAngle(): Float? = lastAngle ?: lastTarget?.let { target ->
     seats.indexOf(target).takeIf { it >= 0 }?.let { playerAngleDegrees(it, seats.size) }
 }
 
-/** [theme] null plays the base [level]; otherwise that theme's cards. */
-fun initialSpinState(players: List<String>, level: Level, library: ContentLibrary, theme: String? = null) = SpinState(
+/** Draws from every deck in [decks]; [SpinState.level] is their strongest level. */
+fun initialSpinState(players: List<String>, decks: List<DeckChoice>, library: ContentLibrary) = SpinState(
     players = players,
-    level = level,
+    level = decks.displayLevel(),
     spinner = 0,
     phase = SpinPhase.ReadyToSpin(landedOnSelf = false),
-    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
+    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, decks)),
     spinCount = 0,
     lastTarget = null,
     notice = null,

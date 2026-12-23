@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.testing.SequenceRandom
@@ -23,7 +24,7 @@ class SpinTheBottleReducerTest {
     private fun SpinState.after(random: Random, vararg actions: SpinAction) =
         actions.fold(this) { state, action -> SpinTheBottleReducer.reduce(state, action, random) }
 
-    private val start = initialSpinState(players, Level.CASUAL, withPenalty)
+    private val start = initialSpinState(players, listOf(DeckChoice(Level.CASUAL)), withPenalty)
 
     @Test
     fun spin_landsOnOtherPlayer_asksThem() {
@@ -70,7 +71,7 @@ class SpinTheBottleReducerTest {
 
     @Test
     fun refuseWithEmptyPenaltyDeck_actsLikeAnswered() {
-        val state = initialSpinState(players, Level.CASUAL, noPenalty)
+        val state = initialSpinState(players, listOf(DeckChoice(Level.CASUAL)), noPenalty)
             .after(SequenceRandom(900), SpinAction.Spin, SpinAction.Refuse)
         assertEquals(2, state.spinner)
         assertEquals(SpinPhase.ReadyToSpin(landedOnSelf = false), state.phase)
@@ -79,7 +80,7 @@ class SpinTheBottleReducerTest {
 
     @Test
     fun nextSpinClearsNotice() {
-        val state = initialSpinState(players, Level.CASUAL, noPenalty)
+        val state = initialSpinState(players, listOf(DeckChoice(Level.CASUAL)), noPenalty)
             .after(SequenceRandom(900, 0), SpinAction.Spin, SpinAction.Refuse, SpinAction.Spin)
         assertEquals(SpinPhase.Asking(2, 1), state.phase)
         assertNull(state.notice)
@@ -89,7 +90,7 @@ class SpinTheBottleReducerTest {
     fun twoPlayers_alternateAndNeverStick() {
         // Two players: player 0's half is centred at 270° (the top), player 1's at 90°.
         val random = SequenceRandom(2700, 900, 900, 2700)
-        var state = initialSpinState(listOf("A", "B"), Level.CASUAL, withPenalty)
+        var state = initialSpinState(listOf("A", "B"), listOf(DeckChoice(Level.CASUAL)), withPenalty)
 
         state = state.after(random, SpinAction.Spin)
         assertEquals(SpinPhase.ReadyToSpin(landedOnSelf = true), state.phase)
@@ -130,7 +131,7 @@ class SpinTheBottleReducerTest {
 
     @Test
     fun spinNeverLandsOnAnAbsentSeat() {
-        val five = initialSpinState(players + "Ece", Level.CASUAL, withPenalty).copy(absentSeats = setOf(1, 3))
+        val five = initialSpinState(players + "Ece", listOf(DeckChoice(Level.CASUAL)), withPenalty).copy(absentSeats = setOf(1, 3))
         val random = Random(3)
         repeat(500) {
             val state = five.after(random, SpinAction.Spin)

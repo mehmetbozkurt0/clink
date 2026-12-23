@@ -35,6 +35,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cp_hint
@@ -74,14 +75,13 @@ internal data class Flight(val thrower: Int, val cupsBefore: Set<Int>, val resul
 @Composable
 fun CupPongScreen(
     players: List<String>,
-    level: Level,
+    decks: List<DeckChoice>,
     onMatchOver: (winner: Int, loser: Int) -> Unit,
     onEnd: () -> Unit,
     playerIndexes: List<Int>,
-    theme: String? = null,
 ) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { CupPongViewModel(players, level, container.library, container.random, theme) }
+    val viewModel = viewModel { CupPongViewModel(players, decks, container.library, container.random) }
     val state by viewModel.state.collectAsState()
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()

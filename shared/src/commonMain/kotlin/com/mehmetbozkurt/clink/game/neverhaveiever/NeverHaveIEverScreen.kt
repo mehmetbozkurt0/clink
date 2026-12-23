@@ -26,7 +26,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
-import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.done_button
 import com.mehmetbozkurt.clink.resources.game_never
@@ -47,11 +47,11 @@ import org.jetbrains.compose.resources.stringResource
 
 /** One card in the middle; tapping it or "Next card" draws the next (spec 2026-12-01-never-have-i-ever). */
 @Composable
-fun NeverHaveIEverScreen(level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
+fun NeverHaveIEverScreen(decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { NeverHaveIEverViewModel(level, container.library, container.random, theme) }
+    val viewModel = viewModel { NeverHaveIEverViewModel(decks, container.library, container.random) }
     val state by viewModel.state.collectAsState()
-    TeaserEndOffer(level, theme, listOf(state.deck), onSeePlus)
+    TeaserEndOffer(decks, listOf(state.deck), onSeePlus)
     var confirmEnd by remember { mutableStateOf(false) }
     // Keyed on the deck, not the card: with a one-card level the card id never changes, but the deck does.
     val tapGuard = rememberPhaseTapGuard(state.deck)

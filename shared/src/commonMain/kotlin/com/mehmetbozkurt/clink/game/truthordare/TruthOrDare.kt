@@ -4,7 +4,9 @@ import kotlinx.serialization.Serializable
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.Deck
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.displayLevel
 
 @Serializable
 data class TruthOrDareState(
@@ -44,14 +46,14 @@ sealed interface TodAction {
     data object PenaltyDone : TodAction
 }
 
-/** [theme] null plays the base [level]; otherwise that theme's cards ([level] is then the theme's level). */
-fun initialTruthOrDareState(players: List<String>, level: Level, library: ContentLibrary, theme: String? = null) = TruthOrDareState(
+/** Draws from every deck in [decks]; [TruthOrDareState.level] is their strongest level. */
+fun initialTruthOrDareState(players: List<String>, decks: List<DeckChoice>, library: ContentLibrary) = TruthOrDareState(
     players = players,
-    level = level,
+    level = decks.displayLevel(),
     currentPlayer = 0,
     phase = TodPhase.Choosing,
-    truthDeck = Deck.of(library.cardIds(CardType.TRUTH, level, theme)),
-    dareDeck = Deck.of(library.cardIds(CardType.DARE, level, theme)),
-    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
+    truthDeck = Deck.of(library.cardIds(CardType.TRUTH, decks)),
+    dareDeck = Deck.of(library.cardIds(CardType.DARE, decks)),
+    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, decks)),
     notice = null,
 )

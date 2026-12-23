@@ -48,6 +48,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.CardType
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.dare
@@ -82,11 +83,11 @@ import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
-fun TruthOrDareScreen(players: List<String>, level: Level, onEnd: () -> Unit, theme: String? = null, onSeePlus: () -> Unit = {}) {
+fun TruthOrDareScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: () -> Unit = {}) {
     val container = LocalAppContainer.current
-    val viewModel = viewModel { TruthOrDareViewModel(players, level, container.library, container.random, theme) }
+    val viewModel = viewModel { TruthOrDareViewModel(players, decks, container.library, container.random) }
     val state by viewModel.state.collectAsState()
-    TeaserEndOffer(level, theme, listOf(state.truthDeck, state.dareDeck), onSeePlus)
+    TeaserEndOffer(decks, listOf(state.truthDeck, state.dareDeck), onSeePlus)
     val haptics = LocalHapticFeedback.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()

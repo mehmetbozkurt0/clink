@@ -1,6 +1,7 @@
 package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
 import kotlinx.coroutines.CancellationException
@@ -263,7 +264,7 @@ class LobbySession internal constructor(
         if (!enough) return false
         mutex.withLock {
             val next = HostReferee.start(
-                meta.game, meta.level, chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid, theme = meta.theme,
+                meta.game, listOf(DeckChoice(meta.level, meta.theme)), chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid,
             )
             if (!write { repo.setMeta(lobbyId, meta.game, meta.level, LobbyStatus.PLAYING, meta.theme) }) return false
             update(next)

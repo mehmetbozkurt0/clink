@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.game.GameId
@@ -46,7 +47,7 @@ class HostRefereeTest {
     private val d = Member("d", "Elif", "bird", 4)
 
     private fun start(game: GameId, vararg players: Member) =
-        HostReferee.start(game, Level.CASUAL, players.toList(), library, random, hostUid = players.first().uid)
+        HostReferee.start(game, listOf(DeckChoice(Level.CASUAL)), players.toList(), library, random, hostUid = players.first().uid)
     private fun SessionState.act(uid: String, action: OnlineAction) = HostReferee.apply(this, uid, action, random)
 
     // Truth or Dare

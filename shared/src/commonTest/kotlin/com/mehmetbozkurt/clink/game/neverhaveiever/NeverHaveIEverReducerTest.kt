@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import kotlin.random.Random
@@ -27,7 +28,7 @@ class NeverHaveIEverReducerTest {
     private val hardOnly = ContentLibrary(listOf(pack("n", CardType.NEVER_HAVE_I_EVER, Level.HARD, "n1")))
 
     private fun start(library: ContentLibrary = casual) =
-        initialNeverHaveIEverState(Level.CASUAL, library, Random(0))
+        initialNeverHaveIEverState(listOf(DeckChoice(Level.CASUAL)), library, Random(0))
 
     private fun NeverHaveIEverState.next() = NeverHaveIEverReducer.reduce(this, NeverAction.Next, Random(0))
 

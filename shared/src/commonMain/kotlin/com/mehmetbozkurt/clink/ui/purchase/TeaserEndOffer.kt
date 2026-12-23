@@ -9,7 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.Deck
-import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.purchase.DeckAccess
 import com.mehmetbozkurt.clink.purchase.deckAccess
 import com.mehmetbozkurt.clink.resources.Res
@@ -26,9 +26,11 @@ import org.jetbrains.compose.resources.stringResource
  * come round again. One-phone games only.
  */
 @Composable
-fun TeaserEndOffer(level: Level, theme: String?, decks: List<Deck>, onSeePlus: () -> Unit) {
+fun TeaserEndOffer(choices: List<DeckChoice>, decks: List<Deck>, onSeePlus: () -> Unit) {
     val entitlements by LocalAppContainer.current.entitlements.collectAsState()
-    val teaser = theme == null && deckAccess(level, null, entitlements) == DeckAccess.Teaser
+    // Only a single base deck can be the preview; a mix needs Clink+ (spec 2026-12-23-deck-mix).
+    val single = choices.singleOrNull()
+    val teaser = single != null && single.theme == null && deckAccess(single.level, null, entitlements) == DeckAccess.Teaser
     val now = decks.map { it.exhausted }
     // Whether each deck was used up when last seen; one that was and no longer is has just started over.
     var seen by remember { mutableStateOf(now) }

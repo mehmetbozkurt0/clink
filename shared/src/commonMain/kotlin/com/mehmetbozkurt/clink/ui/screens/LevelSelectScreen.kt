@@ -23,6 +23,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.LocalAppContainer
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Theme
 import com.mehmetbozkurt.clink.game.GameId
@@ -60,13 +61,13 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The base levels, then the theme packs that fit [game] (spec 2026-12-01-clink-plus). Spicy, and a Spicy theme, ask
- * for the 18+ confirmation every time. [onChoice] gets the level and the theme (null for a base level); a locked
+ * for the 18+ confirmation every time. [onChoice] gets the decks to play (one, or a Clink+ mix); a locked
  * theme goes to [onPaywall] with its id. A Clink+ user can spend a pick on a theme here.
  */
 @Composable
 fun LevelSelectScreen(
     game: GameId,
-    onChoice: (Level, String?) -> Unit,
+    onChoice: (List<DeckChoice>) -> Unit,
     onPaywall: (String?) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -83,7 +84,7 @@ fun LevelSelectScreen(
     var pickFailed by remember { mutableStateOf(false) }
 
     fun choose(level: Level, theme: String?) {
-        if (level.needsAdultConfirmation()) askAdult = level to theme else onChoice(level, theme)
+        if (level.needsAdultConfirmation()) askAdult = level to theme else onChoice(listOf(DeckChoice(level, theme)))
     }
 
     fun pick(theme: Theme) {
@@ -158,7 +159,7 @@ fun LevelSelectScreen(
         AdultConfirmDialog(
             onConfirm = {
                 askAdult = null
-                onChoice(level, theme)
+                onChoice(listOf(DeckChoice(level, theme)))
             },
             onDismiss = { askAdult = null },
         )

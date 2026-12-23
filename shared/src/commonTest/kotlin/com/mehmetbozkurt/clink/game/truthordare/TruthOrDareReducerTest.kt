@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.testing.SequenceRandom
@@ -32,7 +33,7 @@ class TruthOrDareReducerTest {
     private fun TruthOrDareState.after(vararg actions: TodAction, random: Random = Random(0)) =
         actions.fold(this) { state, action -> TruthOrDareReducer.reduce(state, action, random) }
 
-    private val start = initialTruthOrDareState(players, Level.CASUAL, casual)
+    private val start = initialTruthOrDareState(players, listOf(DeckChoice(Level.CASUAL)), casual)
 
     @Test
     fun pickTruth_showsTruthCardForCurrentPlayer() {
@@ -69,7 +70,7 @@ class TruthOrDareReducerTest {
 
     @Test
     fun pickWithEmptyDeck_staysChoosingWithNotice() {
-        val state = initialTruthOrDareState(players, Level.SPICY, spicyTruthsOnly).after(TodAction.Pick(CardType.DARE))
+        val state = initialTruthOrDareState(players, listOf(DeckChoice(Level.SPICY)), spicyTruthsOnly).after(TodAction.Pick(CardType.DARE))
         assertEquals(TodPhase.Choosing, state.phase)
         assertEquals(TodNotice.NO_DARE_CARDS, state.notice)
         assertEquals(0, state.currentPlayer)
@@ -77,7 +78,7 @@ class TruthOrDareReducerTest {
 
     @Test
     fun refuseWithEmptyPenaltyDeck_advancesWithNotice() {
-        val state = initialTruthOrDareState(players, Level.SPICY, spicyTruthsOnly)
+        val state = initialTruthOrDareState(players, listOf(DeckChoice(Level.SPICY)), spicyTruthsOnly)
             .after(TodAction.Pick(CardType.TRUTH), TodAction.Refuse)
         assertEquals(1, state.currentPlayer)
         assertEquals(TodPhase.Choosing, state.phase)
@@ -102,7 +103,7 @@ class TruthOrDareReducerTest {
 
     @Test
     fun nextSuccessfulActionClearsNotice() {
-        val noticed = initialTruthOrDareState(players, Level.SPICY, spicyTruthsOnly).after(TodAction.Pick(CardType.DARE))
+        val noticed = initialTruthOrDareState(players, listOf(DeckChoice(Level.SPICY)), spicyTruthsOnly).after(TodAction.Pick(CardType.DARE))
         assertEquals(TodNotice.NO_DARE_CARDS, noticed.notice)
 
         val picked = noticed.after(TodAction.Pick(CardType.TRUTH))

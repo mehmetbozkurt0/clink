@@ -4,7 +4,9 @@ import kotlinx.serialization.Serializable
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.Deck
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.displayLevel
 
 /**
  * One 1v1 match. [players] holds exactly the two match players (index 0 throws first);
@@ -41,15 +43,15 @@ sealed interface CpAction {
     data class Throw(val input: ThrowInput) : CpAction
 }
 
-/** [theme] null plays the base [level]; otherwise that theme's cards. */
-fun initialCupPongState(players: List<String>, level: Level, library: ContentLibrary, theme: String? = null) = CupPongState(
+/** Draws from every deck in [decks]; [CupPongState.level] is their strongest level. */
+fun initialCupPongState(players: List<String>, decks: List<DeckChoice>, library: ContentLibrary) = CupPongState(
     players = players,
-    level = level,
+    level = decks.displayLevel(),
     thrower = 0,
     cups = listOf(CupPongPhysics.ALL_CUPS, CupPongPhysics.ALL_CUPS),
     phase = CpPhase.Aiming,
     throwCount = 0,
     lastThrow = null,
-    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, level, theme)),
+    penaltyDeck = Deck.of(library.cardIds(CardType.PENALTY, decks)),
     notice = null,
 )

@@ -4,6 +4,7 @@ import com.mehmetbozkurt.clink.content.Access
 import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import kotlin.random.Random
@@ -19,7 +20,7 @@ class CupPongReducerTest {
     )
     private val noPenalty = ContentLibrary(emptyList())
 
-    private val start = initialCupPongState(players, Level.CASUAL, withPenalty)
+    private val start = initialCupPongState(players, listOf(DeckChoice(Level.CASUAL)), withPenalty)
 
     private fun CupPongState.after(vararg actions: CpAction) =
         actions.fold(this) { state, action -> CupPongReducer.reduce(state, action, Random(0)) }
@@ -51,7 +52,7 @@ class CupPongReducerTest {
 
     @Test
     fun emptyPenaltyPoolStillEndsTheMatch() {
-        val state = initialCupPongState(players, Level.CASUAL, noPenalty)
+        val state = initialCupPongState(players, listOf(DeckChoice(Level.CASUAL)), noPenalty)
             .copy(cups = listOf(all, setOf(2)))
             .after(CpAction.Throw(aimAt(CupPongPhysics.cups[2])))
         assertEquals(CpPhase.MatchOver(winner = 0, loser = 1, penaltyCardId = null), state.phase)
