@@ -3,6 +3,8 @@ package com.mehmetbozkurt.clink.ui.settings
 import com.mehmetbozkurt.clink.resources.cd_store
 import com.mehmetbozkurt.clink.purchase.RestoreResult
 import com.mehmetbozkurt.clink.purchase.restorePurchases
+import com.mehmetbozkurt.clink.purchase.canWriteDecks
+import com.mehmetbozkurt.clink.resources.own_decks
 import com.mehmetbozkurt.clink.resources.settings_hidden_cards
 import com.mehmetbozkurt.clink.ui.purchase.RestoreRow
 import com.mehmetbozkurt.clink.ui.components.TapeLabel
@@ -134,6 +136,7 @@ fun SettingsScreen(
     onSignIn: () -> Unit,
     onClinkPlus: () -> Unit = {},
     onHiddenCards: () -> Unit = {},
+    onMyDecks: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
@@ -141,6 +144,7 @@ fun SettingsScreen(
     val user by container.auth.user.collectAsState()
     val prefs by container.prefs.prefs.collectAsState()
     val entitlements by container.entitlements.collectAsState()
+    val ownDecks by container.customDecks.decks.collectAsState()
     val customer by container.billing.customer.collectAsState()
     val library by container.content.library.collectAsState()
     val hiddenCount = hiddenCardTexts(prefs, library, Locale.current.language).size
@@ -242,6 +246,7 @@ fun SettingsScreen(
                 // Non-Plus players reach the store through "Get Clink+" above.
                 LinkRow(Res.string.cd_store, onClinkPlus)
             }
+            if (entitlements.canWriteDecks || ownDecks.isNotEmpty()) LinkRow(Res.string.own_decks, onMyDecks)
             if (hiddenCount > 0) LinkRow(stringResource(Res.string.settings_hidden_cards, hiddenCount), onHiddenCards)
             // Purchases belong to a Google account; a guest restores from the store, which signs them in first.
             if (showsAccountSection(user)) {
@@ -326,7 +331,7 @@ fun SettingsScreen(
                 busy = true
                 deleteFailed = false
                 scope.launch {
-                    val result = deleteAccount(container.auth, container.profiles) {
+                    val result = deleteAccount(container.auth, container.profiles, container.customDecks::deleteAll) {
                         when (val token = container.googleIdTokens.request()) {
                             is GoogleIdToken.Ok ->
                                 if (runCatching { container.auth.reauthenticateWithGoogle(token.idToken) }.isSuccess) ReauthResult.DONE

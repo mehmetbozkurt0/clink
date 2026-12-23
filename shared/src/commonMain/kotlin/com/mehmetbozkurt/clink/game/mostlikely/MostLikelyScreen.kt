@@ -105,12 +105,12 @@ fun MostLikelyScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () -
             is MlPhase.ShowingPrompt, is MlPhase.ShowingPenalty -> Round(
                 level = state.level,
                 card = when (phase) {
-                    is MlPhase.ShowingPrompt -> DeckCard.Question(phase, container.library.text(phase.cardId, Locale.current.language))
+                    is MlPhase.ShowingPrompt -> DeckCard.Question(phase, viewModel.library.text(phase.cardId, Locale.current.language))
                     else -> (phase as MlPhase.ShowingPenalty).let { penalty ->
                         DeckCard.Penalty(
                             key = penalty,
                             names = penalty.picked.map { state.players[it] },
-                            text = penalty.cardId?.let { container.library.text(it, Locale.current.language) },
+                            text = penalty.cardId?.let { viewModel.library.text(it, Locale.current.language) },
                         )
                     }
                 },

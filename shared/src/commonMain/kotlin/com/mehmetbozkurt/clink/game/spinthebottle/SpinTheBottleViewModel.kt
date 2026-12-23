@@ -11,7 +11,8 @@ import kotlin.random.Random
 class SpinTheBottleViewModel(
     players: List<String>,
     decks: List<DeckChoice>,
-    library: ContentLibrary,
+    /** The cards as the game started: its card ids keep their text even if the rights or own decks change meanwhile. */
+    val library: ContentLibrary,
     random: Random,
 ) : ViewModel() {
     private val store = Store(initialSpinState(players, decks, library), SpinTheBottleReducer, random)

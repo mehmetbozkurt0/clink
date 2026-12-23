@@ -155,7 +155,7 @@ fun SpinTheBottleScreen(players: List<String>, decks: List<DeckChoice>, onEnd: (
                 if (!spinning) {
                     PhasePanel(
                         state = state,
-                        penaltyText = { container.library.text(it, Locale.current.language) },
+                        penaltyText = { viewModel.library.text(it, Locale.current.language) },
                         onAnswered = { act(SpinAction.Answered) },
                         onRefuse = { act(SpinAction.Refuse) },
                         onPenaltyDone = { act(SpinAction.PenaltyDone) },

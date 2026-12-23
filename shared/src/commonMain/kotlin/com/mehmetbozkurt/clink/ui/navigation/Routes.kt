@@ -22,6 +22,14 @@ data object SettingsRoute
 @Serializable
 data object HiddenCardsRoute
 
+/** The user's own decks (spec 2026-12-23-custom-decks), from settings and the level screen. */
+@Serializable
+data object MyDecksRoute
+
+/** Writing a new deck, or changing the one with [deckId]. */
+@Serializable
+data class DeckEditorRoute(val deckId: String? = null)
+
 /** A guest's name and avatar, edited from settings and kept on this phone. */
 @Serializable
 data object GuestProfileRoute

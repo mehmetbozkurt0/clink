@@ -165,7 +165,7 @@ fun CupPongScreen(
                 winner = state.players[over.winner],
                 loser = state.players[over.loser],
                 level = state.level,
-                penaltyText = over.penaltyCardId?.let { container.library.text(it, Locale.current.language) },
+                penaltyText = over.penaltyCardId?.let { viewModel.library.text(it, Locale.current.language) },
                 onDone = { tapGuard { onMatchOver(over.winner, over.loser) } },
                 onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } },
                 modifier = Modifier.weight(1f),

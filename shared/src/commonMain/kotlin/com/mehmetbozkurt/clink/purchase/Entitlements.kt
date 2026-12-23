@@ -6,6 +6,7 @@ import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.content.Theme
 import com.mehmetbozkurt.clink.content.displayLevel
+import com.mehmetbozkurt.clink.content.isCustom
 
 /** How many theme packs Clink+ lets a user pick (spec 2026-12-01-clink-plus, rule 3). */
 const val PLUS_PICKS = 2
@@ -56,10 +57,13 @@ val Entitlements.canHide: Boolean get() = plus
 /** The full night summary and sharing it are Clink+ features (spec 2026-12-23-night-summary). */
 val Entitlements.canSeeNight: Boolean get() = plus
 
+/** Writing, changing and playing own decks is a Clink+ feature (spec 2026-12-23-custom-decks). */
+val Entitlements.canWriteDecks: Boolean get() = plus
+
 /** Whether [choice] plays in full now. Base Spicy without Clink+ is only the preview, so it isn't open. */
 fun Entitlements.isOpen(choice: DeckChoice): Boolean = when (val theme = choice.theme) {
     null -> choice.level != Level.SPICY || plus
-    else -> theme in ownedThemes || (plus && theme in picks)
+    else -> theme in ownedThemes || (plus && (theme in picks || choice.isCustom))
 }
 
 /**

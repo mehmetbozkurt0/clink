@@ -509,3 +509,65 @@ Cases:
 2. The current player goes offline on a card (turn skipped) → nothing counted.
 3. Most Likely: everyone still present has voted and the last other voter goes offline → the picked player gets `PICKED` 1, once.
 4. On a member's phone `onNight` is never called.
+
+## Group D1 — Custom deck model (own decks)
+
+Target: `shared/src/commonMain/kotlin/com/mehmetbozkurt/clink/content/CustomDeck.kt`.
+Signatures: `CustomDeck(id, name, level, cards: List<CustomCard>)`, `count(type)`, `missingFor(game): Set<CardType>`,
+`choice: DeckChoice`, `packs(): List<Pack>`, `CustomDeck.newId(random)`, `DeckChoice.isCustom`.
+
+Mocks: none.
+
+Cases:
+1. 5 truths, 5 dares, no penalties → `missingFor(TRUTH_OR_DARE)` empty; `missingFor(CUP_PONG)` = `{PENALTY}`.
+2. 5 truths, 4 dares → `missingFor(TRUTH_OR_DARE)` = `{DARE}`.
+3. `choice` of id `abc`, level HARD → `DeckChoice(HARD, "own_abc")`, `isCustom` true, and `DeckChoice.fromKey(choice.key)` equals it.
+4. `DeckChoice(CASUAL)` and `DeckChoice(HARD, "office")` → `isCustom` false.
+5. `packs()` of 2 truths and 1 dare → 2 packs, both `Access.PLUS`, theme `own_<id>`, the deck's level, cards in order.
+6. `newId(Random(0))` twice from one `Random` → two different ids of 16 characters.
+
+## Group D2 — Own decks in the library and rights
+
+Targets: `ContentLibrary.cardIds(type, decks)`, `ContentStore.create(..., customDecks: StateFlow<List<CustomDeck>>)`,
+`Entitlements.isOpen`, `cleanDecks`, `canWriteDecks`.
+
+Mocks: base packs per level, the existing fake `ContentRepository` parts, `MutableStateFlow` for rights and decks.
+
+Cases:
+1. Own deck with 5 truths → only its 5 truths, no base truths.
+2. Own deck with 2 penalties → its 2 plus the base penalties of its level; no other level's.
+3. Own deck that isn't in the library → the base cards of its level.
+4. A theme pack with 2 penalties → only its 2 (the fallback is for own decks only).
+5. Mix of an own deck without penalties and its own base level → base penalties, each once.
+6. Store with Clink+: a deck added to the flow → its cards are in `library`; removed → gone.
+7. Store without Clink+ → own cards are not in `library`.
+8. `isOpen(own choice)`: with Clink+ true, without false.
+9. `cleanDecks([own, CASUAL])` without Clink+ → `[CASUAL]`; with Clink+ → unchanged.
+
+## Group D3 — Account deletion with decks
+
+Target: `deleteAccount(auth, profiles, deleteDecks, reauth)` in `account/DeleteAccount.kt`.
+
+Mocks: existing `FakeAuth` and `FakeProfiles` of `DeleteAccountTest`, a recording `deleteDecks`.
+
+Cases:
+1. Reauth `DONE` → `deleteDecks` called once with the uid, before the profile is deleted; result `DELETED`.
+2. Reauth `CANCELLED` → `deleteDecks` not called.
+3. `deleteDecks` throws → `FAILED`, profile and user still there.
+
+## Group D4 — Firestore rules for `customDecks`
+
+Target: `firebase/firestore.rules`, `match /customDecks/{deckId}`. New file `firebase/rules-test/firestore.rules.test.js`.
+
+Mocks: Firestore emulator, `authenticatedContext(uid, { revenueCatEntitlements: ["plus"] })`; a guest has
+`firebase: { sign_in_provider: "anonymous" }`. Valid deck: `{owner: uid, name, level: "CASUAL", cards: [], status: "PRIVATE"}`.
+
+Cases:
+1. Signed out: read and create → denied.
+2. Clink+ user creates a valid own deck → allowed.
+3. Without Clink+, or as a guest → create denied.
+4. Create with another user's `owner` → denied.
+5. Name of 0 or 31 characters, level `X`, 101 cards, status `APPROVED`, an extra field, a missing field → each denied.
+6. Owner lists with `where owner == uid` → allowed; listing without the filter, or reading another user's deck → denied.
+7. Owner without Clink+: read and delete allowed, update denied.
+8. Clink+ user updates or deletes another user's deck → denied.

@@ -72,6 +72,8 @@ import com.mehmetbozkurt.clink.ui.screens.PlayerSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.ProfileSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.SignInScreen
 import com.mehmetbozkurt.clink.ui.screens.WelcomeScreen
+import com.mehmetbozkurt.clink.ui.decks.DeckEditorScreen
+import com.mehmetbozkurt.clink.ui.decks.MyDecksScreen
 import com.mehmetbozkurt.clink.ui.settings.HiddenCardsScreen
 import com.mehmetbozkurt.clink.ui.settings.SettingsScreen
 import kotlinx.coroutines.Job
@@ -276,9 +278,24 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onSignIn = { entry.ifResumed { navController.navigate(SignInRoute) } },
                 onClinkPlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                 onHiddenCards = { entry.ifResumed { navController.navigate(HiddenCardsRoute) } },
+                onMyDecks = { entry.ifResumed { navController.navigate(MyDecksRoute) } },
             )
         }
         composable<HiddenCardsRoute> { entry -> HiddenCardsScreen(onBack = { entry.back() }) }
+        composable<MyDecksRoute> { entry ->
+            MyDecksScreen(
+                onOpen = { id -> entry.ifResumed { navController.navigate(DeckEditorRoute(id)) } },
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                onBack = { entry.back() },
+            )
+        }
+        composable<DeckEditorRoute> { entry ->
+            DeckEditorScreen(
+                deckId = entry.toRoute<DeckEditorRoute>().deckId,
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                onDone = { entry.back() },
+            )
+        }
         composable<GuestProfileRoute> { entry ->
             val defaults = remember { guestDefaults(null, container.prefs.prefs.value, container.random) }
             ProfileSetupScreen(
@@ -387,6 +404,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 game = route.game,
                 onChoice = { decks -> entry.ifResumed { startGame(route.game, route.players, decks) } },
                 onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
+                onMyDecks = { entry.ifResumed { navController.navigate(MyDecksRoute) } },
                 onBack = { entry.back() },
             )
         }

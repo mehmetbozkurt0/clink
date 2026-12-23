@@ -10,7 +10,8 @@ import kotlin.random.Random
 /** Keeps the session alive across configuration changes (e.g. a language switch). */
 class NeverHaveIEverViewModel(
     decks: List<DeckChoice>,
-    library: ContentLibrary,
+    /** The cards as the game started: its card ids keep their text even if the rights or own decks change meanwhile. */
+    val library: ContentLibrary,
     random: Random,
 ) : ViewModel() {
     private val store = Store(initialNeverHaveIEverState(decks, library, random), NeverHaveIEverReducer, random)

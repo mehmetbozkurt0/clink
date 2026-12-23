@@ -27,6 +27,7 @@ import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
+import com.mehmetbozkurt.clink.content.CustomDeck
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Theme
@@ -34,6 +35,7 @@ import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.availableIn
 import com.mehmetbozkurt.clink.purchase.DeckAccess
 import com.mehmetbozkurt.clink.purchase.canMix
+import com.mehmetbozkurt.clink.purchase.canWriteDecks
 import com.mehmetbozkurt.clink.purchase.deckAccess
 import com.mehmetbozkurt.clink.purchase.picksLeft
 import com.mehmetbozkurt.clink.resources.Res
@@ -47,6 +49,11 @@ import com.mehmetbozkurt.clink.resources.mix_decks
 import com.mehmetbozkurt.clink.resources.mix_hint
 import com.mehmetbozkurt.clink.resources.mix_start
 import com.mehmetbozkurt.clink.resources.ok
+import com.mehmetbozkurt.clink.resources.own_deck_cards
+import com.mehmetbozkurt.clink.resources.own_deck_needs
+import com.mehmetbozkurt.clink.resources.own_deck_write
+import com.mehmetbozkurt.clink.resources.own_deck_write_hint
+import com.mehmetbozkurt.clink.resources.own_decks
 import com.mehmetbozkurt.clink.resources.pick_body
 import com.mehmetbozkurt.clink.resources.pick_confirm
 import com.mehmetbozkurt.clink.resources.pick_failed
@@ -63,6 +70,7 @@ import com.mehmetbozkurt.clink.ui.components.TapeLabel
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.needsAdultConfirmation
+import com.mehmetbozkurt.clink.ui.decks.label
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -71,7 +79,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The base levels, then the theme packs that fit [game] (spec 2026-12-01-clink-plus). Spicy, and a Spicy theme, ask
  * for the 18+ confirmation every time. [onChoice] gets the decks to play (one, or a Clink+ mix); a locked
- * theme goes to [onPaywall] with its id. A Clink+ user can spend a pick on a theme here.
+ * theme goes to [onPaywall] with its id. A Clink+ user can spend a pick on a theme here. The user's own decks show only
+ * with [onMyDecks], which opens their list: online they need approval first (spec 2026-12-23-custom-decks).
  */
 @Composable
 fun LevelSelectScreen(
@@ -79,10 +88,12 @@ fun LevelSelectScreen(
     onChoice: (List<DeckChoice>) -> Unit,
     onPaywall: (String?) -> Unit,
     onBack: () -> Unit,
+    onMyDecks: (() -> Unit)? = null,
 ) {
     val container = LocalAppContainer.current
     val entitlements by container.entitlements.collectAsState()
     val library by container.content.library.collectAsState()
+    val ownDecks by container.customDecks.decks.collectAsState()
     val themes = library.themes.filter { it.availableIn(game) }
     val scope = rememberCoroutineScope()
 
@@ -155,6 +166,45 @@ fun LevelSelectScreen(
                     if (teaser) CardNote(stringResource(Res.string.level_free_preview))
                 }
             }
+            if (onMyDecks != null) {
+                TapeLabel(stringResource(Res.string.own_decks))
+                ownDecks.forEachIndexed { index, deck ->
+                    val missing = deck.missingFor(game)
+                    ChoiceCard(
+                        enabled = missing.isEmpty() && (!mixing || entitlements.canWriteDecks),
+                        onClick = {
+                            when {
+                                !entitlements.canWriteDecks -> onPaywall(null)
+                                mixing -> toggle(deck.choice)
+                                else -> play(listOf(deck.choice))
+                            }
+                        },
+                        rotation = PosterTilts[index % PosterTilts.size],
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            LevelTag(deck.level)
+                            Spacer(Modifier.width(10.dp))
+                            CardNote(if (entitlements.canWriteDecks) stringResource(Res.string.own_deck_cards, deck.cards.size) else lockedByPlus())
+                            if (mixing && missing.isEmpty()) MixMark(deck.choice in mix)
+                        }
+                        Spacer(Modifier.height(10.dp))
+                        CardLine(deck.name)
+                        if (missing.isNotEmpty()) {
+                            val counts = missing.map { "${it.label()} ${deck.count(it)}/${CustomDeck.MIN_CARDS}" }
+                            CardNote(stringResource(Res.string.own_deck_needs, counts.joinToString()))
+                        }
+                    }
+                }
+                ChoiceCard(
+                    enabled = !mixing,
+                    onClick = { if (entitlements.canWriteDecks) onMyDecks() else onPaywall(null) },
+                    rotation = PosterTilts[ownDecks.size % PosterTilts.size],
+                ) {
+                    if (!entitlements.canWriteDecks) CardNote(lockedByPlus())
+                    CardLine("✍️ " + stringResource(Res.string.own_deck_write))
+                    CardNote(stringResource(Res.string.own_deck_write_hint))
+                }
+            }
             if (themes.isNotEmpty()) {
                 TapeLabel(stringResource(Res.string.theme_packs))
                 themes.forEachIndexed { index, theme ->
@@ -194,7 +244,7 @@ fun LevelSelectScreen(
                 },
                 rotation = PosterTilts[(themes.size + Level.entries.size) % PosterTilts.size],
             ) {
-                if (!entitlements.canMix) CardNote("🔒 " + stringResource(Res.string.theme_locked) + " · Clink+")
+                if (!entitlements.canMix) CardNote(lockedByPlus())
                 CardLine("🔀 " + stringResource(Res.string.mix_decks))
                 CardNote(stringResource(Res.string.mix_hint))
             }
@@ -260,6 +310,9 @@ private fun MixMark(on: Boolean) = Text(
 
 @Composable
 private fun CardNote(text: String) = Text(text = text, color = ClinkColors.Ink, style = MaterialTheme.typography.bodyMedium)
+
+@Composable
+private fun lockedByPlus(): String = "🔒 " + stringResource(Res.string.theme_locked) + " · Clink+"
 
 @Composable
 private fun DeckAccess.label(): String = stringResource(

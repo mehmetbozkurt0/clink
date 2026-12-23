@@ -65,6 +65,7 @@ import com.mehmetbozkurt.clink.purchase.unlockAfterPurchase
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.ok
 import com.mehmetbozkurt.clink.resources.plus_benefit_hide
+import com.mehmetbozkurt.clink.resources.plus_benefit_decks
 import com.mehmetbozkurt.clink.resources.plus_benefit_mix
 import com.mehmetbozkurt.clink.resources.plus_benefit_new
 import com.mehmetbozkurt.clink.resources.plus_benefit_night
@@ -324,6 +325,7 @@ private fun PlusBox(
             if (winBack) TapeLabel(stringResource(Res.string.plus_winback))
             listOf(
                 Res.string.plus_benefit_spicy,
+                Res.string.plus_benefit_decks,
                 Res.string.plus_benefit_mix,
                 Res.string.plus_benefit_hide,
                 Res.string.plus_benefit_night,

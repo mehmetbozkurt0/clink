@@ -126,7 +126,7 @@ fun TruthOrDareScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () 
                 is TodPhase.ShowingCard -> ShowingCard(
                     level = state.level,
                     type = phase.type,
-                    text = container.library.text(phase.cardId, Locale.current.language),
+                    text = viewModel.library.text(phase.cardId, Locale.current.language),
                     slapKey = phase,
                     onDone = { act(TodAction.Done) },
                     onRefuse = { act(TodAction.Refuse) },
@@ -134,7 +134,7 @@ fun TruthOrDareScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () 
                 )
                 is TodPhase.ShowingPenalty -> ShowingPenalty(
                     level = state.level,
-                    text = container.library.text(phase.cardId, Locale.current.language),
+                    text = viewModel.library.text(phase.cardId, Locale.current.language),
                     slapKey = phase,
                     onDone = { act(TodAction.PenaltyDone) },
                     onHide = onHide,

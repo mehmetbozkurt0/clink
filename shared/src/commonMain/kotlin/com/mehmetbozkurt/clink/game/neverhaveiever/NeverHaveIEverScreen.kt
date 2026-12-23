@@ -87,7 +87,7 @@ fun NeverHaveIEverScreen(decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: 
                     ) {
                         CardTop(onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } }) { LevelTag(state.level) }
                         Text(
-                            text = container.library.text(cardId, Locale.current.language),
+                            text = viewModel.library.text(cardId, Locale.current.language),
                             modifier = Modifier.padding(top = 16.dp),
                             color = ClinkColors.Ink,
                             style = cardTextStyle(),

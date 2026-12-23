@@ -20,20 +20,21 @@ import kotlinx.coroutines.launch
  * The cards this user can play right now (spec 2026-12-01-clink-plus). [library] holds only packs [Entitlements]
  * unlock, so a lapsed Clink+ never plays cards still cached on the phone. When the rights change, the cards of
  * newly unlocked paid packs are downloaded and added at once; the rest of the content still changes only on the next
- * start. The cards hidden in the prefs are left out of games while Clink+ is active (spec 2026-12-23-hide-card).
+ * start. The user's own decks join in as packs (spec 2026-12-23-custom-decks). The cards hidden in the prefs are left out of games while Clink+ is active (spec 2026-12-23-hide-card).
  */
 class ContentStore private constructor(
     private val repo: ContentRepository,
     initial: ParsedContent,
     private val entitlements: StateFlow<Entitlements>,
     prefs: StateFlow<LocalPrefs>,
+    customDecks: StateFlow<List<CustomDeck>>,
     scope: CoroutineScope,
 ) {
     private val content = MutableStateFlow(initial)
 
     val library: StateFlow<ContentLibrary> =
-        combine(content, entitlements, prefs.map { it.hiddenCards }.distinctUntilChanged()) { c, e, hidden -> build(c, e, hidden) }
-            .stateIn(scope, SharingStarted.Eagerly, build(initial, entitlements.value, prefs.value.hiddenCards))
+        combine(content, entitlements, prefs.map { it.hiddenCards }.distinctUntilChanged(), customDecks, ::build)
+            .stateIn(scope, SharingStarted.Eagerly, build(initial, entitlements.value, prefs.value.hiddenCards, customDecks.value))
 
     init {
         scope.launch {
@@ -68,9 +69,10 @@ class ContentStore private constructor(
             scope: CoroutineScope,
             initial: ParsedContent? = null,
             prefs: StateFlow<LocalPrefs> = MutableStateFlow(LocalPrefs()),
-        ): ContentStore = ContentStore(repo, initial ?: repo.current(), entitlements, prefs, scope)
+            customDecks: StateFlow<List<CustomDeck>> = MutableStateFlow(emptyList()),
+        ): ContentStore = ContentStore(repo, initial ?: repo.current(), entitlements, prefs, customDecks, scope)
 
-        private fun build(c: ParsedContent, e: Entitlements, hidden: Set<String>) =
-            ContentLibrary(e.playablePacks(c.packs), c.themes, if (e.canHide) hidden else emptySet())
+        private fun build(c: ParsedContent, e: Entitlements, hidden: Set<String>, own: List<CustomDeck>) =
+            ContentLibrary(e.playablePacks(c.packs + own.flatMap { it.packs() }), c.themes, if (e.canHide) hidden else emptySet())
     }
 }

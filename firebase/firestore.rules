@@ -120,6 +120,26 @@ service cloud.firestore {
         && request.resource.data.avatarId.size() <= 32;
     }
 
+    // Decks users write (spec 2026-12-23-custom-decks): one phone only for now, so every deck is private to its owner.
+    // Clink+ is needed to write; reading and deleting stay possible after it ends. Rules can't loop, so the cards
+    // themselves are not checked here.
+    function validDeck() {
+      let deck = request.resource.data;
+      return deck.keys().hasOnly(['owner', 'name', 'level', 'cards', 'status'])
+        && deck.owner == request.auth.uid
+        && deck.name is string && deck.name.size() >= 1 && deck.name.size() <= 30
+        && deck.level in ['CASUAL', 'HARD', 'SPICY']
+        && deck.cards is list && deck.cards.size() <= 100
+        && deck.status == 'PRIVATE';
+    }
+
+    match /customDecks/{deckId} {
+      allow read, delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null && !isGuest() && hasPlus() && validDeck();
+      allow update: if request.auth != null && !isGuest() && hasPlus() && validDeck()
+        && resource.data.owner == request.auth.uid;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

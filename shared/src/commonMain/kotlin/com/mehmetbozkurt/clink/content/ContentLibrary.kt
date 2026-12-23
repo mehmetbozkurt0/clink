@@ -23,11 +23,20 @@ class ContentLibrary(
         packs.filter { it.type == type && it.level == level && it.theme == theme }.flatMap { pack -> pack.cards.map { it.id } }
 
     /**
+     * The ids one deck plays. A user's own deck with too few cards of [type] also gets its level's cards
+     * (spec 2026-12-23-custom-decks, rule 4); so does one that was deleted or isn't loaded yet.
+     */
+    private fun deckIds(type: CardType, deck: DeckChoice): List<String> {
+        val own = cardIds(type, deck.level, deck.theme)
+        return if (deck.isCustom && own.size < CustomDeck.MIN_CARDS) own + cardIds(type, deck.level) else own
+    }
+
+    /**
      * All card ids of [type] across [decks], in list order, each once (spec 2026-12-23-deck-mix: no weighting), without
      * the [hidden] ones. When every card is hidden they all play, so hiding never empties a deck.
      */
     fun cardIds(type: CardType, decks: List<DeckChoice>): List<String> {
-        val ids = decks.flatMap { cardIds(type, it.level, it.theme) }.distinct()
+        val ids = decks.flatMap { deckIds(type, it) }.distinct()
         return ids.filter { it !in hidden }.ifEmpty { ids }
     }
 

@@ -21,6 +21,7 @@ import com.mehmetbozkurt.clink.account.FirebaseAuthService
 import com.mehmetbozkurt.clink.account.FirestoreProfileRepository
 import com.mehmetbozkurt.clink.content.ContentRepository
 import com.mehmetbozkurt.clink.content.FirestoreContentRemote
+import com.mehmetbozkurt.clink.content.FirestoreCustomDeckRepository
 import com.mehmetbozkurt.clink.content.loadBundledCatalog
 import com.mehmetbozkurt.clink.content.loadBundledPacks
 import com.mehmetbozkurt.clink.online.LobbyLauncher
@@ -75,10 +76,12 @@ fun App(platform: Platform) {
                 val rights = EntitlementsSource(billing, picks, this)
                 // Loaded before the container is published, so screens never see default prefs by mistake.
                 val prefs = PrefsRepository(platform.localStore).also { it.load() }
+                val customDecks = FirestoreCustomDeckRepository(auth.user, this)
                 val store = ContentStore.create(
                     content, rights.entitlements, this,
                     initial = unlocked?.let { ParsedContent(loadBundledPacks() + it.packs, it.themes) },
                     prefs = prefs.prefs,
+                    customDecks = customDecks.decks,
                 )
                 // Purchases belong to the Firebase uid; guests can't buy.
                 launch {
@@ -103,6 +106,7 @@ fun App(platform: Platform) {
                     reduceMotion = platform.reduceMotion,
                     billing = billing,
                     picks = picks,
+                    customDecks = customDecks,
                     entitlements = rights.entitlements,
                 )
                 // Newer content is downloaded in the background and used from the next start on (not in the unlocked

@@ -13,10 +13,16 @@ private const val SERVER_WAIT_MILLIS = 10_000L
 /**
  * Deletes the signed-in user's account in the app (spec §4). The user first confirms by signing in with Google again
  * ([reauth]); that also gives Firebase the fresh sign-in it needs to delete a user, and it needs a connection, so
- * cancelling or being offline stops here with nothing deleted. Then the profile goes (the rules only let the signed-in
- * owner delete it), then the Firebase user, then the session is signed out.
+ * cancelling or being offline stops here with nothing deleted. Then the user's own decks
+ * ([deleteDecks]) and the profile go (the rules only let the signed-in owner delete them), then the Firebase user, then
+ * the session is signed out.
  */
-suspend fun deleteAccount(auth: AuthService, profiles: ProfileRepository, reauth: suspend () -> ReauthResult): DeleteResult {
+suspend fun deleteAccount(
+    auth: AuthService,
+    profiles: ProfileRepository,
+    deleteDecks: suspend (uid: String) -> Unit = {},
+    reauth: suspend () -> ReauthResult,
+): DeleteResult {
     val uid = auth.user.value?.uid ?: return DeleteResult.FAILED
     when (reauth()) {
         ReauthResult.DONE -> Unit
@@ -25,7 +31,10 @@ suspend fun deleteAccount(auth: AuthService, profiles: ProfileRepository, reauth
     }
     try {
         // Firestore only reports a delete as done when the server answers; don't wait forever if the line drops.
-        withTimeout(SERVER_WAIT_MILLIS) { profiles.delete(uid) }
+        withTimeout(SERVER_WAIT_MILLIS) {
+            deleteDecks(uid)
+            profiles.delete(uid)
+        }
         auth.deleteUser()
     } catch (e: CancellationException) {
         if (e is kotlinx.coroutines.TimeoutCancellationException) return DeleteResult.FAILED
