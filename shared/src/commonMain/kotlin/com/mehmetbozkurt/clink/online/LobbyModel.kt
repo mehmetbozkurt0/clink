@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink.online
 
+import com.mehmetbozkurt.clink.content.CustomDeck
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
@@ -53,6 +54,15 @@ val List<DeckChoice>.singleTheme: String? get() = singleOrNull()?.theme
 
 /** `codes/{code}`: what a joiner sees before joining (the lobby itself is readable only by members). */
 data class CodeInfo(val lobbyId: String, val game: GameId, val level: Level, val hostName: String, val theme: String? = null)
+
+/** `lobbies/{id}/pool/{deckId}`: [uid] added this deck to the room. The deck itself is read from Firestore. */
+data class PoolEntry(val deckId: String, val uid: String)
+
+/** An approved deck in the room's pool (spec 2026-12-23-custom-decks), added by [uid]. */
+data class PoolDeck(val deck: CustomDeck, val uid: String)
+
+/** More decks than this in a room are ignored. */
+const val POOL_MAX = 20
 
 data class ChatMessage(val id: String, val uid: String, val name: String, val text: String, val at: Long)
 

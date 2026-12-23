@@ -21,7 +21,9 @@ import com.mehmetbozkurt.clink.account.FirebaseAuthService
 import com.mehmetbozkurt.clink.account.FirestoreProfileRepository
 import com.mehmetbozkurt.clink.content.ContentRepository
 import com.mehmetbozkurt.clink.content.FirestoreContentRemote
+import com.mehmetbozkurt.clink.content.CustomDeck
 import com.mehmetbozkurt.clink.content.FirestoreCustomDeckRepository
+import com.mehmetbozkurt.clink.content.FirestoreDeckReview
 import com.mehmetbozkurt.clink.content.loadBundledCatalog
 import com.mehmetbozkurt.clink.content.loadBundledPacks
 import com.mehmetbozkurt.clink.online.LobbyLauncher
@@ -95,7 +97,7 @@ fun App(platform: Platform) {
                     auth = auth,
                     profiles = FirestoreProfileRepository(),
                     googleIdTokens = platform.googleIdTokens,
-                    lobbies = OnlineProcess.launcher({ store.library.value }, { rights.entitlements.value }, night::record),
+                    lobbies = OnlineProcess.launcher({ store.library.value }, { rights.entitlements.value }, night::record, customDecks::approved),
                     share = platform.share,
                     shareImage = platform.shareImage,
                     incomingLinks = platform.incomingLinks,
@@ -107,6 +109,7 @@ fun App(platform: Platform) {
                     billing = billing,
                     picks = picks,
                     customDecks = customDecks,
+                    deckReview = FirestoreDeckReview(auth.user, this),
                     entitlements = rights.entitlements,
                 )
                 // Newer content is downloaded in the background and used from the next start on (not in the unlocked
@@ -164,14 +167,24 @@ private object OnlineProcess {
     /** The newest composition's night summary, for the same reason. */
     private var onNight: (NightCounts) -> Unit = {}
 
-    fun launcher(library: () -> ContentLibrary, entitlements: () -> Entitlements, onNight: (NightCounts) -> Unit): LobbyLauncher {
+    /** The newest composition's deck source, for the same reason. */
+    private var loadDeck: suspend (String) -> CustomDeck? = { null }
+
+    fun launcher(
+        library: () -> ContentLibrary,
+        entitlements: () -> Entitlements,
+        onNight: (NightCounts) -> Unit,
+        loadDeck: suspend (String) -> CustomDeck?,
+    ): LobbyLauncher {
         this.library = library
         this.entitlements = entitlements
         this.onNight = onNight
+        this.loadDeck = loadDeck
         return launcher ?: LobbyLauncher(
             RtdbLobbyRepository(), { this.library() }, Random.Default, CoroutineScope(SupervisorJob() + Dispatchers.Main),
             entitlements = { this.entitlements() },
             onNight = { this.onNight(it) },
+            loadDeck = { this.loadDeck(it) },
         ).also { launcher = it }
     }
 }

@@ -66,6 +66,7 @@ import com.mehmetbozkurt.clink.online.LobbySession
 import com.mehmetbozkurt.clink.online.LobbySnapshot
 import com.mehmetbozkurt.clink.online.LobbyStatus
 import com.mehmetbozkurt.clink.online.Member
+import com.mehmetbozkurt.clink.online.PoolDeck
 import com.mehmetbozkurt.clink.online.OnlineAction
 import com.mehmetbozkurt.clink.online.SessionState
 import com.mehmetbozkurt.clink.online.hostStatus
@@ -108,6 +109,7 @@ import com.mehmetbozkurt.clink.ui.components.AdultConfirmDialog
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LocalMixedDeck
+import com.mehmetbozkurt.clink.ui.components.LocalReportCard
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SecondaryButton
@@ -151,6 +153,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
     val offline by session.offline.collectAsState()
     val messages by session.chat.collectAsState()
     val present by session.present.collectAsState()
+    val pool by session.pool.collectAsState()
     val scope = rememberCoroutineScope()
     var chatOpen by rememberSaveable { mutableStateOf(false) }
     // By id, not count: the chat keeps only the last 100 messages, so the count stops growing.
@@ -203,7 +206,10 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
     Box(modifier = Modifier.fillMaxSize()) {
         when {
             snap == null || meta == null -> Unit
-            playing -> CompositionLocalProvider(LocalMixedDeck provides snap.session!!.mixed) {
+            playing -> CompositionLocalProvider(
+                LocalMixedDeck provides snap.session!!.mixed,
+                LocalReportCard provides rememberReportCard(snap.session, pool),
+            ) {
                 val game = snap.session!!
                 val seat = game.playerUids.indexOf(session.me.uid).takeIf { it >= 0 }
                 val hide = rememberHideCard(onSeePlus) { cardId -> scope.launch { session.hideCard(cardId) } }
@@ -236,7 +242,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
                     GameId.NEVER_HAVE_I_EVER -> error("${game.game} is not played online")
                 }
             }
-            else -> Lobby(session, snap, chatButton, onLeave = { confirmLeave = true }, onNight = onNight)
+            else -> Lobby(session, snap, pool, chatButton, onLeave = { confirmLeave = true }, onNight = onNight)
         }
 
         // Status chips stack under the top bar: this phone's connection first, then the host's.
@@ -307,6 +313,7 @@ private fun StatusChip(text: String) {
 private fun Lobby(
     session: LobbySession,
     snap: LobbySnapshot,
+    pool: List<PoolDeck>,
     chatButton: @Composable RowScope.() -> Unit,
     onLeave: () -> Unit,
     onNight: () -> Unit,
@@ -374,7 +381,7 @@ private fun Lobby(
                             icon = game.icon(),
                             selected = game == meta.game,
                             compact = true,
-                            onClick = { scope.launch { session.setGame(game, decksFor(game, meta.decks, library.themes)) } },
+                            onClick = { scope.launch { session.setGame(game, decksFor(game, meta.decks, library.themes, pool)) } },
                         )
                     }
                 }
@@ -414,15 +421,17 @@ private fun Lobby(
                         }
                 }
             } else {
+                fun poolName(choice: DeckChoice) = pool.firstOrNull { it.deck.choice == choice }?.deck?.name
                 // A mix names its decks: "MIX · HARD · Office".
                 val label = if (meta.decks.isMix) {
-                    (listOf("MIX") + meta.decks.map { d -> d.theme?.let { id -> library.themes.find { it.id == id }?.name?.localized() } ?: d.level.name })
+                    (listOf("MIX") + meta.decks.map { d -> d.theme?.let { id -> library.themes.find { it.id == id }?.name?.localized() } ?: poolName(d) ?: d.level.name })
                         .joinToString(" · ")
                 } else {
-                    theme?.name?.localized() ?: meta.level.name
+                    theme?.name?.localized() ?: poolName(meta.decks.first()) ?: meta.level.name
                 }
                 WallChip(text = label, selected = true, color = meta.level.color(), compact = true)
             }
+            RoomDecks(session, pool, meta.game, meta.decks, snap.members, onPick = if (session.isHost) ::tap else null)
             Text(
                 text = stringResource(Res.string.lobby_players, players.size, PlayerNames.MAX).toUpperCase(Locale.current),
                 color = ClinkColors.Muted,
@@ -500,11 +509,14 @@ private fun Lobby(
 }
 
 /**
- * The decks [game] plays after a game switch: those that fit it (spec 2026-12-23-deck-mix). A theme that doesn't fit is
- * dropped; with nothing left, the strongest level's base deck.
+ * The decks [game] plays after a game switch: those that fit it (spec 2026-12-23-deck-mix). A theme or [pool] deck that
+ * doesn't fit is dropped; with nothing left, the strongest level's base deck.
  */
-private fun decksFor(game: GameId, decks: List<DeckChoice>, themes: List<Theme>): List<DeckChoice> =
-    decks.filter { d -> d.theme == null || themes.any { it.id == d.theme && it.availableIn(game) } }
+private fun decksFor(game: GameId, decks: List<DeckChoice>, themes: List<Theme>, pool: List<PoolDeck>): List<DeckChoice> =
+    decks.filter { d ->
+        d.theme == null || themes.any { it.id == d.theme && it.availableIn(game) } ||
+            pool.any { it.deck.choice == d && it.deck.missingFor(game).isEmpty() }
+    }
         .ifEmpty { listOf(DeckChoice(decks.displayLevel())) }
 
 @Composable

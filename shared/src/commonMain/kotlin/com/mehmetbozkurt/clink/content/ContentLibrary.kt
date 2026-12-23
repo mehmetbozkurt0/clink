@@ -40,6 +40,13 @@ class ContentLibrary(
         return ids.filter { it !in hidden }.ifEmpty { ids }
     }
 
+    /** This library with [decks] from a room's pool (spec 2026-12-23-custom-decks); they replace own decks with the same id. */
+    fun withDecks(decks: List<CustomDeck>): ContentLibrary {
+        if (decks.isEmpty()) return this
+        val themeIds = decks.map { it.choice.theme }.toSet()
+        return ContentLibrary(packs.filter { it.theme == null || it.theme !in themeIds } + decks.flatMap { it.packs() }, themes, hidden)
+    }
+
     /** Text in [language], falling back to English, then to any available text. */
     fun text(cardId: String, language: String): String {
         val card = requireNotNull(cardsById[cardId]) { "Unknown card id: $cardId" }

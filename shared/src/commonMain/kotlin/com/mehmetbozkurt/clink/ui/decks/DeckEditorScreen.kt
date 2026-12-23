@@ -3,6 +3,7 @@ package com.mehmetbozkurt.clink.ui.decks
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,12 +39,17 @@ import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.CustomCard
 import com.mehmetbozkurt.clink.content.CustomDeck
+import com.mehmetbozkurt.clink.content.DeckStatus
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.purchase.canWriteDecks
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cancel
 import com.mehmetbozkurt.clink.resources.cd_remove_card
 import com.mehmetbozkurt.clink.resources.dare
+import com.mehmetbozkurt.clink.resources.deck_resend_note
+import com.mehmetbozkurt.clink.resources.deck_send
+import com.mehmetbozkurt.clink.resources.deck_send_body
+import com.mehmetbozkurt.clink.resources.deck_send_confirm
 import com.mehmetbozkurt.clink.resources.delete_confirm
 import com.mehmetbozkurt.clink.resources.game_mostlikely
 import com.mehmetbozkurt.clink.resources.game_never
@@ -118,6 +124,7 @@ fun DeckEditorScreen(deckId: String?, onSeePlus: () -> Unit, onDone: () -> Unit)
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<StringResource?>(null) }
     var confirmDelete by remember { mutableStateOf(false) }
+    var confirmSend by remember { mutableStateOf(false) }
     var confirmLeave by remember { mutableStateOf(false) }
     val list = rememberLazyListState()
     val field = remember { FocusRequester() }
@@ -159,6 +166,20 @@ fun DeckEditorScreen(deckId: String?, onSeePlus: () -> Unit, onDone: () -> Unit)
             } finally {
                 busy = false
             }
+        }
+    }
+
+    /** Saves the deck, sent for online play when [send]; stays with an error while it has no name. */
+    fun save(send: Boolean) {
+        // A card still in the field is meant to be in the deck.
+        commitText()
+        val clean = deck.copy(name = deck.name.trim())
+        when {
+            clean.name.isEmpty() -> error = Res.string.own_deck_name_blank
+            send -> finish { container.customDecks.save(clean.copy(status = DeckStatus.PENDING)) }
+            // Nothing to save, and saving would cost an approved deck its approval.
+            deckId != null && !changed -> onDone()
+            else -> finish { container.customDecks.save(clean.changed()) }
         }
     }
 
@@ -264,6 +285,22 @@ fun DeckEditorScreen(deckId: String?, onSeePlus: () -> Unit, onDone: () -> Unit)
             // Below the cards, so the field and its button fit above an open keyboard.
             if (canWrite) {
                 item { Text(stringResource(Res.string.own_deck_rule), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium) }
+                item {
+                    val sent = deck.status == DeckStatus.PENDING || deck.status == DeckStatus.APPROVED
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(deck.status.label(), color = ClinkColors.Paper, style = MaterialTheme.typography.labelLarge)
+                        if (sent) {
+                            Text(stringResource(Res.string.deck_resend_note), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyMedium)
+                        } else {
+                            SecondaryButton(
+                                text = stringResource(Res.string.deck_send),
+                                onClick = { confirmSend = true },
+                                modifier = Modifier.fillMaxWidth(),
+                                enabled = !busy && deck.cards.isNotEmpty(),
+                            )
+                        }
+                    }
+                }
             }
             if (deckId != null) {
                 item {
@@ -282,18 +319,26 @@ fun DeckEditorScreen(deckId: String?, onSeePlus: () -> Unit, onDone: () -> Unit)
                 text = stringResource(Res.string.profile_save),
                 enabled = !busy,
                 modifier = Modifier.fillMaxWidth(),
-                onClick = {
-                    // A card still in the field is meant to be in the deck.
-                    commitText()
-                    val clean = deck.copy(name = deck.name.trim())
-                    if (clean.name.isEmpty()) error = Res.string.own_deck_name_blank else finish { container.customDecks.save(clean) }
-                },
+                onClick = { save(send = false) },
             )
         } else {
             PrimaryButton(stringResource(Res.string.teaser_end_see), onClick = onSeePlus, modifier = Modifier.fillMaxWidth())
         }
     }
 
+    if (confirmSend) {
+        PosterDialog(
+            title = stringResource(Res.string.deck_send),
+            body = stringResource(Res.string.deck_send_body),
+            confirmText = stringResource(Res.string.deck_send_confirm),
+            cancelText = stringResource(Res.string.cancel),
+            onConfirm = {
+                confirmSend = false
+                save(send = true)
+            },
+            onDismiss = { confirmSend = false },
+        )
+    }
     if (confirmDelete) {
         PosterDialog(
             title = stringResource(Res.string.own_deck_delete_title),

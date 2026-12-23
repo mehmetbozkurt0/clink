@@ -47,6 +47,14 @@ interface LobbyRepository {
     /** Host: marks the lobby closed and frees its code. */
     suspend fun close(lobbyId: String)
 
+    /** The decks members added to the room, at most [POOL_MAX]. */
+    fun pool(lobbyId: String): Flow<List<PoolEntry>>
+
+    suspend fun addToPool(lobbyId: String, entry: PoolEntry)
+
+    /** The host may remove any deck, a member only their own. */
+    suspend fun removeFromPool(lobbyId: String, deckId: String)
+
     fun chat(lobbyId: String): Flow<List<ChatMessage>>
 
     suspend fun sendChat(lobbyId: String, uid: String, name: String, text: String)

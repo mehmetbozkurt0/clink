@@ -149,6 +149,21 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
         db.reference().updateChildren(update)
     }
 
+    override fun pool(lobbyId: String): Flow<List<PoolEntry>> =
+        lobby(lobbyId).child("pool").valueEvents.map { snap ->
+            snap.children.mapNotNull { child ->
+                PoolEntry(child.key ?: return@mapNotNull null, (child.value as? Map<*, *>)?.get("uid") as? String ?: return@mapNotNull null)
+            }.take(POOL_MAX)
+        }
+
+    override suspend fun addToPool(lobbyId: String, entry: PoolEntry) {
+        lobby(lobbyId).child("pool/${entry.deckId}").updateChildren(mapOf("uid" to entry.uid))
+    }
+
+    override suspend fun removeFromPool(lobbyId: String, deckId: String) {
+        lobby(lobbyId).child("pool/$deckId").removeValue()
+    }
+
     override fun chat(lobbyId: String): Flow<List<ChatMessage>> =
         lobby(lobbyId).child("chat").orderByKey().limitToLast(CHAT_HISTORY).valueEvents.map { snap ->
             snap.children.mapNotNull { child ->

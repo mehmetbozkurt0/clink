@@ -92,6 +92,18 @@ class FakeLobbyRepository : LobbyRepository {
         codes.value -= meta.code
     }
 
+    private val pools = MutableStateFlow<Map<String, List<PoolEntry>>>(emptyMap())
+
+    override fun pool(lobbyId: String): Flow<List<PoolEntry>> = pools.map { it[lobbyId].orEmpty() }
+
+    override suspend fun addToPool(lobbyId: String, entry: PoolEntry) {
+        pools.value += lobbyId to (pools.value[lobbyId].orEmpty() + entry)
+    }
+
+    override suspend fun removeFromPool(lobbyId: String, deckId: String) {
+        pools.value += lobbyId to pools.value[lobbyId].orEmpty().filterNot { it.deckId == deckId }
+    }
+
     override fun chat(lobbyId: String): Flow<List<ChatMessage>> = chats.map { it[lobbyId].orEmpty() }
 
     override suspend fun sendChat(lobbyId: String, uid: String, name: String, text: String) {

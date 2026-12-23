@@ -571,3 +571,41 @@ Cases:
 6. Owner lists with `where owner == uid` → allowed; listing without the filter, or reading another user's deck → denied.
 7. Owner without Clink+: read and delete allowed, update denied.
 8. Clink+ user updates or deletes another user's deck → denied.
+
+## P. Custom decks online (spec 2026-12-23-custom-decks, stage 2)
+
+### P1. Model — `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/content/DeckReviewTest.kt`
+`CustomDeck.changed(): CustomDeck`, `reviewQueue(pending: List<CustomDeck>, reports: Map<String, Set<String>>, reportedDecks: List<CustomDeck>): List<ReviewItem>`, `ContentLibrary.withDecks(decks: List<CustomDeck>): ContentLibrary`, `Entitlements.cleanDecks(decks: List<DeckChoice>, pool: Set<DeckChoice>): List<DeckChoice>`. No mocks.
+1. `changed()` on APPROVED and on PENDING -> PENDING; on PRIVATE and on REJECTED -> PRIVATE.
+2. `reviewQueue([a PENDING], {b: {c1}}, [b APPROVED])` -> b with reported {c1}, then a with none.
+3. A reported deck that is PENDING and in `pending` -> listed once, with its reported cards.
+4. A reported deck that is REJECTED -> not listed.
+5. `withDecks([d])` -> cards of d are found by `cardText` and `isPaid`; a library that already has an older d uses the new one's texts.
+6. `Entitlements.NONE.cleanDecks([pool deck], setOf(pool deck))` -> kept; with an empty pool -> base deck of its level.
+
+### P2. Lobby — `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/online/LobbyPoolTest.kt`
+`LobbyLauncher(..., loadDeck: suspend (String) -> CustomDeck?)`, `LobbySession.pool`, `addDeck(deckId)`, `removeDeck(entry)`, `setGame`, `startGame`. Uses `FakeLobbyRepository`.
+1. A member's `addDeck` -> the deck is in the `pool` of host and member.
+2. An entry whose `loadDeck` returns null or throws -> not in `pool`; the others are.
+3. Member removes someone else's deck -> stays; host removes it -> gone.
+4. The chosen deck is removed -> `meta.decks` = base deck of its level; in a mix only that deck leaves.
+5. `startGame` with a pool deck, host without Clink+ -> cards from that deck, their texts in `cardTexts`.
+6. The deck loses its approval between choosing and `startGame` -> the game plays the base deck of the level.
+7. The deck is removed while a game runs -> the running game still sends that deck's texts.
+
+### P3. Firestore rules — `firebase/rules-test/firestore.rules.test.js` (Firestore emulator)
+Tokens: owner with `firebase.sign_in_provider: google.com` and `revenueCatEntitlements: ['plus']`; other user; anonymous; admin with a document in `admins`.
+1. Owner creates PRIVATE and PENDING -> allowed; APPROVED or REJECTED -> denied. Without `plus` or as a guest -> denied.
+2. Owner updates an APPROVED deck keeping APPROVED -> denied; with PENDING -> allowed.
+3. `get` by another user or a guest: APPROVED -> allowed; PRIVATE, PENDING, REJECTED -> denied.
+4. `list` by another user, also filtered by APPROVED -> denied; by the owner filtered by owner -> allowed; by an admin filtered by PENDING -> allowed.
+5. Admin sets only `status` to APPROVED or REJECTED -> allowed; also changes `cards` -> denied; a non-admin sets APPROVED -> denied.
+6. `admins/{uid}`: own document readable, others' not; any write -> denied, an admin's too.
+7. Report `{deckId}_{uid}` on an APPROVED deck, also by a guest -> allowed; on a PENDING deck, with another `reporter`, another id or an extra field -> denied.
+8. Reports: `list` by an admin or by the reporter filtered by reporter -> allowed; by others -> denied. Delete by admin or reporter -> allowed.
+
+### P4. Database rules — add to `firebase/rules-test/database.rules.test.js`
+Path `lobbies/{id}/pool/{deckId}` = `{uid}`.
+1. Member adds an entry with their own uid -> allowed; with another uid, an extra field, or as a non-member or removed member -> denied.
+2. Member deletes their own entry -> allowed; another's, or overwrites another's -> denied.
+3. Host deletes any entry -> allowed.

@@ -67,6 +67,7 @@ fun MyDecksScreen(onOpen: (String?) -> Unit, onSeePlus: () -> Unit, onBack: () -
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(deck.name, color = ClinkColors.Ink, style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold))
+                    Text(deck.status.label(), color = ClinkColors.InkMuted, style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

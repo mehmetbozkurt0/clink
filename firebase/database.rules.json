@@ -33,6 +33,15 @@
             ".validate": "newData.hasChildren(['uid', 'json']) && newData.child('json').isString() && newData.child('json').val().length <= 2000"
           }
         },
+        "pool": {
+          "$deckId": {
+            ".write": "auth != null && root.child('lobbies/' + $lobbyId + '/members/' + auth.uid).exists() && !root.child('lobbies/' + $lobbyId + '/removed/' + auth.uid).exists() && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.child('uid').val() === auth.uid && !newData.exists()))",
+            ".validate": "newData.hasChildren(['uid']) && newData.child('uid').isString() && $deckId.length <= 32",
+            "$other": {
+              ".validate": "$other === 'uid'"
+            }
+          }
+        },
         "chat": {
           "$message": {
             ".write": "auth != null && !data.exists() && newData.child('uid').val() === auth.uid && root.child('lobbies/' + $lobbyId + '/members/' + auth.uid).exists() && !root.child('lobbies/' + $lobbyId + '/removed/' + auth.uid).exists()",

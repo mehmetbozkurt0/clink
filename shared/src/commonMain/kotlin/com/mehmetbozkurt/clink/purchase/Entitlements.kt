@@ -69,11 +69,11 @@ fun Entitlements.isOpen(choice: DeckChoice): Boolean = when (val theme = choice.
 /**
  * The decks a game may start with (spec 2026-12-23-deck-mix, rights check). A single deck plays as it always did,
  * preview included. A mix keeps its open decks, only the first of them without Clink+, and falls back to the base
- * deck of its strongest level when none is left.
+ * deck of its strongest level when none is left. [pool] are decks from the online room, open to every host.
  */
-fun Entitlements.cleanDecks(decks: List<DeckChoice>): List<DeckChoice> {
+fun Entitlements.cleanDecks(decks: List<DeckChoice>, pool: Set<DeckChoice> = emptySet()): List<DeckChoice> {
     if (decks.size <= 1) return decks
-    val open = decks.filter { isOpen(it) }.let { if (plus) it else it.take(1) }
+    val open = decks.filter { it in pool || isOpen(it) }.let { if (plus) it else it.take(1) }
     return open.ifEmpty { listOf(DeckChoice(decks.displayLevel())) }
 }
 

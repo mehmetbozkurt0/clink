@@ -120,9 +120,19 @@ service cloud.firestore {
         && request.resource.data.avatarId.size() <= 32;
     }
 
-    // Decks users write (spec 2026-12-23-custom-decks): one phone only for now, so every deck is private to its owner.
-    // Clink+ is needed to write; reading and deleting stay possible after it ends. Rules can't loop, so the cards
-    // themselves are not checked here.
+    // Admins approve decks for online play. Add one by hand: a document in `admins` whose id is the user's uid.
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Decks users write (spec 2026-12-23-custom-decks). Clink+ is needed to write; reading and deleting stay possible
+    // after it ends. An owner can send a deck (PENDING) but never approve it, and every change needs a new approval.
+    // Rules can't loop, so the cards themselves are not checked here: an admin reads them.
     function validDeck() {
       let deck = request.resource.data;
       return deck.keys().hasOnly(['owner', 'name', 'level', 'cards', 'status'])
@@ -130,14 +140,33 @@ service cloud.firestore {
         && deck.name is string && deck.name.size() >= 1 && deck.name.size() <= 30
         && deck.level in ['CASUAL', 'HARD', 'SPICY']
         && deck.cards is list && deck.cards.size() <= 100
-        && deck.status == 'PRIVATE';
+        && deck.status in ['PRIVATE', 'PENDING'];
     }
 
     match /customDecks/{deckId} {
-      allow read, delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      // One by one anybody signed in may read an approved deck (the room pool holds only its id); nobody can list them.
+      allow get: if request.auth != null
+        && (resource.data.owner == request.auth.uid || resource.data.status == 'APPROVED' || isAdmin());
+      allow list: if request.auth != null && (resource.data.owner == request.auth.uid || isAdmin());
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
       allow create: if request.auth != null && !isGuest() && hasPlus() && validDeck();
-      allow update: if request.auth != null && !isGuest() && hasPlus() && validDeck()
-        && resource.data.owner == request.auth.uid;
+      allow update: if request.auth != null
+        && ((!isGuest() && hasPlus() && validDeck() && resource.data.owner == request.auth.uid)
+          || (isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+            && request.resource.data.status in ['APPROVED', 'REJECTED']));
+    }
+
+    // Reported cards of online decks: one report per person and deck. Guests report too.
+    match /deckReports/{reportId} {
+      allow read, delete: if request.auth != null && (resource.data.reporter == request.auth.uid || isAdmin());
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['deckId', 'cardId', 'reporter'])
+        && request.resource.data.reporter == request.auth.uid
+        && request.resource.data.deckId is string
+        && reportId == request.resource.data.deckId + '_' + request.auth.uid
+        && request.resource.data.cardId is string && request.resource.data.cardId.size() <= 32
+        && get(/databases/$(database)/documents/customDecks/$(request.resource.data.deckId)).data.status == 'APPROVED';
     }
 
     // Everything else is closed.

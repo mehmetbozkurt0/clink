@@ -1,7 +1,10 @@
 package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.ContentLibrary
+import com.mehmetbozkurt.clink.content.CustomDeck
 import com.mehmetbozkurt.clink.content.DeckChoice
+import com.mehmetbozkurt.clink.content.displayLevel
+import com.mehmetbozkurt.clink.content.isCustom
 import com.mehmetbozkurt.clink.core.systemNow
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.night.NightCounts
@@ -12,13 +15,17 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -84,6 +91,8 @@ class LobbyLauncher(
     private val entitlements: () -> Entitlements = { Entitlements.NONE },
     /** Takes what happens in the games this phone hosts, for its night summary. */
     private val onNight: (NightCounts) -> Unit = {},
+    /** An approved deck by id, for the room's pool (spec 2026-12-23-custom-decks); null when it isn't one. */
+    private val loadDeck: suspend (String) -> CustomDeck? = { null },
 ) {
     private val _active = MutableStateFlow<LobbySession?>(null)
     val active: StateFlow<LobbySession?> = _active.asStateFlow()
@@ -145,7 +154,7 @@ class LobbyLauncher(
     private suspend fun open(lobbyId: String, code: String, me: Member, isHost: Boolean): LobbySession {
         val offset = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.serverTimeOffset() } ?: 0L
         _active.value?.leave()
-        return LobbySession(repo, library, entitlements, onNight, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
+        return LobbySession(repo, library, entitlements, onNight, loadDeck, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
             _active.compareAndSet(gone, null)
         }.also { _active.value = it }
     }
@@ -170,6 +179,7 @@ class LobbySession internal constructor(
     private val library: () -> ContentLibrary,
     private val entitlements: () -> Entitlements,
     private val onNight: (NightCounts) -> Unit,
+    private val loadDeck: suspend (String) -> CustomDeck?,
     private val random: Random,
     private val parent: CoroutineScope,
     private val clock: () -> Long,
@@ -186,6 +196,9 @@ class LobbySession internal constructor(
     private val left = MutableStateFlow(false)
     private val mutex = Mutex()
     private var current: SessionState? = null
+
+    /** The pool decks the running game was started with: it keeps them whatever happens to the pool. */
+    private var gameDecks: List<CustomDeck> = emptyList()
     private val toPublish = MutableStateFlow<Pending?>(null)
 
     /** Spec §6.1: this member said "18+" for a Spicy lobby (on joining, or when the host switched to Spicy). */
@@ -196,6 +209,11 @@ class LobbySession internal constructor(
 
     val chat: StateFlow<List<ChatMessage>> =
         repo.chat(lobbyId).catch { }.stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+    private val _pool = MutableStateFlow<List<PoolDeck>>(emptyList())
+
+    /** The room's approved decks (spec 2026-12-23-custom-decks); one that can't be read is left out. */
+    val pool: StateFlow<List<PoolDeck>> = _pool.asStateFlow()
 
     /** True once this phone has had no connection for [OFFLINE_BANNER_DELAY_MILLIS]; false again as soon as it's back. */
     val offline: StateFlow<Boolean> = repo.connected().catch { }.transformLatest { connected ->
@@ -237,6 +255,12 @@ class LobbySession internal constructor(
             // Once this phone has left, [leave] has already said why, and the lobby's data must not talk over it.
             }.collect { if (!left.value) _exit.value = it }
         }
+        scope.launch {
+            repo.pool(lobbyId).catch { }.collectLatest { entries ->
+                if (isHost) dropRemoved(entries)
+                _pool.value = load(entries)
+            }
+        }
         scope.launch { quietly { repo.stayOnline(lobbyId, me.uid, isHost) } }
         if (isHost) {
             scope.launch { toPublish.filterNotNull().collect { quietly { repo.publish(lobbyId, it.session) } } }
@@ -268,9 +292,14 @@ class LobbySession internal constructor(
         val enough = if (meta.game == GameId.CUP_PONG) chosen.size == 2 else chosen.size >= meta.game.minPlayers
         if (!enough) return false
         // Rights may have changed since the decks were chosen (spec 2026-12-23-deck-mix); the lobby shows what plays.
-        val decks = entitlements().cleanDecks(meta.decks)
+        // Pool decks are read again: one that was taken out or lost its approval doesn't play.
+        val pooled = load(_pool.value.filter { it.deck.choice in meta.decks }.map { PoolEntry(it.deck.id, it.uid) }).map { it.deck }
+        val open = pooled.map { it.choice }.toSet()
+        val playable = meta.decks.filter { !it.isCustom || it in open }.ifEmpty { listOf(DeckChoice(meta.decks.displayLevel())) }
+        val decks = entitlements().cleanDecks(playable, open)
         mutex.withLock {
-            val next = HostReferee.start(meta.game, decks, chosen, library(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid)
+            gameDecks = pooled
+            val next = HostReferee.start(meta.game, decks, chosen, gameLibrary(), random, seq = (current?.seq ?: 0) + 1, hostUid = me.uid)
             if (!write { repo.setMeta(lobbyId, meta.game, decks, LobbyStatus.PLAYING) }) return false
             update(next)
         }
@@ -306,6 +335,32 @@ class LobbySession internal constructor(
     suspend fun hideCard(cardId: String) {
         if (!isHost) return
         mutex.withLock { current?.let { s -> HostReferee.hideCard(s, cardId, random)?.let { update(it) } } }
+    }
+
+    /** Puts one of this user's approved decks into the room's pool. */
+    suspend fun addDeck(deckId: String) {
+        write { repo.addToPool(lobbyId, PoolEntry(deckId, me.uid)) }
+    }
+
+    /** The host takes out any deck, a member their own. */
+    suspend fun removeDeck(entry: PoolDeck) {
+        if (isHost || entry.uid == me.uid) write { repo.removeFromPool(lobbyId, entry.deck.id) }
+    }
+
+    /** A chosen deck that left the pool is no longer chosen; with nothing left, the level's base deck is. */
+    private suspend fun dropRemoved(entries: List<PoolEntry>) {
+        val meta = snapshot.value?.meta ?: return
+        val pooled = entries.map { CustomDeck.THEME_PREFIX + it.deckId }.toSet()
+        val left = meta.decks.filter { !it.isCustom || it.theme in pooled }
+        if (left.size < meta.decks.size) setGame(meta.game, left.ifEmpty { listOf(DeckChoice(meta.decks.displayLevel())) })
+    }
+
+    private fun gameLibrary(): ContentLibrary = library().withDecks(gameDecks)
+
+    private suspend fun load(entries: List<PoolEntry>): List<PoolDeck> = coroutineScope {
+        entries.map { entry ->
+            async { quietly { withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { loadDeck(entry.deckId) } }?.let { PoolDeck(it, entry.uid) } }
+        }.awaitAll().filterNotNull()
     }
 
     suspend fun removePlayer(uid: String) {
@@ -355,7 +410,7 @@ class LobbySession internal constructor(
         current = settled
         // A skipped turn is nobody's doing, but a vote opened because the rest are offline still picks someone.
         next.mostLikely?.let { ml -> settled.mostLikely?.let { onNight(nightCounts(ml, it)) } }
-        toPublish.value = Pending(HostReferee.withPaidTexts(settled, library()))
+        toPublish.value = Pending(HostReferee.withPaidTexts(settled, gameLibrary()))
     }
 
     private suspend fun applyMemberActions() {

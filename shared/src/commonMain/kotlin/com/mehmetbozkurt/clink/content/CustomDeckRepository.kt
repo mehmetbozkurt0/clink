@@ -12,6 +12,9 @@ interface CustomDeckRepository {
 
     suspend fun delete(id: String)
 
-    /** Deletes every deck of [uid] on the server (account deletion). */
+    /** Anyone's deck with this id if it is approved for online play, read from the server; null otherwise. */
+    suspend fun approved(id: String): CustomDeck?
+
+    /** Deletes every deck and card report of [uid] on the server (account deletion). */
     suspend fun deleteAll(uid: String)
 }

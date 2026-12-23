@@ -30,6 +30,10 @@ data object MyDecksRoute
 @Serializable
 data class DeckEditorRoute(val deckId: String? = null)
 
+/** Admins only: approving decks for online play. */
+@Serializable
+data object DeckReviewRoute
+
 /** A guest's name and avatar, edited from settings and kept on this phone. */
 @Serializable
 data object GuestProfileRoute

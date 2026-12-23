@@ -73,6 +73,7 @@ import com.mehmetbozkurt.clink.ui.screens.ProfileSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.SignInScreen
 import com.mehmetbozkurt.clink.ui.screens.WelcomeScreen
 import com.mehmetbozkurt.clink.ui.decks.DeckEditorScreen
+import com.mehmetbozkurt.clink.ui.decks.DeckReviewScreen
 import com.mehmetbozkurt.clink.ui.decks.MyDecksScreen
 import com.mehmetbozkurt.clink.ui.settings.HiddenCardsScreen
 import com.mehmetbozkurt.clink.ui.settings.SettingsScreen
@@ -279,8 +280,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onClinkPlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                 onHiddenCards = { entry.ifResumed { navController.navigate(HiddenCardsRoute) } },
                 onMyDecks = { entry.ifResumed { navController.navigate(MyDecksRoute) } },
+                onDeckReview = { entry.ifResumed { navController.navigate(DeckReviewRoute) } },
             )
         }
+        composable<DeckReviewRoute> { entry -> DeckReviewScreen(onBack = { entry.back() }) }
         composable<HiddenCardsRoute> { entry -> HiddenCardsScreen(onBack = { entry.back() }) }
         composable<MyDecksRoute> { entry ->
             MyDecksScreen(

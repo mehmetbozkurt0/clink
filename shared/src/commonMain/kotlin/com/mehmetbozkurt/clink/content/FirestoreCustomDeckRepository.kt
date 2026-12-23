@@ -2,6 +2,7 @@ package com.mehmetbozkurt.clink.content
 
 import com.mehmetbozkurt.clink.account.AuthUser
 import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.firestore.DocumentSnapshot
 import dev.gitlive.firebase.firestore.FirebaseFirestore
 import dev.gitlive.firebase.firestore.firestore
 import kotlinx.coroutines.CoroutineScope
@@ -16,6 +17,20 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.Serializable
 
+/** `customDecks/{id}`. */
+@Serializable
+internal class DeckDocument(
+    val owner: String,
+    val name: String,
+    val level: Level,
+    val cards: List<CustomCard>,
+    val status: DeckStatus,
+)
+
+/** The deck in this document, or null when it doesn't exist or this app version can't read it. */
+internal fun DocumentSnapshot.toDeck(): CustomDeck? =
+    if (!exists) null else runCatching { data<DeckDocument>() }.getOrNull()?.let { CustomDeck(id, it.name, it.level, it.cards, it.status) }
+
 /** How long a write waits for the server's answer. Offline it is already in the local cache and is sent later. */
 private const val ANSWER_WAIT_MILLIS = 3_000L
 
@@ -26,16 +41,6 @@ class FirestoreCustomDeckRepository(
     scope: CoroutineScope,
     private val db: FirebaseFirestore = Firebase.firestore,
 ) : CustomDeckRepository {
-
-    /** [status] is for approving online decks (stage 2); until then every deck is private. */
-    @Serializable
-    private class DeckDocument(
-        val owner: String,
-        val name: String,
-        val level: Level,
-        val cards: List<CustomCard>,
-        val status: String,
-    )
 
     private val collection get() = db.collection("customDecks")
 
@@ -49,9 +54,7 @@ class FirestoreCustomDeckRepository(
                 ownedBy(u.uid).snapshots
                     .map { snapshot ->
                         // A deck this app version can't read is left out instead of taking the others with it.
-                        snapshot.documents.mapNotNull { doc ->
-                            runCatching { doc.data<DeckDocument>() }.getOrNull()?.let { CustomDeck(doc.id, it.name, it.level, it.cards) }
-                        }.sortedBy { it.name.lowercase() }
+                        snapshot.documents.mapNotNull { it.toDeck() }.sortedBy { it.name.lowercase() }
                     }
                     .catch { emit(emptyList()) }
             }
@@ -61,7 +64,7 @@ class FirestoreCustomDeckRepository(
     override suspend fun save(deck: CustomDeck) {
         val uid = user.value?.uid ?: error("Not signed in")
         withTimeoutOrNull(ANSWER_WAIT_MILLIS) {
-            collection.document(deck.id).set(DeckDocument(uid, deck.name, deck.level, deck.cards, status = "PRIVATE"))
+            collection.document(deck.id).set(DeckDocument(uid, deck.name, deck.level, deck.cards, deck.status))
         }
     }
 
@@ -69,5 +72,12 @@ class FirestoreCustomDeckRepository(
         withTimeoutOrNull(ANSWER_WAIT_MILLIS) { collection.document(id).delete() }
     }
 
-    override suspend fun deleteAll(uid: String) = ownedBy(uid).get().documents.forEach { it.reference.delete() }
+    // The rules refuse to read someone else's deck that isn't approved; the owner's own is checked here.
+    override suspend fun approved(id: String): CustomDeck? =
+        collection.document(id).get().toDeck()?.takeIf { it.status == DeckStatus.APPROVED }
+
+    override suspend fun deleteAll(uid: String) {
+        val reports = db.collection("deckReports").where { "reporter" equalTo uid }.get().documents
+        (ownedBy(uid).get().documents + reports).forEach { it.reference.delete() }
+    }
 }

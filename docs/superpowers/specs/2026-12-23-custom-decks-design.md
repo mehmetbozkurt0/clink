@@ -40,9 +40,23 @@ A group's own jokes are what no pack can sell. Writing them into the app is the 
   covers a deck that was deleted, changed level or isn't loaded yet when a game is restored.
 - Screens: "My decks" (from Settings and the level screen) and the editor. The online level screen doesn't show them.
 
-## Stage 2: the online room pool (not built yet)
+## Stage 2: the online room pool
 
-- `status` gains pending, approved and rejected; changing an approved deck sends it back to pending.
-- An admin (Firebase custom claim) sees the pending and reported decks in Settings and approves or rejects them.
-- Any member with Clink+ can put an approved deck in the room's pool; the host picks from it or removes it.
-- Every player can report a card; the deck shows up in the admin list.
+- `status` is `PRIVATE`, `PENDING`, `APPROVED` or `REJECTED`. The owner can only write the first two; saving a change to a
+  sent deck makes it `PENDING` again. Only an admin writes the other two.
+- Admins are the documents of `admins/{uid}`, added by hand in the Firebase console. (A custom claim would need an
+  admin script and could clash with the RevenueCat extension's claims.)
+- An admin sees sent and reported decks in Settings, with all their cards, and approves or rejects each. The decision
+  is a transaction that fails when the deck changed since it was shown, so nothing unread gets approved.
+- The room pool is `lobbies/{id}/pool/{deckId}` = `{uid}`: only who added which deck, never its cards. Every phone reads
+  the deck itself from Firestore, whose rules hand out only approved decks. So a changed app can't bring unread cards
+  into a room.
+- A member with Clink+ adds their own approved decks. The host picks from the pool (also without Clink+) and can remove
+  any deck; a member can remove their own.
+- When a game starts, the chosen pool decks are read again; one that is no longer approved is left out. A running game
+  keeps the cards it started with.
+- Everyone sees a report button on a card from a pool deck. A report is `deckReports/{deckId}_{uid}`, so one per person and
+  deck. It puts the deck on the admins' list; approving keeps the deck, rejecting takes it out of online play.
+
+Not covered: Clink+ is checked by the app, not the database, when a deck is added to a room (sending it for approval is
+checked by the rules).
