@@ -2,9 +2,9 @@
   "name": "clink-rules-test",
   "private": true,
   "type": "module",
-  "description": "Runs firebase/database.rules.json against the Firebase emulator. Not shipped; not part of the app build.",
+  "description": "Runs firebase/database.rules.json and firebase/firestore.rules against the Firebase emulator. Not shipped; not part of the app build.",
   "scripts": {
-    "test": "cd ../.. && firebase emulators:exec --only database --project clink-rules-test \"node --test firebase/rules-test/database.rules.test.js\""
+    "test": "cd ../.. && firebase emulators:exec --only database,firestore --project clink-rules-test \"node --test firebase/rules-test/database.rules.test.js firebase/rules-test/firestore.rules.test.js\""
   },
   "dependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",

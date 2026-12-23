@@ -555,23 +555,6 @@ Cases:
 2. Reauth `CANCELLED` → `deleteDecks` not called.
 3. `deleteDecks` throws → `FAILED`, profile and user still there.
 
-## Group D4 — Firestore rules for `customDecks`
-
-Target: `firebase/firestore.rules`, `match /customDecks/{deckId}`. New file `firebase/rules-test/firestore.rules.test.js`.
-
-Mocks: Firestore emulator, `authenticatedContext(uid, { revenueCatEntitlements: ["plus"] })`; a guest has
-`firebase: { sign_in_provider: "anonymous" }`. Valid deck: `{owner: uid, name, level: "CASUAL", cards: [], status: "PRIVATE"}`.
-
-Cases:
-1. Signed out: read and create → denied.
-2. Clink+ user creates a valid own deck → allowed.
-3. Without Clink+, or as a guest → create denied.
-4. Create with another user's `owner` → denied.
-5. Name of 0 or 31 characters, level `X`, 101 cards, status `APPROVED`, an extra field, a missing field → each denied.
-6. Owner lists with `where owner == uid` → allowed; listing without the filter, or reading another user's deck → denied.
-7. Owner without Clink+: read and delete allowed, update denied.
-8. Clink+ user updates or deletes another user's deck → denied.
-
 ## P. Custom decks online (spec 2026-12-23-custom-decks, stage 2)
 
 ### P1. Model — `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/content/DeckReviewTest.kt`
@@ -592,17 +575,6 @@ Cases:
 5. `startGame` with a pool deck, host without Clink+ -> cards from that deck, their texts in `cardTexts`.
 6. The deck loses its approval between choosing and `startGame` -> the game plays the base deck of the level.
 7. The deck is removed while a game runs -> the running game still sends that deck's texts.
-
-### P3. Firestore rules — `firebase/rules-test/firestore.rules.test.js` (Firestore emulator)
-Tokens: owner with `firebase.sign_in_provider: google.com` and `revenueCatEntitlements: ['plus']`; other user; anonymous; admin with a document in `admins`.
-1. Owner creates PRIVATE and PENDING -> allowed; APPROVED or REJECTED -> denied. Without `plus` or as a guest -> denied.
-2. Owner updates an APPROVED deck keeping APPROVED -> denied; with PENDING -> allowed.
-3. `get` by another user or a guest: APPROVED -> allowed; PRIVATE, PENDING, REJECTED -> denied.
-4. `list` by another user, also filtered by APPROVED -> denied; by the owner filtered by owner -> allowed; by an admin filtered by PENDING -> allowed.
-5. Admin sets only `status` to APPROVED or REJECTED -> allowed; also changes `cards` -> denied; a non-admin sets APPROVED -> denied.
-6. `admins/{uid}`: own document readable, others' not; any write -> denied, an admin's too.
-7. Report `{deckId}_{uid}` on an APPROVED deck, also by a guest -> allowed; on a PENDING deck, with another `reporter`, another id or an extra field -> denied.
-8. Reports: `list` by an admin or by the reporter filtered by reporter -> allowed; by others -> denied. Delete by admin or reporter -> allowed.
 
 ### P4. Database rules — add to `firebase/rules-test/database.rules.test.js`
 Path `lobbies/{id}/pool/{deckId}` = `{uid}`.
