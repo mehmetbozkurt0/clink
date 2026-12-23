@@ -1,9 +1,11 @@
 package com.mehmetbozkurt.clink.purchase
 
 import com.mehmetbozkurt.clink.content.Access
+import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.content.Theme
+import com.mehmetbozkurt.clink.content.displayLevel
 
 /** How many theme packs Clink+ lets a user pick (spec 2026-12-01-clink-plus, rule 3). */
 const val PLUS_PICKS = 2
@@ -44,6 +46,26 @@ val Entitlements.freedPicks: List<String> get() = picks.filter { it in ownedThem
 
 /** Had Clink+ and lost it: sees the discounted win-back products. */
 val Entitlements.isWinBack: Boolean get() = !plus && plusExpired
+
+/** Mixing decks is a Clink+ feature (spec 2026-12-23-deck-mix). */
+val Entitlements.canMix: Boolean get() = plus
+
+/** Whether [choice] plays in full now. Base Spicy without Clink+ is only the preview, so it isn't open. */
+fun Entitlements.isOpen(choice: DeckChoice): Boolean = when (val theme = choice.theme) {
+    null -> choice.level != Level.SPICY || plus
+    else -> theme in ownedThemes || (plus && theme in picks)
+}
+
+/**
+ * The decks a game may start with (spec 2026-12-23-deck-mix, rights check). A single deck plays as it always did,
+ * preview included. A mix keeps its open decks, only the first of them without Clink+, and falls back to the base
+ * deck of its strongest level when none is left.
+ */
+fun Entitlements.cleanDecks(decks: List<DeckChoice>): List<DeckChoice> {
+    if (decks.size <= 1) return decks
+    val open = decks.filter { isOpen(it) }.let { if (plus) it else it.take(1) }
+    return open.ifEmpty { listOf(DeckChoice(decks.displayLevel())) }
+}
 
 /** How a deck choice on the level screen behaves for this user. */
 sealed interface DeckAccess {
