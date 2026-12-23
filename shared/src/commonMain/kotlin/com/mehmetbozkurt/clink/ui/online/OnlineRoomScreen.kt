@@ -53,6 +53,7 @@ import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.PlayerNames
+import com.mehmetbozkurt.clink.game.availableIn
 import com.mehmetbozkurt.clink.online.HostStatus
 import com.mehmetbozkurt.clink.online.LobbyExit
 import com.mehmetbozkurt.clink.online.LobbyMeta
@@ -66,6 +67,8 @@ import com.mehmetbozkurt.clink.online.hostStatus
 import com.mehmetbozkurt.clink.online.inviteLink
 import com.mehmetbozkurt.clink.online.isPaused
 import com.mehmetbozkurt.clink.online.playerOrder
+import com.mehmetbozkurt.clink.purchase.DeckAccess
+import com.mehmetbozkurt.clink.purchase.deckAccess
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cancel
 import com.mehmetbozkurt.clink.resources.host_reconnecting
@@ -104,6 +107,7 @@ import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.WaitingLabel
 import com.mehmetbozkurt.clink.ui.components.WallChip
 import com.mehmetbozkurt.clink.ui.components.needsAdultConfirmation
+import com.mehmetbozkurt.clink.ui.purchase.localized
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.screens.ScreenTitle
 import com.mehmetbozkurt.clink.ui.screens.icon
@@ -297,7 +301,11 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
     val present by session.present.collectAsState()
     var pair by rememberSaveable { mutableStateOf(listOf<String>()) }
     var removing by remember { mutableStateOf<Member?>(null) }
-    var askAdult by remember { mutableStateOf(false) }
+    // A Spicy choice waiting for the host's 18+ answer: the level and the theme (null for base Spicy).
+    var askAdult by remember { mutableStateOf<Pair<Level, String?>?>(null) }
+    val entitlements by container.entitlements.collectAsState()
+    val library by container.content.library.collectAsState()
+    val theme = meta.theme?.let { id -> library.themes.find { it.id == id } }
     var starting by remember { mutableStateOf(false) }
     var startFailed by remember { mutableStateOf(false) }
     // Cup Pong: the two picked players, if both are still here and present.
@@ -328,7 +336,8 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
                             icon = game.icon(),
                             selected = game == meta.game,
                             compact = true,
-                            onClick = { scope.launch { session.setGame(game, meta.level) } },
+                            // The theme stays when it fits the next game; otherwise its level plays plain.
+                            onClick = { scope.launch { session.setGame(game, meta.level, theme?.takeIf { it.availableIn(game) }?.id) } },
                         )
                     }
                 }
@@ -336,17 +345,35 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
                     Level.entries.forEach { level ->
                         WallChip(
                             text = level.name,
-                            selected = level == meta.level,
+                            selected = meta.theme == null && level == meta.level,
                             color = level.color(),
                             compact = true,
                             onClick = {
-                                if (level.needsAdultConfirmation()) askAdult = true else scope.launch { session.setGame(meta.game, level) }
+                                if (level.needsAdultConfirmation()) askAdult = level to null else scope.launch { session.setGame(meta.game, level) }
                             },
                         )
                     }
+                    // Only themes the host can already play: buying or gift-picking stays out of the room.
+                    library.themes
+                        .filter { it.availableIn(meta.game) && deckAccess(it.level, it, entitlements) == DeckAccess.Open }
+                        .forEach { t ->
+                            WallChip(
+                                text = t.name.localized(),
+                                selected = t.id == meta.theme,
+                                color = t.level.color(),
+                                compact = true,
+                                onClick = {
+                                    if (t.level.needsAdultConfirmation()) {
+                                        askAdult = t.level to t.id
+                                    } else {
+                                        scope.launch { session.setGame(meta.game, t.level, t.id) }
+                                    }
+                                },
+                            )
+                        }
                 }
             } else {
-                WallChip(text = meta.level.name, selected = true, color = meta.level.color(), compact = true)
+                WallChip(text = theme?.name?.localized() ?: meta.level.name, selected = true, color = meta.level.color(), compact = true)
             }
             Text(
                 text = stringResource(Res.string.lobby_players, players.size, PlayerNames.MAX).toUpperCase(Locale.current),
@@ -413,10 +440,10 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
             destructive = true,
         )
     }
-    if (askAdult) {
+    askAdult?.let { (level, themeId) ->
         AdultConfirmDialog(
-            onConfirm = { askAdult = false; scope.launch { session.setGame(meta.game, Level.SPICY) } },
-            onDismiss = { askAdult = false },
+            onConfirm = { askAdult = null; scope.launch { session.setGame(meta.game, level, themeId) } },
+            onDismiss = { askAdult = null },
         )
     }
 }
