@@ -5,9 +5,7 @@ import com.mehmetbozkurt.clink.testing.theme
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
-import kotlin.test.assertFalse
 import kotlin.test.assertNull
-import kotlin.test.assertTrue
 
 class ThemeContentTest {
     private val library = ContentLibrary(
@@ -21,13 +19,6 @@ class ThemeContentTest {
     fun baseAndThemeCardsStayApart() {
         assertEquals(listOf("t1"), library.cardIds(CardType.TRUTH, Level.SPICY))
         assertEquals(listOf("o1"), library.cardIds(CardType.TRUTH, Level.SPICY, "office"))
-    }
-
-    @Test
-    fun onlyCardsOfPaidPacksArePaid() {
-        assertTrue(library.isPaid("o1"))
-        assertFalse(library.isPaid("t1"))
-        assertFalse(library.isPaid("unknown"))
     }
 
     @Test

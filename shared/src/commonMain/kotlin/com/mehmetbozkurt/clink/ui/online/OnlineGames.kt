@@ -71,6 +71,7 @@ import com.mehmetbozkurt.clink.game.truthordare.message
 import com.mehmetbozkurt.clink.online.OnlineAction
 import com.mehmetbozkurt.clink.online.SPIN_TEXT_MAX_LENGTH
 import com.mehmetbozkurt.clink.online.SessionState
+import com.mehmetbozkurt.clink.online.cardText
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.done_button
 import com.mehmetbozkurt.clink.resources.ml_chip
@@ -150,17 +151,10 @@ internal class OnlineSeat(val seat: Int?, val isHost: Boolean, val hide: ((Strin
     }
 }
 
-/**
- * A card's text in this phone's language (spec §10.4: card ids are shared): from this phone's cards, or, for a paid
- * card this phone doesn't have, the text the host sent along ([SessionState.cardTexts]).
- */
+/** A card's text in this phone's language ([SessionState.cardText]). */
 @Composable
-private fun cardText(cardId: String, session: SessionState): String {
-    val language = Locale.current.language
-    return LocalAppContainer.current.library.textOrNull(cardId, language)
-        ?: session.cardTexts[cardId]?.let { it[language] ?: it["en"] ?: it.values.firstOrNull() }
-        ?: stringResource(Res.string.card_missing)
-}
+private fun cardText(cardId: String, session: SessionState): String =
+    session.cardText(cardId, Locale.current.language, LocalAppContainer.current.library) ?: stringResource(Res.string.card_missing)
 
 @Composable
 internal fun OnlineTruthOrDare(

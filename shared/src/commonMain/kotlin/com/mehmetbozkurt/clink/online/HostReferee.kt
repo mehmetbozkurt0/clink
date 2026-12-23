@@ -111,18 +111,18 @@ object HostReferee {
     }
 
     /**
-     * [session] with the TR/EN text of every paid card it can show, so guests without the pack can read it (spec
-     * 2026-12-01-clink-plus: the host's rights cover the room). A card on screen is always the last one drawn from one
-     * of the decks, so those are the only ones sent; free cards stay ids only.
+     * [session] with the text of every card it can show, so guests without a paid pack can read it (spec
+     * 2026-12-01-clink-plus: the host's rights cover the room) and a phone with older or newer content shows the same
+     * card. A card on screen is always the last one drawn from one of the decks, so those are the only ones sent.
      */
-    fun withPaidTexts(session: SessionState, library: ContentLibrary): SessionState {
+    fun withCardTexts(session: SessionState, library: ContentLibrary): SessionState {
         val decks = listOfNotNull(
             session.tod?.truthDeck, session.tod?.dareDeck, session.tod?.penaltyDeck,
             session.spin?.penaltyDeck,
             session.cupPong?.penaltyDeck,
             session.mostLikely?.promptDeck, session.mostLikely?.penaltyDeck,
         )
-        val texts = decks.mapNotNull { it.last }.filter(library::isPaid)
+        val texts = decks.mapNotNull { it.last }
             .mapNotNull { id -> library.cardText(id)?.let { id to it } }.toMap()
         return if (texts == session.cardTexts) session else session.copy(cardTexts = texts)
     }

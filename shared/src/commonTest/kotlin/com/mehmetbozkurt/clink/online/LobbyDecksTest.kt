@@ -1,11 +1,13 @@
 package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.Access
+import com.mehmetbozkurt.clink.content.Card
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.CustomDeck
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.content.Pack
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.game.mostlikely.MlAction
 import com.mehmetbozkurt.clink.game.mostlikely.MlPhase
@@ -100,6 +102,22 @@ class LobbyDecksTest {
         assertEquals(emptyMap(), session.game.cardTexts)
         act(session, TodAction.Pick(CardType.TRUTH))
         assertEquals(mapOf("tr" to "${session.shown()} tr", "en" to session.shown()), session.game.cardTexts.getValue(session.shown()))
+    }
+
+    @Test
+    fun everyPhoneShowsTheHostsText() = runTest {
+        val session = open(casual)
+        join(bob)
+        start(session)
+        act(session, TodAction.Pick(CardType.TRUTH))
+        val card = session.shown()
+        // Bob's phone has an older text of the same free card, and a language the host's content doesn't have.
+        val older = ContentLibrary(listOf(Pack("tc", CardType.TRUTH, Level.CASUAL, Access.FREE, listOf(Card(card, mapOf("tr" to "old", "en" to "old", "fr" to "vieux"))))))
+        assertEquals("$card tr", session.game.cardText(card, "tr", older))
+        assertEquals("vieux", session.game.cardText(card, "fr", older))
+        assertEquals(card, session.game.cardText(card, "fr", ContentLibrary(emptyList())))
+        assertEquals("old", session.game.copy(cardTexts = emptyMap()).cardText(card, "en", older))
+        assertNull(session.game.cardText("unknown", "en", older))
     }
 
     @Test

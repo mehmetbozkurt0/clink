@@ -82,7 +82,6 @@ class CustomDeckTest {
         val library = library(old).withDecks(listOf(new))
         val id = old.cards.first().id
         assertEquals(mapOf("en" to "new"), library.cardText(id))
-        assertTrue(library.isPaid(id))
         assertEquals(5, library.cardIds(CardType.TRUTH, listOf(new.choice)).size)
     }
 }

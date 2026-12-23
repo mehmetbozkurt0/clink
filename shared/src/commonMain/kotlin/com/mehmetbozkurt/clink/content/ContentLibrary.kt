@@ -7,10 +7,6 @@ class ContentLibrary(
     private val hidden: Set<String> = emptySet(),
 ) {
     private val cardsById: Map<String, Card> = packs.flatMap { it.cards }.associateBy { it.id }
-    private val paidIds: Set<String> = packs.filter { it.access != Access.FREE }.flatMap { pack -> pack.cards.map { it.id } }.toSet()
-
-    /** True for a card of a PLUS or THEME pack: online guests may not have it, so the host sends its text. */
-    fun isPaid(cardId: String): Boolean = cardId in paidIds
 
     /** All texts of a card by language, or null for a card this phone doesn't have. */
     fun cardText(cardId: String): Map<String, String>? = cardsById[cardId]?.text

@@ -410,7 +410,7 @@ class LobbySession internal constructor(
         current = settled
         // A skipped turn is nobody's doing, but a vote opened because the rest are offline still picks someone.
         next.mostLikely?.let { ml -> settled.mostLikely?.let { onNight(nightCounts(ml, it)) } }
-        toPublish.value = Pending(HostReferee.withPaidTexts(settled, gameLibrary()))
+        toPublish.value = Pending(HostReferee.withCardTexts(settled, gameLibrary()))
     }
 
     private suspend fun applyMemberActions() {
