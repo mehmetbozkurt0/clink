@@ -1,9 +1,12 @@
 package com.mehmetbozkurt.clink.prefs
 
+import com.mehmetbozkurt.clink.night.Night
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import kotlinx.serialization.json.Json
@@ -15,7 +18,8 @@ interface LocalStore {
 }
 
 /**
- * Things the app remembers on this phone only: which tours were seen and haptics on/off.
+ * Things the app remembers on this phone only: which tours were seen, haptics on/off, the hidden cards and
+ * tonight's counts.
  *
  * The guest's name and avatar live here too, but only while the app is running: they are [Transient], so they are
  * never written to the file and never read back from it. A guest identity lasts one session and is gone on restart.
@@ -29,11 +33,16 @@ data class LocalPrefs(
     val hapticsOn: Boolean = true,
     /** Theme ids the store has shown; a theme not in here lights the home store dot (spec 2026-12-10-store-clarity). */
     val storeSeenThemes: Set<String> = emptySet(),
+    /** Ids of the cards the player hid (spec 2026-12-23-hide-card); kept, but unused, while Clink+ is off. */
+    val hiddenCards: Set<String> = emptySet(),
+    /** Tonight's counts for the night summary (spec 2026-12-23-night-summary). */
+    val night: Night = Night(),
 )
 
 /** Holds [LocalPrefs] in memory for the UI and saves every change; a missing or broken file simply means defaults. */
 class PrefsRepository(private val store: LocalStore) {
     private val _prefs = MutableStateFlow(LocalPrefs())
+    private val writing = Mutex()
     val prefs: StateFlow<LocalPrefs> = _prefs.asStateFlow()
 
     suspend fun load() {
@@ -47,10 +56,10 @@ class PrefsRepository(private val store: LocalStore) {
     }
 
     suspend fun update(change: (LocalPrefs) -> LocalPrefs) {
-        val next = change(_prefs.value)
-        _prefs.value = next
+        _prefs.value = change(_prefs.value)
         try {
-            store.write(json.encodeToString(LocalPrefs.serializer(), next))
+            // One write at a time, always of the newest prefs, so a slow older write can't land last.
+            writing.withLock { store.write(json.encodeToString(LocalPrefs.serializer(), _prefs.value)) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

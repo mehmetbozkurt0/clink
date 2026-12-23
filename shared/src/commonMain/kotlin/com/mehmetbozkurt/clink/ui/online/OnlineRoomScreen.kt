@@ -101,6 +101,7 @@ import com.mehmetbozkurt.clink.resources.lobby_start
 import com.mehmetbozkurt.clink.resources.lobby_title
 import com.mehmetbozkurt.clink.resources.lobby_waiting_start
 import com.mehmetbozkurt.clink.resources.mix_decks
+import com.mehmetbozkurt.clink.resources.night_summary
 import com.mehmetbozkurt.clink.resources.offline_banner
 import com.mehmetbozkurt.clink.resources.ok
 import com.mehmetbozkurt.clink.ui.components.AdultConfirmDialog
@@ -116,6 +117,7 @@ import com.mehmetbozkurt.clink.ui.components.WaitingLabel
 import com.mehmetbozkurt.clink.ui.components.WallChip
 import com.mehmetbozkurt.clink.ui.components.needsAdultConfirmation
 import com.mehmetbozkurt.clink.ui.purchase.localized
+import com.mehmetbozkurt.clink.ui.purchase.rememberHideCard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.screens.ScreenTitle
 import com.mehmetbozkurt.clink.ui.screens.icon
@@ -133,17 +135,17 @@ import org.jetbrains.compose.resources.stringResource
  * lobby status, so nobody has to navigate. [onExit] leaves the screen once this phone is out of the lobby.
  */
 @Composable
-fun OnlineRoomScreen(onExit: () -> Unit) {
+fun OnlineRoomScreen(onExit: () -> Unit, onSeePlus: () -> Unit = {}, onNight: () -> Unit = {}) {
     val session = LocalAppContainer.current.lobbies.active.collectAsState().value
     if (session == null) {
         LaunchedEffect(Unit) { onExit() }
         return
     }
-    OnlineRoom(session, onExit)
+    OnlineRoom(session, onExit, onSeePlus, onNight)
 }
 
 @Composable
-private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
+private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () -> Unit, onNight: () -> Unit) {
     val snapshot by session.snapshot.collectAsState()
     val exit by session.exit.collectAsState()
     val offline by session.offline.collectAsState()
@@ -204,7 +206,8 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
             playing -> CompositionLocalProvider(LocalMixedDeck provides snap.session!!.mixed) {
                 val game = snap.session!!
                 val seat = game.playerUids.indexOf(session.me.uid).takeIf { it >= 0 }
-                val me = OnlineSeat(seat, session.isHost)
+                val hide = rememberHideCard(onSeePlus) { cardId -> scope.launch { session.hideCard(cardId) } }
+                val me = OnlineSeat(seat, session.isHost, hide.takeIf { session.isHost })
                 val send: (OnlineAction) -> Unit = { action -> scope.launch { session.send(action) } }
                 val onClose = { if (session.isHost) confirmEnd = true else confirmLeave = true }
                 when (game.game) {
@@ -233,7 +236,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit) {
                     GameId.NEVER_HAVE_I_EVER -> error("${game.game} is not played online")
                 }
             }
-            else -> Lobby(session, snap, chatButton, onLeave = { confirmLeave = true })
+            else -> Lobby(session, snap, chatButton, onLeave = { confirmLeave = true }, onNight = onNight)
         }
 
         // Status chips stack under the top bar: this phone's connection first, then the host's.
@@ -301,7 +304,13 @@ private fun StatusChip(text: String) {
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Composable RowScope.() -> Unit, onLeave: () -> Unit) {
+private fun Lobby(
+    session: LobbySession,
+    snap: LobbySnapshot,
+    chatButton: @Composable RowScope.() -> Unit,
+    onLeave: () -> Unit,
+    onNight: () -> Unit,
+) {
     val container = LocalAppContainer.current
     val meta = snap.meta ?: return
     val scope = rememberCoroutineScope()
@@ -313,6 +322,7 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
     var askAdult by remember { mutableStateOf<List<DeckChoice>?>(null) }
     val entitlements by container.entitlements.collectAsState()
     val library by container.content.library.collectAsState()
+    val prefs by container.prefs.prefs.collectAsState()
     val theme = meta.theme?.let { id -> library.themes.find { it.id == id } }
     // Clink+ mix mode (spec 2026-12-23-deck-mix): deck chips toggle instead of replacing the choice.
     var mixMode by rememberSaveable { mutableStateOf(meta.decks.isMix) }
@@ -449,6 +459,9 @@ private fun Lobby(session: LobbySession, snap: LobbySnapshot, chatButton: @Compo
                     color = ClinkColors.Muted,
                     style = MaterialTheme.typography.bodyMedium,
                 )
+            }
+            if (container.night.titles(prefs.night).isNotEmpty()) {
+                SecondaryButton(text = stringResource(Res.string.night_summary), onClick = onNight, modifier = Modifier.fillMaxWidth())
             }
             PrimaryButton(
                 text = stringResource(Res.string.lobby_start),

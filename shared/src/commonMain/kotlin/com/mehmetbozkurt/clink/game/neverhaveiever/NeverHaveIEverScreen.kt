@@ -32,6 +32,7 @@ import com.mehmetbozkurt.clink.resources.done_button
 import com.mehmetbozkurt.clink.resources.game_never
 import com.mehmetbozkurt.clink.resources.never_next
 import com.mehmetbozkurt.clink.resources.never_no_cards
+import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -40,6 +41,7 @@ import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
+import com.mehmetbozkurt.clink.ui.purchase.rememberHideCard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.purchase.TeaserEndOffer
@@ -55,6 +57,7 @@ fun NeverHaveIEverScreen(decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: 
     var confirmEnd by remember { mutableStateOf(false) }
     // Keyed on the deck, not the card: with a one-card level the card id never changes, but the deck does.
     val tapGuard = rememberPhaseTapGuard(state.deck)
+    val hide = rememberHideCard(onSeePlus) { viewModel.onAction(NeverAction.Hide(it)) }
 
     fun next() = tapGuard { viewModel.onAction(NeverAction.Next) }
 
@@ -82,7 +85,7 @@ fun NeverHaveIEverScreen(decks: List<DeckChoice>, onEnd: () -> Unit, onSeePlus: 
                             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = ::next),
                         rotation = 1f,
                     ) {
-                        LevelTag(state.level)
+                        CardTop(onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } }) { LevelTag(state.level) }
                         Text(
                             text = container.library.text(cardId, Locale.current.language),
                             modifier = Modifier.padding(top = 16.dp),

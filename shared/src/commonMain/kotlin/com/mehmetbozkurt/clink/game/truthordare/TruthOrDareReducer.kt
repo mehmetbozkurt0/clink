@@ -17,6 +17,7 @@ object TruthOrDareReducer : Reducer<TruthOrDareState, TodAction> {
             TodAction.Done -> if (state.phase is TodPhase.ShowingCard) state.nextTurn() else state
             TodAction.Refuse -> if (state.phase is TodPhase.ShowingCard) refuse(state, random) else state
             TodAction.PenaltyDone -> if (state.phase is TodPhase.ShowingPenalty) state.nextTurn() else state
+            is TodAction.Hide -> hide(state, action.cardId, random)
         }
 
     private fun pick(state: TruthOrDareState, type: CardType, random: Random): TruthOrDareState {
@@ -36,6 +37,20 @@ object TruthOrDareReducer : Reducer<TruthOrDareState, TodAction> {
         val (cardId, rest) = state.penaltyDeck.draw(random)
             ?: return state.nextTurn().copy(notice = TodNotice.NO_PENALTY_CARDS)
         return state.copy(phase = TodPhase.ShowingPenalty(cardId), penaltyDeck = rest, notice = null)
+    }
+
+    private fun hide(state: TruthOrDareState, cardId: String, random: Random): TruthOrDareState {
+        val rest = state.copy(
+            truthDeck = state.truthDeck.without(cardId),
+            dareDeck = state.dareDeck.without(cardId),
+            penaltyDeck = state.penaltyDeck.without(cardId),
+        )
+        val phase = state.phase
+        return when {
+            phase is TodPhase.ShowingCard && phase.cardId == cardId -> pick(rest, phase.type, random)
+            phase is TodPhase.ShowingPenalty && phase.cardId == cardId -> refuse(rest, random)
+            else -> rest
+        }
     }
 
     private fun TruthOrDareState.nextTurn() =

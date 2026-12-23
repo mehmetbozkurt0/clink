@@ -81,6 +81,20 @@ object HostReferee {
     }
 
     /**
+     * The host hid [cardId] (spec 2026-12-23-hide-card): out of the running game, whoever's turn it is and even when the
+     * host only watches. Not an [OnlineAction], so no member can ask for it.
+     */
+    fun hideCard(session: SessionState, cardId: String, random: Random): SessionState? {
+        val next = session.copy(
+            tod = session.tod?.let { TruthOrDareReducer.reduce(it, TodAction.Hide(cardId), random) },
+            spin = session.spin?.let { SpinTheBottleReducer.reduce(it, SpinAction.Hide(cardId), random) },
+            cupPong = session.cupPong?.let { CupPongReducer.reduce(it, CpAction.Hide(cardId), random) },
+            mostLikely = session.mostLikely?.let { MostLikelyReducer.reduce(it, MlAction.Hide(cardId), random) },
+        )
+        return next.takeIf { it != session }?.copy(seq = session.seq + 1)
+    }
+
+    /**
      * A vote carries the sender's own seat, whatever seat they claimed; "show the result" and "pass" are the host's
      * alone, and the one-phone actions have no meaning online (spec 2026-11-26 §7).
      */
@@ -91,7 +105,7 @@ object HostReferee {
             MlAction.Reveal, MlAction.Pass -> action.takeIf { uid == session.hostUid }
             MlAction.PenaltyDone -> action.takeIf { uid == session.hostUid || seat in (state.phase as? MlPhase.ShowingPenalty)?.picked.orEmpty() }
             MlAction.End -> action.takeIf { uid == session.hostUid }
-            is MlAction.Pick, MlAction.WrongPerson -> null
+            is MlAction.Pick, MlAction.WrongPerson, is MlAction.Hide -> null
         } ?: return null
         return session.copy(mostLikely = MostLikelyReducer.reduce(state, allowed, random))
     }
@@ -192,7 +206,7 @@ object HostReferee {
 
     private fun todAction(session: SessionState, seat: Int, action: TodAction, random: Random): SessionState? {
         val tod = session.tod ?: return null
-        if (seat != tod.currentPlayer) return null
+        if (seat != tod.currentPlayer || action is TodAction.Hide) return null
         return session.copy(tod = TruthOrDareReducer.reduce(tod, action, random))
     }
 

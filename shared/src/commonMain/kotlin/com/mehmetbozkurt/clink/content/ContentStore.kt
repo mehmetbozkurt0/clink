@@ -1,6 +1,8 @@
 package com.mehmetbozkurt.clink.content
 
+import com.mehmetbozkurt.clink.prefs.LocalPrefs
 import com.mehmetbozkurt.clink.purchase.Entitlements
+import com.mehmetbozkurt.clink.purchase.canHide
 import com.mehmetbozkurt.clink.purchase.playablePacks
 import com.mehmetbozkurt.clink.purchase.unlocks
 import kotlinx.coroutines.CoroutineScope
@@ -8,6 +10,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -16,18 +20,20 @@ import kotlinx.coroutines.launch
  * The cards this user can play right now (spec 2026-12-01-clink-plus). [library] holds only packs [Entitlements]
  * unlock, so a lapsed Clink+ never plays cards still cached on the phone. When the rights change, the cards of
  * newly unlocked paid packs are downloaded and added at once; the rest of the content still changes only on the next
- * start.
+ * start. The cards hidden in the prefs are left out of games while Clink+ is active (spec 2026-12-23-hide-card).
  */
 class ContentStore private constructor(
     private val repo: ContentRepository,
     initial: ParsedContent,
     private val entitlements: StateFlow<Entitlements>,
+    prefs: StateFlow<LocalPrefs>,
     scope: CoroutineScope,
 ) {
     private val content = MutableStateFlow(initial)
 
-    val library: StateFlow<ContentLibrary> = combine(content, entitlements) { c, e -> build(c, e) }
-        .stateIn(scope, SharingStarted.Eagerly, build(initial, entitlements.value))
+    val library: StateFlow<ContentLibrary> =
+        combine(content, entitlements, prefs.map { it.hiddenCards }.distinctUntilChanged()) { c, e, hidden -> build(c, e, hidden) }
+            .stateIn(scope, SharingStarted.Eagerly, build(initial, entitlements.value, prefs.value.hiddenCards))
 
     init {
         scope.launch {
@@ -61,8 +67,10 @@ class ContentStore private constructor(
             entitlements: StateFlow<Entitlements>,
             scope: CoroutineScope,
             initial: ParsedContent? = null,
-        ): ContentStore = ContentStore(repo, initial ?: repo.current(), entitlements, scope)
+            prefs: StateFlow<LocalPrefs> = MutableStateFlow(LocalPrefs()),
+        ): ContentStore = ContentStore(repo, initial ?: repo.current(), entitlements, prefs, scope)
 
-        private fun build(c: ParsedContent, e: Entitlements) = ContentLibrary(e.playablePacks(c.packs), c.themes)
+        private fun build(c: ParsedContent, e: Entitlements, hidden: Set<String>) =
+            ContentLibrary(e.playablePacks(c.packs), c.themes, if (e.canHide) hidden else emptySet())
     }
 }

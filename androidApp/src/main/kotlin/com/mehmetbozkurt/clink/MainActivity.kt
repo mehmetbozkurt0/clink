@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
             localStore = FileLocalStore(applicationContext),
             googleIdTokens = CredentialManagerGoogleIdTokenProvider(this),
             share = { text -> shareText(this, text) },
+            shareImage = { image -> shareImage(this, image) },
             incomingLinks = incomingLinks,
             language = language,
             versionName = packageManager.getPackageInfo(packageName, 0).versionName.orEmpty(),

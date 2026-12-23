@@ -1,11 +1,13 @@
 package com.mehmetbozkurt.clink
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.ImageBitmap
 import com.mehmetbozkurt.clink.account.AuthService
 import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.account.ProfileRepository
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.ContentStore
+import com.mehmetbozkurt.clink.night.NightLog
 import com.mehmetbozkurt.clink.online.LobbyLauncher
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
 import com.mehmetbozkurt.clink.prefs.PrefsRepository
@@ -19,7 +21,8 @@ import kotlin.random.Random
  * App-wide singletons. Game ViewModels take [library] and [random] from here; account screens take the account parts;
  * online play takes [lobbies], [share] (the share sheet) and [incomingLinks] (invite links that opened the app); settings
  * take [language] and [versionName]; the home screen keeps still when [reduceMotion]. Clink+ screens take [billing],
- * [picks] and [entitlements] (what the user may play).
+ * [picks] and [entitlements] (what the user may play). [night] counts the games for the night summary, which goes out
+ * through [shareImage].
  */
 class AppContainer(
     val content: ContentStore,
@@ -28,8 +31,10 @@ class AppContainer(
     val googleIdTokens: GoogleIdTokenProvider,
     val lobbies: LobbyLauncher,
     val share: (String) -> Unit,
+    val shareImage: suspend (ImageBitmap) -> Unit,
     val incomingLinks: IncomingLinks,
     val prefs: PrefsRepository,
+    val night: NightLog,
     val language: LanguageSetting,
     val versionName: String,
     val reduceMotion: Boolean,

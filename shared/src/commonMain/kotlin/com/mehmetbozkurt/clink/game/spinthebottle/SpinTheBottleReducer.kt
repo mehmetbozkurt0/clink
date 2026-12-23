@@ -19,6 +19,10 @@ object SpinTheBottleReducer : Reducer<SpinState, SpinAction> {
             SpinAction.Answered -> if (phase is SpinPhase.Asking) state.answererSpins(phase.answerer) else state
             SpinAction.Refuse -> if (phase is SpinPhase.Asking) refuse(state, phase.answerer, random) else state
             SpinAction.PenaltyDone -> if (phase is SpinPhase.ShowingPenalty) state.answererSpins(phase.answerer) else state
+            is SpinAction.Hide -> {
+                val rest = state.copy(penaltyDeck = state.penaltyDeck.without(action.cardId))
+                if (phase is SpinPhase.ShowingPenalty && phase.cardId == action.cardId) refuse(rest, phase.answerer, random) else rest
+            }
         }
     }
 

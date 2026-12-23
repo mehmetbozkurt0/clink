@@ -3,6 +3,7 @@ package com.mehmetbozkurt.clink.ui.settings
 import com.mehmetbozkurt.clink.resources.cd_store
 import com.mehmetbozkurt.clink.purchase.RestoreResult
 import com.mehmetbozkurt.clink.purchase.restorePurchases
+import com.mehmetbozkurt.clink.resources.settings_hidden_cards
 import com.mehmetbozkurt.clink.ui.purchase.RestoreRow
 import com.mehmetbozkurt.clink.ui.components.TapeLabel
 import androidx.compose.foundation.Image
@@ -44,6 +45,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.LocalAppContainer
@@ -131,6 +133,7 @@ fun SettingsScreen(
     onBack: () -> Unit,
     onSignIn: () -> Unit,
     onClinkPlus: () -> Unit = {},
+    onHiddenCards: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val scope = rememberCoroutineScope()
@@ -139,6 +142,8 @@ fun SettingsScreen(
     val prefs by container.prefs.prefs.collectAsState()
     val entitlements by container.entitlements.collectAsState()
     val customer by container.billing.customer.collectAsState()
+    val library by container.content.library.collectAsState()
+    val hiddenCount = hiddenCardTexts(prefs, library, Locale.current.language).size
     var restoreResult by remember { mutableStateOf<RestoreResult?>(null) }
     val language = remember { container.language.current() }
     var busy by remember { mutableStateOf(false) }
@@ -237,6 +242,7 @@ fun SettingsScreen(
                 // Non-Plus players reach the store through "Get Clink+" above.
                 LinkRow(Res.string.cd_store, onClinkPlus)
             }
+            if (hiddenCount > 0) LinkRow(stringResource(Res.string.settings_hidden_cards, hiddenCount), onHiddenCards)
             // Purchases belong to a Google account; a guest restores from the store, which signs them in first.
             if (showsAccountSection(user)) {
                 RestoreRow(enabled = !busy) {
@@ -417,7 +423,7 @@ private fun ProfileCardView(card: ProfileCard, plus: Boolean, onEdit: () -> Unit
 private val RowShape = RoundedCornerShape(12.dp)
 
 /** A settings row's raised box (spec 2026-12-10-store-clarity: rows that look tappable). */
-private fun Modifier.raisedRow(): Modifier = background(ClinkColors.WallRaised, RowShape).padding(horizontal = 16.dp, vertical = 10.dp)
+internal fun Modifier.raisedRow(): Modifier = background(ClinkColors.WallRaised, RowShape).padding(horizontal = 16.dp, vertical = 10.dp)
 
 @Composable
 private fun SectionLabel(text: StringResource) {
@@ -425,7 +431,10 @@ private fun SectionLabel(text: StringResource) {
 }
 
 @Composable
-private fun LinkRow(text: StringResource, onClick: () -> Unit) {
+private fun LinkRow(text: StringResource, onClick: () -> Unit) = LinkRow(stringResource(text), onClick)
+
+@Composable
+private fun LinkRow(text: String, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -435,7 +444,7 @@ private fun LinkRow(text: StringResource, onClick: () -> Unit) {
             .raisedRow(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(text), modifier = Modifier.weight(1f), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
+        Text(text = text, modifier = Modifier.weight(1f), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
         Text(text = "›", color = ClinkColors.Acid, style = MaterialTheme.typography.titleLarge)
     }
 }

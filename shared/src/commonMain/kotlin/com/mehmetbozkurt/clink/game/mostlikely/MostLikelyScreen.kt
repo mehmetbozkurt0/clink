@@ -34,6 +34,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.night.nightCounts
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.done_button
 import com.mehmetbozkurt.clink.resources.game_mostlikely
@@ -48,6 +49,7 @@ import com.mehmetbozkurt.clink.resources.ml_wrong_person
 import com.mehmetbozkurt.clink.resources.penalty_done
 import com.mehmetbozkurt.clink.resources.penalty_title
 import com.mehmetbozkurt.clink.LocalAppContainer
+import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -56,6 +58,7 @@ import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
+import com.mehmetbozkurt.clink.ui.purchase.rememberHideCard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.purchase.TeaserEndOffer
@@ -75,9 +78,12 @@ fun MostLikelyScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () -
     val haptics = LocalHapticFeedback.current
     var confirmEnd by remember { mutableStateOf(false) }
     val tapGuard = rememberPhaseTapGuard(state.phase)
+    val hide = rememberHideCard(onSeePlus) { viewModel.onAction(MlAction.Hide(it)) }
 
     fun act(action: MlAction) = tapGuard {
+        val before = viewModel.state.value
         viewModel.onAction(action)
+        container.night.record(nightCounts(before, viewModel.state.value))
         if (action is MlAction.Pick) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
     }
 
@@ -114,6 +120,7 @@ fun MostLikelyScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () -
                 onPass = { act(MlAction.Pass) },
                 onDone = { act(MlAction.PenaltyDone) },
                 onWrongPerson = { act(MlAction.WrongPerson) },
+                onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } },
             )
             // Only an online session votes, and this screen is the one-phone one (spec 2026-11-26 §7).
             is MlPhase.Voting -> error("the one-phone game does not vote")
@@ -153,6 +160,7 @@ private fun ColumnScope.Round(
     onPass: () -> Unit,
     onDone: () -> Unit,
     onWrongPerson: () -> Unit,
+    onHide: (() -> Unit)?,
 ) {
     Column(
         modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 16.dp),
@@ -161,7 +169,7 @@ private fun ColumnScope.Round(
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Top),
     ) {
         DeckPoster(item = card, modifier = Modifier.fillMaxWidth()) { shown ->
-            LevelTag(level)
+            CardTop(onHide) { LevelTag(level) }
             when (shown) {
                 is DeckCard.Question -> Text(text = shown.text, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())
                 is DeckCard.Penalty -> {

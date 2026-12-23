@@ -54,6 +54,7 @@ import com.mehmetbozkurt.clink.resources.start_button
 import com.mehmetbozkurt.clink.resources.try_again
 import com.mehmetbozkurt.clink.ui.components.LocalMixedDeck
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
+import com.mehmetbozkurt.clink.ui.night.NightSummaryScreen
 import com.mehmetbozkurt.clink.ui.online.JoinScreen
 import com.mehmetbozkurt.clink.ui.online.OnlineRoomScreen
 import com.mehmetbozkurt.clink.ui.onboarding.OnboardingPager
@@ -71,6 +72,7 @@ import com.mehmetbozkurt.clink.ui.screens.PlayerSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.ProfileSetupScreen
 import com.mehmetbozkurt.clink.ui.screens.SignInScreen
 import com.mehmetbozkurt.clink.ui.screens.WelcomeScreen
+import com.mehmetbozkurt.clink.ui.settings.HiddenCardsScreen
 import com.mehmetbozkurt.clink.ui.settings.SettingsScreen
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -273,8 +275,10 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onBack = { entry.back() },
                 onSignIn = { entry.ifResumed { navController.navigate(SignInRoute) } },
                 onClinkPlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                onHiddenCards = { entry.ifResumed { navController.navigate(HiddenCardsRoute) } },
             )
         }
+        composable<HiddenCardsRoute> { entry -> HiddenCardsScreen(onBack = { entry.back() }) }
         composable<GuestProfileRoute> { entry ->
             val defaults = remember { guestDefaults(null, container.prefs.prefs.value, container.random) }
             ProfileSetupScreen(
@@ -354,7 +358,11 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         }
         composable<OnlineRoomRoute> { entry ->
             // Not entry.ifResumed: the room can end while its enter transition still runs.
-            OnlineRoomScreen(onExit = { if (navController.currentBackStackEntry == entry) navController.popBackStack() })
+            OnlineRoomScreen(
+                onExit = { if (navController.currentBackStackEntry == entry) navController.popBackStack() },
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                onNight = { entry.ifResumed { navController.navigate(NightSummaryRoute) } },
+            )
         }
         composable<JoinRoute> { entry ->
             val route = entry.toRoute<JoinRoute>()
@@ -457,6 +465,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                     players = matchIndexes.map { route.players[it] },
                     playerIndexes = matchIndexes,
                     decks = decksFromKeys(route.decks),
+                    onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
                     onMatchOver = { winner, loser ->
                         entry.ifResumed {
                             navController.navigate(
@@ -509,11 +518,18 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<PickPacksRoute> { entry ->
             PickPacksScreen(onDone = { if (navController.currentBackStackEntry == entry) navController.popBackStack() })
         }
+        composable<NightSummaryRoute> { entry ->
+            NightSummaryScreen(
+                onSeePlus = { entry.ifResumed { navController.navigate(StoreRoute()) } },
+                onBack = { entry.back() },
+            )
+        }
         composable<GameOverRoute> { entry ->
             val route = entry.toRoute<GameOverRoute>()
             GameOverScreen(
                 game = route.game,
                 level = decksFromKeys(route.decks).displayLevel(),
+                onNight = { entry.ifResumed { navController.navigate(NightSummaryRoute) } },
                 onPlayAgain = {
                     entry.ifResumed {
                         startGame(route.game, route.players, decksFromKeys(route.decks), route.matchWinner, route.matchLoser) {

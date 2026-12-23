@@ -1,6 +1,11 @@
 package com.mehmetbozkurt.clink.content
 
-class ContentLibrary(private val packs: List<Pack>, val themes: List<Theme> = emptyList()) {
+/** [hidden] cards (spec 2026-12-23-hide-card) are left out of games but keep their text. */
+class ContentLibrary(
+    private val packs: List<Pack>,
+    val themes: List<Theme> = emptyList(),
+    private val hidden: Set<String> = emptySet(),
+) {
     private val cardsById: Map<String, Card> = packs.flatMap { it.cards }.associateBy { it.id }
     private val paidIds: Set<String> = packs.filter { it.access != Access.FREE }.flatMap { pack -> pack.cards.map { it.id } }.toSet()
 
@@ -17,9 +22,14 @@ class ContentLibrary(private val packs: List<Pack>, val themes: List<Theme> = em
     fun cardIds(type: CardType, level: Level, theme: String? = null): List<String> =
         packs.filter { it.type == type && it.level == level && it.theme == theme }.flatMap { pack -> pack.cards.map { it.id } }
 
-    /** All card ids of [type] across [decks], in list order, each once (spec 2026-12-23-deck-mix: no weighting). */
-    fun cardIds(type: CardType, decks: List<DeckChoice>): List<String> =
-        decks.flatMap { cardIds(type, it.level, it.theme) }.distinct()
+    /**
+     * All card ids of [type] across [decks], in list order, each once (spec 2026-12-23-deck-mix: no weighting), without
+     * the [hidden] ones. When every card is hidden they all play, so hiding never empties a deck.
+     */
+    fun cardIds(type: CardType, decks: List<DeckChoice>): List<String> {
+        val ids = decks.flatMap { cardIds(type, it.level, it.theme) }.distinct()
+        return ids.filter { it !in hidden }.ifEmpty { ids }
+    }
 
     /** Text in [language], falling back to English, then to any available text. */
     fun text(cardId: String, language: String): String {

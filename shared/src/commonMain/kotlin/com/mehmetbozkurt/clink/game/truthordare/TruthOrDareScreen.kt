@@ -50,6 +50,7 @@ import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.CardType
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.night.nightCounts
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.dare
 import com.mehmetbozkurt.clink.resources.done
@@ -62,6 +63,7 @@ import com.mehmetbozkurt.clink.resources.take_penalty
 import com.mehmetbozkurt.clink.resources.tod_hint
 import com.mehmetbozkurt.clink.resources.tod_hint_dare
 import com.mehmetbozkurt.clink.resources.truth
+import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -74,6 +76,7 @@ import com.mehmetbozkurt.clink.ui.components.TypePill
 import com.mehmetbozkurt.clink.ui.components.WaitingLabel
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
+import com.mehmetbozkurt.clink.ui.purchase.rememberHideCard
 import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.theme.ClinkFonts
@@ -93,10 +96,14 @@ fun TruthOrDareScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () 
     val scope = rememberCoroutineScope()
     var confirmEnd by remember { mutableStateOf(false) }
     val tapGuard = rememberPhaseTapGuard(state.phase)
+    val hide = rememberHideCard(onSeePlus) { viewModel.onAction(TodAction.Hide(it)) }
+    val onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } }
 
     // Notices and haptics react to the tap, not to the state, so they don't repeat after a configuration change.
     fun act(action: TodAction) = tapGuard {
+        val before = viewModel.state.value
         viewModel.onAction(action)
+        container.night.record(nightCounts(before, viewModel.state.value))
         val after = viewModel.state.value
         if (action == TodAction.Refuse && after.phase is TodPhase.ShowingPenalty) {
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -123,12 +130,14 @@ fun TruthOrDareScreen(players: List<String>, decks: List<DeckChoice>, onEnd: () 
                     slapKey = phase,
                     onDone = { act(TodAction.Done) },
                     onRefuse = { act(TodAction.Refuse) },
+                    onHide = onHide,
                 )
                 is TodPhase.ShowingPenalty -> ShowingPenalty(
                     level = state.level,
                     text = container.library.text(phase.cardId, Locale.current.language),
                     slapKey = phase,
                     onDone = { act(TodAction.PenaltyDone) },
+                    onHide = onHide,
                 )
             }
         }
@@ -191,10 +200,11 @@ internal fun ColumnScope.ShowingCard(
     onDone: () -> Unit,
     onRefuse: () -> Unit,
     waitingFor: String? = null,
+    onHide: (() -> Unit)? = null,
 ) {
     CardArea {
         SlapPoster(key = slapKey, modifier = Modifier.fillMaxWidth(), rotation = 1f) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            CardTop(onHide) {
                 LevelTag(level)
                 TypePill(stringResource(if (type == CardType.TRUTH) Res.string.truth else Res.string.dare))
             }
@@ -219,10 +229,17 @@ internal fun ColumnScope.ShowingCard(
 }
 
 @Composable
-internal fun ColumnScope.ShowingPenalty(level: Level, text: String, slapKey: Any, onDone: () -> Unit, waitingFor: String? = null) {
+internal fun ColumnScope.ShowingPenalty(
+    level: Level,
+    text: String,
+    slapKey: Any,
+    onDone: () -> Unit,
+    waitingFor: String? = null,
+    onHide: (() -> Unit)? = null,
+) {
     CardArea {
         SlapPoster(key = slapKey, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
-            LevelTag(level)
+            CardTop(onHide) { LevelTag(level) }
             Text(
                 text = stringResource(Res.string.penalty_title).toUpperCase(Locale.current),
                 modifier = Modifier.padding(top = 14.dp),

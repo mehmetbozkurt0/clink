@@ -7,6 +7,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalHapticFeedback
+import com.mehmetbozkurt.clink.night.NightCounts
+import com.mehmetbozkurt.clink.night.NightLog
 import com.mehmetbozkurt.clink.ui.components.SwitchableHaptics
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,9 +73,12 @@ fun App(platform: Platform) {
                 }
                 val picks = FirestorePicksRepository(auth.user, this)
                 val rights = EntitlementsSource(billing, picks, this)
+                // Loaded before the container is published, so screens never see default prefs by mistake.
+                val prefs = PrefsRepository(platform.localStore).also { it.load() }
                 val store = ContentStore.create(
                     content, rights.entitlements, this,
                     initial = unlocked?.let { ParsedContent(loadBundledPacks() + it.packs, it.themes) },
+                    prefs = prefs.prefs,
                 )
                 // Purchases belong to the Firebase uid; guests can't buy.
                 launch {
@@ -81,17 +86,18 @@ fun App(platform: Platform) {
                         runCatching { if (uid != null) billing.logIn(uid) else billing.logOut() }
                     }
                 }
-                // Loaded before the container is published, so screens never see default prefs by mistake.
-                val prefs = PrefsRepository(platform.localStore).also { it.load() }
+                val night = NightLog(prefs, this)
                 value = AppContainer(
                     content = store,
                     auth = auth,
                     profiles = FirestoreProfileRepository(),
                     googleIdTokens = platform.googleIdTokens,
-                    lobbies = OnlineProcess.launcher({ store.library.value }, { rights.entitlements.value }),
+                    lobbies = OnlineProcess.launcher({ store.library.value }, { rights.entitlements.value }, night::record),
                     share = platform.share,
+                    shareImage = platform.shareImage,
                     incomingLinks = platform.incomingLinks,
                     prefs = prefs,
+                    night = night,
                     language = platform.language,
                     versionName = platform.versionName,
                     reduceMotion = platform.reduceMotion,
@@ -151,12 +157,17 @@ private object OnlineProcess {
     /** The newest composition's rights, for the same reason. */
     private var entitlements: () -> Entitlements = { Entitlements.NONE }
 
-    fun launcher(library: () -> ContentLibrary, entitlements: () -> Entitlements): LobbyLauncher {
+    /** The newest composition's night summary, for the same reason. */
+    private var onNight: (NightCounts) -> Unit = {}
+
+    fun launcher(library: () -> ContentLibrary, entitlements: () -> Entitlements, onNight: (NightCounts) -> Unit): LobbyLauncher {
         this.library = library
         this.entitlements = entitlements
+        this.onNight = onNight
         return launcher ?: LobbyLauncher(
             RtdbLobbyRepository(), { this.library() }, Random.Default, CoroutineScope(SupervisorJob() + Dispatchers.Main),
             entitlements = { this.entitlements() },
+            onNight = { this.onNight(it) },
         ).also { launcher = it }
     }
 }

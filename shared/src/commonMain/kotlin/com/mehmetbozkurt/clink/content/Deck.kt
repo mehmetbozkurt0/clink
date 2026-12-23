@@ -22,6 +22,12 @@ data class Deck(val all: List<String>, val remaining: List<String>, val last: St
         return id to Deck(all, rest, id)
     }
 
+    /** Whether taking [id] out still leaves a card to draw. */
+    fun canDrop(id: String): Boolean = all.any { it != id }
+
+    /** The deck without [id] (a hidden card, spec 2026-12-23-hide-card); unchanged when it is the only card. */
+    fun without(id: String): Deck = if (canDrop(id)) copy(all = all - id, remaining = remaining - id) else this
+
     companion object {
         fun of(ids: List<String>): Deck = Deck(all = ids, remaining = ids, last = null)
     }

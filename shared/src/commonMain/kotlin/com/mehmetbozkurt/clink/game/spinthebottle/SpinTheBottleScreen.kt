@@ -43,6 +43,7 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.DeckChoice
+import com.mehmetbozkurt.clink.night.nightCounts
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.answered
 import com.mehmetbozkurt.clink.resources.asks_answers
@@ -52,6 +53,7 @@ import com.mehmetbozkurt.clink.resources.penalty_done
 import com.mehmetbozkurt.clink.resources.penalty_title
 import com.mehmetbozkurt.clink.resources.spin_hint
 import com.mehmetbozkurt.clink.resources.take_penalty
+import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -62,6 +64,7 @@ import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.TurnBadge
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
+import com.mehmetbozkurt.clink.ui.purchase.rememberHideCard
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import com.mehmetbozkurt.clink.ui.purchase.TeaserEndOffer
 import kotlinx.coroutines.launch
@@ -99,10 +102,13 @@ fun SpinTheBottleScreen(players: List<String>, decks: List<DeckChoice>, onEnd: (
     }
 
     val tapGuard = rememberPhaseTapGuard(state.phase)
+    val hide = rememberHideCard(onSeePlus) { viewModel.onAction(SpinAction.Hide(it)) }
 
     // The notice and the haptic react to the tap, so they don't repeat after a configuration change.
     fun act(action: SpinAction) = tapGuard {
+        val before = viewModel.state.value
         viewModel.onAction(action)
+        container.night.record(nightCounts(before, viewModel.state.value))
         if (action == SpinAction.Refuse && viewModel.state.value.phase is SpinPhase.ShowingPenalty) {
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
         }
@@ -153,6 +159,7 @@ fun SpinTheBottleScreen(players: List<String>, decks: List<DeckChoice>, onEnd: (
                         onAnswered = { act(SpinAction.Answered) },
                         onRefuse = { act(SpinAction.Refuse) },
                         onPenaltyDone = { act(SpinAction.PenaltyDone) },
+                        onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } },
                     )
                 }
             }
@@ -172,6 +179,7 @@ private fun ColumnScope.PhasePanel(
     onAnswered: () -> Unit,
     onRefuse: () -> Unit,
     onPenaltyDone: () -> Unit,
+    onHide: (() -> Unit)?,
 ) {
     when (val phase = state.phase) {
         is SpinPhase.ReadyToSpin -> {
@@ -201,7 +209,7 @@ private fun ColumnScope.PhasePanel(
             // A long penalty scrolls inside the card; "Penalty done" stays on screen.
             Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = 4.dp)) {
                 SlapPoster(key = phase, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
-                    LevelTag(state.level)
+                    CardTop(onHide) { LevelTag(state.level) }
                     Text(
                         text = stringResource(Res.string.penalty_title).toUpperCase(Locale.current),
                         modifier = Modifier.padding(top = 12.dp),

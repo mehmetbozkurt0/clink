@@ -41,7 +41,14 @@ enum class CpNotice { NO_PENALTY_CARDS }
 sealed interface CpAction {
     @Serializable
     data class Throw(val input: ThrowInput) : CpAction
+
+    /** Takes [cardId] out of the running game; if it is on screen, another card replaces it (spec 2026-12-23-hide-card). */
+    @Serializable
+    data class Hide(val cardId: String) : CpAction
 }
+
+/** The loser's penalty if it can be hidden: a deck's only card can't. */
+fun CupPongState.hideableCard(): String? = (phase as? CpPhase.MatchOver)?.penaltyCardId?.takeIf(penaltyDeck::canDrop)
 
 /** Draws from every deck in [decks]; [CupPongState.level] is their strongest level. */
 fun initialCupPongState(players: List<String>, decks: List<DeckChoice>, library: ContentLibrary) = CupPongState(

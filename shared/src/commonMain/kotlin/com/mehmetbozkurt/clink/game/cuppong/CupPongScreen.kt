@@ -37,6 +37,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.DeckChoice
 import com.mehmetbozkurt.clink.content.Level
+import com.mehmetbozkurt.clink.night.nightCounts
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cp_hint
 import com.mehmetbozkurt.clink.resources.cp_hit
@@ -49,6 +50,7 @@ import com.mehmetbozkurt.clink.resources.continue_button
 import com.mehmetbozkurt.clink.resources.notice_no_penalty
 import com.mehmetbozkurt.clink.resources.penalty_done
 import com.mehmetbozkurt.clink.resources.penalty_title
+import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -58,6 +60,7 @@ import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.TurnBadge
 import com.mehmetbozkurt.clink.ui.components.cardTextStyle
 import com.mehmetbozkurt.clink.ui.components.rememberPhaseTapGuard
+import com.mehmetbozkurt.clink.ui.purchase.rememberHideCard
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -79,6 +82,7 @@ fun CupPongScreen(
     onMatchOver: (winner: Int, loser: Int) -> Unit,
     onEnd: () -> Unit,
     playerIndexes: List<Int>,
+    onSeePlus: () -> Unit = {},
 ) {
     val container = LocalAppContainer.current
     val viewModel = viewModel { CupPongViewModel(players, decks, container.library, container.random) }
@@ -92,12 +96,14 @@ fun CupPongScreen(
     val progress = remember { Animatable(0f) }
     val splash = remember { Animatable(0f) }
     val tapGuard = rememberPhaseTapGuard(state.phase)
+    val hide = rememberHideCard(onSeePlus) { viewModel.onAction(CpAction.Hide(it)) }
 
     fun throwBall(input: ThrowInput) {
         if (flight != null || state.phase != CpPhase.Aiming) return
         val before = state
         viewModel.onAction(CpAction.Throw(input))
         val after = viewModel.state.value
+        container.night.record(nightCounts(before, after))
         val result = after.lastThrow ?: return
         flight = Flight(before.thrower, before.cups[1 - before.thrower], result)
         scope.launch {
@@ -161,6 +167,7 @@ fun CupPongScreen(
                 level = state.level,
                 penaltyText = over.penaltyCardId?.let { container.library.text(it, Locale.current.language) },
                 onDone = { tapGuard { onMatchOver(over.winner, over.loser) } },
+                onHide = state.hideableCard()?.let { id -> { tapGuard { hide(id) } } },
                 modifier = Modifier.weight(1f),
             )
         } else {
@@ -195,6 +202,7 @@ internal fun MatchOverPanel(
     level: Level,
     penaltyText: String?,
     onDone: (() -> Unit)?,
+    onHide: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -207,8 +215,8 @@ internal fun MatchOverPanel(
                 color = ClinkColors.Acid,
                 style = MaterialTheme.typography.displaySmall,
             )
-            SlapPoster(key = loser, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
-                LevelTag(level)
+            SlapPoster(key = loser to penaltyText, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
+                CardTop(onHide) { LevelTag(level) }
                 if (penaltyText != null) {
                     Text(
                         stringResource(Res.string.penalty_title).toUpperCase(Locale.current),

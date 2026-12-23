@@ -29,6 +29,35 @@
     <string name="game_over">Oyun bitti</string>
     <string name="play_again">Tekrar oyna</string>
     <string name="back_to_games">Oyun listesine dön</string>
+    <string name="night_summary">Gecenin özeti</string>
+    <string name="night_tonight">Bu gece</string>
+    <string name="night_share">Paylaş</string>
+    <string name="night_locked">Clink+ ile bütün unvanları görür, kartı paylaşırsın.</string>
+    <string name="night_title_dare">En cesur</string>
+    <string name="night_title_pass">Pas kralı</string>
+    <string name="night_title_truth">Açık sözlü</string>
+    <string name="night_title_picked">Herkesin dilinde</string>
+    <string name="night_title_pong">Pong kralı</string>
+    <plurals name="night_dares">
+        <item quantity="one">%1$d cesaret</item>
+        <item quantity="other">%1$d cesaret</item>
+    </plurals>
+    <plurals name="night_passes">
+        <item quantity="one">%1$d kez ceza seçti</item>
+        <item quantity="other">%1$d kez ceza seçti</item>
+    </plurals>
+    <plurals name="night_truths">
+        <item quantity="one">%1$d doğruluk</item>
+        <item quantity="other">%1$d doğruluk</item>
+    </plurals>
+    <plurals name="night_picks">
+        <item quantity="one">%1$d kez seçildi</item>
+        <item quantity="other">%1$d kez seçildi</item>
+    </plurals>
+    <plurals name="night_wins">
+        <item quantity="one">%1$d galibiyet</item>
+        <item quantity="other">%1$d galibiyet</item>
+    </plurals>
     <string name="turn_of">Sıra: %1$s</string>
     <string name="truth">Doğruluk</string>
     <string name="dare">Cesaret</string>
@@ -241,10 +270,18 @@
     <string name="teaser_end_body">Tüm Spicy kartları Clink+ ile açılır.</string>
     <string name="teaser_end_see">Clink+’a bak</string>
     <string name="teaser_end_keep">Devam et</string>
+    <string name="cd_hide_card">Bu kartı gizle</string>
+    <string name="hide_card_title">Bu kart bir daha çıkmasın mı?</string>
+    <string name="hide_card_body">Hiçbir oyunda karşına çıkmaz. İstersen Ayarlar’dan geri getirebilirsin.</string>
+    <string name="hide_card_confirm">Gizle</string>
+    <string name="hide_card_offer_title">Bu kartı sevmedin mi?</string>
+    <string name="hide_card_offer_body">Clink+ ile gizle, bir daha karşına çıkmasın.</string>
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Tüm Spicy kartları</string>
     <string name="plus_benefit_new">Yeni özellikler önce sende</string>
     <string name="plus_benefit_mix">Desteleri tek oyunda karıştır</string>
+    <string name="plus_benefit_hide">Beğenmediğin kartları gizle</string>
+    <string name="plus_benefit_night">Gecenin özetini gör ve paylaş</string>
     <string name="plus_monthly">Aylık · %1$s</string>
     <string name="plus_lifetime">Ömür boyu · %1$s</string>
     <string name="plus_best_value">En avantajlı</string>
@@ -259,6 +296,10 @@
     <string name="settings_plus_monthly">Clink+ · Aylık</string>
     <string name="settings_plus_lifetime">Clink+ · Ömür boyu</string>
     <string name="settings_plus_picks">Kullanılan hediye paket: %1$d/2</string>
+    <string name="settings_hidden_cards">Gizlenen kartlar (%1$d)</string>
+    <string name="hidden_cards_title">Gizlenen kartlar</string>
+    <string name="hidden_cards_empty">Gizlenen kart yok.</string>
+    <string name="hidden_cards_restore">Geri getir</string>
     <string name="settings_plus_manage">Aboneliği yönet</string>
     <string name="settings_restore">Satın alımları geri yükle</string>
     <string name="settings_restore_done">Satın alımlar geri yüklendi</string>

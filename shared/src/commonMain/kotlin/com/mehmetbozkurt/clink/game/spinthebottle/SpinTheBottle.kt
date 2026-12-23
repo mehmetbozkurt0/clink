@@ -50,7 +50,14 @@ sealed interface SpinAction {
     data object Refuse : SpinAction
     @Serializable
     data object PenaltyDone : SpinAction
+
+    /** Takes [cardId] out of the running game; if it is on screen, another card replaces it (spec 2026-12-23-hide-card). */
+    @Serializable
+    data class Hide(val cardId: String) : SpinAction
 }
+
+/** The penalty on screen if it can be hidden: a deck's only card can't. */
+fun SpinState.hideableCard(): String? = (phase as? SpinPhase.ShowingPenalty)?.cardId?.takeIf(penaltyDeck::canDrop)
 
 /** Where the bottle points after the last spin; states from before stop angles point at the picked player's centre. */
 fun SpinState.stopAngle(): Float? = lastAngle ?: lastTarget?.let { target ->

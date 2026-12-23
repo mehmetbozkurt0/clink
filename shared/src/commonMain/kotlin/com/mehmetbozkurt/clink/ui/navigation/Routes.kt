@@ -18,6 +18,10 @@ data class ProfileSetupRoute(val editing: Boolean)
 @Serializable
 data object SettingsRoute
 
+/** The cards hidden on this phone (spec 2026-12-23-hide-card), from settings. */
+@Serializable
+data object HiddenCardsRoute
+
 /** A guest's name and avatar, edited from settings and kept on this phone. */
 @Serializable
 data object GuestProfileRoute
@@ -87,6 +91,10 @@ data class GameOverRoute(
     val matchWinner: Int? = null,
     val matchLoser: Int? = null,
 )
+
+/** Tonight's titles (spec 2026-12-23-night-summary), from the game over screen or the host's lobby. */
+@Serializable
+data object NightSummaryRoute
 
 /** The store; [themeId] is the locked theme it was opened from, if any (its deck shows first). */
 @Serializable

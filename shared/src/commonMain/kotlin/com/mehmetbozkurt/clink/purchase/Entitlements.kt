@@ -50,6 +50,12 @@ val Entitlements.isWinBack: Boolean get() = !plus && plusExpired
 /** Mixing decks is a Clink+ feature (spec 2026-12-23-deck-mix). */
 val Entitlements.canMix: Boolean get() = plus
 
+/** Hiding cards is a Clink+ feature (spec 2026-12-23-hide-card). */
+val Entitlements.canHide: Boolean get() = plus
+
+/** The full night summary and sharing it are Clink+ features (spec 2026-12-23-night-summary). */
+val Entitlements.canSeeNight: Boolean get() = plus
+
 /** Whether [choice] plays in full now. Base Spicy without Clink+ is only the preview, so it isn't open. */
 fun Entitlements.isOpen(choice: DeckChoice): Boolean = when (val theme = choice.theme) {
     null -> choice.level != Level.SPICY || plus

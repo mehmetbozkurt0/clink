@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink
 
+import androidx.compose.ui.graphics.ImageBitmap
 import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.content.ContentCache
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
@@ -18,6 +19,8 @@ class Platform(
     val localStore: LocalStore,
     val googleIdTokens: GoogleIdTokenProvider,
     val share: (String) -> Unit,
+    /** Opens the share sheet with a picture (the night summary). */
+    val shareImage: suspend (ImageBitmap) -> Unit,
     val incomingLinks: IncomingLinks,
     val language: LanguageSetting,
     val versionName: String,

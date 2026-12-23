@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,11 +19,13 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.content.Level
 import com.mehmetbozkurt.clink.game.GameId
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.back_to_games
 import com.mehmetbozkurt.clink.resources.game_over
+import com.mehmetbozkurt.clink.resources.night_summary
 import com.mehmetbozkurt.clink.resources.play_again
 import com.mehmetbozkurt.clink.ui.components.AdultConfirmDialog
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -34,10 +37,12 @@ import org.jetbrains.compose.resources.stringResource
 
 /** "Play again" starts a new session, so a Spicy one asks the 18+ question again. */
 @Composable
-fun GameOverScreen(game: GameId, level: Level, onPlayAgain: () -> Unit, onBackToGames: () -> Unit) {
+fun GameOverScreen(game: GameId, level: Level, onPlayAgain: () -> Unit, onBackToGames: () -> Unit, onNight: () -> Unit) {
+    val container = LocalAppContainer.current
+    val prefs by container.prefs.prefs.collectAsState()
     var askAdult by remember { mutableStateOf(false) }
 
-    // No top bar (design §6): the two buttons are the only ways on.
+    // No top bar (design §6): the buttons are the only ways on.
     Column(
         modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -55,6 +60,9 @@ fun GameOverScreen(game: GameId, level: Level, onPlayAgain: () -> Unit, onBackTo
             onClick = { if (level.needsAdultConfirmation()) askAdult = true else onPlayAgain() },
             modifier = Modifier.fillMaxWidth(),
         )
+        if (container.night.titles(prefs.night).isNotEmpty()) {
+            SecondaryButton(text = stringResource(Res.string.night_summary), onClick = onNight, modifier = Modifier.fillMaxWidth())
+        }
         SecondaryButton(text = stringResource(Res.string.back_to_games), onClick = onBackToGames, modifier = Modifier.fillMaxWidth())
     }
 

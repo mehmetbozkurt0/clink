@@ -64,8 +64,10 @@ import com.mehmetbozkurt.clink.purchase.restorePurchases
 import com.mehmetbozkurt.clink.purchase.unlockAfterPurchase
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.ok
+import com.mehmetbozkurt.clink.resources.plus_benefit_hide
 import com.mehmetbozkurt.clink.resources.plus_benefit_mix
 import com.mehmetbozkurt.clink.resources.plus_benefit_new
+import com.mehmetbozkurt.clink.resources.plus_benefit_night
 import com.mehmetbozkurt.clink.resources.plus_benefit_spicy
 import com.mehmetbozkurt.clink.resources.plus_best_value
 import com.mehmetbozkurt.clink.resources.plus_gift_monthly_note
@@ -320,7 +322,13 @@ private fun PlusBox(
         } else {
             // Before buying (or after Clink+ ran out) the slots are always empty: gifts are chosen after getting Clink+.
             if (winBack) TapeLabel(stringResource(Res.string.plus_winback))
-            listOf(Res.string.plus_benefit_spicy, Res.string.plus_benefit_mix, Res.string.plus_benefit_new).forEach {
+            listOf(
+                Res.string.plus_benefit_spicy,
+                Res.string.plus_benefit_mix,
+                Res.string.plus_benefit_hide,
+                Res.string.plus_benefit_night,
+                Res.string.plus_benefit_new,
+            ).forEach {
                 Text(text = "✓  " + stringResource(it), color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
             }
             Text(

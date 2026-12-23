@@ -29,7 +29,23 @@ object MostLikelyReducer : Reducer<MostLikelyState, MlAction> {
             MlAction.WrongPerson -> if (state.phase is MlPhase.ShowingPenalty) undo(state, state.phase) else state
             MlAction.PenaltyDone -> if (state.phase is MlPhase.ShowingPenalty) state.nextRound(random) else state
             MlAction.End -> state.copy(phase = MlPhase.Summary)
+            is MlAction.Hide -> hide(state, action.cardId, random)
         }
+
+    /** A replaced question starts over (online: with no votes); a replaced penalty keeps who was picked. */
+    private fun hide(state: MostLikelyState, cardId: String, random: Random): MostLikelyState {
+        val rest = state.copy(promptDeck = state.promptDeck.without(cardId), penaltyDeck = state.penaltyDeck.without(cardId))
+        val phase = state.phase
+        return when {
+            phase is MlPhase.ShowingPrompt && phase.cardId == cardId -> rest.nextRound(random)
+            phase is MlPhase.Voting && phase.cardId == cardId -> rest.nextRound(random)
+            phase is MlPhase.ShowingPenalty && phase.cardId == cardId -> {
+                val (next, deck) = rest.penaltyDeck.draw(random) ?: return rest
+                rest.copy(phase = phase.copy(cardId = next), penaltyDeck = deck)
+            }
+            else -> rest
+        }
+    }
 
     private fun vote(state: MostLikelyState, phase: MlPhase.Voting, action: MlAction.Vote, random: Random): MostLikelyState {
         if (action.promptId != phase.cardId) return state

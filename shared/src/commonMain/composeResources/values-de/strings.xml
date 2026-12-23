@@ -29,6 +29,35 @@
     <string name="game_over">Spiel vorbei</string>
     <string name="play_again">Nochmal spielen</string>
     <string name="back_to_games">Zurück zu den Spielen</string>
+    <string name="night_summary">Rückblick des Abends</string>
+    <string name="night_tonight">Heute Abend</string>
+    <string name="night_share">Teilen</string>
+    <string name="night_locked">Mit Clink+ siehst du alle Titel und kannst die Karte teilen.</string>
+    <string name="night_title_dare">Am mutigsten</string>
+    <string name="night_title_pass">Pass-Champion</string>
+    <string name="night_title_truth">Offenes Buch</string>
+    <string name="night_title_picked">In aller Munde</string>
+    <string name="night_title_pong">Pong-Champion</string>
+    <plurals name="night_dares">
+        <item quantity="one">%1$d Pflicht</item>
+        <item quantity="other">%1$d-mal Pflicht</item>
+    </plurals>
+    <plurals name="night_passes">
+        <item quantity="one">%1$d-mal die Strafe genommen</item>
+        <item quantity="other">%1$d-mal die Strafe genommen</item>
+    </plurals>
+    <plurals name="night_truths">
+        <item quantity="one">%1$d Wahrheit</item>
+        <item quantity="other">%1$d Wahrheiten</item>
+    </plurals>
+    <plurals name="night_picks">
+        <item quantity="one">%1$d-mal gewählt</item>
+        <item quantity="other">%1$d-mal gewählt</item>
+    </plurals>
+    <plurals name="night_wins">
+        <item quantity="one">%1$d Sieg</item>
+        <item quantity="other">%1$d Siege</item>
+    </plurals>
     <string name="turn_of">Dran: %1$s</string>
     <string name="truth">Wahrheit</string>
     <string name="dare">Pflicht</string>
@@ -241,10 +270,18 @@
     <string name="teaser_end_body">Hol dir alle Spicy-Karten mit Clink+.</string>
     <string name="teaser_end_see">Clink+ ansehen</string>
     <string name="teaser_end_keep">Weiterspielen</string>
+    <string name="cd_hide_card">Diese Karte ausblenden</string>
+    <string name="hide_card_title">Diese Karte ausblenden?</string>
+    <string name="hide_card_body">Sie kommt in keinem Spiel mehr vor. In den Einstellungen kannst du sie zurückholen.</string>
+    <string name="hide_card_confirm">Ausblenden</string>
+    <string name="hide_card_offer_title">Gefällt dir die Karte nicht?</string>
+    <string name="hide_card_offer_body">Mit Clink+ kannst du sie ausblenden, dann kommt sie nie wieder.</string>
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Alle Spicy-Karten</string>
     <string name="plus_benefit_new">Neue Funktionen zuerst</string>
     <string name="plus_benefit_mix">Decks in einem Spiel mischen</string>
+    <string name="plus_benefit_hide">Karten ausblenden, die dir nicht gefallen</string>
+    <string name="plus_benefit_night">Den Rückblick des Abends sehen und teilen</string>
     <string name="plus_monthly">Monatlich · %1$s</string>
     <string name="plus_lifetime">Lebenslang · %1$s</string>
     <string name="plus_best_value">Bestes Angebot</string>
@@ -259,6 +296,10 @@
     <string name="settings_plus_monthly">Clink+ · Monatlich</string>
     <string name="settings_plus_lifetime">Clink+ · Lebenslang</string>
     <string name="settings_plus_picks">Genutzte Geschenkpakete: %1$d/2</string>
+    <string name="settings_hidden_cards">Ausgeblendete Karten (%1$d)</string>
+    <string name="hidden_cards_title">Ausgeblendete Karten</string>
+    <string name="hidden_cards_empty">Keine ausgeblendeten Karten.</string>
+    <string name="hidden_cards_restore">Zurückholen</string>
     <string name="settings_plus_manage">Abo verwalten</string>
     <string name="settings_restore">Käufe wiederherstellen</string>
     <string name="settings_restore_done">Käufe wiederhergestellt</string>

@@ -2,7 +2,10 @@ package com.mehmetbozkurt.clink.online
 
 import com.mehmetbozkurt.clink.content.ContentLibrary
 import com.mehmetbozkurt.clink.content.DeckChoice
+import com.mehmetbozkurt.clink.core.systemNow
 import com.mehmetbozkurt.clink.game.GameId
+import com.mehmetbozkurt.clink.night.NightCounts
+import com.mehmetbozkurt.clink.night.nightCounts
 import com.mehmetbozkurt.clink.purchase.Entitlements
 import com.mehmetbozkurt.clink.purchase.cleanDecks
 import kotlinx.coroutines.CancellationException
@@ -29,8 +32,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.random.Random
-import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /** Why this phone is out of the lobby. [TIMED_OUT]: the host's own outage lasted too long, so its lobby closed. */
 enum class LobbyExit { LEFT, CLOSED, REMOVED, TIMED_OUT }
@@ -59,9 +60,6 @@ private const val CLOSE_WAIT_MILLIS = 60_000L
 /** A dropped connection shows the offline banner only after this long, so a blip doesn't flash it. */
 const val OFFLINE_BANNER_DELAY_MILLIS = 2_000L
 
-@OptIn(ExperimentalTime::class)
-private fun systemNow(): Long = Clock.System.now().toEpochMilliseconds()
-
 /**
  * Nudges a lobby to look at its members' heartbeats again. A member going quiet changes nothing in the lobby's data,
  * so without this nobody would notice until the next write. Injected, so a test can drive it instead of waiting.
@@ -84,6 +82,8 @@ class LobbyLauncher(
     private val ticks: Flow<Unit> = heartbeatTicks(),
     /** The host's rights when a game starts: a deck mix keeps only the decks they may still play. */
     private val entitlements: () -> Entitlements = { Entitlements.NONE },
+    /** Takes what happens in the games this phone hosts, for its night summary. */
+    private val onNight: (NightCounts) -> Unit = {},
 ) {
     private val _active = MutableStateFlow<LobbySession?>(null)
     val active: StateFlow<LobbySession?> = _active.asStateFlow()
@@ -145,7 +145,7 @@ class LobbyLauncher(
     private suspend fun open(lobbyId: String, code: String, me: Member, isHost: Boolean): LobbySession {
         val offset = withTimeoutOrNull(WRITE_TIMEOUT_MILLIS) { repo.serverTimeOffset() } ?: 0L
         _active.value?.leave()
-        return LobbySession(repo, library, entitlements, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
+        return LobbySession(repo, library, entitlements, onNight, random, scope, clock, ticks, lobbyId, code, me, isHost, offset) { gone ->
             _active.compareAndSet(gone, null)
         }.also { _active.value = it }
     }
@@ -169,6 +169,7 @@ class LobbySession internal constructor(
     /** The host's playable cards when a game starts (they grow after a purchase). */
     private val library: () -> ContentLibrary,
     private val entitlements: () -> Entitlements,
+    private val onNight: (NightCounts) -> Unit,
     private val random: Random,
     private val parent: CoroutineScope,
     private val clock: () -> Long,
@@ -295,10 +296,16 @@ class LobbySession internal constructor(
 
     suspend fun send(action: OnlineAction) {
         if (isHost) {
-            mutex.withLock { current?.let { s -> HostReferee.apply(s, me.uid, action, random)?.let { update(it) } } }
+            mutex.withLock { current?.let { s -> HostReferee.apply(s, me.uid, action, random)?.let { played(s, it) } } }
         } else {
             write { repo.sendAction(lobbyId, me.uid, encodeAction(action)) }
         }
+    }
+
+    /** Host: takes a hidden card out of the running game (spec 2026-12-23-hide-card). */
+    suspend fun hideCard(cardId: String) {
+        if (!isHost) return
+        mutex.withLock { current?.let { s -> HostReferee.hideCard(s, cardId, random)?.let { update(it) } } }
     }
 
     suspend fun removePlayer(uid: String) {
@@ -335,11 +342,19 @@ class LobbySession internal constructor(
 
     private suspend fun closeOrLeave() = if (isHost) repo.close(lobbyId) else repo.leave(lobbyId, me.uid)
 
+    /** A player's action took the game from [before] to [next]. Call with [mutex] held. */
+    private fun played(before: SessionState, next: SessionState) {
+        onNight(nightCounts(before, next))
+        update(next)
+    }
+
     /** Applies [next], skips players who are offline, and queues it for publishing. Call with [mutex] held. */
     private fun update(next: SessionState) {
         val settled = HostReferee.skipOffline(next, present.value, random) ?: next
         if (settled == current) return
         current = settled
+        // A skipped turn is nobody's doing, but a vote opened because the rest are offline still picks someone.
+        next.mostLikely?.let { ml -> settled.mostLikely?.let { onNight(nightCounts(ml, it)) } }
         toPublish.value = Pending(HostReferee.withPaidTexts(settled, library()))
     }
 
@@ -355,7 +370,7 @@ class LobbySession internal constructor(
                     null
                 }
                 if (action != null) {
-                    mutex.withLock { current?.let { s -> HostReferee.apply(s, record.uid, action, random)?.let { update(it) } } }
+                    mutex.withLock { current?.let { s -> HostReferee.apply(s, record.uid, action, random)?.let { played(s, it) } } }
                 }
                 scope.launch { write { repo.deleteAction(lobbyId, record.key) } }
             }

@@ -15,6 +15,15 @@ object CupPongReducer : Reducer<CupPongState, CpAction> {
             val input = action.input.sanitized()
             if (state.phase == CpPhase.Aiming && input != null) throwBall(state, input, random) else state
         }
+        is CpAction.Hide -> hide(state, action.cardId, random)
+    }
+
+    private fun hide(state: CupPongState, cardId: String, random: Random): CupPongState {
+        val rest = state.copy(penaltyDeck = state.penaltyDeck.without(cardId))
+        val phase = state.phase as? CpPhase.MatchOver
+        if (phase?.penaltyCardId != cardId) return rest
+        val (next, deck) = rest.penaltyDeck.draw(random) ?: return rest
+        return rest.copy(phase = phase.copy(penaltyCardId = next), penaltyDeck = deck)
     }
 
     private fun throwBall(state: CupPongState, input: ThrowInput, random: Random): CupPongState {

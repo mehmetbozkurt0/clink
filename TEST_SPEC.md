@@ -411,3 +411,101 @@ Cases:
 5. Host with `plus=true`, decks `[CASUAL, HARD]`, `startGame()` → session `mixed == true`, `level == HARD`.
 6. `setGame(TOD, emptyList())` → meta unchanged.
 7. `decodeSession` of a JSON with an extra unknown field and no `mixed` → `mixed == false` (old/new compatibility).
+
+## Group H1 — Hidden cards: deck, library, store (hide card)
+
+Targets: `Deck.canDrop(id): Boolean`, `Deck.without(id): Deck`, `ContentLibrary(packs, themes, hidden)`,
+`ContentStore.create(repo, entitlements, scope, initial, prefs)`, `LocalPrefs.hiddenCards: Set<String>`,
+`hiddenCardTexts(prefs, library, language)` in `ui/settings/HiddenCardsScreen.kt`.
+
+Mocks: in-memory packs, a fake `LocalStore`, `MutableStateFlow` for entitlements and prefs. Add to `content/DeckTest.kt`,
+`content/ContentLibraryTest.kt`, `prefs/PrefsRepositoryTest.kt`.
+
+Cases:
+1. `Deck(all=[a,b,c], remaining=[b,c], last=a).without("b")` → `all=[a,c]`, `remaining=[c]`, `last=a`.
+2. `Deck.of([a]).without("a")` → unchanged; `canDrop("a")` → false; `Deck.of([a,b]).canDrop("a")` → true.
+3. Library with base HARD TRUTH `[h1,h2]`, `hidden={h1}`: `cardIds(TRUTH, [HARD])` → `[h2]`; `text("h1", "en")` still works.
+4. Same library, `hidden={h1,h2}` → `[h1,h2]` (hiding never empties a deck).
+5. Prefs JSON without `hiddenCards` loads as an empty set; `update` with `{h1}`, then a new repository's `load()` → `{h1}`.
+6. Store with `plus=true`, prefs `hiddenCards={h1}` → `library.value.cardIds(TRUTH, [HARD])` has no `h1`; entitlements to
+   `plus=false` → `h1` is back; `plus=true` again → `h1` is gone again.
+7. `hiddenCardTexts` with `hiddenCards=[h1, unknown, h2]` → `[h2, h1]` with their texts, `unknown` left out.
+
+## Group H2 — Hide action in the games (hide card)
+
+Targets: `TodAction.Hide`, `SpinAction.Hide`, `MlAction.Hide`, `CpAction.Hide`, `NeverAction.Hide` (all `(cardId: String)`),
+and `hideableCard(): String?` on each game state.
+
+Mocks: `Random(0)`, states built directly. Add to the existing `*ReducerTest.kt` files.
+
+Cases:
+1. ToD `ShowingCard(TRUTH, t1)`, truth deck `[t1,t2]`, `Hide(t1)` → `ShowingCard(TRUTH, t2)`, `t1` not in `truthDeck.all`,
+   same `currentPlayer`.
+2. ToD `ShowingPenalty(p1)`, penalty deck `[p1,p2]`, `Hide(p1)` → `ShowingPenalty(p2)`, same `currentPlayer`.
+3. ToD `ShowingCard(TRUTH, t2)`, `Hide(t1)` (not on screen) → same phase, `t1` not in `truthDeck.all`.
+4. ToD with the only truth card on screen → `hideableCard()` null; in `Choosing` → null.
+5. Spin `ShowingPenalty(answerer=1, p1)`, `Hide(p1)` → `ShowingPenalty(1, p2)`; in `Asking` `hideableCard()` → null.
+6. Most Likely `ShowingPrompt(m1)`, `Hide(m1)` → `ShowingPrompt` of another id, `picks` unchanged.
+7. Most Likely `Voting(m1, [1, null, 0])`, `Hide(m1)` → `Voting` of another id with every vote null.
+8. Most Likely `ShowingPenalty(picked=[1], m1, p1, counts)`, `Hide(p1)` → penalty `p2`, same `picked`, `promptId`, `counts`, `picks`.
+9. Cup Pong `MatchOver(0, 1, p1)`, `Hide(p1)` → `MatchOver(0, 1, p2)`; with `penaltyCardId=null` `hideableCard()` → null.
+10. Never Have I Ever on `n1` of `[n1,n2]`, `Hide(n1)` → `cardId == n2`, `n1` not in `deck.all`.
+
+## Group H3 — Hiding online (hide card)
+
+Targets: `HostReferee.hideCard(session, cardId, random): SessionState?`, `HostReferee.apply(...)`, `HostReferee.withPaidTexts(...)`,
+`LobbySession.hideCard(cardId)`.
+
+Mocks: existing `FakeLobbyRepository` and the session helpers in `HostRefereeTest.kt` / `LobbySessionTest.kt`.
+
+Cases:
+1. ToD session, another player's turn, `ShowingCard(TRUTH, t1)`: `hideCard(t1)` → new truth card, `seq + 1`.
+2. `hideCard("unknown")` → null.
+3. `apply(session, currentPlayerUid, OnlineAction.Tod(TodAction.Hide(t1)))` → null; same for `Spin(Hide)` and `MostLikely(Hide)`,
+   also when the sender is the host.
+4. Replacement card is paid → `withPaidTexts` holds the new card's text.
+5. `LobbySession.hideCard` on the host publishes the new session; on a member nothing is published or sent.
+
+## Group N1 — Night counts and titles (night summary)
+
+Targets, `night/Night.kt`: `Night(lastPlayedAt, counts)`, `Night.plus(more: NightCounts, now: Long): Night`,
+`Night.titles(now: Long): List<NightTitle>`, `NIGHT_GAP_MILLIS`. `prefs/LocalPrefs.kt`: `LocalPrefs.night`.
+
+Mocks: none (pure); a fake `LocalStore` for case 8. New file `commonTest/.../night/NightTest.kt`.
+
+Cases:
+1. `Night().plus({DARE:{Ann:1}}, now)` twice → `{DARE:{Ann:2}}`, `lastPlayedAt == now`.
+2. `plus` at `lastPlayedAt + NIGHT_GAP_MILLIS - 1` keeps the old counts; at `+ NIGHT_GAP_MILLIS` only the new ones remain.
+3. `titles` at `lastPlayedAt + NIGHT_GAP_MILLIS` → empty; one millisecond earlier → the titles.
+4. `{DARE:{Ann:3, Bob:1}, PASS:{Bob:2}}` → `[DARE [Ann] 3, PASS [Bob] 2]`.
+5. `{TRUTH:{Ann:2, Bob:2, Cem:1}}` → one title with names `[Ann, Bob]`, count 2.
+6. Counts given in the order PONG_WIN, DARE → titles in the order DARE, PONG_WIN.
+7. `{PICKED:{Ann:1}}` plus `{PICKED:{Ann:-1}}` → no counts, no titles.
+8. Prefs JSON without `night` loads as `Night()`; an updated night is the same after a new repository's `load()`.
+
+## Group N2 — What each game adds (night summary)
+
+Targets: `nightCounts(before, after)` for `TruthOrDareState`, `SpinState`, `MostLikelyState`, `CupPongState`.
+
+Mocks: `Random(0)`, states built directly, `after` from the real reducers.
+
+Cases:
+1. ToD `ShowingCard(DARE)` + `Done` → `{DARE:{current player:1}}`; `ShowingCard(TRUTH)` + `Done` → `TRUTH`.
+2. ToD `ShowingCard` + `Refuse` → `{PASS:{current player:1}}`, also with an empty penalty deck.
+3. ToD `Pick`, `PenaltyDone` and `Hide` → empty.
+4. Spin `Asking` + `Refuse` → `{PASS:{answerer:1}}`, also with an empty penalty deck; `Answered` → empty.
+5. Most Likely `Pick(1)` → `{PICKED:{player 1:1}}`; then `WrongPerson` → `{PICKED:{player 1:-1}}`; `Pass` → empty.
+6. Most Likely online, last vote ties seats 0 and 1 → both get 1.
+7. Cup Pong, the throw that ends the match → `{PONG_WIN:{winner:1}}`; any earlier throw and `Hide` on the match-over card → empty.
+
+## Group N3 — Night counts online (night summary)
+
+Targets: `LobbyLauncher(..., onNight: (NightCounts) -> Unit)`, `LobbySession.send(action)`.
+
+Mocks: existing `FakeLobbyRepository` and `LobbySessionTest.launcher(...)` with a list collecting `onNight`.
+
+Cases:
+1. Host plays ToD, a member's `Done` on a dare arrives → that member's name gets `DARE` 1.
+2. The current player goes offline on a card (turn skipped) → nothing counted.
+3. Most Likely: everyone still present has voted and the last other voter goes offline → the picked player gets `PICKED` 1, once.
+4. On a member's phone `onNight` is never called.

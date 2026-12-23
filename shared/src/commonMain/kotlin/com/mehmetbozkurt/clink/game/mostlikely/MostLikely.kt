@@ -99,6 +99,18 @@ sealed interface MlAction {
 
     @Serializable
     data object End : MlAction
+
+    /** Takes [cardId] out of the running game; if it is on screen, another card replaces it (spec 2026-12-23-hide-card). */
+    @Serializable
+    data class Hide(val cardId: String) : MlAction
+}
+
+/** The question or penalty on screen if it can be hidden: a deck's only card can't. */
+fun MostLikelyState.hideableCard(): String? = when (val phase = phase) {
+    is MlPhase.ShowingPrompt -> phase.cardId.takeIf(promptDeck::canDrop)
+    is MlPhase.Voting -> phase.cardId.takeIf(promptDeck::canDrop)
+    is MlPhase.ShowingPenalty -> phase.cardId?.takeIf(penaltyDeck::canDrop)
+    MlPhase.NoPrompts, MlPhase.Summary -> null
 }
 
 /**

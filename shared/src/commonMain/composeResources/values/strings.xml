@@ -29,6 +29,35 @@
     <string name="game_over">Game over</string>
     <string name="play_again">Play again</string>
     <string name="back_to_games">Back to games</string>
+    <string name="night_summary">Night summary</string>
+    <string name="night_tonight">Tonight</string>
+    <string name="night_share">Share</string>
+    <string name="night_locked">With Clink+ you see every title and can share the card.</string>
+    <string name="night_title_dare">Bravest</string>
+    <string name="night_title_pass">Pass champion</string>
+    <string name="night_title_truth">Open book</string>
+    <string name="night_title_picked">Everyone’s pick</string>
+    <string name="night_title_pong">Pong champion</string>
+    <plurals name="night_dares">
+        <item quantity="one">%1$d dare</item>
+        <item quantity="other">%1$d dares</item>
+    </plurals>
+    <plurals name="night_passes">
+        <item quantity="one">Took the penalty %1$d time</item>
+        <item quantity="other">Took the penalty %1$d times</item>
+    </plurals>
+    <plurals name="night_truths">
+        <item quantity="one">%1$d truth</item>
+        <item quantity="other">%1$d truths</item>
+    </plurals>
+    <plurals name="night_picks">
+        <item quantity="one">Picked %1$d time</item>
+        <item quantity="other">Picked %1$d times</item>
+    </plurals>
+    <plurals name="night_wins">
+        <item quantity="one">%1$d win</item>
+        <item quantity="other">%1$d wins</item>
+    </plurals>
     <string name="turn_of">Turn: %1$s</string>
     <string name="truth">Truth</string>
     <string name="dare">Dare</string>
@@ -241,10 +270,18 @@
     <string name="teaser_end_body">Get every Spicy card with Clink+.</string>
     <string name="teaser_end_see">See Clink+</string>
     <string name="teaser_end_keep">Keep playing</string>
+    <string name="cd_hide_card">Hide this card</string>
+    <string name="hide_card_title">Hide this card?</string>
+    <string name="hide_card_body">It won’t come up in any game again. You can bring it back in Settings.</string>
+    <string name="hide_card_confirm">Hide it</string>
+    <string name="hide_card_offer_title">Don’t like this card?</string>
+    <string name="hide_card_offer_body">With Clink+ you can hide it, so it never comes up again.</string>
     <string name="plus_title">Clink+</string>
     <string name="plus_benefit_spicy">Every Spicy card</string>
     <string name="plus_benefit_new">New features first</string>
     <string name="plus_benefit_mix">Mix decks in one game</string>
+    <string name="plus_benefit_hide">Hide cards you don’t like</string>
+    <string name="plus_benefit_night">See and share the night summary</string>
     <string name="plus_monthly">Monthly · %1$s</string>
     <string name="plus_lifetime">Lifetime · %1$s</string>
     <string name="plus_best_value">Best value</string>
@@ -259,6 +296,10 @@
     <string name="settings_plus_monthly">Clink+ · Monthly</string>
     <string name="settings_plus_lifetime">Clink+ · Lifetime</string>
     <string name="settings_plus_picks">Gift packs used: %1$d/2</string>
+    <string name="settings_hidden_cards">Hidden cards (%1$d)</string>
+    <string name="hidden_cards_title">Hidden cards</string>
+    <string name="hidden_cards_empty">No hidden cards.</string>
+    <string name="hidden_cards_restore">Bring back</string>
     <string name="settings_plus_manage">Manage subscription</string>
     <string name="settings_restore">Restore purchases</string>
     <string name="settings_restore_done">Purchases restored</string>

@@ -46,9 +46,11 @@ import com.mehmetbozkurt.clink.game.cuppong.CupPongTable
 import com.mehmetbozkurt.clink.game.cuppong.CpPhase
 import com.mehmetbozkurt.clink.game.cuppong.Flight
 import com.mehmetbozkurt.clink.game.cuppong.MatchOverPanel
+import com.mehmetbozkurt.clink.game.cuppong.hideableCard
 import com.mehmetbozkurt.clink.game.mostlikely.MlAction
 import com.mehmetbozkurt.clink.game.mostlikely.MlPhase
 import com.mehmetbozkurt.clink.game.mostlikely.VoteGrid
+import com.mehmetbozkurt.clink.game.mostlikely.hideableCard
 import com.mehmetbozkurt.clink.game.mostlikely.tapGuardKey
 import com.mehmetbozkurt.clink.game.spinthebottle.BottleCircle
 import com.mehmetbozkurt.clink.game.spinthebottle.SpinAction
@@ -56,6 +58,7 @@ import com.mehmetbozkurt.clink.game.spinthebottle.SpinMotion
 import com.mehmetbozkurt.clink.game.spinthebottle.SpinNotice
 import com.mehmetbozkurt.clink.game.spinthebottle.SpinPhase
 import com.mehmetbozkurt.clink.game.spinthebottle.flickToSpin
+import com.mehmetbozkurt.clink.game.spinthebottle.hideableCard
 import com.mehmetbozkurt.clink.game.spinthebottle.stopAngle
 import com.mehmetbozkurt.clink.game.spinthebottle.spinEndRotation
 import com.mehmetbozkurt.clink.game.truthordare.Choosing
@@ -63,6 +66,7 @@ import com.mehmetbozkurt.clink.game.truthordare.ShowingCard
 import com.mehmetbozkurt.clink.game.truthordare.ShowingPenalty
 import com.mehmetbozkurt.clink.game.truthordare.TodAction
 import com.mehmetbozkurt.clink.game.truthordare.TodPhase
+import com.mehmetbozkurt.clink.game.truthordare.hideableCard
 import com.mehmetbozkurt.clink.game.truthordare.message
 import com.mehmetbozkurt.clink.online.OnlineAction
 import com.mehmetbozkurt.clink.online.SPIN_TEXT_MAX_LENGTH
@@ -104,6 +108,7 @@ import com.mehmetbozkurt.clink.resources.spin_question_label
 import com.mehmetbozkurt.clink.resources.spin_waiting_answer
 import com.mehmetbozkurt.clink.resources.spin_waiting_question
 import com.mehmetbozkurt.clink.resources.take_penalty
+import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.ClinkTextField
 import com.mehmetbozkurt.clink.ui.components.LevelTag
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
@@ -133,8 +138,17 @@ import org.jetbrains.compose.resources.stringResource
 /** Every phone spins the bottle the same way, so the spinner's flick speed isn't sent. */
 private val OnlineSpin = SpinMotion(turns = 5, durationMillis = 2600)
 
-/** This phone's place in a running online game: [seat] in [SessionState.playerUids], null for a spectator. */
-internal class OnlineSeat(val seat: Int?, val isHost: Boolean)
+/**
+ * This phone's place in a running online game: [seat] in [SessionState.playerUids], null for a spectator. [hide] asks to
+ * hide a card (spec 2026-12-23-hide-card); null for everyone but the host.
+ */
+internal class OnlineSeat(val seat: Int?, val isHost: Boolean, val hide: ((String) -> Unit)? = null) {
+    /** The hide button of the card on screen, or null when this phone shows none. */
+    fun onHide(cardId: String?, tapGuard: (() -> Unit) -> Unit): (() -> Unit)? {
+        if (hide == null || cardId == null) return null
+        return { tapGuard { hide(cardId) } }
+    }
+}
 
 /**
  * A card's text in this phone's language (spec §10.4: card ids are shared): from this phone's cards, or, for a paid
@@ -190,6 +204,7 @@ internal fun OnlineTruthOrDare(
                     onDone = { act(TodAction.Done) },
                     onRefuse = { act(TodAction.Refuse) },
                     waitingFor = waitingFor,
+                    onHide = me.onHide(state.hideableCard(), tapGuard),
                 )
                 is TodPhase.ShowingPenalty -> ShowingPenalty(
                     level = state.level,
@@ -197,6 +212,7 @@ internal fun OnlineTruthOrDare(
                     slapKey = phase,
                     onDone = { act(TodAction.PenaltyDone) },
                     waitingFor = waitingFor,
+                    onHide = me.onHide(state.hideableCard(), tapGuard),
                 )
             }
         }
@@ -281,7 +297,7 @@ internal fun OnlineSpinTheBottle(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (!spinning) SpinPanel(session, me, send = { tapGuard { send(it) } })
+                if (!spinning) SpinPanel(session, me, send = { tapGuard { send(it) } }, onHide = me.onHide(state.hideableCard(), tapGuard))
             }
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.BottomCenter))
@@ -290,7 +306,7 @@ internal fun OnlineSpinTheBottle(
 
 /** Spec §7.2 online: the asker types the question, it shows as a large card everywhere; the answerer types the answer. */
 @Composable
-private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction) -> Unit) {
+private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction) -> Unit, onHide: (() -> Unit)?) {
     val state = session.spin ?: return
     val question = session.spinQuestion
     val answer = session.spinAnswer
@@ -338,7 +354,7 @@ private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction
         }
         is SpinPhase.ShowingPenalty -> {
             SlapPoster(key = phase, modifier = Modifier.fillMaxWidth(), rotation = -1f) {
-                LevelTag(state.level)
+                CardTop(onHide) { LevelTag(state.level) }
                 Text(
                     text = stringResource(Res.string.penalty_title).toUpperCase(Locale.current),
                     modifier = Modifier.padding(top = 12.dp),
@@ -495,6 +511,7 @@ internal fun OnlineCupPong(
                 level = state.level,
                 penaltyText = over.penaltyCardId?.let { cardText(it, session) },
                 onDone = if (me.isHost) ({ tapGuard(onBackToLobby) }) else null,
+                onHide = me.onHide(state.hideableCard(), tapGuard),
                 modifier = Modifier.weight(1f),
             )
             if (!me.isHost) WaitingLabel(stringResource(Res.string.online_waiting_host))
@@ -582,6 +599,7 @@ internal fun OnlineMostLikely(
                 onReveal = { act(MlAction.Reveal) },
                 onPass = { act(MlAction.Pass) },
                 onDone = { act(MlAction.PenaltyDone) },
+                onHide = me.onHide(state.hideableCard(), tapGuard),
             )
             MlPhase.Summary -> OnlineSummary(state.players, state.picks, me.isHost, onDone = onBackToLobby)
         }
@@ -612,6 +630,7 @@ private fun ColumnScope.OnlineRound(
     onReveal: () -> Unit,
     onPass: () -> Unit,
     onDone: () -> Unit,
+    onHide: (() -> Unit)?,
 ) {
     Column(
         modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 16.dp),
@@ -620,7 +639,7 @@ private fun ColumnScope.OnlineRound(
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.Top),
     ) {
         DeckPoster(item = card, modifier = Modifier.fillMaxWidth()) { shown ->
-            LevelTag(level)
+            CardTop(onHide) { LevelTag(level) }
             when (shown) {
                 is OnlineDeckCard.Question ->
                     Text(text = shown.text, modifier = Modifier.padding(top = 14.dp), color = ClinkColors.Ink, style = cardTextStyle())

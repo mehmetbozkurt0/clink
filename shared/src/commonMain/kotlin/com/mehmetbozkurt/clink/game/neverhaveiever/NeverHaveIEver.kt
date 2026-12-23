@@ -21,7 +21,14 @@ sealed interface NeverAction {
     /** Draw the next card. */
     @Serializable
     data object Next : NeverAction
+
+    /** Takes [cardId] out of the running game; if it is on screen, another card replaces it (spec 2026-12-23-hide-card). */
+    @Serializable
+    data class Hide(val cardId: String) : NeverAction
 }
+
+/** The card on screen if it can be hidden: the deck's only card can't. */
+fun NeverHaveIEverState.hideableCard(): String? = cardId?.takeIf(deck::canDrop)
 
 /** Draws from every deck in [decks]; the state's level is their strongest level. */
 fun initialNeverHaveIEverState(decks: List<DeckChoice>, library: ContentLibrary, random: Random): NeverHaveIEverState {

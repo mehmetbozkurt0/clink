@@ -44,6 +44,17 @@ sealed interface TodAction {
     data object Refuse : TodAction
     @Serializable
     data object PenaltyDone : TodAction
+
+    /** Takes [cardId] out of the running game; if it is on screen, another card replaces it (spec 2026-12-23-hide-card). */
+    @Serializable
+    data class Hide(val cardId: String) : TodAction
+}
+
+/** The card on screen if it can be hidden: a deck's only card can't. */
+fun TruthOrDareState.hideableCard(): String? = when (val phase = phase) {
+    TodPhase.Choosing -> null
+    is TodPhase.ShowingCard -> phase.cardId.takeIf { (if (phase.type == CardType.TRUTH) truthDeck else dareDeck).canDrop(it) }
+    is TodPhase.ShowingPenalty -> phase.cardId.takeIf(penaltyDeck::canDrop)
 }
 
 /** Draws from every deck in [decks]; [TruthOrDareState.level] is their strongest level. */
