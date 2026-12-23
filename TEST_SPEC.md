@@ -345,3 +345,15 @@ calls and refuses (throws) until told otherwise. Use `runTest` (virtual time). N
 6. First refresh throws, second returns `{plus}` → `Restored`.
 7. The remote refuses the cards when the entitlements change, and allows them once the claims arrive → after `Restored` the cards are in `library`.
 8. Every unlocked pack already has its cards → `unlockMissing()` makes no `packCards` call.
+
+## Group L1 — French card texts
+
+Targets: `content/paid.json`, `shared/src/commonMain/composeResources/files/content/baseline.json`
+(read with `parseContent(json: String): ParsedContent` from `content/ContentParser.kt`).
+
+Mocks: none (read the files from disk). New test: `shared/src/commonTest/kotlin/com/mehmetbozkurt/clink/content/FrenchContentTest.kt`.
+
+Cases:
+1. `baseline.json` parsed → every card text map has a non-blank `"fr"` (795 texts).
+2. `paid.json` parsed → every card and every theme `name`/`description`/`sample` has a non-blank `"fr"` (1226 texts).
+3. `ContentLibrary.text(cardId: String, language = "fr")` for a baseline card id → the French string, not the English fallback.
