@@ -1,5 +1,5 @@
 /**
- * The Firestore rules for users' own decks (spec 2026-12-23-custom-decks), run against the emulator with the file the
+ * The Firestore rules, run against the emulator with the file the
  * project deploys: `firebase/firestore.rules`. Start with `npm test` in this folder.
  */
 
@@ -171,5 +171,73 @@ describe("P3: reports", () => {
     await assertSucceeds(deleteDoc(reportDoc(free("reporter"), "APPROVED_reporter")));
     await assertSucceeds(setDoc(reportDoc(free("reporter"), "APPROVED_reporter"), report({ reporter: "reporter" })));
     await assertSucceeds(deleteDoc(reportDoc(free("admin"), "APPROVED_reporter")));
+  });
+});
+
+describe("paid cards and Clink+ picks", () => {
+  const cards = (db, id) => getDoc(doc(db, "packCards", id));
+  const picks = (db, uid = "u") => doc(db, "plusPicks", uid);
+  const rights = (...entitlements) => signedIn("u", "google.com", entitlements);
+  const picked = (...themeIds) =>
+    testEnv.withSecurityRulesDisabled((context) => setDoc(picks(context.firestore()), { themeIds }));
+
+  beforeEach(async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      const db = context.firestore();
+      await setDoc(doc(db, "packs", "truth-spicy"), { access: "PLUS" });
+      await setDoc(doc(db, "packs", "truth-office"), { access: "THEME", theme: "office" });
+      for (const id of ["truth-spicy", "truth-office"]) await setDoc(doc(db, "packCards", id), { cards: [] });
+      for (const id of ["office", "couples", "night2am"]) await setDoc(doc(db, "themes", id), { level: "CASUAL" });
+    });
+  });
+
+  test("Spicy cards need Clink+", async () => {
+    await assertFails(cards(rights(), "truth-spicy"));
+    await assertFails(cards(nobody(), "truth-spicy"));
+    await assertSucceeds(cards(rights("plus"), "truth-spicy"));
+  });
+
+  test("a theme's cards need the theme bought, or picked with an active Clink+", async () => {
+    await assertSucceeds(cards(rights("pack_office"), "truth-office"));
+    await assertFails(cards(rights("plus"), "truth-office"));
+    await picked("office");
+    await assertSucceeds(cards(rights("plus"), "truth-office"));
+    await assertFails(cards(rights(), "truth-office"));
+  });
+
+  test("themes are read by anyone and written by nobody", async () => {
+    await assertSucceeds(getDoc(doc(rights(), "themes", "office")));
+    await assertFails(setDoc(doc(rights("plus"), "themes", "office"), {}));
+  });
+
+  test("Clink+ picks two existing themes", async () => {
+    await assertFails(setDoc(picks(rights("plus")), { themeIds: ["office", "couples", "night2am"] }));
+    await assertFails(setDoc(picks(rights()), { themeIds: ["office", "couples"] }));
+    await assertFails(setDoc(picks(rights("plus")), { themeIds: ["office", "office"] }));
+    await assertFails(setDoc(picks(rights("plus")), { themeIds: ["ghost"] }));
+    await assertFails(setDoc(picks(rights("plus")), { themeIds: ["office"], extra: 1 }));
+    await assertFails(setDoc(picks(rights("plus", "pack_office")), { themeIds: ["office"] }));
+    await assertFails(setDoc(picks(guest("u", ["plus"])), { themeIds: ["office"] }));
+    await assertSucceeds(setDoc(picks(rights("plus")), { themeIds: ["office", "couples"] }));
+  });
+
+  test("a pick goes away only once its theme is bought", async () => {
+    await picked("office", "couples");
+    await assertFails(setDoc(picks(rights("plus")), { themeIds: ["couples"] }));
+    await assertFails(setDoc(picks(rights("plus")), { themeIds: ["night2am", "couples"] }));
+    await assertFails(deleteDoc(picks(rights("plus"))));
+    await assertSucceeds(setDoc(picks(rights("plus", "pack_office")), { themeIds: ["couples"] }));
+    await picked("office", "couples");
+    await assertSucceeds(setDoc(picks(rights("pack_office")), { themeIds: ["couples"] }));
+  });
+
+  test("a second pick needs an active Clink+", async () => {
+    await picked("office");
+    await assertFails(setDoc(picks(rights()), { themeIds: ["office", "couples"] }));
+    await assertSucceeds(setDoc(picks(rights("plus")), { themeIds: ["office", "couples"] }));
+  });
+
+  test("nobody reads someone else's picks", async () => {
+    await assertFails(getDoc(picks(rights("plus"), "someone")));
   });
 });

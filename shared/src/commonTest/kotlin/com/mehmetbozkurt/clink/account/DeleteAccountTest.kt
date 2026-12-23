@@ -97,6 +97,26 @@ class DeleteAccountTest {
     }
 
     @Test
+    fun decksGoBeforeTheProfile() = runTest {
+        val profiles = FakeProfiles()
+        val deleted = mutableListOf<Pair<String, Boolean>>()
+        val deleteDecks: suspend (String) -> Unit = { deleted += it to (it in profiles.stored) }
+        assertEquals(DeleteResult.CANCELLED, deleteAccount(FakeAuth(host), profiles, deleteDecks) { ReauthResult.CANCELLED })
+        assertEquals(emptyList(), deleted)
+        assertEquals(DeleteResult.DELETED, deleteAccount(FakeAuth(host), profiles, deleteDecks) { ReauthResult.DONE })
+        assertEquals(listOf("u1" to true), deleted)
+    }
+
+    @Test
+    fun decksThatCannotBeDeletedKeepTheAccount() = runTest {
+        val auth = FakeAuth(host)
+        val profiles = FakeProfiles()
+        assertEquals(DeleteResult.FAILED, deleteAccount(auth, profiles, { error("offline") }) { ReauthResult.DONE })
+        assertNotNull(profiles.stored["u1"])
+        assertFalse(auth.deleted)
+    }
+
+    @Test
     fun signedOutCannotDelete() = runTest {
         var asked = 0
         assertEquals(DeleteResult.FAILED, deleteAccount(FakeAuth(null), FakeProfiles()) { asked++; ReauthResult.DONE })

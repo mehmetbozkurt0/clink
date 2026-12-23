@@ -87,6 +87,11 @@ describe("the lobby's meta", () => {
     );
   });
 
+  test("the host sets the theme, a member doesn't", async () => {
+    await assertSucceeds(set(ref(as("host"), `${LOBBY}/meta/theme`), "office"));
+    await assertFails(set(ref(as("m1"), `${LOBBY}/meta/theme`), "office"));
+  });
+
   test("a member cannot overwrite the meta of a lobby they are in", async () => {
     await assertFails(set(ref(as("m1"), `${LOBBY}/meta/status`), "closed"));
   });
@@ -207,11 +212,56 @@ describe("the chat", () => {
   });
 });
 
+describe("the pool of users' decks", () => {
+  const DECK = `${LOBBY}/pool/d1`;
+  /** The deck d1 already in the pool, added by [uid]. */
+  const pooledBy = (uid) =>
+    testEnv.withSecurityRulesDisabled(async (context) => {
+      await set(ref(context.database(), `${LOBBY}/members/m2`), { name: "Can", avatarId: "dog", joinedAt: 2 });
+      await set(ref(context.database(), DECK), { uid });
+    });
+
+  test("a member adds a deck in their own name", async () => {
+    await assertSucceeds(set(ref(as("m1"), DECK), { uid: "m1" }));
+  });
+
+  test("a deck in someone else's name, or with anything else in it, is rejected", async () => {
+    await assertFails(set(ref(as("m1"), DECK), { uid: "host" }));
+    await assertFails(set(ref(as("m1"), DECK), { uid: "m1", name: "x" }));
+    await assertFails(set(ref(as("m1"), `${LOBBY}/pool/${"x".repeat(33)}`), { uid: "m1" }));
+  });
+
+  test("someone who is not a member, or was removed, cannot add a deck", async () => {
+    await assertFails(set(ref(as("stranger"), DECK), { uid: "stranger" }));
+    await assertFails(set(ref(as(), DECK), { uid: "m1" }));
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await set(ref(context.database(), `${LOBBY}/removed/m1`), true);
+    });
+    await assertFails(set(ref(as("m1"), DECK), { uid: "m1" }));
+  });
+
+  test("a member takes out their own deck only", async () => {
+    await pooledBy("m1");
+    await assertFails(set(ref(as("m2"), DECK), null));
+    await assertFails(set(ref(as("m2"), DECK), { uid: "m2" }));
+    await assertSucceeds(set(ref(as("m1"), DECK), null));
+  });
+
+  test("the host takes out any deck", async () => {
+    await pooledBy("m1");
+    await assertSucceeds(set(ref(as("host"), DECK), null));
+  });
+});
+
 describe("room codes", () => {
   const code = (hostUid) => ({ lobbyId: "L1", game: "SPIN_THE_BOTTLE", level: "CASUAL", hostName: "Mehmet", hostUid });
 
   test("a host claims a code for themselves", async () => {
     await assertSucceeds(set(ref(as("host"), "codes/ABC123"), code("host")));
+  });
+
+  test("a code may name a theme", async () => {
+    await assertSucceeds(set(ref(as("host"), "codes/ABC124"), { ...code("host"), theme: "office" }));
   });
 
   test("a code cannot be claimed in someone else's name", async () => {
