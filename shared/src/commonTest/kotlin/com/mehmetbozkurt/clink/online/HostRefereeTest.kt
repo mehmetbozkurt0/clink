@@ -134,6 +134,29 @@ class HostRefereeTest {
     }
 
     @Test
+    fun spinTextsKeepWhoWroteThem() {
+        val asked = assertNotNull(asking().act("a", OnlineAction.AskQuestion("Who?")))
+        assertEquals("Who?", asked.spinQuestion)
+        assertEquals("a", asked.spinAskerUid)
+        assertEquals("b", asked.spinAnswererUid)
+
+        val answered = assertNotNull(asked.act("b", OnlineAction.AnswerQuestion("Me")))
+        assertEquals("Me", answered.spinAnswer)
+        assertEquals("a", answered.spinAskerUid)
+        assertEquals("b", answered.spinAnswererUid)
+    }
+
+    @Test
+    fun aSessionFromAnOlderHostHasNoWriters() {
+        val json = encodeSession(asking().copy(spinQuestion = "Who?"))
+        assertFalse("spinAskerUid" in json)
+        val decoded = decodeSession(json)
+        assertEquals("Who?", decoded.spinQuestion)
+        assertNull(decoded.spinAskerUid)
+        assertNull(decoded.spinAnswererUid)
+    }
+
+    @Test
     fun spinOfflineSpinnerIsSkipped() {
         val s = start(GameId.SPIN_THE_BOTTLE, a, b, c)
         assertEquals(1, assertNotNull(HostReferee.skipOffline(s, setOf("b", "c"), random)).spin!!.spinner)

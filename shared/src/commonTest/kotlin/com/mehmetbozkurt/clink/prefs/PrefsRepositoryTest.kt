@@ -69,6 +69,25 @@ class PrefsRepositoryTest {
     }
 
     @Test
+    fun anOldFileHasNoAcceptedTermsAndNoBlockedPlayers() = runTest {
+        val repository = PrefsRepository(FakeStore("""{"joinTourSeen":true}"""))
+        repository.load()
+        assertFalse(repository.prefs.value.termsAccepted)
+        assertEquals(emptySet(), repository.prefs.value.blockedPlayers)
+    }
+
+    @Test
+    fun acceptedTermsAndBlockedPlayersAreReloaded() = runTest {
+        val store = FakeStore()
+        PrefsRepository(store).update { it.copy(termsAccepted = true, blockedPlayers = setOf("a")) }
+
+        val reloaded = PrefsRepository(store)
+        reloaded.load()
+        assertTrue(reloaded.prefs.value.termsAccepted)
+        assertEquals(setOf("a"), reloaded.prefs.value.blockedPlayers)
+    }
+
+    @Test
     fun unknownFieldsAreIgnored() = runTest {
         val repository = PrefsRepository(FakeStore("""{"playTourSeen":true,"later":1}"""))
         repository.load()
