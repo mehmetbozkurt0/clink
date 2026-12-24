@@ -174,6 +174,61 @@ describe("P3: reports", () => {
   });
 });
 
+describe("reported players", () => {
+  const playerReport = (changes = {}) => ({ reporter: "alice", reported: "bob", name: "Bob", text: "hi", ...changes });
+  const playerReports = (db) => collection(db, "playerReports");
+  const at = (db, id) => doc(db, "playerReports", id);
+
+  beforeEach(() => testEnv.withSecurityRulesDisabled((context) => setDoc(at(context.firestore(), "r1"), playerReport())));
+
+  test("anyone signed in reports, guests too", async () => {
+    await assertSucceeds(setDoc(at(free("alice"), "new"), playerReport()));
+    await assertSucceeds(setDoc(at(guest("alice"), "new2"), playerReport()));
+    await assertFails(setDoc(at(nobody(), "new3"), playerReport()));
+  });
+
+  test("only as oneself, about someone else", async () => {
+    await assertFails(setDoc(at(free("alice"), "new"), playerReport({ reporter: "carol" })));
+    await assertFails(setDoc(at(free("alice"), "new"), playerReport({ reported: "alice" })));
+  });
+
+  test("exactly the four fields", async () => {
+    await assertFails(setDoc(at(free("alice"), "new"), playerReport({ extra: 1 })));
+    const { text, ...withoutText } = playerReport();
+    await assertFails(setDoc(at(free("alice"), "new"), withoutText));
+  });
+
+  test("the text has up to 300 characters, the name up to 20", async () => {
+    await assertSucceeds(setDoc(at(free("alice"), "empty"), playerReport({ text: "" })));
+    await assertSucceeds(setDoc(at(free("alice"), "long"), playerReport({ text: "a".repeat(300) })));
+    await assertFails(setDoc(at(free("alice"), "longer"), playerReport({ text: "a".repeat(301) })));
+    await assertFails(setDoc(at(free("alice"), "name"), playerReport({ name: "a".repeat(21) })));
+  });
+
+  test("the reporter reads, lists and deletes one's own", async () => {
+    await assertSucceeds(getDoc(at(free("alice"), "r1")));
+    await assertSucceeds(getDocs(query(playerReports(free("alice")), where("reporter", "==", "alice"))));
+    await assertSucceeds(deleteDoc(at(free("alice"), "r1")));
+  });
+
+  test("the reported player and others neither read nor delete", async () => {
+    for (const uid of ["bob", "carol"]) {
+      await assertFails(getDoc(at(free(uid), "r1")));
+      await assertFails(deleteDoc(at(free(uid), "r1")));
+      await assertFails(getDocs(playerReports(free(uid))));
+    }
+  });
+
+  test("admins list and delete all", async () => {
+    await assertSucceeds(getDocs(playerReports(free("admin"))));
+    await assertSucceeds(deleteDoc(at(free("admin"), "r1")));
+  });
+
+  test("nobody changes a report", async () => {
+    for (const uid of ["alice", "bob", "admin"]) await assertFails(updateDoc(at(free(uid), "r1"), { text: "other" }));
+  });
+});
+
 describe("paid cards and Clink+ picks", () => {
   const cards = (db, id) => getDoc(doc(db, "packCards", id));
   const picks = (db, uid = "u") => doc(db, "plusPicks", uid);
