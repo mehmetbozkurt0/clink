@@ -79,6 +79,7 @@ import com.mehmetbozkurt.clink.ui.components.ClinkTextField
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SecondaryButton
+import com.mehmetbozkurt.clink.ui.components.TermsDialog
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.WallChip
@@ -108,6 +109,8 @@ fun DeckEditorScreen(deckId: String?, onSeePlus: () -> Unit, onDone: () -> Unit)
     val scope = rememberCoroutineScope()
     val entitlements by container.entitlements.collectAsState()
     val canWrite = entitlements.canWriteDecks
+    val prefs by container.prefs.prefs.collectAsState()
+    if (canWrite && !prefs.termsAccepted) TermsDialog(onAccepted = {}, onDismiss = onDone)
 
     var deck by rememberSaveable(stateSaver = DeckSaver) {
         mutableStateOf(

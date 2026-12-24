@@ -28,6 +28,7 @@ import com.mehmetbozkurt.clink.content.loadBundledCatalog
 import com.mehmetbozkurt.clink.content.loadBundledPacks
 import com.mehmetbozkurt.clink.online.LobbyLauncher
 import com.mehmetbozkurt.clink.online.RtdbLobbyRepository
+import com.mehmetbozkurt.clink.online.FirestorePlayerReports
 import com.mehmetbozkurt.clink.prefs.PrefsRepository
 import com.mehmetbozkurt.clink.ui.components.WallBackground
 import com.mehmetbozkurt.clink.ui.navigation.ClinkNavHost
@@ -92,6 +93,7 @@ fun App(platform: Platform) {
                     }
                 }
                 val night = NightLog(prefs, this)
+                val deckReview = FirestoreDeckReview(auth.user, this)
                 value = AppContainer(
                     content = store,
                     auth = auth,
@@ -109,7 +111,8 @@ fun App(platform: Platform) {
                     billing = billing,
                     picks = picks,
                     customDecks = customDecks,
-                    deckReview = FirestoreDeckReview(auth.user, this),
+                    deckReview = deckReview,
+                    playerReports = FirestorePlayerReports(auth.user, deckReview.isAdmin, this),
                     entitlements = rights.entitlements,
                 )
                 // Newer content is downloaded in the background and used from the next start on (not in the unlocked

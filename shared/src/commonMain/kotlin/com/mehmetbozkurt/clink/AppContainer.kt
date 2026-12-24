@@ -11,6 +11,7 @@ import com.mehmetbozkurt.clink.content.CustomDeckRepository
 import com.mehmetbozkurt.clink.content.DeckReview
 import com.mehmetbozkurt.clink.night.NightLog
 import com.mehmetbozkurt.clink.online.LobbyLauncher
+import com.mehmetbozkurt.clink.online.PlayerReports
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
 import com.mehmetbozkurt.clink.prefs.PrefsRepository
 import com.mehmetbozkurt.clink.purchase.Billing
@@ -25,7 +26,7 @@ import kotlin.random.Random
  * take [language] and [versionName]; the home screen keeps still when [reduceMotion]. Clink+ screens take [billing],
  * [picks] and [entitlements] (what the user may play). [night] counts the games for the night summary, which goes out
  * through [shareImage]. [customDecks] are the decks the user wrote, [deckReview] their approval for
- * online play.
+ * online play. [playerReports] takes reports about other players.
  */
 class AppContainer(
     val content: ContentStore,
@@ -45,6 +46,7 @@ class AppContainer(
     val picks: PicksRepository,
     val customDecks: CustomDeckRepository,
     val deckReview: DeckReview,
+    val playerReports: PlayerReports,
     val entitlements: StateFlow<Entitlements>,
     val random: Random = Random.Default,
 ) {

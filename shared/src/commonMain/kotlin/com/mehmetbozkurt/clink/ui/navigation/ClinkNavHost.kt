@@ -54,6 +54,7 @@ import com.mehmetbozkurt.clink.resources.start_button
 import com.mehmetbozkurt.clink.resources.try_again
 import com.mehmetbozkurt.clink.ui.components.LocalMixedDeck
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
+import com.mehmetbozkurt.clink.ui.components.rememberTermsGate
 import com.mehmetbozkurt.clink.ui.night.NightSummaryScreen
 import com.mehmetbozkurt.clink.ui.online.JoinScreen
 import com.mehmetbozkurt.clink.ui.online.OnlineRoomScreen
@@ -341,6 +342,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<OnlineLevelRoute> { entry ->
             val route = entry.toRoute<OnlineLevelRoute>()
             var creating by remember { mutableStateOf(false) }
+            val withTerms = rememberTermsGate()
             // The decks whose lobby couldn't be created.
             var failedChoice by remember { mutableStateOf<List<DeckChoice>?>(null) }
             // The host is signed in with a profile here: the game list is behind the account gate.
@@ -362,7 +364,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
             }
             LevelSelectScreen(
                 game = route.game,
-                onChoice = { decks -> entry.ifResumed { create(decks) } },
+                onChoice = { decks -> entry.ifResumed { withTerms { create(decks) } } },
                 onPaywall = { theme -> entry.ifResumed { navController.navigate(StoreRoute(theme)) } },
                 onBack = { entry.back() },
             )

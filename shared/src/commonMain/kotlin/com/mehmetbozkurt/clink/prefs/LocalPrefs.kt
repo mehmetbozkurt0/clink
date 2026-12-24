@@ -37,6 +37,10 @@ data class LocalPrefs(
     val hiddenCards: Set<String> = emptySet(),
     /** Tonight's counts for the night summary (spec 2026-12-23-night-summary). */
     val night: Night = Night(),
+    /** The rules for what users write were accepted (spec 2026-12-24-ugc-safety). */
+    val termsAccepted: Boolean = false,
+    /** Uids of the players whose chat messages stay hidden on this phone. */
+    val blockedPlayers: Set<String> = emptySet(),
 )
 
 /** Holds [LocalPrefs] in memory for the UI and saves every change; a missing or broken file simply means defaults. */

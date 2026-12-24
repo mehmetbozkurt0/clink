@@ -398,10 +398,21 @@
     <string name="report_confirm">Signaler</string>
     <string name="report_thanks">Merci, nous allons vérifier.</string>
     <string name="report_failed">Le signalement n’a pas pu être envoyé. Réessaie.</string>
-    <string name="review_title">Validation des paquets</string>
-    <string name="review_settings">Validation des paquets (%1$d)</string>
+    <string name="review_title">Validations et signalements</string>
+    <string name="review_settings">Validations et signalements (%1$d)</string>
     <string name="review_empty">Rien à vérifier.</string>
     <string name="review_approve">Valider</string>
     <string name="review_reject">Refuser</string>
     <string name="review_failed">Ça n’a pas marché. Le paquet a peut-être changé ; relis-le.</string>
+    <string name="terms_title">D’abord les règles</string>
+    <string name="terms_body">N’écris rien de harcelant, haineux, illégal ou sexuel dans les noms, le chat ou les paquets. Les autres peuvent te signaler, et les comptes qui enfreignent les règles peuvent être fermés.</string>
+    <string name="terms_accept">J’accepte</string>
+    <string name="terms_link">Conditions d’utilisation</string>
+    <string name="privacy_link">Confidentialité</string>
+    <string name="report_or_block">Signaler ou bloquer</string>
+    <string name="block_player">Bloquer</string>
+    <string name="unblock_player">Débloquer</string>
+    <string name="block_note">Nous examinons chaque signalement. Si tu bloques un joueur, tu ne vois plus ses messages dans le chat.</string>
+    <string name="review_player">Joueur signalé</string>
+    <string name="review_close">Terminé</string>
 </resources>

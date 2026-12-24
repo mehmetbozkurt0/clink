@@ -398,10 +398,21 @@
     <string name="report_confirm">Report</string>
     <string name="report_thanks">Thanks, we’ll check it.</string>
     <string name="report_failed">The report couldn’t be sent. Try again.</string>
-    <string name="review_title">Deck approvals</string>
-    <string name="review_settings">Deck approvals (%1$d)</string>
+    <string name="review_title">Approvals and reports</string>
+    <string name="review_settings">Approvals and reports (%1$d)</string>
     <string name="review_empty">Nothing to check.</string>
     <string name="review_approve">Approve</string>
     <string name="review_reject">Reject</string>
     <string name="review_failed">That didn’t work. The deck may have changed; read it again.</string>
+    <string name="terms_title">Before you start</string>
+    <string name="terms_body">Don’t write anything harassing, hateful, illegal or sexual in names, chat or decks. Others can report you, and accounts that break the rules can be closed.</string>
+    <string name="terms_accept">I accept</string>
+    <string name="terms_link">Terms of service</string>
+    <string name="privacy_link">Privacy</string>
+    <string name="report_or_block">Report or block</string>
+    <string name="block_player">Block</string>
+    <string name="unblock_player">Unblock</string>
+    <string name="block_note">We look at every report. If you block a player, you no longer see their chat messages.</string>
+    <string name="review_player">Player reported</string>
+    <string name="review_close">Done</string>
 </resources>

@@ -5,7 +5,9 @@ import com.mehmetbozkurt.clink.purchase.RestoreResult
 import com.mehmetbozkurt.clink.purchase.restorePurchases
 import com.mehmetbozkurt.clink.purchase.canWriteDecks
 import com.mehmetbozkurt.clink.resources.own_decks
+import com.mehmetbozkurt.clink.resources.privacy_link
 import com.mehmetbozkurt.clink.resources.review_settings
+import com.mehmetbozkurt.clink.resources.terms_link
 import com.mehmetbozkurt.clink.resources.settings_hidden_cards
 import com.mehmetbozkurt.clink.ui.purchase.RestoreRow
 import com.mehmetbozkurt.clink.ui.components.TapeLabel
@@ -102,7 +104,9 @@ import com.mehmetbozkurt.clink.resources.settings_title
 import com.mehmetbozkurt.clink.resources.settings_version
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
 import com.mehmetbozkurt.clink.ui.components.Poster
+import com.mehmetbozkurt.clink.ui.components.PRIVACY_URL
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
+import com.mehmetbozkurt.clink.ui.components.TERMS_URL
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SecondaryButton
 import com.mehmetbozkurt.clink.ui.components.TopBar
@@ -149,6 +153,7 @@ fun SettingsScreen(
     val ownDecks by container.customDecks.decks.collectAsState()
     val isAdmin by container.deckReview.isAdmin.collectAsState()
     val reviewQueue by container.deckReview.queue.collectAsState()
+    val playerReports by container.playerReports.queue.collectAsState()
     val customer by container.billing.customer.collectAsState()
     val library by container.content.library.collectAsState()
     val hiddenCount = hiddenCardTexts(prefs, library, Locale.current.language).size
@@ -229,6 +234,8 @@ fun SettingsScreen(
             SectionLabel(Res.string.settings_section_help)
             LinkRow(Res.string.how_to_play, onPlayTour)
             LinkRow(Res.string.settings_how_to_join, onJoinTour)
+            LinkRow(Res.string.terms_link) { runCatching { uriHandler.openUri(TERMS_URL) } }
+            LinkRow(Res.string.privacy_link) { runCatching { uriHandler.openUri(PRIVACY_URL) } }
 
             SectionLabel(Res.string.settings_section_plus)
             val status = when {
@@ -251,7 +258,7 @@ fun SettingsScreen(
                 LinkRow(Res.string.cd_store, onClinkPlus)
             }
             if (entitlements.canWriteDecks || ownDecks.isNotEmpty()) LinkRow(Res.string.own_decks, onMyDecks)
-            if (isAdmin) LinkRow(stringResource(Res.string.review_settings, reviewQueue.size), onDeckReview)
+            if (isAdmin) LinkRow(stringResource(Res.string.review_settings, reviewQueue.size + playerReports.size), onDeckReview)
             if (hiddenCount > 0) LinkRow(stringResource(Res.string.settings_hidden_cards, hiddenCount), onHiddenCards)
             // Purchases belong to a Google account; a guest restores from the store, which signs them in first.
             if (showsAccountSection(user)) {

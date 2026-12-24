@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import com.mehmetbozkurt.clink.content.Level
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -69,11 +70,14 @@ import com.mehmetbozkurt.clink.game.truthordare.TodPhase
 import com.mehmetbozkurt.clink.game.truthordare.hideableCard
 import com.mehmetbozkurt.clink.game.truthordare.message
 import com.mehmetbozkurt.clink.online.OnlineAction
+import com.mehmetbozkurt.clink.online.PlayerText
 import com.mehmetbozkurt.clink.online.SPIN_TEXT_MAX_LENGTH
 import com.mehmetbozkurt.clink.online.SessionState
 import com.mehmetbozkurt.clink.online.cardText
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.done_button
+import com.mehmetbozkurt.clink.resources.ic_report
+import com.mehmetbozkurt.clink.resources.report_or_block
 import com.mehmetbozkurt.clink.resources.ml_chip
 import com.mehmetbozkurt.clink.resources.ml_no_penalty
 import com.mehmetbozkurt.clink.resources.ml_no_prompts
@@ -109,6 +113,7 @@ import com.mehmetbozkurt.clink.resources.spin_question_label
 import com.mehmetbozkurt.clink.resources.spin_waiting_answer
 import com.mehmetbozkurt.clink.resources.spin_waiting_question
 import com.mehmetbozkurt.clink.resources.take_penalty
+import com.mehmetbozkurt.clink.ui.components.CardButton
 import com.mehmetbozkurt.clink.ui.components.CardTop
 import com.mehmetbozkurt.clink.ui.components.ClinkTextField
 import com.mehmetbozkurt.clink.ui.components.LevelTag
@@ -221,6 +226,7 @@ internal fun OnlineSpinTheBottle(
     send: (OnlineAction) -> Unit,
     onClose: () -> Unit,
     topBarExtras: @Composable RowScope.() -> Unit,
+    onMenu: (PlayerText) -> Unit,
 ) {
     val state = session.spin ?: return
     val haptics = LocalHapticFeedback.current
@@ -291,7 +297,7 @@ internal fun OnlineSpinTheBottle(
                 verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                if (!spinning) SpinPanel(session, me, send = { tapGuard { send(it) } }, onHide = me.onHide(state.hideableCard(), tapGuard))
+                if (!spinning) SpinPanel(session, me, send = { tapGuard { send(it) } }, onHide = me.onHide(state.hideableCard(), tapGuard), onMenu = onMenu)
             }
         }
         SnackbarHost(hostState = snackbar, modifier = Modifier.align(Alignment.BottomCenter))
@@ -300,13 +306,23 @@ internal fun OnlineSpinTheBottle(
 
 /** Spec §7.2 online: the asker types the question, it shows as a large card everywhere; the answerer types the answer. */
 @Composable
-private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction) -> Unit, onHide: (() -> Unit)?) {
+private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction) -> Unit, onHide: (() -> Unit)?, onMenu: (PlayerText) -> Unit) {
     val state = session.spin ?: return
     val question = session.spinQuestion
     val answer = session.spinAnswer
+    val myUid = me.seat?.let(session.playerUids::getOrNull)
+
+    /** The flag of a typed [text]; null for this phone's own. */
+    fun flag(uid: String?, text: String?): (() -> Unit)? {
+        val name = state.players.getOrNull(session.playerUids.indexOf(uid))
+        if (uid == null || uid == myUid || name == null || text == null) return null
+        return { onMenu(PlayerText(uid, name, text)) }
+    }
+    val flagQuestion = flag(session.spinAskerUid, question)
+    val flagAnswer = flag(session.spinAnswererUid, answer)
     when (val phase = state.phase) {
         is SpinPhase.ReadyToSpin -> {
-            if (question != null && answer != null) QuestionPoster(question, answer, key = state.spinCount)
+            if (question != null && answer != null) QuestionPoster(question, answer, key = state.spinCount, flagQuestion, flagAnswer)
             if (phase.landedOnSelf) {
                 Text(stringResource(Res.string.landed_on_self), color = ClinkColors.Amber, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             }
@@ -333,7 +349,7 @@ private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction
                     WaitingLabel(stringResource(Res.string.spin_waiting_question, state.players[phase.asker]))
                 }
             } else {
-                QuestionPoster(question, answer = null, key = question)
+                QuestionPoster(question, answer = null, key = question, flagQuestion, onFlagAnswer = null)
                 if (me.seat == phase.answerer) {
                     TextEntry(hint = stringResource(Res.string.spin_answer_hint), button = stringResource(Res.string.answered), key = question) {
                         send(OnlineAction.AnswerQuestion(it))
@@ -372,19 +388,28 @@ private fun SpinPanel(session: SessionState, me: OnlineSeat, send: (OnlineAction
 }
 
 @Composable
-private fun QuestionPoster(question: String, answer: String?, key: Any) {
+private fun QuestionPoster(question: String, answer: String?, key: Any, onFlagQuestion: (() -> Unit)?, onFlagAnswer: (() -> Unit)?) {
     SlapPoster(key = key, modifier = Modifier.fillMaxWidth(), rotation = 1f) {
-        Text(stringResource(Res.string.spin_question_label).toUpperCase(Locale.current), color = ClinkColors.InkMuted, style = MaterialTheme.typography.labelLarge)
+        PosterLabel(Res.string.spin_question_label, onFlagQuestion)
         Text(text = question, modifier = Modifier.padding(top = 6.dp), color = ClinkColors.Ink, style = cardTextStyle())
         if (answer != null) {
-            Text(
-                stringResource(Res.string.spin_answer_label).toUpperCase(Locale.current),
-                modifier = Modifier.padding(top = 14.dp),
-                color = ClinkColors.InkMuted,
-                style = MaterialTheme.typography.labelLarge,
-            )
+            PosterLabel(Res.string.spin_answer_label, onFlagAnswer, Modifier.padding(top = 14.dp))
             Text(text = answer, modifier = Modifier.padding(top = 6.dp), color = ClinkColors.Ink, style = cardTextStyle())
         }
+    }
+}
+
+/** The heading of a typed text, with its report flag. */
+@Composable
+private fun PosterLabel(label: StringResource, onFlag: (() -> Unit)?, modifier: Modifier = Modifier) {
+    Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(label).toUpperCase(Locale.current),
+            modifier = Modifier.weight(1f),
+            color = ClinkColors.InkMuted,
+            style = MaterialTheme.typography.labelLarge,
+        )
+        if (onFlag != null) CardButton(Res.drawable.ic_report, Res.string.report_or_block, onFlag)
     }
 }
 

@@ -15,6 +15,7 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.resources.Res
@@ -48,7 +49,7 @@ internal fun CardTop(onHide: (() -> Unit)?, tags: @Composable RowScope.() -> Uni
 }
 
 @Composable
-private fun CardButton(icon: DrawableResource, label: StringResource, onClick: () -> Unit) {
+internal fun CardButton(icon: DrawableResource, label: StringResource, onClick: () -> Unit, tint: Color = ClinkColors.InkMuted) {
     Box(
         modifier = Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,
@@ -57,7 +58,7 @@ private fun CardButton(icon: DrawableResource, label: StringResource, onClick: (
             painter = painterResource(icon),
             contentDescription = stringResource(label),
             modifier = Modifier.size(24.dp),
-            tint = ClinkColors.InkMuted,
+            tint = tint,
         )
     }
 }

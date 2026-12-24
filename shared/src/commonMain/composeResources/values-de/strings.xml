@@ -398,10 +398,21 @@
     <string name="report_confirm">Melden</string>
     <string name="report_thanks">Danke, wir sehen es uns an.</string>
     <string name="report_failed">Die Meldung konnte nicht gesendet werden. Versuch es noch mal.</string>
-    <string name="review_title">Deck-Freigaben</string>
-    <string name="review_settings">Deck-Freigaben (%1$d)</string>
+    <string name="review_title">Freigaben und Meldungen</string>
+    <string name="review_settings">Freigaben und Meldungen (%1$d)</string>
     <string name="review_empty">Nichts zu prüfen.</string>
     <string name="review_approve">Freigeben</string>
     <string name="review_reject">Ablehnen</string>
     <string name="review_failed">Das hat nicht geklappt. Vielleicht wurde das Deck geändert; lies es noch mal.</string>
+    <string name="terms_title">Erst die Regeln</string>
+    <string name="terms_body">Schreib in Namen, Chat und Decks nichts Belästigendes, Hasserfülltes, Illegales oder Sexuelles. Andere können dich melden, und Konten, die gegen die Regeln verstoßen, können geschlossen werden.</string>
+    <string name="terms_accept">Ich stimme zu</string>
+    <string name="terms_link">Nutzungsbedingungen</string>
+    <string name="privacy_link">Datenschutz</string>
+    <string name="report_or_block">Melden oder blockieren</string>
+    <string name="block_player">Blockieren</string>
+    <string name="unblock_player">Blockierung aufheben</string>
+    <string name="block_note">Wir sehen uns jede Meldung an. Wenn du jemanden blockierst, siehst du die Chatnachrichten dieser Person nicht mehr.</string>
+    <string name="review_player">Spieler gemeldet</string>
+    <string name="review_close">Erledigt</string>
 </resources>

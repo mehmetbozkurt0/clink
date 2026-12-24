@@ -62,6 +62,7 @@ import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
 import com.mehmetbozkurt.clink.ui.components.needsAdultConfirmation
+import com.mehmetbozkurt.clink.ui.components.rememberTermsGate
 import com.mehmetbozkurt.clink.ui.onboarding.OnboardingPager
 import com.mehmetbozkurt.clink.ui.onboarding.TourExit
 import com.mehmetbozkurt.clink.ui.onboarding.joinTourCards
@@ -102,6 +103,7 @@ fun JoinScreen(initialCode: String?, profile: Profile?, onJoined: () -> Unit, on
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<StringResource?>(null) }
     var askAdult by remember { mutableStateOf(false) }
+    val withTerms = rememberTermsGate()
     // The Join tour (spec §5.3) shows before the code step the first time; "How online works" replays it.
     var touring by rememberSaveable { mutableStateOf(!container.prefs.prefs.value.joinTourSeen) }
     var replay by rememberSaveable { mutableStateOf(false) }
@@ -254,8 +256,7 @@ fun JoinScreen(initialCode: String?, profile: Profile?, onJoined: () -> Unit, on
             onClick = {
                 when {
                     found == null -> findLobby()
-                    found.level.needsAdultConfirmation() -> askAdult = true
-                    else -> join()
+                    else -> withTerms { if (found.level.needsAdultConfirmation()) askAdult = true else join() }
                 }
             },
         )

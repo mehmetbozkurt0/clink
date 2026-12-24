@@ -77,7 +77,7 @@ class FirestoreCustomDeckRepository(
         collection.document(id).get().toDeck()?.takeIf { it.status == DeckStatus.APPROVED }
 
     override suspend fun deleteAll(uid: String) {
-        val reports = db.collection("deckReports").where { "reporter" equalTo uid }.get().documents
+        val reports = listOf("deckReports", "playerReports").flatMap { db.collection(it).where { "reporter" equalTo uid }.get().documents }
         (ownedBy(uid).get().documents + reports).forEach { it.reference.delete() }
     }
 }

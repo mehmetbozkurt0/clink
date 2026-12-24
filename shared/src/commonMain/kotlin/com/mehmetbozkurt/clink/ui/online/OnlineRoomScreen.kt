@@ -66,7 +66,9 @@ import com.mehmetbozkurt.clink.online.LobbySession
 import com.mehmetbozkurt.clink.online.LobbySnapshot
 import com.mehmetbozkurt.clink.online.LobbyStatus
 import com.mehmetbozkurt.clink.online.Member
+import com.mehmetbozkurt.clink.online.PlayerText
 import com.mehmetbozkurt.clink.online.PoolDeck
+import com.mehmetbozkurt.clink.online.without
 import com.mehmetbozkurt.clink.online.OnlineAction
 import com.mehmetbozkurt.clink.online.SessionState
 import com.mehmetbozkurt.clink.online.hostStatus
@@ -79,6 +81,8 @@ import com.mehmetbozkurt.clink.purchase.deckAccess
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cancel
 import com.mehmetbozkurt.clink.resources.host_reconnecting
+import com.mehmetbozkurt.clink.resources.ic_report
+import com.mehmetbozkurt.clink.resources.report_or_block
 import com.mehmetbozkurt.clink.resources.lobby_alone_hint
 import com.mehmetbozkurt.clink.resources.lobby_close_body
 import com.mehmetbozkurt.clink.resources.lobby_close_confirm
@@ -107,6 +111,7 @@ import com.mehmetbozkurt.clink.resources.offline_banner
 import com.mehmetbozkurt.clink.resources.ok
 import com.mehmetbozkurt.clink.ui.components.AdultConfirmDialog
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
+import com.mehmetbozkurt.clink.ui.components.CardButton
 import com.mehmetbozkurt.clink.ui.components.EndGameDialog
 import com.mehmetbozkurt.clink.ui.components.LocalMixedDeck
 import com.mehmetbozkurt.clink.ui.components.LocalReportCard
@@ -151,7 +156,10 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
     val snapshot by session.snapshot.collectAsState()
     val exit by session.exit.collectAsState()
     val offline by session.offline.collectAsState()
-    val messages by session.chat.collectAsState()
+    val allMessages by session.chat.collectAsState()
+    val prefs by LocalAppContainer.current.prefs.prefs.collectAsState()
+    val messages = allMessages.without(prefs.blockedPlayers)
+    val openMenu = rememberPlayerMenu()
     val present by session.present.collectAsState()
     val pool by session.pool.collectAsState()
     val scope = rememberCoroutineScope()
@@ -218,7 +226,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
                 val onClose = { if (session.isHost) confirmEnd = true else confirmLeave = true }
                 when (game.game) {
                     GameId.TRUTH_OR_DARE -> OnlineTruthOrDare(game, me, send, onClose, chatButton)
-                    GameId.SPIN_THE_BOTTLE -> OnlineSpinTheBottle(game, me, send, onClose, chatButton)
+                    GameId.SPIN_THE_BOTTLE -> OnlineSpinTheBottle(game, me, send, onClose, chatButton) { if (it.uid != session.me.uid) openMenu(it) }
                     GameId.CUP_PONG -> {
                         OnlineCupPong(
                             session = game,
@@ -242,7 +250,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
                     GameId.NEVER_HAVE_I_EVER -> error("${game.game} is not played online")
                 }
             }
-            else -> Lobby(session, snap, pool, chatButton, onLeave = { confirmLeave = true }, onNight = onNight)
+            else -> Lobby(session, snap, pool, chatButton, onLeave = { confirmLeave = true }, onNight = onNight, onMenu = openMenu)
         }
 
         // Status chips stack under the top bar: this phone's connection first, then the host's.
@@ -261,6 +269,7 @@ private fun OnlineRoom(session: LobbySession, onExit: () -> Unit, onSeePlus: () 
                 myUid = session.me.uid,
                 avatarOf = { avatars[it] },
                 onSend = { text -> scope.launch { session.sendChat(text) } },
+                onMenu = openMenu,
                 onClose = { chatOpen = false },
             )
         }
@@ -317,6 +326,7 @@ private fun Lobby(
     chatButton: @Composable RowScope.() -> Unit,
     onLeave: () -> Unit,
     onNight: () -> Unit,
+    onMenu: (PlayerText) -> Unit,
 ) {
     val container = LocalAppContainer.current
     val meta = snap.meta ?: return
@@ -454,6 +464,7 @@ private fun Lobby(
                         null
                     },
                     onRemove = if (session.isHost && member.uid != session.me.uid) ({ removing = member }) else null,
+                    onMenu = if (member.uid != session.me.uid) ({ onMenu(PlayerText(member.uid, member.name)) }) else null,
                 )
             }
         }
@@ -550,6 +561,7 @@ internal fun MemberRow(
     picked: Boolean,
     onPick: (() -> Unit)?,
     onRemove: (() -> Unit)?,
+    onMenu: (() -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(14.dp)
     Row(
@@ -576,6 +588,7 @@ internal fun MemberRow(
             Text(member.name, color = ClinkColors.Paper, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold))
             if (isHost) Text(stringResource(Res.string.lobby_host_badge), color = ClinkColors.Amber, style = MaterialTheme.typography.labelMedium)
         }
+        if (onMenu != null) CardButton(Res.drawable.ic_report, Res.string.report_or_block, onMenu, ClinkColors.Muted)
         if (onRemove != null) {
             Text(
                 text = "×",

@@ -38,6 +38,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mehmetbozkurt.clink.online.CHAT_MAX_LENGTH
 import com.mehmetbozkurt.clink.online.ChatMessage
+import com.mehmetbozkurt.clink.online.PlayerText
 import com.mehmetbozkurt.clink.resources.Res
 import com.mehmetbozkurt.clink.resources.cd_chat
 import com.mehmetbozkurt.clink.resources.chat_empty
@@ -45,7 +46,10 @@ import com.mehmetbozkurt.clink.resources.chat_hint
 import com.mehmetbozkurt.clink.resources.chat_send
 import com.mehmetbozkurt.clink.resources.chat_title
 import com.mehmetbozkurt.clink.resources.ic_chat
+import com.mehmetbozkurt.clink.resources.ic_report
+import com.mehmetbozkurt.clink.resources.report_or_block
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
+import com.mehmetbozkurt.clink.ui.components.CardButton
 import com.mehmetbozkurt.clink.ui.components.ClinkTextField
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.TopBar
@@ -84,6 +88,7 @@ internal fun ChatPanel(
     myUid: String,
     avatarOf: (String) -> String?,
     onSend: (String) -> Unit,
+    onMenu: (PlayerText) -> Unit,
     onClose: () -> Unit,
 ) {
     var draft by rememberSaveable { mutableStateOf("") }
@@ -119,7 +124,7 @@ internal fun ChatPanel(
                 if (messages.isEmpty()) {
                     item { Text(stringResource(Res.string.chat_empty), color = ClinkColors.Muted, style = MaterialTheme.typography.bodyLarge) }
                 }
-                items(messages, key = { it.id }) { message -> MessageRow(message, mine = message.uid == myUid, avatarId = avatarOf(message.uid)) }
+                items(messages, key = { it.id }) { message -> MessageRow(message, mine = message.uid == myUid, avatarId = avatarOf(message.uid), onMenu = onMenu) }
             }
             ClinkTextField(
                 value = draft,
@@ -134,16 +139,19 @@ internal fun ChatPanel(
 }
 
 @Composable
-private fun MessageRow(message: ChatMessage, mine: Boolean, avatarId: String?) {
+private fun MessageRow(message: ChatMessage, mine: Boolean, avatarId: String?, onMenu: (PlayerText) -> Unit) {
     Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Top) {
         AvatarBadge(avatarId = avatarId.orEmpty(), name = message.name, size = 32.dp)
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = message.name,
                 color = if (mine) ClinkColors.Acid else ClinkColors.Pink,
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
             )
             Text(text = message.text, color = ClinkColors.Paper, style = MaterialTheme.typography.bodyLarge)
+        }
+        if (!mine) {
+            CardButton(Res.drawable.ic_report, Res.string.report_or_block, { onMenu(PlayerText(message.uid, message.name, message.text)) }, ClinkColors.Muted)
         }
     }
 }

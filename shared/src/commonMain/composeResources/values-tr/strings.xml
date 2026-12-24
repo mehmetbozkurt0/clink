@@ -398,10 +398,21 @@
     <string name="report_confirm">Bildir</string>
     <string name="report_thanks">Teşekkürler, bakacağız.</string>
     <string name="report_failed">Bildirim gönderilemedi. Tekrar dene.</string>
-    <string name="review_title">Deste onayları</string>
-    <string name="review_settings">Deste onayları (%1$d)</string>
-    <string name="review_empty">Bakılacak deste yok.</string>
+    <string name="review_title">Onaylar ve bildirimler</string>
+    <string name="review_settings">Onaylar ve bildirimler (%1$d)</string>
+    <string name="review_empty">Bakılacak bir şey yok.</string>
     <string name="review_approve">Onayla</string>
     <string name="review_reject">Reddet</string>
     <string name="review_failed">Olmadı. Deste değişmiş olabilir, yeniden oku.</string>
+    <string name="terms_title">Önce kurallar</string>
+    <string name="terms_body">Adlara, sohbete ve destelere taciz eden, nefret içeren, yasa dışı ya da cinsel bir şey yazma. Başkaları seni bildirebilir; kuralları çiğneyen hesaplar kapatılabilir.</string>
+    <string name="terms_accept">Kabul ediyorum</string>
+    <string name="terms_link">Hizmet şartları</string>
+    <string name="privacy_link">Gizlilik</string>
+    <string name="report_or_block">Bildir veya engelle</string>
+    <string name="block_player">Engelle</string>
+    <string name="unblock_player">Engeli kaldır</string>
+    <string name="block_note">Her bildirime bakarız. Bir oyuncuyu engellersen sohbet mesajlarını artık görmezsin.</string>
+    <string name="review_player">Oyuncu bildirildi</string>
+    <string name="review_close">Baktım, kapat</string>
 </resources>

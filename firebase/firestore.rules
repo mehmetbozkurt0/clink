@@ -169,6 +169,18 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/customDecks/$(request.resource.data.deckId)).data.status == 'APPROVED';
     }
 
+    // Reported players and what they wrote (spec 2026-12-24-ugc-safety). Guests report too; only admins read them all.
+    match /playerReports/{reportId} {
+      allow read, delete: if request.auth != null && (resource.data.reporter == request.auth.uid || isAdmin());
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['reporter', 'reported', 'name', 'text'])
+        && request.resource.data.reporter == request.auth.uid
+        && request.resource.data.reported is string && request.resource.data.reported != request.auth.uid
+        && request.resource.data.reported.size() >= 1 && request.resource.data.reported.size() <= 128
+        && request.resource.data.name is string && request.resource.data.name.size() <= 20
+        && request.resource.data.text is string && request.resource.data.text.size() <= 300;
+    }
+
     // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;

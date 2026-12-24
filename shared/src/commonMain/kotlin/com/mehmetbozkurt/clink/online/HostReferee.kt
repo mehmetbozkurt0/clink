@@ -227,7 +227,11 @@ object HostReferee {
         val phase = session.spin?.phase as? SpinPhase.Asking ?: return null
         val question = text.trim().take(SPIN_TEXT_MAX_LENGTH)
         if (seat != phase.asker || session.spinQuestion != null || question.isEmpty()) return null
-        return session.copy(spinQuestion = question)
+        return session.copy(
+            spinQuestion = question,
+            spinAskerUid = session.playerUids.getOrNull(phase.asker),
+            spinAnswererUid = session.playerUids.getOrNull(phase.answerer),
+        )
     }
 
     private fun answerQuestion(session: SessionState, seat: Int, text: String, random: Random): SessionState? {

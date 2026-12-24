@@ -398,10 +398,21 @@
     <string name="report_confirm">Segnala</string>
     <string name="report_thanks">Grazie, controlleremo.</string>
     <string name="report_failed">Non è stato possibile inviare la segnalazione. Riprova.</string>
-    <string name="review_title">Approvazione mazzi</string>
-    <string name="review_settings">Approvazione mazzi (%1$d)</string>
+    <string name="review_title">Approvazioni e segnalazioni</string>
+    <string name="review_settings">Approvazioni e segnalazioni (%1$d)</string>
     <string name="review_empty">Niente da controllare.</string>
     <string name="review_approve">Approva</string>
     <string name="review_reject">Rifiuta</string>
     <string name="review_failed">Non ha funzionato. Il mazzo potrebbe essere cambiato; rileggilo.</string>
+    <string name="terms_title">Prima le regole</string>
+    <string name="terms_body">Non scrivere nulla di molesto, offensivo, illegale o sessuale nei nomi, nella chat o nei mazzi. Gli altri possono segnalarti e gli account che violano le regole possono essere chiusi.</string>
+    <string name="terms_accept">Accetto</string>
+    <string name="terms_link">Termini di servizio</string>
+    <string name="privacy_link">Privacy</string>
+    <string name="report_or_block">Segnala o blocca</string>
+    <string name="block_player">Blocca</string>
+    <string name="unblock_player">Sblocca</string>
+    <string name="block_note">Controlliamo ogni segnalazione. Se blocchi un giocatore, non vedi più i suoi messaggi in chat.</string>
+    <string name="review_player">Giocatore segnalato</string>
+    <string name="review_close">Fatto</string>
 </resources>

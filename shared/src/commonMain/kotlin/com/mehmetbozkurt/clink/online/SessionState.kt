@@ -28,6 +28,9 @@ data class SessionState(
     val spin: SpinState? = null,
     val spinQuestion: String? = null,
     val spinAnswer: String? = null,
+    /** Uids of who wrote [spinQuestion] and [spinAnswer], so they can be reported; null from an older host. */
+    val spinAskerUid: String? = null,
+    val spinAnswererUid: String? = null,
     val cupPong: CupPongState? = null,
     val mostLikely: MostLikelyState? = null,
     val cardTexts: Map<String, Map<String, String>> = emptyMap(),
