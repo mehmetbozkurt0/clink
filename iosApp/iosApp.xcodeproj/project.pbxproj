@@ -11,6 +11,7 @@
 		C11A00000000000000000012 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = C11A00000000000000000022 /* FirebaseCore */; };
 		C11A00000000000000000013 /* FirebaseDatabase in Frameworks */ = {isa = PBXBuildFile; productRef = C11A00000000000000000023 /* FirebaseDatabase */; };
 		C11A00000000000000000014 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = C11A00000000000000000024 /* FirebaseFirestore */; };
+		C11A00000000000000000015 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = C11A00000000000000000025 /* GoogleSignIn */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -47,6 +48,7 @@
 				C11A00000000000000000012 /* FirebaseCore in Frameworks */,
 				C11A00000000000000000013 /* FirebaseDatabase in Frameworks */,
 				C11A00000000000000000014 /* FirebaseFirestore in Frameworks */,
+				C11A00000000000000000015 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,6 +82,7 @@
 				C11A00000000000000000033 /* Sources */,
 				C11A00000000000000000031 /* Frameworks */,
 				C11A00000000000000000034 /* Resources */,
+				C11A00000000000000000035 /* Add Google's URL scheme */,
 			);
 			buildRules = (
 			);
@@ -94,6 +97,7 @@
 				C11A00000000000000000022 /* FirebaseCore */,
 				C11A00000000000000000023 /* FirebaseDatabase */,
 				C11A00000000000000000024 /* FirebaseFirestore */,
+				C11A00000000000000000025 /* GoogleSignIn */,
 			);
 			productName = iosApp;
 			productReference = C11A00000000000000000001 /* Clink.app */;
@@ -124,6 +128,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				C11A00000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C11A00000000000000000026 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C11A00000000000000000005 /* Products */;
@@ -164,6 +169,27 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "# Without a Java of its own, the Mac builds with the one inside Android Studio.\nif [ -z \"$JAVA_HOME\" ] && ! /usr/libexec/java_home >/dev/null 2>&1; then\n  export JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\"\nfi\ncd \"$SRCROOT/..\"\nsh gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
+		};
+		C11A00000000000000000035 /* Add Google's URL scheme */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
+				"$(SRCROOT)/iosApp/GoogleService-Info.plist",
+			);
+			name = "Add Google's URL scheme";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Google's page returns to the app through this scheme. It comes from the Firebase config, which is not in git.\nset -e\nscheme=$(/usr/libexec/PlistBuddy -c \"Print :REVERSED_CLIENT_ID\" \"$SRCROOT/iosApp/GoogleService-Info.plist\")\nplist=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\n/usr/libexec/PlistBuddy -c \"Delete :CFBundleURLTypes\" \"$plist\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :CFBundleURLTypes array\" -c \"Add :CFBundleURLTypes:0 dict\" -c \"Add :CFBundleURLTypes:0:CFBundleURLSchemes array\" -c \"Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $scheme\" \"$plist\"\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
@@ -220,6 +246,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
@@ -250,6 +277,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = x86_64;
@@ -308,6 +336,14 @@
 				version = 12.19.3;
 			};
 		};
+		C11A00000000000000000026 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = exactVersion;
+				version = 10.1.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -330,6 +366,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C11A00000000000000000020 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFirestore;
+		};
+		C11A00000000000000000025 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C11A00000000000000000026 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

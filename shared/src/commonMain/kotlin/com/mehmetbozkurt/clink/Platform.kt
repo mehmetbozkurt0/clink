@@ -1,6 +1,7 @@
 package com.mehmetbozkurt.clink
 
 import androidx.compose.ui.graphics.ImageBitmap
+import com.mehmetbozkurt.clink.account.AppleSignIn
 import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.content.ContentCache
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
@@ -36,6 +37,8 @@ class Platform(
     val unlockedContent: String? = null,
     /** RevenueCat's public SDK key; null when the build has none, and then nothing can really be bought. */
     val revenueCatApiKey: String? = null,
+    /** Sign in with Apple, on iOS; null on Android, which offers Google only. */
+    val apple: AppleSignIn? = null,
 )
 
 /** The latest invite link the app was opened with, until the app has acted on it. */

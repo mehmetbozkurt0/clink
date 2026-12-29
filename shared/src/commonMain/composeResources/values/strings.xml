@@ -112,6 +112,8 @@
     <string name="signin_title">You first</string>
     <string name="signin_body">The host needs an account. Your friends play without one.</string>
     <string name="signin_google">Continue with Google</string>
+    <string name="signin_apple">Continue with Apple</string>
+    <string name="signin_android_note">Used Clink on Android? Sign in with Google.</string>
     <string name="err_network">You need a connection (only the first time).</string>
     <string name="err_no_google_account">There’s no Google account on this phone. Add one in Settings.</string>
     <string name="err_signin_failed">Couldn’t sign in. Try again.</string>
@@ -138,6 +140,7 @@
     <string name="account_delete">Delete my account</string>
     <string name="delete_title">Delete your account?</string>
     <string name="delete_body">Your profile and account are deleted for good. This can’t be undone. To confirm, you’ll pick your Google account once more.</string>
+    <string name="delete_body_apple">Your profile and account are deleted for good. This can’t be undone. To confirm, you’ll sign in with Apple once more.</string>
     <string name="delete_confirm">Delete</string>
     <string name="err_delete_failed">Couldn’t delete. Check your connection and try again.</string>
     <string name="mode_online_sub">Everyone on their own phone</string>
@@ -223,6 +226,7 @@
     <string name="cd_settings">Settings</string>
     <string name="cd_edit_profile">Edit profile</string>
     <string name="settings_signed_in_google">Signed in with Google</string>
+    <string name="settings_signed_in_apple">Signed in with Apple</string>
     <string name="settings_guest">Guest · on this phone</string>
     <string name="settings_guest_name">Guest</string>
     <string name="settings_sign_in">Sign in</string>

@@ -16,10 +16,12 @@ class DeleteAccountTest {
     private class FakeAuth(start: AuthUser?, val deleteFailure: AuthFailure? = null) : AuthService {
         override val user = MutableStateFlow(start)
         var deleted = false
-        override suspend fun signInWithGoogle(idToken: String) = Unit
+        override suspend fun signInWithGoogle(idToken: String, accessToken: String?) = Unit
+        override suspend fun signInWithApple(token: AppleIdToken.Ok) = Unit
         override suspend fun signInAnonymously() = Unit
         override suspend fun linkGoogle(idToken: String) = Unit
-        override suspend fun reauthenticateWithGoogle(idToken: String) = Unit
+        override suspend fun reauthenticateWithGoogle(idToken: String, accessToken: String?) = Unit
+        override suspend fun reauthenticateWithApple(token: AppleIdToken.Ok) = Unit
         override suspend fun deleteUser() {
             if (deleteFailure != null) throw AuthException(deleteFailure)
             deleted = true

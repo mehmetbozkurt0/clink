@@ -2,10 +2,12 @@ package com.mehmetbozkurt.clink.account
 
 import dev.gitlive.firebase.Firebase
 import dev.gitlive.firebase.FirebaseNetworkException
+import dev.gitlive.firebase.auth.AuthCredential
 import dev.gitlive.firebase.auth.FirebaseAuth
 import dev.gitlive.firebase.auth.FirebaseAuthRecentLoginRequiredException
 import dev.gitlive.firebase.auth.FirebaseUser
 import dev.gitlive.firebase.auth.GoogleAuthProvider
+import dev.gitlive.firebase.auth.OAuthProvider
 import dev.gitlive.firebase.auth.auth
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -19,11 +21,21 @@ import kotlinx.coroutines.withTimeoutOrNull
 /** [AuthService] on Firebase Authentication (GitLive SDK). The session survives restarts, so signing in is needed once. */
 class FirebaseAuthService(scope: CoroutineScope, private val auth: FirebaseAuth = Firebase.auth) : AuthService {
 
-    override val user: StateFlow<AuthUser?> =
-        auth.authStateChanged.map { it?.toAuthUser() }.stateIn(scope, SharingStarted.Eagerly, auth.currentUser?.toAuthUser())
+    /** Apple's name for the user, which Firebase doesn't keep: only for the profile set up right after signing in. */
+    private var appleName: String? = null
 
-    override suspend fun signInWithGoogle(idToken: String) = guarded {
-        val uid = auth.signInWithCredential(GoogleAuthProvider.credential(idToken, null)).user?.uid
+    override val user: StateFlow<AuthUser?> =
+        auth.authStateChanged.map { it?.toAuthUser(appleName) }.stateIn(scope, SharingStarted.Eagerly, auth.currentUser?.toAuthUser())
+
+    override suspend fun signInWithGoogle(idToken: String, accessToken: String?) = signIn(GoogleAuthProvider.credential(idToken, accessToken))
+
+    override suspend fun signInWithApple(token: AppleIdToken.Ok) {
+        appleName = token.name
+        signIn(token.credential())
+    }
+
+    private suspend fun signIn(credential: AuthCredential) = guarded {
+        val uid = auth.signInWithCredential(credential).user?.uid
         // [user] follows Firebase's auth events, which arrive a moment later; wait so the caller sees the new user.
         withTimeoutOrNull(USER_WAIT_MILLIS) { user.first { it?.uid == uid } }
     }
@@ -34,13 +46,18 @@ class FirebaseAuthService(scope: CoroutineScope, private val auth: FirebaseAuth 
         current().linkWithCredential(GoogleAuthProvider.credential(idToken, null))
     }
 
-    override suspend fun reauthenticateWithGoogle(idToken: String) = guarded {
-        current().reauthenticate(GoogleAuthProvider.credential(idToken, null))
+    override suspend fun reauthenticateWithGoogle(idToken: String, accessToken: String?) = guarded {
+        current().reauthenticate(GoogleAuthProvider.credential(idToken, accessToken))
     }
+
+    override suspend fun reauthenticateWithApple(token: AppleIdToken.Ok) = guarded { current().reauthenticate(token.credential()) }
 
     override suspend fun deleteUser() = guarded { current().delete() }
 
-    override suspend fun signOut() = guarded { auth.signOut() }
+    override suspend fun signOut() = guarded {
+        auth.signOut()
+        appleName = null
+    }
 
     override suspend fun refreshClaims(): Set<String> {
         val claims = auth.currentUser?.getIdTokenResult(true)?.claims ?: return emptySet()
@@ -72,4 +89,13 @@ private const val USER_WAIT_MILLIS = 5_000L
 /** The custom claim the RevenueCat Firebase extension sets; firebase/firestore.rules reads the same name. */
 private const val ENTITLEMENTS_CLAIM = "revenueCatEntitlements"
 
-private fun FirebaseUser.toAuthUser() = AuthUser(uid = uid, isAnonymous = isAnonymous, googleName = displayName)
+private const val APPLE = "apple.com"
+
+private fun AppleIdToken.Ok.credential(): AuthCredential = OAuthProvider.credential(APPLE, idToken = idToken, rawNonce = rawNonce)
+
+private fun FirebaseUser.toAuthUser(appleName: String? = null) = AuthUser(
+    uid = uid,
+    isAnonymous = isAnonymous,
+    googleName = displayName?.ifBlank { null } ?: appleName,
+    hasApple = providerData.any { it.providerId == APPLE },
+)

@@ -1,4 +1,5 @@
 import FirebaseCore
+import GoogleSignIn
 import Shared
 import SwiftUI
 
@@ -13,13 +14,15 @@ struct ClinkApp: App {
         WindowGroup {
             // Compose keeps clear of the notch, the home indicator and the keyboard itself.
             ComposeView().ignoresSafeArea()
+                // Google's page hands the sign-in back through the app's URL scheme.
+                .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
         }
     }
 }
 
 private struct ComposeView: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        MainViewControllerKt.MainViewController()
+        MainViewControllerKt.MainViewController(googleIdTokens: GoogleSignInSheet(), apple: AppleSignInSheet())
     }
 
     func updateUIViewController(_ controller: UIViewController, context: Context) {}

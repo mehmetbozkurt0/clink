@@ -114,6 +114,7 @@ fun App(platform: Platform) {
                     deckReview = deckReview,
                     playerReports = FirestorePlayerReports(auth.user, deckReview.isAdmin, this),
                     entitlements = rights.entitlements,
+                    apple = platform.apple,
                 )
                 // Newer content is downloaded in the background and used from the next start on (not in the unlocked
                 // build, which never reads it).

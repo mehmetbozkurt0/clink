@@ -1,5 +1,6 @@
 package com.mehmetbozkurt.clink.testing
 
+import com.mehmetbozkurt.clink.account.AppleIdToken
 import com.mehmetbozkurt.clink.account.AuthService
 import com.mehmetbozkurt.clink.account.AuthUser
 import com.mehmetbozkurt.clink.content.Access
@@ -77,10 +78,12 @@ class FakeRemote(
 class FakeClaims(private vararg val claims: Set<String>?, private val onRefresh: () -> Unit = {}) : AuthService {
     var refreshes = 0
     override val user = MutableStateFlow<AuthUser?>(null)
-    override suspend fun signInWithGoogle(idToken: String) = Unit
+    override suspend fun signInWithGoogle(idToken: String, accessToken: String?) = Unit
+    override suspend fun signInWithApple(token: AppleIdToken.Ok) = Unit
     override suspend fun signInAnonymously() = Unit
     override suspend fun linkGoogle(idToken: String) = Unit
-    override suspend fun reauthenticateWithGoogle(idToken: String) = Unit
+    override suspend fun reauthenticateWithGoogle(idToken: String, accessToken: String?) = Unit
+    override suspend fun reauthenticateWithApple(token: AppleIdToken.Ok) = Unit
     override suspend fun deleteUser() = Unit
     override suspend fun signOut() = Unit
     override suspend fun refreshClaims(): Set<String> {

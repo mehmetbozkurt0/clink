@@ -2,6 +2,7 @@ package com.mehmetbozkurt.clink
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.ImageBitmap
+import com.mehmetbozkurt.clink.account.AppleSignIn
 import com.mehmetbozkurt.clink.account.AuthService
 import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.account.ProfileRepository
@@ -21,7 +22,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlin.random.Random
 
 /**
- * App-wide singletons. Game ViewModels take [library] and [random] from here; account screens take the account parts;
+ * App-wide singletons. Game ViewModels take [library] and [random] from here; account screens take the account parts
+ * ([apple] only on iOS);
  * online play takes [lobbies], [share] (the share sheet) and [incomingLinks] (invite links that opened the app); settings
  * take [language] and [versionName]; the home screen keeps still when [reduceMotion]. Clink+ screens take [billing],
  * [picks] and [entitlements] (what the user may play). [night] counts the games for the night summary, which goes out
@@ -48,6 +50,7 @@ class AppContainer(
     val deckReview: DeckReview,
     val playerReports: PlayerReports,
     val entitlements: StateFlow<Entitlements>,
+    val apple: AppleSignIn? = null,
     val random: Random = Random.Default,
 ) {
     /** The cards playable right now; read it when a game starts, it changes after a purchase. */

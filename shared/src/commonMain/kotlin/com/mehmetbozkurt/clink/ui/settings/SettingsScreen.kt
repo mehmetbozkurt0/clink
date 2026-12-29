@@ -57,8 +57,7 @@ import com.mehmetbozkurt.clink.LocalAppContainer
 import com.mehmetbozkurt.clink.account.AccountSession
 import com.mehmetbozkurt.clink.account.Avatars
 import com.mehmetbozkurt.clink.account.DeleteResult
-import com.mehmetbozkurt.clink.account.GoogleIdToken
-import com.mehmetbozkurt.clink.account.ReauthResult
+import com.mehmetbozkurt.clink.account.reauthenticate
 import com.mehmetbozkurt.clink.account.deleteAccount
 import com.mehmetbozkurt.clink.prefs.AppLanguage
 import com.mehmetbozkurt.clink.purchase.PLUS_PICKS
@@ -69,6 +68,7 @@ import com.mehmetbozkurt.clink.resources.account_sign_out
 import com.mehmetbozkurt.clink.resources.cancel
 import com.mehmetbozkurt.clink.resources.cd_edit_profile
 import com.mehmetbozkurt.clink.resources.delete_body
+import com.mehmetbozkurt.clink.resources.delete_body_apple
 import com.mehmetbozkurt.clink.resources.delete_confirm
 import com.mehmetbozkurt.clink.resources.delete_title
 import com.mehmetbozkurt.clink.resources.err_delete_failed
@@ -99,6 +99,7 @@ import com.mehmetbozkurt.clink.resources.settings_section_game
 import com.mehmetbozkurt.clink.resources.settings_section_help
 import com.mehmetbozkurt.clink.resources.settings_section_plus
 import com.mehmetbozkurt.clink.resources.settings_sign_in
+import com.mehmetbozkurt.clink.resources.settings_signed_in_apple
 import com.mehmetbozkurt.clink.resources.settings_signed_in_google
 import com.mehmetbozkurt.clink.resources.settings_title
 import com.mehmetbozkurt.clink.resources.settings_version
@@ -126,8 +127,8 @@ private const val SUBSCRIPTIONS_URL = "https://play.google.com/store/account/sub
 /**
  * Settings (spec 2026-11-24-home-and-settings §5): the profile card, with a sign-in button under it for a guest,
  * language and haptics, the two tours, and — for a
- * Google account only — sign out and delete (moved unchanged from the old account screen: deleting asks first, then
- * the user confirms by picking their Google account again; cancelling deletes nothing). The version sits at the end.
+ * signed-in host only — sign out and delete (deleting asks first, then the user confirms by signing in with Google or
+ * Apple again; cancelling deletes nothing). The version sits at the end.
  */
 @Composable
 fun SettingsScreen(
@@ -148,6 +149,8 @@ fun SettingsScreen(
     val scope = rememberCoroutineScope()
     val uriHandler = LocalUriHandler.current
     val user by container.auth.user.collectAsState()
+    // An account with both Google and Apple is an Apple one here, so deleting it can end Clink's access at Apple too.
+    val apple = container.apple?.takeIf { user?.hasApple == true }
     val prefs by container.prefs.prefs.collectAsState()
     val entitlements by container.entitlements.collectAsState()
     val ownDecks by container.customDecks.decks.collectAsState()
@@ -171,7 +174,7 @@ fun SettingsScreen(
             modifier = Modifier.weight(1f).verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            ProfileCardView(profileCard(user, session.profile, prefs), plus = entitlements.plus, onEdit = onEditProfile, enabled = !busy)
+            ProfileCardView(profileCard(user, session.profile, prefs), withApple = apple != null, plus = entitlements.plus, onEdit = onEditProfile, enabled = !busy)
             if (!showsAccountSection(user)) {
                 PrimaryButton(text = stringResource(Res.string.settings_sign_in), modifier = Modifier.fillMaxWidth(), onClick = onSignIn)
             }
@@ -333,7 +336,7 @@ fun SettingsScreen(
     if (askDelete) {
         PosterDialog(
             title = stringResource(Res.string.delete_title),
-            body = stringResource(Res.string.delete_body),
+            body = stringResource(if (apple != null) Res.string.delete_body_apple else Res.string.delete_body),
             confirmText = stringResource(Res.string.delete_confirm),
             cancelText = stringResource(Res.string.cancel),
             destructive = true,
@@ -345,13 +348,7 @@ fun SettingsScreen(
                 deleteFailed = false
                 scope.launch {
                     val result = deleteAccount(container.auth, container.profiles, container.customDecks::deleteAll) {
-                        when (val token = container.googleIdTokens.request()) {
-                            is GoogleIdToken.Ok ->
-                                if (runCatching { container.auth.reauthenticateWithGoogle(token.idToken) }.isSuccess) ReauthResult.DONE
-                                else ReauthResult.FAILED
-                            GoogleIdToken.Cancelled -> ReauthResult.CANCELLED
-                            else -> ReauthResult.FAILED
-                        }
+                        if (apple != null) reauthenticate(apple, container.auth) else reauthenticate(container.googleIdTokens, container.auth)
                     }
                     busy = false
                     when (result) {
@@ -374,7 +371,7 @@ fun SettingsScreen(
  * border and the gold badge under the name (spec 2026-12-07-store).
  */
 @Composable
-private fun ProfileCardView(card: ProfileCard, plus: Boolean, onEdit: () -> Unit, enabled: Boolean) {
+private fun ProfileCardView(card: ProfileCard, withApple: Boolean, plus: Boolean, onEdit: () -> Unit, enabled: Boolean) {
     val name: String
     val avatar: String?
     val subtitle: StringResource
@@ -382,7 +379,7 @@ private fun ProfileCardView(card: ProfileCard, plus: Boolean, onEdit: () -> Unit
         is ProfileCard.Google -> {
             name = card.name
             avatar = card.avatarId
-            subtitle = Res.string.settings_signed_in_google
+            subtitle = if (withApple) Res.string.settings_signed_in_apple else Res.string.settings_signed_in_google
         }
         is ProfileCard.Guest -> {
             name = card.name ?: stringResource(Res.string.settings_guest_name)

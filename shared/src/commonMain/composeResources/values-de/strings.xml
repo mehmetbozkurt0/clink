@@ -112,6 +112,8 @@
     <string name="signin_title">Du zuerst</string>
     <string name="signin_body">Der Host braucht ein Konto. Deine Freunde spielen ohne.</string>
     <string name="signin_google">Weiter mit Google</string>
+    <string name="signin_apple">Weiter mit Apple</string>
+    <string name="signin_android_note">Hast du Clink auf Android benutzt? Melde dich mit Google an.</string>
     <string name="err_network">Du brauchst eine Verbindung (nur beim ersten Mal).</string>
     <string name="err_no_google_account">Auf diesem Handy ist kein Google-Konto. Füge eins in den Einstellungen hinzu.</string>
     <string name="err_signin_failed">Anmeldung fehlgeschlagen. Versuch es nochmal.</string>
@@ -138,6 +140,7 @@
     <string name="account_delete">Mein Konto löschen</string>
     <string name="delete_title">Konto löschen?</string>
     <string name="delete_body">Dein Profil und Konto werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden. Zur Bestätigung wählst du dein Google-Konto noch einmal aus.</string>
+    <string name="delete_body_apple">Dein Profil und Konto werden endgültig gelöscht. Das kann nicht rückgängig gemacht werden. Zur Bestätigung meldest du dich noch einmal mit Apple an.</string>
     <string name="delete_confirm">Löschen</string>
     <string name="err_delete_failed">Löschen fehlgeschlagen. Prüf deine Verbindung und versuch es nochmal.</string>
     <string name="mode_online_sub">Jeder auf seinem eigenen Handy</string>
@@ -223,6 +226,7 @@
     <string name="cd_settings">Einstellungen</string>
     <string name="cd_edit_profile">Profil bearbeiten</string>
     <string name="settings_signed_in_google">Mit Google angemeldet</string>
+    <string name="settings_signed_in_apple">Mit Apple angemeldet</string>
     <string name="settings_guest">Gast · auf diesem Handy</string>
     <string name="settings_guest_name">Gast</string>
     <string name="settings_sign_in">Anmelden</string>

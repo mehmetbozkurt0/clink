@@ -3,21 +3,25 @@ package com.mehmetbozkurt.clink
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.window.ComposeUIViewController
-import com.mehmetbozkurt.clink.account.GoogleIdToken
+import com.mehmetbozkurt.clink.account.AppleSignIn
+import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.prefs.AppLanguage
 import platform.Foundation.NSBundle
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIViewController
 
-/** The whole app as one view controller, shown by iosApp. Firebase must be configured before this is called. */
-fun MainViewController(): UIViewController {
+/**
+ * The whole app as one view controller, shown by iosApp, which brings the two sign-in sheets. Firebase must be configured
+ * before this is called.
+ */
+fun MainViewController(googleIdTokens: GoogleIdTokenProvider, apple: AppleSignIn): UIViewController {
     val language = IosLanguageSetting()
     lateinit var screen: UIViewController
     val platform = Platform(
         contentCache = AppFile("content-cache.json", backedUp = true),
         localStore = AppFile("local-prefs.json", backedUp = false),
-        // Until Task 3 of the plan (2026-12-29-ios-app).
-        googleIdTokens = { GoogleIdToken.Failed("Google sign-in is not on iOS yet") },
+        googleIdTokens = googleIdTokens,
+        apple = apple,
         share = { text -> shareText(screen, text) },
         shareImage = { image -> shareImage(screen, image) },
         incomingLinks = IncomingLinks(),

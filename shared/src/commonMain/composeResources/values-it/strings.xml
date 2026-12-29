@@ -112,6 +112,8 @@
     <string name="signin_title">Prima tu</string>
     <string name="signin_body">Chi ospita ha bisogno di un account. I tuoi amici giocano senza.</string>
     <string name="signin_google">Continua con Google</string>
+    <string name="signin_apple">Continua con Apple</string>
+    <string name="signin_android_note">Hai usato Clink su Android? Accedi con Google.</string>
     <string name="err_network">Serve una connessione (solo la prima volta).</string>
     <string name="err_no_google_account">Su questo telefono non c’è un account Google. Aggiungine uno nelle Impostazioni.</string>
     <string name="err_signin_failed">Accesso non riuscito. Riprova.</string>
@@ -138,6 +140,7 @@
     <string name="account_delete">Elimina il mio account</string>
     <string name="delete_title">Eliminare l’account?</string>
     <string name="delete_body">Il tuo profilo e l’account vengono eliminati per sempre. Non si può annullare. Per confermare, scegli di nuovo il tuo account Google.</string>
+    <string name="delete_body_apple">Il tuo profilo e l’account vengono eliminati per sempre. Non si può annullare. Per confermare, accedi ancora una volta con Apple.</string>
     <string name="delete_confirm">Elimina</string>
     <string name="err_delete_failed">Eliminazione non riuscita. Controlla la connessione e riprova.</string>
     <string name="mode_online_sub">Ognuno sul proprio telefono</string>
@@ -223,6 +226,7 @@
     <string name="cd_settings">Impostazioni</string>
     <string name="cd_edit_profile">Modifica profilo</string>
     <string name="settings_signed_in_google">Accesso con Google</string>
+    <string name="settings_signed_in_apple">Accesso con Apple</string>
     <string name="settings_guest">Ospite · su questo telefono</string>
     <string name="settings_guest_name">Ospite</string>
     <string name="settings_sign_in">Accedi</string>

@@ -16,10 +16,12 @@ class AccountSessionTest {
 
     private class FakeAuth(start: AuthUser?) : AuthService {
         override val user = MutableStateFlow(start)
-        override suspend fun signInWithGoogle(idToken: String) = Unit
+        override suspend fun signInWithGoogle(idToken: String, accessToken: String?) = Unit
+        override suspend fun signInWithApple(token: AppleIdToken.Ok) = Unit
         override suspend fun signInAnonymously() = Unit
         override suspend fun linkGoogle(idToken: String) = Unit
-        override suspend fun reauthenticateWithGoogle(idToken: String) = Unit
+        override suspend fun reauthenticateWithGoogle(idToken: String, accessToken: String?) = Unit
+        override suspend fun reauthenticateWithApple(token: AppleIdToken.Ok) = Unit
         override suspend fun deleteUser() = Unit
         override suspend fun signOut() {
             user.value = null

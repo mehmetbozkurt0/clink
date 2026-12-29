@@ -112,6 +112,8 @@
     <string name="signin_title">Önce sen</string>
     <string name="signin_body">Oyunu kuran kişinin bir hesabı olmalı. Arkadaşların hesapsız oynar.</string>
     <string name="signin_google">Google ile devam et</string>
+    <string name="signin_apple">Apple ile devam et</string>
+    <string name="signin_android_note">Clink’i Android’de kullandın mı? Google ile giriş yap.</string>
     <string name="err_network">İnternet bağlantısı gerekli (sadece ilk girişte).</string>
     <string name="err_no_google_account">Bu telefonda Google hesabı yok. Ayarlar’dan bir hesap ekle.</string>
     <string name="err_signin_failed">Giriş yapılamadı, tekrar dene.</string>
@@ -138,6 +140,7 @@
     <string name="account_delete">Hesabımı sil</string>
     <string name="delete_title">Hesabın silinsin mi?</string>
     <string name="delete_body">Profilin ve hesabın kalıcı olarak silinir. Bu geri alınamaz. Onaylamak için Google hesabını bir kez daha seçeceksin.</string>
+    <string name="delete_body_apple">Profilin ve hesabın kalıcı olarak silinir. Bu geri alınamaz. Onaylamak için Apple ile bir kez daha giriş yapacaksın.</string>
     <string name="delete_confirm">Sil</string>
     <string name="err_delete_failed">Silinemedi. Bağlantını kontrol edip tekrar dene.</string>
     <string name="mode_online_sub">Herkes kendi telefonundan</string>
@@ -223,6 +226,7 @@
     <string name="cd_settings">Ayarlar</string>
     <string name="cd_edit_profile">Profili düzenle</string>
     <string name="settings_signed_in_google">Google hesabıyla giriş</string>
+    <string name="settings_signed_in_apple">Apple hesabıyla giriş</string>
     <string name="settings_guest">Misafir · bu telefonda</string>
     <string name="settings_guest_name">Misafir</string>
     <string name="settings_sign_in">Giriş yap</string>
