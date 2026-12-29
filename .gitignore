@@ -21,6 +21,9 @@ captures/
 .idea/
 *.iml
 xcuserdata/
+
+# macOS folder view settings
+.DS_Store
 docs/firebase-setup.md
 docs/firebase-setup.md
 
