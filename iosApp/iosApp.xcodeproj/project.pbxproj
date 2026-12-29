@@ -82,7 +82,7 @@
 				C11A00000000000000000033 /* Sources */,
 				C11A00000000000000000031 /* Frameworks */,
 				C11A00000000000000000034 /* Resources */,
-				C11A00000000000000000035 /* Add Google's URL scheme */,
+				C11A00000000000000000035 /* Add values kept out of git */,
 			);
 			buildRules = (
 			);
@@ -170,7 +170,7 @@
 			shellPath = /bin/sh;
 			shellScript = "# Without a Java of its own, the Mac builds with the one inside Android Studio.\nif [ -z \"$JAVA_HOME\" ] && ! /usr/libexec/java_home >/dev/null 2>&1; then\n  export JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\"\nfi\ncd \"$SRCROOT/..\"\nsh gradlew :shared:embedAndSignAppleFrameworkForXcode\n";
 		};
-		C11A00000000000000000035 /* Add Google's URL scheme */ = {
+		C11A00000000000000000035 /* Add values kept out of git */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
 			buildActionMask = 2147483647;
@@ -182,14 +182,14 @@
 				"$(TARGET_BUILD_DIR)/$(INFOPLIST_PATH)",
 				"$(SRCROOT)/iosApp/GoogleService-Info.plist",
 			);
-			name = "Add Google's URL scheme";
+			name = "Add values kept out of git";
 			outputFileListPaths = (
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "# Google's page returns to the app through this scheme. It comes from the Firebase config, which is not in git.\nset -e\nscheme=$(/usr/libexec/PlistBuddy -c \"Print :REVERSED_CLIENT_ID\" \"$SRCROOT/iosApp/GoogleService-Info.plist\")\nplist=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\n/usr/libexec/PlistBuddy -c \"Delete :CFBundleURLTypes\" \"$plist\" 2>/dev/null || true\n/usr/libexec/PlistBuddy -c \"Add :CFBundleURLTypes array\" -c \"Add :CFBundleURLTypes:0 dict\" -c \"Add :CFBundleURLTypes:0:CFBundleURLSchemes array\" -c \"Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $scheme\" \"$plist\"\n";
+			shellScript = "# Values kept out of git, written into the built app.\nset -e\nplist=\"$TARGET_BUILD_DIR/$INFOPLIST_PATH\"\nbuddy=/usr/libexec/PlistBuddy\n\n# Google's page returns to the app through this scheme, from the Firebase config.\nscheme=$($buddy -c \"Print :REVERSED_CLIENT_ID\" \"$SRCROOT/iosApp/GoogleService-Info.plist\")\n$buddy -c \"Delete :CFBundleURLTypes\" \"$plist\" 2>/dev/null || true\n$buddy -c \"Add :CFBundleURLTypes array\" -c \"Add :CFBundleURLTypes:0 dict\" -c \"Add :CFBundleURLTypes:0:CFBundleURLSchemes array\" -c \"Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $scheme\" \"$plist\"\n\n# RevenueCat's public iOS key (\"appl_...\"), revenuecat.iosApiKey in local.properties. Without it the app uses the fake store.\nkey=$(sed -n 's/^revenuecat\\.iosApiKey=//p' \"$SRCROOT/../local.properties\" 2>/dev/null | tr -d '[:space:]' || true)\n$buddy -c \"Delete :RevenueCatApiKey\" \"$plist\" 2>/dev/null || true\nif [ -n \"$key\" ]; then\n  $buddy -c \"Add :RevenueCatApiKey string $key\" \"$plist\"\nelif [ \"$ACTION\" = install ]; then\n  echo \"error: revenuecat.iosApiKey is missing from local.properties, so this archive could not sell anything\"\n  exit 1\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

@@ -67,7 +67,7 @@ fun App(platform: Platform) {
                 val auth = FirebaseAuthService(scope = this)
                 // The unlocked build: the app's own free cards plus every paid card, with everything bought.
                 val unlocked = platform.unlockedContent?.let(ContentParser::parseContent)
-                // Google Play through RevenueCat; the in-memory store only in the unlocked build, or when the build has
+                // The store through RevenueCat; the in-memory store only in the unlocked build, or when the build has
                 // no RevenueCat key.
                 val revenueCatKey = platform.revenueCatApiKey
                 val billing: Billing = when {
@@ -115,6 +115,7 @@ fun App(platform: Platform) {
                     playerReports = FirestorePlayerReports(auth.user, deckReview.isAdmin, this),
                     entitlements = rights.entitlements,
                     apple = platform.apple,
+                    storeFront = platform.storeFront,
                 )
                 // Newer content is downloaded in the background and used from the next start on (not in the unlocked
                 // build, which never reads it).
@@ -137,9 +138,9 @@ fun App(platform: Platform) {
                 val platformHaptics = LocalHapticFeedback.current
                 val haptics = remember(platformHaptics, loaded) { SwitchableHaptics(platformHaptics) { loaded.prefs.prefs.value.hapticsOn } }
                 // Checked once per start; an old build stays locked until it is updated (spec 2026-12-10-forced-update).
-                val minVersionCode by produceState<Int?>(initialValue = null) { value = fetchMinVersionCode() }
+                val minVersionCode by produceState<Int?>(initialValue = null) { value = fetchMinVersionCode(platform.storeFront.minVersionField) }
                 if (mustUpdate(platform.versionCode, minVersionCode)) {
-                    ForceUpdateScreen(onUpdate = platform.update)
+                    ForceUpdateScreen(platform.storeFront, onUpdate = platform.update)
                 } else {
                     CompositionLocalProvider(LocalAppContainer provides loaded, LocalHapticFeedback provides haptics) { ClinkNavHost() }
                 }

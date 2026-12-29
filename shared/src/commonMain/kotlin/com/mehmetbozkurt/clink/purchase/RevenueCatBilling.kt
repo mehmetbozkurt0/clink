@@ -21,7 +21,7 @@ import com.revenuecat.purchases.kmp.models.CustomerInfo as RcCustomerInfo
 import com.revenuecat.purchases.kmp.models.StoreProduct as RcStoreProduct
 
 /**
- * Google Play through RevenueCat. The RevenueCat user is the Firebase uid ([logIn]); RevenueCat's Firebase extension
+ * Google Play or the App Store through RevenueCat. The RevenueCat user is the Firebase uid ([logIn]); RevenueCat's Firebase extension
  * copies the active entitlements into that user's ID token, where the Firestore rules read them.
  */
 class RevenueCatBilling(apiKey: String) : Billing {
@@ -40,7 +40,7 @@ class RevenueCatBilling(apiKey: String) : Billing {
         purchases = Purchases.sharedInstance
         purchases.delegate = object : PurchasesDelegate {
             override fun onCustomerInfoUpdated(customerInfo: RcCustomerInfo) {
-                // Without a signed-in user RevenueCat makes one up and gives it what this phone's Play account bought.
+                // Without a signed-in user RevenueCat makes one up and gives it what this phone's store account bought.
                 // The server unlocks nothing for that user, so the app must not show it as bought either.
                 if (!purchases.isAnonymous) _customer.value = customerInfo.toCustomerInfo()
             }
@@ -80,6 +80,7 @@ class RevenueCatBilling(apiKey: String) : Billing {
             // Google subscriptions come back as "<productId>:<basePlanId>".
             val product = found.firstOrNull { it.id == storeId || it.id.startsWith("$storeId:") } ?: return@mapNotNull null
             known[id] = product
+            // One-time products, and everything in the App Store, have no options: they sell at their one price.
             val subscription = product.subscriptionOptions ?: return@mapNotNull StoreProduct(id, product.price.formatted)
             // Plain monthly always buys the base plan, so no offer reaches players it isn't meant for. Without the
             // win-back offer in Play, the win-back id falls back to the base plan too (spec 2026-12-07-winback).
@@ -127,5 +128,6 @@ private fun RcCustomerInfo.toCustomerInfo(): CustomerInfo {
         active = active,
         expired = entitlements.all.keys - active,
         lifetime = entitlements.active[EntitlementIds.PLUS]?.let { it.expirationDateMillis == null } ?: false,
+        managementUrl = managementUrlString,
     )
 }

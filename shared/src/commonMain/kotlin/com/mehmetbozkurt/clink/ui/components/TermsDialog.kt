@@ -17,6 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextDecoration
@@ -46,8 +47,8 @@ internal fun TermsDialog(onAccepted: () -> Unit, onDismiss: () -> Unit) {
         Poster(modifier = Modifier.fillMaxWidth(), rotation = -1f) {
             Text(stringResource(Res.string.terms_title), color = ClinkColors.Ink, style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(Res.string.terms_body), Modifier.padding(top = 10.dp), color = ClinkColors.Ink, style = MaterialTheme.typography.bodyLarge)
-            PageLink(stringResource(Res.string.terms_link), TERMS_URL)
-            PageLink(stringResource(Res.string.privacy_link), PRIVACY_URL)
+            PageLink(stringResource(Res.string.terms_link), TERMS_URL, ClinkColors.Ink)
+            PageLink(stringResource(Res.string.privacy_link), PRIVACY_URL, ClinkColors.Ink)
             Column(modifier = Modifier.padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 PrimaryButton(
                     text = stringResource(Res.string.terms_accept),
@@ -66,7 +67,7 @@ internal fun TermsDialog(onAccepted: () -> Unit, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun PageLink(text: String, url: String) {
+internal fun PageLink(text: String, url: String, color: Color) {
     val uriHandler = LocalUriHandler.current
     Text(
         text = text,
@@ -74,7 +75,7 @@ private fun PageLink(text: String, url: String) {
             .heightIn(min = 48.dp)
             .clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } }
             .wrapContentHeight(Alignment.CenterVertically),
-        color = ClinkColors.Ink,
+        color = color,
         style = MaterialTheme.typography.labelLarge.copy(textDecoration = TextDecoration.Underline),
     )
 }

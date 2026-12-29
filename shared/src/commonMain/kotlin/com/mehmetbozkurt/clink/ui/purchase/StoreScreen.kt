@@ -60,6 +60,7 @@ import com.mehmetbozkurt.clink.purchase.picksLeft
 import com.mehmetbozkurt.clink.purchase.purchaseGate
 import com.mehmetbozkurt.clink.purchase.themeOf
 import com.mehmetbozkurt.clink.purchase.RestoreResult
+import com.mehmetbozkurt.clink.purchase.StoreFront
 import com.mehmetbozkurt.clink.purchase.restorePurchases
 import com.mehmetbozkurt.clink.purchase.unlockAfterPurchase
 import com.mehmetbozkurt.clink.resources.Res
@@ -79,6 +80,10 @@ import com.mehmetbozkurt.clink.resources.unlock_body
 import com.mehmetbozkurt.clink.resources.unlock_title
 import com.mehmetbozkurt.clink.resources.unlock_title_pack
 import com.mehmetbozkurt.clink.resources.plus_cancel_monthly
+import com.mehmetbozkurt.clink.resources.plus_cancel_monthly_ios
+import com.mehmetbozkurt.clink.resources.plus_renews_ios
+import com.mehmetbozkurt.clink.resources.privacy_link
+import com.mehmetbozkurt.clink.resources.terms_link
 import com.mehmetbozkurt.clink.resources.plus_failed
 import com.mehmetbozkurt.clink.resources.plus_lifetime
 import com.mehmetbozkurt.clink.resources.plus_loading
@@ -100,9 +105,12 @@ import com.mehmetbozkurt.clink.resources.store_plus_monthly
 import com.mehmetbozkurt.clink.resources.store_theme_packs
 import com.mehmetbozkurt.clink.resources.store_title
 import com.mehmetbozkurt.clink.resources.store_upgrade_lifetime
+import com.mehmetbozkurt.clink.ui.components.PRIVACY_URL
+import com.mehmetbozkurt.clink.ui.components.PageLink
 import com.mehmetbozkurt.clink.ui.components.PosterDialog
 import com.mehmetbozkurt.clink.ui.components.PrimaryButton
 import com.mehmetbozkurt.clink.ui.components.SecondaryButton
+import com.mehmetbozkurt.clink.ui.components.TERMS_URL
 import com.mehmetbozkurt.clink.ui.components.TapeLabel
 import com.mehmetbozkurt.clink.ui.components.TopBar
 import com.mehmetbozkurt.clink.ui.components.TopBarNav
@@ -144,7 +152,7 @@ fun StoreScreen(
     var products by remember { mutableStateOf<Map<String, StoreProduct>?>(null) }
     val prices = products?.mapValues { it.value.price }
     var busy by remember { mutableStateOf(false) }
-    // The product being unlocked right after Play said it was bought: a full-screen wait (spec 2026-12-10-store-clarity).
+    // The product being unlocked right after the store said it was bought: a full-screen wait (spec 2026-12-10-store-clarity).
     var unlocking by remember { mutableStateOf<String?>(null) }
     var notice by remember { mutableStateOf<Notice?>(null) }
 
@@ -261,6 +269,7 @@ fun StoreScreen(
                     }
                 }
             }
+            if (container.storeFront == StoreFront.APP_STORE) AppStoreNote()
         }
     }
     unlocking?.let { UnlockingOverlay(plus = it.startsWith("clink_plus")) }
@@ -272,7 +281,10 @@ fun StoreScreen(
                 when (shown) {
                     Notice.PENDING -> Res.string.plus_pending
                     Notice.FAILED -> Res.string.plus_failed
-                    Notice.CANCEL_MONTHLY -> Res.string.plus_cancel_monthly
+                    Notice.CANCEL_MONTHLY -> when (container.storeFront) {
+                        StoreFront.GOOGLE_PLAY -> Res.string.plus_cancel_monthly
+                        StoreFront.APP_STORE -> Res.string.plus_cancel_monthly_ios
+                    }
                     Notice.RESTORED -> Res.string.settings_restore_done
                     Notice.RESTORE_PENDING -> Res.string.settings_restore_pending
                     Notice.RESTORE_FAILED -> Res.string.settings_restore_failed
@@ -402,6 +414,18 @@ private fun PlusBox(
     }
 }
 
+/** What Apple wants next to a subscription: that it renews, and links to the terms and the privacy page. */
+@Composable
+private fun AppStoreNote() {
+    Column {
+        Muted(stringResource(Res.string.plus_renews_ios))
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            PageLink(stringResource(Res.string.terms_link), TERMS_URL, ClinkColors.Paper)
+            PageLink(stringResource(Res.string.privacy_link), PRIVACY_URL, ClinkColors.Paper)
+        }
+    }
+}
+
 /** Clink+'s gift packs (code: picks) as [PLUS_PICKS] slots: the chosen pack's name, or "Gift N" while still open. */
 @Composable
 private fun GiftSlots(names: List<String>) {
@@ -462,7 +486,7 @@ internal fun RestoreRow(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
-/** Covers the store while a purchase Play confirmed is being unlocked, so it doesn't look stuck or failed. */
+/** Covers the store while a purchase the store confirmed is being unlocked, so it doesn't look stuck or failed. */
 @Composable
 private fun UnlockingOverlay(plus: Boolean) {
     // Back would leave the store and cancel the unlock, so the gift-pack screen would never open: it waits instead.

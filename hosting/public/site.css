@@ -149,6 +149,8 @@ main {
 .download[data-state="soon"] { background: var(--wall-raised); color: var(--muted); border: 1px dashed #4A4A50; cursor: default; }
 .download[data-state="live"] { background: var(--acid); color: var(--ink); border: 1px solid var(--acid); }
 
+.download + .download { margin-top: 10px; }
+
 /* --- the legal pages ---------------------------------------------------- */
 
 .doc h1 { font-size: clamp(30px, 7vw, 42px); font-weight: 800; letter-spacing: -0.02em; margin: 18px 0 4px; }

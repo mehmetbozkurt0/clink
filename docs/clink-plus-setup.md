@@ -1,4 +1,4 @@
-# Clink+ kurulumu (Google Play + RevenueCat + Firebase)
+# Clink+ kurulumu (Google Play + App Store + RevenueCat + Firebase)
 
 Bu rehber, uygulamadaki satın almaların gerçekten çalışması için konsollarda bir kez yapılacak işleri anlatır. Sıra
 önemli; bir adım bir öncekinin sonucunu kullanır.
@@ -150,3 +150,44 @@ Play'e verdiğin inceleme hesabının ücretli içeriği görebilmesi gerekiyor.
    **Lifetime** olarak ver.
 4. Play Console > **Uygulama içeriği > Oturum açma bilgileri**'nde "Diğer bilgiler" metnini şöyle güncelle:
    "This account already has Clink+ (all paid content)."
+
+## 9. App Store (iPhone)
+
+Apple Developer üyeliğinden ve [app-store.md](app-store.md)'nin 3. bölümünden (uygulama kaydı, sözleşme, vergi, banka)
+sonra yapılır. Firestore kuralları, Firebase eklentisi ve ücretli kartlar iki platformda ortaktır; onlara dokunulmaz.
+
+### Ürünler
+
+Ürün kimlikleri en üstteki tabloyla **birebir** aynı. App Store'da bir kimlik silinse bile tekrar kullanılamaz.
+
+1. App Store Connect > Clink > **Monetization > Subscriptions**: `Clink+` adında bir grup, içinde
+   `clink_plus_monthly`, süre **1 month**.
+2. **Monetization > In-App Purchases**: tablodaki `clink_plus_lifetime` ve bütün `pack_...` ürünleri, türü
+   **Non-Consumable**. `clink_plus_lifetime_winback`'i açma, uygulama onu satmıyor.
+3. Her ürüne fiyat, 5 dilde ad/açıklama ve inceleme için bir ekran görüntüsü (mağaza ekranı) ekle. Durum **Ready to
+   Submit** olmalı. İlk sürümde ürünleri sürüm sayfasındaki **In-App Purchases and Subscriptions** bölümünden sürümle
+   birlikte gönder; yoksa incelemeye girmezler.
+
+iPhone'da aylık planın geri dönüş indirimi yok: geri dönen kişi aylık planı normal fiyattan görür. Tema paketlerinin
+geri dönüş ürünleri iki platformda da çalışır.
+
+### RevenueCat
+
+1. **Apps > + New > App Store**, bundle ID `com.mehmetbozkurt.clink`. RevenueCat'in istediği **In-App Purchase Key**
+   (`.p8`), App Store Connect > **Users and Access > Integrations > In-App Purchase**'dan alınır. Dosya `secrets/`
+   içinde durur, git'e girmez.
+2. Ürünleri içe aktar ve Android'dekilerle **aynı** haklara bağla (`plus`, `pack_...`). Yeni hak açma: böylece bir
+   platformda alınan, aynı hesapla girilen öbür platformda da açık olur.
+3. **API keys**'ten iOS'un genel anahtarını (`appl_` ile başlar) al, `local.properties`'e ekle:
+
+   ```
+   revenuecat.iosApiKey=appl_...
+   ```
+
+   Anahtar yoksa uygulama sahte mağazayı kullanır. Arşiv (mağaza sürümü) derlemesi anahtar yoksa hata verip durur.
+
+### Deneme
+
+App Store Connect > **Users and Access > Sandbox** bölümünde bir test hesabı aç; TestFlight'ta da gerçek para alınmaz.
+7. bölümdeki listeyi iPhone'da yap. Ek olarak: Android'de alınmış Clink+, aynı Google hesabıyla girilen iPhone'da açık
+olmalı ve "Aboneliği yönet" aboneliğin alındığı mağazayı açmalı.

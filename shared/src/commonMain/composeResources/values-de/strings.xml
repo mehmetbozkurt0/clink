@@ -212,6 +212,7 @@
     <string name="tour_play_3_body">Casual, Hard oder Spicy (18+).</string>
     <string name="tour_play_4_title">Der Host hat ein Konto</string>
     <string name="tour_play_4_body">Zum Hosten meldest du dich mit Google an; deine Freunde treten ohne Konto bei.</string>
+    <string name="tour_play_4_body_apple">Zum Hosten meldest du dich mit Google oder Apple an; deine Freunde treten ohne Konto bei.</string>
     <string name="tour_sample_host">Lena</string>
     <string name="tour_sample_guest">Jonas</string>
     <string name="tour_join_1_title">Jeder auf seinem eigenen Handy</string>
@@ -295,6 +296,8 @@
     <string name="plus_pending">Kauf erhalten. Öffne Clink gleich nochmal.</string>
     <string name="plus_failed">Der Kauf hat nicht geklappt. Versuch es nochmal.</string>
     <string name="plus_cancel_monthly">Kündige dein Monatsabo in Google Play, damit es sich nicht verlängert.</string>
+    <string name="plus_cancel_monthly_ios">Kündige dein Monatsabo im App Store, damit es sich nicht verlängert.</string>
+    <string name="plus_renews_ios">Das Monatsabo verlängert sich jeden Monat, bis du es in deinen App-Store-Abos kündigst.</string>
     <string name="settings_section_plus">Clink+</string>
     <string name="settings_plus_get">Clink+ holen</string>
     <string name="settings_plus_monthly">Clink+ · Monatlich</string>
@@ -347,6 +350,7 @@
     </plurals>
     <string name="update_required_title">Zeit für ein Update</string>
     <string name="update_required_body">Diese Version von Clink ist zu alt zum Spielen. Aktualisiere sie über Google Play, um weiterzuspielen.</string>
+    <string name="update_required_body_ios">Diese Version von Clink ist zu alt zum Spielen. Aktualisiere sie im App Store, um weiterzuspielen.</string>
     <string name="update_required_button">Aktualisieren</string>
     <string name="plus_gift_row">2 Themenpakete als Geschenk – du wählst sie aus, nachdem du Clink+ geholt hast</string>
     <string name="plus_gift_slot">Geschenk %1$d</string>

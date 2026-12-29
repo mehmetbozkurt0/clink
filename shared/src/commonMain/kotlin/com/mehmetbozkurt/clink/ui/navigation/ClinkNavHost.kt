@@ -204,7 +204,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<PlayTourRoute> { entry ->
             val replay = entry.toRoute<PlayTourRoute>().replay
             OnboardingPager(
-                cards = playTourCards(),
+                cards = playTourCards(withApple = container.apple != null),
                 lastLabel = if (replay) Res.string.done_button else Res.string.start_button,
                 onExit = { exit ->
                     // Skip, finish and back-out all mark the tour seen. After an Activity recreation onExit can fire

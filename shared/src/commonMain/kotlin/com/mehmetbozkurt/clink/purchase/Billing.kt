@@ -9,7 +9,7 @@ object Products {
 
     /**
      * App-only id: monthly Clink+ through the Play offer tagged [WINBACK_OFFER_TAG] (spec 2026-12-07-winback-
-     * subscription), for players whose Clink+ ran out.
+     * subscription), for players whose Clink+ ran out. The App Store has no such offer and sells the normal price.
      */
     const val PLUS_MONTHLY_WINBACK = "clink_plus_monthly_winback"
     const val WINBACK_OFFER_TAG = "winback"
@@ -32,8 +32,16 @@ object EntitlementIds {
  */
 data class StoreProduct(val id: String, val price: String, val introPrice: String? = null, val introCycles: Int? = null)
 
-/** The user's entitlement ids that are [active] now, and those they had that [expired]. [lifetime] is Clink+ for good. */
-data class CustomerInfo(val active: Set<String>, val expired: Set<String>, val lifetime: Boolean = false) {
+/**
+ * The user's entitlement ids that are [active] now, and those they had that [expired]. [lifetime] is Clink+ for good.
+ * [managementUrl] is where their subscription is managed: the store it was bought in, which can be the other phone's.
+ */
+data class CustomerInfo(
+    val active: Set<String>,
+    val expired: Set<String>,
+    val lifetime: Boolean = false,
+    val managementUrl: String? = null,
+) {
     companion object {
         val EMPTY = CustomerInfo(emptySet(), emptySet())
     }
@@ -41,7 +49,7 @@ data class CustomerInfo(val active: Set<String>, val expired: Set<String>, val l
 
 enum class PurchaseResult { DONE, CANCELLED, FAILED }
 
-/** The store (RevenueCat on top of Google Play). Purchases belong to the Firebase uid passed to [logIn]. */
+/** The store (RevenueCat on top of Google Play or the App Store). Purchases belong to the Firebase uid passed to [logIn]. */
 interface Billing {
     val customer: StateFlow<CustomerInfo>
     suspend fun logIn(uid: String)

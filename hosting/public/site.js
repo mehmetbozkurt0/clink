@@ -4,7 +4,7 @@
  * 1. The language. English is what loads, whatever the browser is set to: the app made that rule
  *    (docs/superpowers/specs/2026-11-30-english-first-language-design.md) and the site follows it, so
  *    navigator.language is deliberately never read. A choice is remembered per browser.
- * 2. The download button, from ONE value below.
+ * 2. The two download buttons, each from ONE value below.
  *
  * With this script blocked the page stays a correct English page: the CSS hides the Turkish elements on its own.
  */
@@ -12,6 +12,9 @@
 /** Clink's Google Play listing. Empty until the app is published — the button then reads "coming soon" and goes
  *  nowhere. On release day this one line becomes the Play URL and the button turns into the real link. */
 var PLAY_URL = "";
+
+/** Clink's App Store page, the same way: empty until the iPhone app is released. */
+var APP_STORE_URL = "";
 
 /** Where the deletion page sends someone who can no longer open the app. Empty hides that paragraph rather
  *  than pointing at a blank. */
@@ -58,16 +61,16 @@ var CONTACT_EMAIL = "support@clink-game.com";
     }
   }
 
-  function wireDownload() {
-    var button = document.getElementById("download");
-    if (!button || !PLAY_URL) return;
+  function wireDownload(id, url) {
+    var button = document.getElementById(id);
+    if (!button || !url) return;
     var link = document.createElement("a");
-    link.id = "download";
+    link.id = id;
     link.className = button.className;
     link.setAttribute("data-state", "live");
-    link.setAttribute("href", PLAY_URL);
+    link.setAttribute("href", url);
     link.innerHTML = button.innerHTML;
-    // The "coming soon" wording lives in the markup; the live button says "Get it on Google Play" instead.
+    // The "coming soon" wording lives in the markup; the live button takes its data-live-label instead.
     var labels = link.querySelectorAll("[data-live-label]");
     for (var i = 0; i < labels.length; i++) labels[i].textContent = labels[i].getAttribute("data-live-label");
     button.parentNode.replaceChild(link, button);
@@ -87,6 +90,7 @@ var CONTACT_EMAIL = "support@clink-game.com";
   }
 
   wireLanguage();
-  wireDownload();
+  wireDownload("download", PLAY_URL);
+  wireDownload("download-ios", APP_STORE_URL);
   wireContact();
 })();

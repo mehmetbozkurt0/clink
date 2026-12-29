@@ -6,8 +6,11 @@ import androidx.compose.ui.window.ComposeUIViewController
 import com.mehmetbozkurt.clink.account.AppleSignIn
 import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.prefs.AppLanguage
+import com.mehmetbozkurt.clink.purchase.StoreFront
 import platform.Foundation.NSBundle
+import platform.Foundation.NSURL
 import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
+import platform.UIKit.UIApplication
 import platform.UIKit.UIViewController
 
 /**
@@ -26,17 +29,25 @@ fun MainViewController(googleIdTokens: GoogleIdTokenProvider, apple: AppleSignIn
         shareImage = { image -> shareImage(screen, image) },
         incomingLinks = incomingLinks,
         language = language,
-        versionName = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: "",
-        // Firestore's minimum counts Android builds, so until iOS has its own (Task 6) this build is never too old.
-        versionCode = Int.MAX_VALUE,
-        update = {},
+        versionName = infoValue("CFBundleShortVersionString").orEmpty(),
+        versionCode = infoValue("CFBundleVersion")?.toIntOrNull() ?: Int.MAX_VALUE,
+        update = { UIApplication.sharedApplication.openURL(NSURL(string = APP_PAGE_URL), emptyMap<Any?, Any>(), null) },
         reduceMotion = UIAccessibilityIsReduceMotionEnabled(),
+        // Put there by iosApp's build from local.properties (git-ignored); without it nothing can really be bought.
+        revenueCatApiKey = infoValue("RevenueCatApiKey"),
+        storeFront = StoreFront.APP_STORE,
     )
     screen = ComposeUIViewController {
         CompositionLocalProvider(LocalShownLanguage provides language.shown) { App(platform) }
     }
     return screen
 }
+
+/** Where the app is updated. The website until the App Store gives the app its page (docs/app-store.md). */
+private const val APP_PAGE_URL = "https://clink-game.com"
+
+/** A text from the app's Info.plist. */
+private fun infoValue(key: String): String? = NSBundle.mainBundle.objectForInfoDictionaryKey(key) as? String
 
 /**
  * Nobody reads it: a static local that changes redraws everything below it, and each text then finds the new language.

@@ -5,6 +5,9 @@
 	<!-- Compose needs this to draw at 120 Hz, and refuses to start without it. -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- Only the encryption of HTTPS, which Apple's export form exempts. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<!-- "Save Image" in the share sheet; translated in InfoPlist.xcstrings. -->
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Saves your night summary to your photos.</string>

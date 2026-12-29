@@ -21,6 +21,7 @@ import com.mehmetbozkurt.clink.resources.tour_play_2_title
 import com.mehmetbozkurt.clink.resources.tour_play_3_body
 import com.mehmetbozkurt.clink.resources.tour_play_3_title
 import com.mehmetbozkurt.clink.resources.tour_play_4_body
+import com.mehmetbozkurt.clink.resources.tour_play_4_body_apple
 import com.mehmetbozkurt.clink.resources.tour_play_4_title
 import com.mehmetbozkurt.clink.resources.tour_sample_host
 import com.mehmetbozkurt.clink.ui.components.AvatarBadge
@@ -32,8 +33,8 @@ import com.mehmetbozkurt.clink.ui.screens.ScreenColumn
 import com.mehmetbozkurt.clink.ui.theme.ClinkColors
 import org.jetbrains.compose.resources.stringResource
 
-/** The four cards of the Play tour (spec §5.4); the previews are the real screens with sample data. */
-fun playTourCards(): List<TourCard> = listOf(
+/** The four cards of the Play tour (spec §5.4); the previews are the real screens with sample data. [withApple]: iOS. */
+fun playTourCards(withApple: Boolean): List<TourCard> = listOf(
     TourCard(Res.string.tour_play_1_title, Res.string.tour_play_1_body) {
         PhoneFrame { GameListScreen(onGame = {}, onBack = {}) }
     },
@@ -43,7 +44,7 @@ fun playTourCards(): List<TourCard> = listOf(
     TourCard(Res.string.tour_play_3_title, Res.string.tour_play_3_body) {
         PhoneFrame { LevelSelectScreen(GameId.TRUTH_OR_DARE, onChoice = {}, onPaywall = {}, onBack = {}) }
     },
-    TourCard(Res.string.tour_play_4_title, Res.string.tour_play_4_body) {
+    TourCard(Res.string.tour_play_4_title, if (withApple) Res.string.tour_play_4_body_apple else Res.string.tour_play_4_body) {
         PhoneFrame { HostPreview() }
     },
 )

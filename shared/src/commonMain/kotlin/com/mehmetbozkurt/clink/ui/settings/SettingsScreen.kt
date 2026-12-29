@@ -121,9 +121,6 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Google Play's page for managing this app's subscription. */
-private const val SUBSCRIPTIONS_URL = "https://play.google.com/store/account/subscriptions?package=com.mehmetbozkurt.clink"
-
 /**
  * Settings (spec 2026-11-24-home-and-settings §5): the profile card, with a sign-in button under it for a guest,
  * language and haptics, the two tours, and — for a
@@ -247,9 +244,10 @@ fun SettingsScreen(
                 entitlements.plus -> Res.string.settings_plus_monthly
                 else -> Res.string.settings_plus_get
             }
-            // A monthly subscriber manages the plan in Google Play; anyone else opens the Clink+ screen.
+            // A monthly subscriber manages the plan in the store that sold it; anyone else opens the Clink+ screen.
+            val subscriptionsUrl = customer.managementUrl ?: container.storeFront.subscriptionsUrl
             LinkRow(status) {
-                if (entitlements.plus && !customer.lifetime) uriHandler.openUri(SUBSCRIPTIONS_URL) else onClinkPlus()
+                if (entitlements.plus && !customer.lifetime) uriHandler.openUri(subscriptionsUrl) else onClinkPlus()
             }
             if (entitlements.plus) {
                 Text(
@@ -257,7 +255,7 @@ fun SettingsScreen(
                     color = ClinkColors.Muted,
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                if (!customer.lifetime) LinkRow(Res.string.settings_plus_manage) { uriHandler.openUri(SUBSCRIPTIONS_URL) }
+                if (!customer.lifetime) LinkRow(Res.string.settings_plus_manage) { uriHandler.openUri(subscriptionsUrl) }
                 // Non-Plus players reach the store through "Get Clink+" above.
                 LinkRow(Res.string.cd_store, onClinkPlus)
             }

@@ -6,6 +6,7 @@ import com.mehmetbozkurt.clink.account.GoogleIdTokenProvider
 import com.mehmetbozkurt.clink.content.ContentCache
 import com.mehmetbozkurt.clink.prefs.LanguageSetting
 import com.mehmetbozkurt.clink.prefs.LocalStore
+import com.mehmetbozkurt.clink.purchase.StoreFront
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,9 +26,9 @@ class Platform(
     val incomingLinks: IncomingLinks,
     val language: LanguageSetting,
     val versionName: String,
-    /** The installed build's versionCode, checked against Firestore's minimum (spec 2026-12-10-forced-update). */
+    /** The installed build's number (Android's versionCode), checked against Firestore's minimum (spec 2026-12-10-forced-update). */
     val versionCode: Int,
-    /** Opens Play's update page for this app, or its Play Store page where Play can't show one. */
+    /** Opens Play's update page for this app, or its Play Store page where Play can't show one; on iOS its App Store page. */
     val update: () -> Unit,
     val reduceMotion: Boolean,
     /**
@@ -39,6 +40,8 @@ class Platform(
     val revenueCatApiKey: String? = null,
     /** Sign in with Apple, on iOS; null on Android, which offers Google only. */
     val apple: AppleSignIn? = null,
+    /** The store this build comes from. */
+    val storeFront: StoreFront = StoreFront.GOOGLE_PLAY,
 )
 
 /** The latest invite link the app was opened with, until the app has acted on it. */

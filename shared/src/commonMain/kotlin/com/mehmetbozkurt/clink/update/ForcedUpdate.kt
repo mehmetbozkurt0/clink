@@ -11,12 +11,12 @@ import kotlinx.coroutines.withTimeoutOrNull
 fun mustUpdate(versionCode: Int, minVersionCode: Int?): Boolean = minVersionCode != null && versionCode < minVersionCode
 
 /**
- * `meta/app.minVersionCode`, set by hand in Firebase Console; readable without signing in. Null when it is missing,
+ * The minimum in [field] of `meta/app` (StoreFront.minVersionField), set by hand in Firebase Console; readable without signing in. Null when it is missing,
  * the read fails or takes over 5 s, so a player who is offline is never locked out.
  */
-suspend fun fetchMinVersionCode(db: FirebaseFirestore = Firebase.firestore): Int? = try {
+suspend fun fetchMinVersionCode(field: String, db: FirebaseFirestore = Firebase.firestore): Int? = try {
     withTimeoutOrNull(5_000) {
-        db.collection("meta").document("app").get(Source.SERVER).get<Long?>("minVersionCode")?.toInt()
+        db.collection("meta").document("app").get(Source.SERVER).get<Long?>(field)?.toInt()
     }
 } catch (e: CancellationException) {
     throw e

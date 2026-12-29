@@ -212,6 +212,7 @@
     <string name="tour_play_3_body">Casual, Hard ya da Spicy (18+).</string>
     <string name="tour_play_4_title">Kuranın hesabı olur</string>
     <string name="tour_play_4_body">Oyunu kurmak için Google ile giriş yaparsın; arkadaşların hesapsız katılır.</string>
+    <string name="tour_play_4_body_apple">Oyunu kurmak için Google ya da Apple ile giriş yaparsın; arkadaşların hesapsız katılır.</string>
     <string name="tour_sample_host">Ayşe</string>
     <string name="tour_sample_guest">Mert</string>
     <string name="tour_join_1_title">Herkes kendi telefonunda</string>
@@ -295,6 +296,8 @@
     <string name="plus_pending">Satın alma alındı. Birazdan Clink’i tekrar aç.</string>
     <string name="plus_failed">Satın alma tamamlanamadı. Tekrar dene.</string>
     <string name="plus_cancel_monthly">Aylık planın yenilenmesin diye Google Play’den iptal et.</string>
+    <string name="plus_cancel_monthly_ios">Aylık planın yenilenmesin diye App Store’dan iptal et.</string>
+    <string name="plus_renews_ios">Aylık plan, App Store aboneliklerinden iptal edene kadar her ay yenilenir.</string>
     <string name="settings_section_plus">Clink+</string>
     <string name="settings_plus_get">Clink+ al</string>
     <string name="settings_plus_monthly">Clink+ · Aylık</string>
@@ -347,6 +350,7 @@
     </plurals>
     <string name="update_required_title">Güncelleme zamanı</string>
     <string name="update_required_body">Clink'in bu sürümü artık çok eski. Oynamaya devam etmek için Google Play'den güncelle.</string>
+    <string name="update_required_body_ios">Clink'in bu sürümü artık çok eski. Oynamaya devam etmek için App Store'dan güncelle.</string>
     <string name="update_required_button">Güncelle</string>
     <string name="plus_gift_row">2 tema paketi hediye — Clink+ aldıktan sonra sen seçersin</string>
     <string name="plus_gift_slot">Hediye %1$d</string>
