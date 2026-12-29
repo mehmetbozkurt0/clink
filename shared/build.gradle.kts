@@ -18,6 +18,15 @@ kotlin {
         withHostTest {}
     }
 
+    listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
+        target.binaries.framework {
+            baseName = "Shared"
+            binaryOption("bundleId", "com.mehmetbozkurt.clink.shared")
+            // Static: the app links Firebase itself (iosApp's Swift package), so the framework must not carry a copy.
+            isStatic = true
+        }
+    }
+
     sourceSets {
         commonMain.dependencies {
             implementation(libs.compose.runtime)

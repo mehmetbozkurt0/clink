@@ -325,7 +325,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
         composable<GameListRoute> { entry ->
             GameListScreen(onGame = { game -> entry.ifResumed { navController.navigate(ModeRoute(game)) } }, onBack = { entry.back() })
         }
-        composable<ModeRoute> { entry ->
+        composable<ModeRoute>(typeMap = gameRouteTypes) { entry ->
             val route = entry.toRoute<ModeRoute>()
             ModeSelectScreen(
                 game = route.game,
@@ -339,7 +339,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onBack = { entry.back() },
             )
         }
-        composable<OnlineLevelRoute> { entry ->
+        composable<OnlineLevelRoute>(typeMap = gameRouteTypes) { entry ->
             val route = entry.toRoute<OnlineLevelRoute>()
             var creating by remember { mutableStateOf(false) }
             val withTerms = rememberTermsGate()
@@ -395,7 +395,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onBack = { entry.back() },
             )
         }
-        composable<PlayersRoute> { entry ->
+        composable<PlayersRoute>(typeMap = gameRouteTypes) { entry ->
             val route = entry.toRoute<PlayersRoute>()
             PlayerSetupScreen(
                 onContinue = { players -> entry.ifResumed { navController.navigate(LevelRoute(route.game, players)) } },
@@ -403,7 +403,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 minPlayers = route.game.minPlayers,
             )
         }
-        composable<LevelRoute> { entry ->
+        composable<LevelRoute>(typeMap = gameRouteTypes) { entry ->
             val route = entry.toRoute<LevelRoute>()
             LevelSelectScreen(
                 game = route.game,
@@ -547,7 +547,7 @@ fun ClinkNavHost(navController: NavHostController = rememberNavController()) {
                 onBack = { entry.back() },
             )
         }
-        composable<GameOverRoute> { entry ->
+        composable<GameOverRoute>(typeMap = gameRouteTypes) { entry ->
             val route = entry.toRoute<GameOverRoute>()
             GameOverScreen(
                 game = route.game,

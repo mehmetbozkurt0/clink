@@ -7,6 +7,9 @@ secrets/
 # Firebase app config: holds the Android API key, kept out of the repo (copy it by hand on a new machine)
 androidApp/google-services.json
 
+# The same for iOS: the Firebase config of the iPhone app
+GoogleService-Info.plist
+
 # Gradle / Kotlin / Android
 build/
 .gradle/
@@ -17,6 +20,7 @@ captures/
 # IDE
 .idea/
 *.iml
+xcuserdata/
 docs/firebase-setup.md
 docs/firebase-setup.md
 
