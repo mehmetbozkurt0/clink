@@ -81,6 +81,18 @@ adb shell pm get-app-links com.mehmetbozkurt.clink
 `clink-game.com: verified` görmelisin. Şu an `assetlinks.json` yalnızca proje debug anahtarının parmak izini içeriyor;
 Play Store için yayın anahtarı oluşturduğunda onun SHA-256'sını da eklememiz gerekecek.
 
+### Aynı bağlantı iPhone'da
+
+iPhone, linkin uygulamaya ait olduğunu `hosting/public/.well-known/apple-app-site-association` dosyasından öğrenir.
+Dosyada Apple Team ID yazar. Dosya değişince hosting'i yükle:
+
+```powershell
+firebase deploy --only hosting
+```
+
+Sonra uygulamayı iPhone'a **yeniden yükle**. Apple dosyayı kendi sunucusunda saklar; değişikliğin telefona ulaşması bir
+günü bulabilir. Apple'ın gördüğü hali: `https://app-site-association.cdn-apple.com/a/v1/clink-game.com`
+
 ## 6. İki telefonla test
 
 Bir telefon kurucu (Google hesabıyla girişli), diğeri misafir (hesapsız da olur).

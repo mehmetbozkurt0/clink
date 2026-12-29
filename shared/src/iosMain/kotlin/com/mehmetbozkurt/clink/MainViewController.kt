@@ -11,10 +11,10 @@ import platform.UIKit.UIAccessibilityIsReduceMotionEnabled
 import platform.UIKit.UIViewController
 
 /**
- * The whole app as one view controller, shown by iosApp, which brings the two sign-in sheets. Firebase must be configured
- * before this is called.
+ * The whole app as one view controller, shown by iosApp, which brings the two sign-in sheets and the links that open the
+ * app. Firebase must be configured before this is called.
  */
-fun MainViewController(googleIdTokens: GoogleIdTokenProvider, apple: AppleSignIn): UIViewController {
+fun MainViewController(googleIdTokens: GoogleIdTokenProvider, apple: AppleSignIn, incomingLinks: IncomingLinks): UIViewController {
     val language = IosLanguageSetting()
     lateinit var screen: UIViewController
     val platform = Platform(
@@ -24,7 +24,7 @@ fun MainViewController(googleIdTokens: GoogleIdTokenProvider, apple: AppleSignIn
         apple = apple,
         share = { text -> shareText(screen, text) },
         shareImage = { image -> shareImage(screen, image) },
-        incomingLinks = IncomingLinks(),
+        incomingLinks = incomingLinks,
         language = language,
         versionName = NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString") as? String ?: "",
         // Firestore's minimum counts Android builds, so until iOS has its own (Task 6) this build is never too old.
