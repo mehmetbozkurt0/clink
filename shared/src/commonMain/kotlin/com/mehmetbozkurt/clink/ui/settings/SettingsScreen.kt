@@ -158,7 +158,8 @@ fun SettingsScreen(
     val library by container.content.library.collectAsState()
     val hiddenCount = hiddenCardTexts(prefs, library, Locale.current.language).size
     var restoreResult by remember { mutableStateOf<RestoreResult?>(null) }
-    val language = remember { container.language.current() }
+    // Android restarts the screen in the new language; iOS keeps it, so the choice is read again.
+    val language = remember(Locale.current) { container.language.current() }
     var busy by remember { mutableStateOf(false) }
     var askDelete by remember { mutableStateOf(false) }
     var deleteFailed by remember { mutableStateOf(false) }

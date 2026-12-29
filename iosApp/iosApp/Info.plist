@@ -5,6 +5,9 @@
 	<!-- Compose needs this to draw at 120 Hz, and refuses to start without it. -->
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<!-- "Save Image" in the share sheet; translated in InfoPlist.xcstrings. -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Saves your night summary to your photos.</string>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
