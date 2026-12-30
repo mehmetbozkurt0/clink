@@ -86,6 +86,16 @@ fun isOnline(member: Member, now: Long): Boolean {
     return now - seenAt < MEMBER_TIMEOUT_MILLIS
 }
 
+/**
+ * A yes or no read from the database, or null when it is neither. Android writes true and false, but the library sends
+ * an iPhone's as 1 and 0; read as anything else, every iPhone would look offline and lose its turns.
+ */
+fun flagOf(value: Any?): Boolean? = when (value) {
+    is Boolean -> value
+    is Number -> value.toLong() != 0L
+    else -> null
+}
+
 sealed interface HostStatus {
     data object Online : HostStatus
     data class Reconnecting(val secondsLeft: Int) : HostStatus

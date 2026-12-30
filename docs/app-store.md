@@ -294,7 +294,15 @@ PURCHASES: Clink+ monthly (auto-renewing), Clink+ lifetime and theme packs (non-
    - [ ] Cup Pong atışı ve akıcılığı, titreşim, sohbette klavye, internetsiz açılış.
    - [ ] Aylık, ömür boyu, tema paketi ve geri yükleme (test ortamı gerçek para almaz).
 
-## 9. Zorunlu güncelleme (iPhone)
+## 9. Önce Android güncellemesi
+
+iPhone'lar "çevrimiçi" bilgisini veritabanına `true` yerine `1` olarak yazar. Android'in **versionCode 10 ve öncesi** bunu
+anlamaz: iPhone'daki oyuncuları çevrimdışı sanıp sıralarını atlar. Bu yüzden iPhone sürümü yayına girmeden önce:
+
+1. Düzeltmeyi içeren yeni Android sürümünü (versionCode 11 ya da üstü) Play'de herkese aç.
+2. Sonra Firestore'da `meta/app.minVersionCode` değerini o sürüme yükselt; eski Android'ler güncellemeye zorlanır.
+
+## 10. Zorunlu güncelleme (iPhone)
 
 Firestore'da `meta/app` belgesine `minIosBuild` (sayı) alanı ekle. Uygulamanın **Build** numarası bundan küçükse
 güncelleme ekranı çıkar. Alan yoksa kimse kilitlenmez. Android'in alanı `minVersionCode` ayrıdır; biri öbürünü

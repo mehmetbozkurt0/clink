@@ -65,4 +65,12 @@ class LobbyModelTest {
     fun aHeartbeatFromTheFutureIsStillPresent() {
         assertTrue(present(online = true, seenAt = 200_000))
     }
+
+    // Android writes true and false, iPhones 1 and 0 (as a Long, or a Double on some paths).
+    @Test
+    fun flagsReadTheSameFromBothPlatforms() {
+        for (yes in listOf(true, 1L, 1, 1.0)) assertEquals(true, flagOf(yes), "$yes")
+        for (no in listOf(false, 0L, 0, 0.0)) assertEquals(false, flagOf(no), "$no")
+        for (neither in listOf(null, "true", emptyMap<String, Any>())) assertEquals(null, flagOf(neither), "$neither")
+    }
 }

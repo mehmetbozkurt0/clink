@@ -253,7 +253,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
             game = enumOrNull<GameId>(map["game"]) ?: return null,
             level = level,
             status = LobbyStatus.entries.firstOrNull { it.wire == map["status"] } ?: LobbyStatus.LOBBY,
-            hostOnline = map["hostOnline"] as? Boolean ?: true,
+            hostOnline = flagOf(map["hostOnline"]) ?: true,
             hostSeenAt = (map["hostSeenAt"] as? Number)?.toLong(),
             theme = theme,
             decks = decks,
@@ -267,7 +267,7 @@ class RtdbLobbyRepository(database: () -> FirebaseDatabase = { Firebase.database
             name = map["name"] as? String ?: return null,
             avatarId = map["avatarId"] as? String ?: "",
             joinedAt = (map["joinedAt"] as? Number)?.toLong() ?: Long.MAX_VALUE,
-            online = map["online"] as? Boolean ?: false,
+            online = flagOf(map["online"]) ?: false,
             seenAt = (map["seenAt"] as? Number)?.toLong(),
         )
     }
