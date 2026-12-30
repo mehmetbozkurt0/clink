@@ -37,11 +37,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -77,6 +79,9 @@ private val Looks = listOf(
 
 /** Poster height ÷ width (the sketch's 118 × 150). */
 private const val ASPECT = 150f / 118f
+
+/** A poster's inner padding, as a part of its width. */
+private const val PADDING = 0.085f
 
 /**
  * The home screen's featured games as taped posters in a 2×2 cluster (spec 2026-12-01-home-poster-tap), the bottom row
@@ -151,7 +156,7 @@ private fun GamePoster(
                 .size(width, width * ASPECT)
                 .shadow(8.dp, PosterShape)
                 .background(look.color, PosterShape)
-                .padding(width * 0.085f),
+                .padding(width * PADDING),
         ) {
             AccentTitle(title, accent, look, width)
             Image(
@@ -187,13 +192,21 @@ private fun GamePoster(
 
 /**
  * The upper-cased title with [accent] in [PosterLook.accentText] on a [PosterLook.band] tilted −2°. The band is drawn
- * from the text layout, one piece per line the word touches; if the word isn't in the title, there is no band.
+ * from the text layout, one piece per line the word touches; if the word isn't in the title, there is no band. A word
+ * too long for the poster (German's FLASCHENDREHEN) makes the whole title smaller instead of breaking.
  */
 @Composable
 private fun AccentTitle(title: String, accent: String, look: PosterLook, width: Dp) {
     val shown = title.toUpperCase(Locale.current)
     val range = accentRange(shown, accent.toUpperCase(Locale.current))
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
+    val full = MaterialTheme.typography.headlineSmall.copy(fontSize = (width.value * 0.14f).sp, lineHeight = (width.value * 0.15f).sp)
+    val measurer = rememberTextMeasurer()
+    val room = with(LocalDensity.current) { (width * (1f - 2f * PADDING)).toPx() }
+    val fit = remember(shown, full, room) {
+        val longest = shown.split(' ').maxOf { measurer.measure(it, full, softWrap = false).size.width }
+        (room / longest).coerceAtMost(1f)
+    }
     Text(
         text = buildAnnotatedString {
             append(shown)
@@ -217,7 +230,7 @@ private fun AccentTitle(title: String, accent: String, look: PosterLook, width: 
         },
         color = ClinkColors.Ink,
         onTextLayout = { layout = it },
-        style = MaterialTheme.typography.headlineSmall.copy(fontSize = (width.value * 0.14f).sp, lineHeight = (width.value * 0.15f).sp),
+        style = full.copy(fontSize = full.fontSize * fit, lineHeight = full.lineHeight * fit),
     )
 }
 

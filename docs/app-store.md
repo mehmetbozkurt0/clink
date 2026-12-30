@@ -242,8 +242,8 @@ Confidentialité : https://clink-game.com/privacy
 Kategori: **Games**, alt kategoriler **Party**/**Family** arasından **Party** (çıkmazsa **Casual**). Destek adresi:
 `https://clink-game.com`. Sözleşme alanında Apple'ın standart sözleşmesini (EULA) bırak.
 
-**Ekran görüntüleri:** 6,9 inç iPhone (1320 × 2868) yeterli, Apple küçüklere kendisi uyarlar. Simülatörde iPhone 17 Pro
-Max ile alınır.
+**Ekran görüntüleri:** hazır, 5 dilde altışar tane: `docs/app-store-screenshots/` (6,9 inç iPhone, 1320 × 2868; Apple
+küçük ekranlara kendisi uyarlar). Her dilin sayfasına kendi klasörünü yükle. Ekranlar değişirse yenilenmeli.
 
 ## 7. İnceleme notları
 
