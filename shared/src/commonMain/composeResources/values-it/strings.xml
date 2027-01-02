@@ -21,10 +21,10 @@
     <string name="level_title">Scegli un livello</string>
     <string name="level_casual_desc">Divertimento con chiunque</string>
     <string name="level_hard_desc">Più personale, penitenze più dure</string>
-    <string name="level_spicy_desc">Provocante e audace, 18+</string>
-    <string name="adult_title">Solo maggiorenni</string>
-    <string name="adult_body">Spicy ha contenuti audaci per adulti. Al tavolo avete tutti almeno 18 anni?</string>
-    <string name="adult_yes">Sì, abbiamo tutti 18+ anni</string>
+    <string name="level_spicy_desc">Provocante e audace</string>
+    <string name="adult_title">Zona Spicy</string>
+    <string name="adult_body">Qui si fa sul personale. Non ci prendiamo responsabilità per cotte, litigi e sincerità brutale che ne seguiranno. Salta quello che non ti va.</string>
+    <string name="adult_yes">Ci stiamo</string>
     <string name="cancel">Annulla</string>
     <string name="game_over">Partita finita</string>
     <string name="play_again">Gioca ancora</string>
@@ -209,7 +209,7 @@
     <string name="tour_play_2_title">Un telefono o online</string>
     <string name="tour_play_2_body">Passate un telefono intorno al tavolo, oppure ognuno entra dal proprio.</string>
     <string name="tour_play_3_title">Scegli un livello</string>
-    <string name="tour_play_3_body">Casual, Hard o Spicy (18+).</string>
+    <string name="tour_play_3_body">Casual, Hard o Spicy.</string>
     <string name="tour_play_4_title">L’host ha un account</string>
     <string name="tour_play_4_body">Per ospitare accedi con Google; i tuoi amici entrano senza account.</string>
     <string name="tour_play_4_body_apple">Per ospitare accedi con Google o Apple; i tuoi amici entrano senza account.</string>

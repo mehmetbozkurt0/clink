@@ -21,10 +21,10 @@
     <string name="level_title">Choisis un niveau</string>
     <string name="level_casual_desc">Fun avec tout le monde</string>
     <string name="level_hard_desc">Plus personnel, gages plus durs</string>
-    <string name="level_spicy_desc">Coquin et osé, 18+</string>
-    <string name="adult_title">Réservé aux 18 ans et plus</string>
-    <string name="adult_body">Spicy contient du contenu osé pour adultes. Tout le monde à la table a-t-il au moins 18 ans ?</string>
-    <string name="adult_yes">Oui, on a tous 18 ans ou plus</string>
+    <string name="level_spicy_desc">Coquin et osé</string>
+    <string name="adult_title">Zone Spicy</string>
+    <string name="adult_body">Ici, ça devient personnel. On décline toute responsabilité pour les coups de cœur, les disputes et la franchise brutale qui suivront. Passe ce qui ne te plaît pas.</string>
+    <string name="adult_yes">On est partants</string>
     <string name="cancel">Annuler</string>
     <string name="game_over">Partie terminée</string>
     <string name="play_again">Rejouer</string>
@@ -209,7 +209,7 @@
     <string name="tour_play_2_title">Un téléphone ou en ligne</string>
     <string name="tour_play_2_body">Faites passer un téléphone autour de la table, ou chacun rejoint depuis le sien.</string>
     <string name="tour_play_3_title">Choisis un niveau</string>
-    <string name="tour_play_3_body">Casual, Hard ou Spicy (18+).</string>
+    <string name="tour_play_3_body">Casual, Hard ou Spicy.</string>
     <string name="tour_play_4_title">L’hôte a un compte</string>
     <string name="tour_play_4_body">Tu te connectes avec Google pour héberger ; tes amis rejoignent sans compte.</string>
     <string name="tour_play_4_body_apple">Tu te connectes avec Google ou Apple pour héberger ; tes amis rejoignent sans compte.</string>
